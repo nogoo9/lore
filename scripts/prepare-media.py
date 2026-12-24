@@ -1,0 +1,459 @@
+"""Prepare web-optimized media for Lore from local source archives (stdlib + Pillow + ffmpeg).
+
+Reads full-resolution masters from:
+  - lore/sources/ai-art/ (junction -> H:\\My Drive\\Collections\\AI-art)
+  - optional sibling archive: ../eterna2/assets/061227_eterna_pencil2.jpg
+
+Outputs organized, web-ready files (gitignored) into:
+  - apps/web/public/media/
+      novels/desires-fool/page-01.webp ... page-24.webp (+ thumb-01.webp ...)
+      novels/desires-fool/bonus-01.webp, bonus-02.webp (+ thumbs)
+      novels/not-alone/page-01.webp ... page-06.webp (+ thumbs)
+      novels/not-alone/bonus-01.webp, bonus-02.webp (+ thumbs)
+      novels/flaw-in-the-heart/page-01.webp, page-02.webp (+ thumbs)
+      novels/bittersweet/page-01.webp ... page-06.webp (+ thumbs)
+      novels/never-forgotten-always/page-01.webp, page-02.webp (+ thumbs)
+      fiction/dream-not-alone-cover.webp (+ thumb), dream-not-alone-00..04.webp
+      characters/<slug>.webp (+ dramatis-personae.webp, paz-eterna-2006-pencil.webp)
+      films/desires-fool-act-01.mp4, desires-fool-act-02.mp4, desires-fool-teaser.mp4 (+ posters)
+      films/not-alone.mp4 + not-alone-poster.webp (final 0:41 cut; scenes 01-04 kept in archive as WIP)
+      films/bittersweet.mp4 + bittersweet-poster.webp (0:15 short musical)
+      films/bittersweet-monochrome.mp4 + bittersweet-monochrome-poster.webp (0:15 monochrome duet perspective)
+      films/a-hug.mp4 + a-hug-poster.webp (0:15 narrated short film)
+      epubs/Desires-Fool_eterna2.epub, Not-Alone_eterna2.epub
+      media-manifest.json
+"""
+
+from __future__ import annotations
+
+import json
+import mimetypes
+import shutil
+import subprocess
+from pathlib import Path
+
+from PIL import Image
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+AI_ART = REPO_ROOT / "sources" / "ai-art"
+ETERNA2_PENCIL = REPO_ROOT.parent / "eterna2" / "assets" / "061227_eterna_pencil2.jpg"
+OUT_ROOT = REPO_ROOT / "apps" / "web" / "public" / "media"
+
+DF_SB = AI_ART / "2026-12-23_Desires-Fool" / "storyboard"
+DF_FILMS = AI_ART / "2026-12-23_Desires-Fool" / "films"
+CONCEPT_ROOT = AI_ART / "concept-art"
+NA_GN = AI_ART / "2026-12-23_Not-Alone" / "graphic-novel"
+NA_VID = AI_ART / "2026-12-23_Not-Alone" / "videos"
+BT_GN = AI_ART / "2026-12-23_Bittersweet" / "graphic-novel"
+BT_VID = AI_ART / "2026-12-23_Bittersweet" / "videos"
+NFA_GN = AI_ART / "2026-12-23_Never-Forgotten-Always" / "graphic-novel"
+NFA_VID = AI_ART / "2026-12-23_Never-Forgotten-Always" / "videos"
+FLAW_DIR = AI_ART / "2026-12-23_Flaw-In-The-Heart-And-Echoes"
+
+# Exact latest pages matching the compiled EPUB 3s
+DF_PAGES = [
+    "2026-12-23_desires-fool_t13_cover-rev-v3.jpeg",
+    "2026-12-23_desires-fool_t02_p02.jpeg",
+    "2026-12-23_desires-fool_t02_p03.jpeg",
+    "2026-12-23_desires-fool_t02_p04.jpeg",
+    "2026-12-23_desires-fool_t02_p05_rev-2arms.jpg",
+    "2026-12-23_desires-fool_t02_p06.jpeg",
+    "2026-12-23_desires-fool_t03_p07.jpeg",
+    "2026-12-23_desires-fool_t03_p08.jpeg",
+    "2026-12-23_desires-fool_t03_p09.jpeg",
+    "2026-12-23_desires-fool_t03_p10.jpeg",
+    "2026-12-23_desires-fool_t03_p11.jpeg",
+    "2026-12-23_desires-fool_t03_p12.jpeg",
+    "2026-12-23_desires-fool_t03_p13.jpeg",
+    "2026-12-23_desires-fool_t03_p14.jpeg",
+    "2026-12-23_desires-fool_t03_p15.jpeg",
+    "2026-12-23_desires-fool_t03_p16.jpeg",
+    "2026-12-23_desires-fool_t04_p17.jpeg",
+    "2026-12-23_desires-fool_t04_p18.jpeg",
+    "2026-12-23_desires-fool_t04_p19.jpeg",
+    "2026-12-23_desires-fool_t04_p20.jpeg",
+    "2026-12-23_desires-fool_t05_anatomy-edit.jpeg",
+    "2026-12-23_desires-fool_t04_p22.jpeg",
+    "2026-12-23_desires-fool_t04_p23.jpeg",
+    "2026-12-23_desires-fool_t04_p24-final.jpeg",
+]
+
+DF_BONUS = [
+    "2026-12-23_desires-fool_t10_finale-v5.jpeg",
+    "2026-12-23_desires-fool_t09_finale-v4.jpeg",
+]
+
+NA_PAGES = [
+    "2026-12-23_not-alone_t08_p01-cover.png",
+    "2026-12-23_not-alone_t08_p02.png",
+    "2026-12-23_not-alone_t08_p03.png",
+    "2026-12-23_not-alone_t08_p04.png",
+    "2026-12-23_not-alone_t08_p05.png",
+    "2026-12-23_not-alone_t08_p06-final.png",
+]
+
+NA_BONUS = [
+    "2026-12-23_not-alone_bonus-special-edition-v2-framed.jpg",
+    "2004-08-15_not-alone_bonus-original-art.jpg",
+]
+
+FLAW_PAGES = [
+    "2026-12-23_shattered-desert-utopia_alt-draft-02.jpeg",
+    "2026-12-23_shattered-desert-utopia_alt-draft-01.jpeg",
+]
+
+BT_PAGES = [
+    "2026-12-24_bittersweet_p01-cover-v2-2x3-fullbleed.jpg",
+    "2026-12-23_bittersweet_p02.jpg",
+    "2026-12-23_bittersweet_p03.jpg",
+    "2026-12-23_bittersweet_p04.jpg",
+    "2026-12-23_bittersweet_p05.jpg",
+    "2026-12-23_bittersweet_p06-end.jpg",
+]
+
+NFA_PAGES = [
+    "2026-12-23_never-forgotten-always_p01-cover.jpg",
+    "2026-12-23_never-forgotten-always_p02-comic.jpg",
+]
+
+# Character concept art & turnaround sheets -> characters/concept/<name>.webp
+CONCEPT_SHEETS = {
+    "act0-anorien-and-tree-sprite": CONCEPT_ROOT / "group-sheets" / "2026-12-23_desires-fool_act0-backgrounds_anorien-and-tree-sprite.jpg",
+    "character-appendix": CONCEPT_ROOT / "group-sheets" / "2026-12-23_desires-fool_character-appendix_players-and-master.jpg",
+    "puppeteer-act0": CONCEPT_ROOT / "desires-puppeteer" / "2026-12-23_desires-fool_act0-concept_puppeteer-thousand-year-fool.jpg",
+    "puppeteer-turnaround-v1-chained": CONCEPT_ROOT / "desires-puppeteer" / "2026-12-23_desires-fool_turnaround_puppeteer-v1-chained.jpg",
+    "puppeteer-turnaround-v2-armored-mono": CONCEPT_ROOT / "desires-puppeteer" / "2026-12-23_desires-fool_turnaround_puppeteer-v2-armored-mono.jpg",
+    "puppeteer-turnaround-v3-armored-gold-crimson": CONCEPT_ROOT / "desires-puppeteer" / "2026-12-23_desires-fool_turnaround_puppeteer-v3-armored-gold-crimson.jpg",
+    "puppeteer-turnaround-v4-jester-courtier": CONCEPT_ROOT / "desires-puppeteer" / "2026-12-23_desires-fool_turnaround_puppeteer-v4-jester-courtier.jpg",
+    "tree-sprite-01-elder-sentinel": CONCEPT_ROOT / "tree-sprites" / "2026-12-23_tree-sprite_01_the-elder-sentinel_turnaround.jpg",
+    "tree-sprite-02-forest-weaver": CONCEPT_ROOT / "tree-sprites" / "2026-12-23_tree-sprite_02_the-forest-weaver_turnaround.jpg",
+    "tree-sprite-03-sapling-sprite": CONCEPT_ROOT / "tree-sprites" / "2026-12-23_tree-sprite_03_the-sapling-sprite_turnaround.jpg",
+    "tree-sprites-trio-lineup": CONCEPT_ROOT / "tree-sprites" / "2026-12-23_tree-sprites_trio-lineup_adult-teen-child.jpg",
+    "tree-sprite-01-elder-sentinel-bark": CONCEPT_ROOT / "tree-sprites" / "2026-12-23_tree-sprite_01_the-elder-sentinel_adult-woodland-sprite.jpg",
+    "tree-sprite-02-forest-weaver-bark": CONCEPT_ROOT / "tree-sprites" / "2026-12-23_tree-sprite_02_the-forest-weaver_teen-woodland-sprite.jpg",
+    "tree-sprite-03-sapling-sprite-bark": CONCEPT_ROOT / "tree-sprites" / "2026-12-23_tree-sprite_03_the-sapling-sprite_child-woodland-sprite.jpg",
+    "faerie-piper-v1": CONCEPT_ROOT / "faerie-piper" / "2026-12-23_echoes_faerie-piper_turnaround-v1b-pauldron.jpg",
+    "faerie-piper-v2-wrapped": CONCEPT_ROOT / "faerie-piper" / "2026-12-23_echoes_faerie-piper_turnaround-v2-wrapped.jpg",
+    "anorien-turnaround-v1-spiral": CONCEPT_ROOT / "anorien" / "2026-12-23_anorien_turnaround-v1-spiral-halter.jpg",
+    "anorien-turnaround-v2-corset": CONCEPT_ROOT / "anorien" / "2026-12-23_anorien_turnaround-v2-striped-corset.jpg",
+    "dark-knight-turnaround": CONCEPT_ROOT / "dark-knight" / "2026-12-23_dark-knight_turnaround-v2-clean-title.jpg",
+    "paz-eterna-turnaround-v1-3d": CONCEPT_ROOT / "paz-eterna" / "2026-12-23_paz-eterna_turnaround-v1-3d-braid.jpg",
+    "paz-eterna-turnaround-v2-ponytail": CONCEPT_ROOT / "paz-eterna" / "2026-12-23_paz-eterna_turnaround-v2-ink-ponytail.jpg",
+    "paz-eterna-turnaround-v3-hooded": CONCEPT_ROOT / "paz-eterna" / "2026-12-23_paz-eterna_turnaround-v3-ink-hooded.jpg",
+    "thelandria-megan-and-lance": CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_megan-and-lance_key-art.jpg",
+    "thelandria-megan-turnaround": CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_megan-priestess_turnaround.jpg",
+    "thelandria-lance-turnaround": CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_lance-cleric_turnaround.jpg",
+}
+
+# Front-view portrait crops extracted from widescreen turnaround sheets (padded onto 4:5 parchment canvas)
+TURNAROUND_CARD_CROPS = {
+    "faerie-piper-card": (
+        CONCEPT_ROOT / "faerie-piper" / "2026-12-23_echoes_faerie-piper_turnaround-v1b-pauldron.jpg",
+        (0.012, 0.11, 0.185, 0.93),
+    ),
+    "dark-knight-card": (
+        CONCEPT_ROOT / "dark-knight" / "2026-12-23_dark-knight_turnaround-v2-clean-title.jpg",
+        (0.008, 0.12, 0.206, 0.93),
+    ),
+    "megan-card": (
+        CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_megan-priestess_turnaround.jpg",
+        (0.025, 0.16, 0.190, 0.93),
+    ),
+    "lance-card": (
+        CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_lance-cleric_turnaround.jpg",
+        (0.020, 0.15, 0.190, 0.93),
+    ),
+}
+
+# Normalized portrait crop boxes on Dramatis Personae (t02_p02.jpeg, 1512x2688)
+# (left, top, right, bottom)
+CHAR_CROPS = {
+    "desires-puppeteer": (0.04, 0.095, 0.495, 0.495),
+    "anorien": (0.505, 0.095, 0.96, 0.495),
+    "forest-weaver": (0.04, 0.505, 0.495, 0.948),
+    "paz-eterna": (0.505, 0.505, 0.96, 0.948),
+}
+
+# Art-only subcrops relative to each character plate (excludes top title & bottom bio text; keeps full familiar label)
+CHAR_CARD_SUBCROPS = {
+    "desires-puppeteer": (0.025, 0.110, 0.975, 0.815),
+    "anorien": (0.025, 0.110, 0.975, 0.815),
+    "forest-weaver": (0.025, 0.132, 0.975, 0.824),
+    "paz-eterna": (0.025, 0.132, 0.975, 0.824),
+}
+
+MIME_MAP = {
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+    ".epub": "application/epub+zip",
+}
+
+
+def save_webp(im: Image.Image, dest: Path, max_w: int, quality: int = 84) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if im.mode not in ("RGB", "RGBA"):
+        im = im.convert("RGB")
+    w, h = im.size
+    if w > max_w:
+        new_h = round(h * max_w / w)
+        resized = im.resize((max_w, new_h), Image.Resampling.LANCZOS)
+    else:
+        resized = im
+    resized.save(dest, "WEBP", quality=quality, method=6)
+
+
+def export_pair(src: Path, full_dest: Path, thumb_dest: Path, full_w: int = 1280, thumb_w: int = 640) -> None:
+    if not src.is_file():
+        raise FileNotFoundError(f"Missing source: {src}")
+    with Image.open(src) as im:
+        save_webp(im, full_dest, max_w=full_w, quality=84)
+        save_webp(im, thumb_dest, max_w=thumb_w, quality=78)
+
+
+def extract_poster(video_path: Path, poster_dest: Path, seek_sec: float = 3.0) -> None:
+    poster_dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp_png = poster_dest.with_suffix(".tmp.png")
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-loglevel",
+        "error",
+        "-i",
+        str(video_path),
+        "-ss",
+        f"{seek_sec:.2f}",
+        "-frames:v",
+        "1",
+        str(tmp_png),
+    ]
+    subprocess.run(cmd, check=True)
+    with Image.open(tmp_png) as im:
+        save_webp(im, poster_dest, max_w=960, quality=82)
+    tmp_png.unlink(missing_ok=True)
+
+
+def main() -> None:
+    if not AI_ART.exists():
+        raise FileNotFoundError(
+            f"Source archive not found at {AI_ART}. "
+            "Create junction to H:\\My Drive\\Collections\\AI-art first."
+        )
+
+    # 1. Desire's Fool (24 story pages + 2 bonus plates)
+    for i, fn in enumerate(DF_PAGES, start=1):
+        export_pair(
+            DF_SB / fn,
+            OUT_ROOT / "novels" / "desires-fool" / f"page-{i:02d}.webp",
+            OUT_ROOT / "novels" / "desires-fool" / f"thumb-{i:02d}.webp",
+        )
+    for i, fn in enumerate(DF_BONUS, start=1):
+        export_pair(
+            DF_SB / fn,
+            OUT_ROOT / "novels" / "desires-fool" / f"bonus-{i:02d}.webp",
+            OUT_ROOT / "novels" / "desires-fool" / f"bonus-thumb-{i:02d}.webp",
+        )
+
+    # 2. Not Alone (6 2K PNG pages + 2 bonus plates)
+    for i, fn in enumerate(NA_PAGES, start=1):
+        export_pair(
+            NA_GN / fn,
+            OUT_ROOT / "novels" / "not-alone" / f"page-{i:02d}.webp",
+            OUT_ROOT / "novels" / "not-alone" / f"thumb-{i:02d}.webp",
+        )
+    for i, fn in enumerate(NA_BONUS, start=1):
+        export_pair(
+            NA_GN / fn,
+            OUT_ROOT / "novels" / "not-alone" / f"bonus-{i:02d}.webp",
+            OUT_ROOT / "novels" / "not-alone" / f"bonus-thumb-{i:02d}.webp",
+        )
+
+    # 3. A Flaw in the Heart (2 preview draft plates)
+    for i, fn in enumerate(FLAW_PAGES, start=1):
+        export_pair(
+            FLAW_DIR / fn,
+            OUT_ROOT / "novels" / "flaw-in-the-heart" / f"page-{i:02d}.webp",
+            OUT_ROOT / "novels" / "flaw-in-the-heart" / f"thumb-{i:02d}.webp",
+        )
+
+    # 3b. Bittersweet (6 comic pages)
+    for i, fn in enumerate(BT_PAGES, start=1):
+        export_pair(
+            BT_GN / fn,
+            OUT_ROOT / "novels" / "bittersweet" / f"page-{i:02d}.webp",
+            OUT_ROOT / "novels" / "bittersweet" / f"thumb-{i:02d}.webp",
+        )
+
+    # 3c. Never Forgotten, Always — A Hug (2 comic pages)
+    for i, fn in enumerate(NFA_PAGES, start=1):
+        export_pair(
+            NFA_GN / fn,
+            OUT_ROOT / "novels" / "never-forgotten-always" / f"page-{i:02d}.webp",
+            OUT_ROOT / "novels" / "never-forgotten-always" / f"thumb-{i:02d}.webp",
+        )
+
+    # 3d. Short story dedicated cover art & inline illustrations
+    na_ss = AI_ART / "2026-12-23_Not-Alone" / "short-story"
+    export_pair(
+        na_ss / "2026-12-23_dream-not-alone_cover_3x4.jpg",
+        OUT_ROOT / "fiction" / "dream-not-alone-cover.webp",
+        OUT_ROOT / "fiction" / "dream-not-alone-cover-thumb.webp",
+    )
+    story_inserts = [
+        (na_ss / "2026-12-23_dream-not-alone_00_candlelit-embrace_16x9.jpeg", "dream-not-alone-00-candlelit-embrace-still.webp", 1920),
+        (na_ss / "2026-12-23_dream-not-alone_01_taking-hands-in-the-ruins_16x9.jpeg", "dream-not-alone-01-taking-hands.webp", 1600),
+        (na_ss / "2026-12-23_dream-not-alone_02_cliffside-walk_4x5.jpeg", "dream-not-alone-02-cliffside-walk.webp", 1280),
+        (na_ss / "2026-12-23_dream-not-alone_03_sunrise-over-the-city_21x9.jpeg", "dream-not-alone-03-sunrise-city.webp", 1920),
+        (na_ss / "2026-12-24_dream-not-alone_04_bonus-alternate-reality_32x9.jpg", "dream-not-alone-04-bonus-ending.webp", 1920),
+    ]
+    for src_img, out_name, max_w in story_inserts:
+        if not src_img.is_file():
+            raise FileNotFoundError(f"Missing story illustration: {src_img}")
+        with Image.open(src_img) as im:
+            save_webp(im, OUT_ROOT / "fiction" / out_name, max_w=max_w, quality=86)
+
+    # 4. Character portraits from Dramatis Personae (t02_p02.jpeg)
+    dp_src = DF_SB / "2026-12-23_desires-fool_t02_p02.jpeg"
+    with Image.open(dp_src) as im:
+        save_webp(im, OUT_ROOT / "characters" / "dramatis-personae.webp", max_w=1400, quality=86)
+        w, h = im.size
+        for slug, (l, t, r, b) in CHAR_CROPS.items():
+            crop = im.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
+            save_webp(crop, OUT_ROOT / "characters" / f"{slug}.webp", max_w=900, quality=86)
+            cl, ct, cr, cb = CHAR_CARD_SUBCROPS[slug]
+            cw, ch = crop.size
+            card_crop = crop.crop((round(cl * cw), round(ct * ch), round(cr * cw), round(cb * ch)))
+            save_webp(card_crop, OUT_ROOT / "characters" / f"{slug}-card.webp", max_w=720, quality=84)
+
+    # Original 2006 Paz Eterna pencil illustration (optional sibling repo)
+    if ETERNA2_PENCIL.is_file():
+        with Image.open(ETERNA2_PENCIL) as im:
+            save_webp(im, OUT_ROOT / "characters" / "paz-eterna-2006-pencil.webp", max_w=1312, quality=86)
+
+    # Character concept art & turnaround sheets
+    for out_name, src_path in CONCEPT_SHEETS.items():
+        if src_path.is_file():
+            with Image.open(src_path) as im:
+                save_webp(im, OUT_ROOT / "characters" / "concept" / f"{out_name}.webp", max_w=1280, quality=88)
+
+    # Front-view card crops for standalone turnaround dossiers (centered on 4:5 parchment matching sheet edge)
+    for out_name, (src_path, box) in TURNAROUND_CARD_CROPS.items():
+        if src_path.is_file():
+            with Image.open(src_path) as im:
+                rgb = im.convert("RGB")
+                w, h = rgb.size
+                l, t, r, b = box
+                crop = rgb.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
+                cw, ch = crop.size
+                canvas_w = max(cw, round(ch * 4 / 5))
+                canvas = Image.new("RGB", (canvas_w, ch))
+                pad_l = (canvas_w - cw) // 2
+                pad_r = canvas_w - cw - pad_l
+                if pad_l > 0:
+                    canvas.paste(crop.crop((0, 0, 1, ch)).resize((pad_l, ch), Image.Resampling.NEAREST), (0, 0))
+                canvas.paste(crop, (pad_l, 0))
+                if pad_r > 0:
+                    canvas.paste(crop.crop((cw - 1, 0, cw, ch)).resize((pad_r, ch), Image.Resampling.NEAREST), (pad_l + cw, 0))
+                save_webp(canvas, OUT_ROOT / "characters" / f"{out_name}.webp", max_w=640, quality=86)
+
+    # 5. Short Film (final 0:41 cut; earlier scenes 01-04 in source archive are WIP)
+    src_mp4 = NA_VID / "2026-12-23_not-alone_scene-05.mp4"
+    if not src_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {src_mp4}")
+    dst_mp4 = OUT_ROOT / "films" / "not-alone.mp4"
+    dst_mp4.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_mp4.exists() or dst_mp4.stat().st_size != src_mp4.stat().st_size:
+        shutil.copy2(src_mp4, dst_mp4)
+    extract_poster(dst_mp4, OUT_ROOT / "films" / "not-alone-poster.webp", seek_sec=22.0)
+
+    # 5b. Bittersweet Short Musical (0:15)
+    bt_mp4 = BT_VID / "2026-12-23_bittersweet_short-musical.mp4"
+    if not bt_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {bt_mp4}")
+    dst_bt = OUT_ROOT / "films" / "bittersweet.mp4"
+    dst_bt.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_bt.exists() or dst_bt.stat().st_size != bt_mp4.stat().st_size:
+        shutil.copy2(bt_mp4, dst_bt)
+    extract_poster(dst_bt, OUT_ROOT / "films" / "bittersweet-poster.webp", seek_sec=7.5)
+
+    # 5c. Bittersweet Monochrome Alternate Perspective (0:15)
+    btm_mp4 = BT_VID / "2026-12-23_bittersweet_monochrome-alternate.mp4"
+    if not btm_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {btm_mp4}")
+    dst_btm = OUT_ROOT / "films" / "bittersweet-monochrome.mp4"
+    dst_btm.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_btm.exists() or dst_btm.stat().st_size != btm_mp4.stat().st_size:
+        shutil.copy2(btm_mp4, dst_btm)
+    extract_poster(dst_btm, OUT_ROOT / "films" / "bittersweet-monochrome-poster.webp", seek_sec=13.0)
+
+    # 5d. Desire's Fool Short Films (3 cuts)
+    df_videos = [
+        ("2026-12-23_desires-fool_act-01_where-the-tethers-meet.mp4", "desires-fool-act-01", 5.5),
+        ("2026-12-23_desires-fool_act-02_the-fools-bargain.mp4", "desires-fool-act-02", 5.5),
+        ("2026-12-23_desires-fool_teaser_illustrated-stage.mp4", "desires-fool-teaser", 6.0),
+    ]
+    for src_name, out_slug, seek in df_videos:
+        src_v = DF_FILMS / src_name
+        if not src_v.is_file():
+            raise FileNotFoundError(f"Missing video: {src_v}")
+        dst_v = OUT_ROOT / "films" / f"{out_slug}.mp4"
+        dst_v.parent.mkdir(parents=True, exist_ok=True)
+        if not dst_v.exists() or dst_v.stat().st_size != src_v.stat().st_size:
+            shutil.copy2(src_v, dst_v)
+        extract_poster(dst_v, OUT_ROOT / "films" / f"{out_slug}-poster.webp", seek_sec=seek)
+
+    # 5e. A Hug — Never Forgotten, Always (0:15 narrated short film)
+    ahug_mp4 = NFA_VID / "2026-12-23_a-hug_short-film.mp4"
+    if not ahug_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {ahug_mp4}")
+    dst_ahug = OUT_ROOT / "films" / "a-hug.mp4"
+    dst_ahug.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_ahug.exists() or dst_ahug.stat().st_size != ahug_mp4.stat().st_size:
+        shutil.copy2(ahug_mp4, dst_ahug)
+    extract_poster(dst_ahug, OUT_ROOT / "films" / "a-hug-poster.webp", seek_sec=13.2)
+
+    # 6. EPUB 3 downloadable editions
+    epubs = [
+        (DF_SB / "Desires-Fool_eterna2.epub", OUT_ROOT / "epubs" / "Desires-Fool_eterna2.epub"),
+        (NA_GN / "Not-Alone_eterna2.epub", OUT_ROOT / "epubs" / "Not-Alone_eterna2.epub"),
+        (BT_GN / "Bittersweet_eterna2.epub", OUT_ROOT / "epubs" / "Bittersweet_eterna2.epub"),
+    ]
+    for src_epub, dst_epub in epubs:
+        if src_epub.is_file():
+            dst_epub.parent.mkdir(parents=True, exist_ok=True)
+            if not dst_epub.exists() or dst_epub.stat().st_size != src_epub.stat().st_size:
+                shutil.copy2(src_epub, dst_epub)
+
+    # 7. Write R2 upload manifest
+    manifest_entries = []
+    total_bytes = 0
+    for file_path in sorted(OUT_ROOT.rglob("*")):
+        if not file_path.is_file() or file_path.name == "media-manifest.json":
+            continue
+        rel = file_path.relative_to(OUT_ROOT).as_posix()
+        size = file_path.stat().st_size
+        total_bytes += size
+        mime = MIME_MAP.get(file_path.suffix.lower()) or mimetypes.guess_type(file_path.name)[0] or "application/octet-stream"
+        manifest_entries.append({"key": rel, "bytes": size, "contentType": mime})
+
+    manifest_path = OUT_ROOT / "media-manifest.json"
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "count": len(manifest_entries),
+                "totalBytes": total_bytes,
+                "assets": manifest_entries,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    print(f"Prepared {len(manifest_entries)} files ({total_bytes / (1024 * 1024):.2f} MB) -> {OUT_ROOT}")
+
+
+if __name__ == "__main__":
+    main()

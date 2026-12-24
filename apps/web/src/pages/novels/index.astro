@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import { mediaUrl } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+const novels = (await getCollection('novels')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Graphic Novels" description="Complete graphic novel editions and recovered draft plates by eterna2.">
+  <section class="page-hero">
+    <p class="eyebrow">01 · Sequential Art</p>
+    <h1>Graphic Novels</h1>
+    <p>
+      Curated comic editions assembled from the finalized artwork—complete with paged, 2-page spread,
+      scroll, gallery, and fullscreen readers, lightbox zoom, bonus plates, and downloadable EPUB 3 files.
+    </p>
+  </section>
+
+  <div class="grid-4">
+    {novels.map((novel) => (
+      <article class="card">
+        <a href={`/novels/${novel.id}/`}>
+          <div class="card-cover portrait">
+            <img
+              src={resolve(novel.data.coverThumb ?? novel.data.cover)}
+              alt={`${novel.data.title} cover`}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class:list={['pill', 'card-badge-corner', novel.data.status === 'Complete' ? 'pill-gold' : 'pill-crimson']}>
+              {novel.data.status}
+            </span>
+            <span class="card-badge-bottom">
+              {novel.data.pages.length}p{novel.data.bonusArt.length > 0 ? ` + ${novel.data.bonusArt.length}` : ''}
+            </span>
+          </div>
+        </a>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>{novel.data.originYear ? `${novel.data.originYear} / ${novel.data.year}` : novel.data.year}</span>
+            <span>{novel.data.pages.length} pages</span>
+          </div>
+          <h2 class="card-title"><a href={`/novels/${novel.id}/`}>{novel.data.title}</a></h2>
+          <p class="card-subtitle">{novel.data.subtitle}</p>
+          <p class="card-summary">{novel.data.summary}</p>
+          <div class="card-foot" style="flex-wrap: wrap;">
+            <a class="btn btn-primary btn-sm" href={`/novels/${novel.id}/`}>Read Online</a>
+            {novel.data.epubKey && (
+              <a class="btn btn-sm" href={resolve(novel.data.epubKey)} download>
+                EPUB ({novel.data.epubSizeLabel ?? 'EPUB 3'})
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

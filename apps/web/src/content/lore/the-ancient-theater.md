@@ -1,0 +1,19 @@
+---
+title: "The Ancient Theater"
+category: "Place"
+era: "Dawn of the World"
+summary: "Carved from stone and ancient timber to give mortal craving a stage—now a living cage known to woodland lore as The House of Applause."
+image: "novels/desires-fool/page-04.webp"
+imageThumb: "novels/desires-fool/thumb-04.webp"
+imageAlt: "Ruined stone arch and scaffolding of the Ancient Theater in the misty hollow"
+relatedCharacters: ["desires-puppeteer", "anorien", "forest-weaver", "paz-eterna"]
+relatedNovels: ["desires-fool"]
+order: 1
+featured: true
+---
+
+Born in the dawn of the world, the **Ancient Theater** began as a stage where mortals came to watch their own ambitions acted out in greasepaint and candlelight. Over centuries, the architecture hungered. The timber rafters drank the breath of the crowd, weaving stone, iron, and velvet into a living cage that consumed the souls who built it.
+
+Inside, gilded balconies and peeling red plaster rise in dizzying tiers above rotting floorboards. Hundreds of pale, masked spectators sit shoulder to shoulder—heads tilted at identical angles, clapping on cue—bound by thin gray threads vanishing into the ceiling.
+
+In the woodland tales of the Timberline, it is called **The House of Applause**: a place where fallen kings and vanished beasts still bow to an orchestra with no musicians.

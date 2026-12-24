@@ -1,0 +1,163 @@
+# Lore — Dark-Fantasy Archive by eterna2
+
+[![Code License: MIT](https://img.shields.io/badge/code-MIT-d4a259.svg)](LICENSE)
+[![Content License: CC BY-NC-ND 4.0](https://img.shields.io/badge/art%20%26%20lore-CC%20BY--NC--ND%204.0-b54549.svg)](LICENSING.md)
+[![CI](https://github.com/nogoo9/lore/actions/workflows/ci.yml/badge.svg)](https://github.com/nogoo9/lore/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nogoo9/lore/badge)](https://scorecard.dev/viewer/?uri=github.com/nogoo9/lore)
+[![OpenSSF Best Practices](https://img.shields.io/badge/OpenSSF%20Best%20Practices-ready%20to%20register-7a9b73.svg)](https://www.bestpractices.dev/en)
+
+> **Once you make `nogoo9/lore` public and register it at [bestpractices.dev](https://www.bestpractices.dev/en/projects/new), replace the `OpenSSF Best Practices` badge line above with:**
+> `[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/<PROJECT_ID>/badge)](https://www.bestpractices.dev/projects/<PROJECT_ID>)`
+
+**Lore** is a fast, static-first dark-fantasy portfolio and visual archive created by **eterna2**, gathering graphic novels, prose fiction, poems, character designs, world lore, EPUB 3 downloads, and animated short films under one distraction-free site.
+
+- **Site:** https://lore.nogoo9.xyz *(Cloudflare Workers Static Assets)*
+- **Media CDN:** https://media.nogoo9.xyz *(Cloudflare R2 `lore-media`)*
+- **Short Films:** [TechnicallyArt (`@TechnicallyArt-eterna2`) on YouTube](https://www.youtube.com/channel/UCqRfWyUUi3erIbMPmhg7_0g)
+- **Creator:** [@nogoo9](https://github.com/nogoo9) (`eterna2`)
+
+---
+
+## Collections
+
+| Section | Route | Count | Highlights |
+| :--- | :--- | :---: | :--- |
+| **Graphic Novels** | `/novels/` | 5 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, bonus art, and 3 W3C EPUBCheck 3.4 verified EPUB 3 downloads. |
+| **Fiction** | `/fiction/` | 2 | *Desire’s Fool* novella & *Dream – Not Alone* illustrated short story with Dark/Parchment themes and spoiler-safe bonus ending. |
+| **Poems & Inscriptions** | `/poems/` | 5 | Broadside anthology with companion plate lightbox. |
+| **Characters** | `/characters/` | 8 | Dramatis Personae cards, turnaround studies, and dossiers. |
+| **World Lore** | `/world/` | 6 | Cross-linked places, concepts, artifacts, and realms. |
+| **Short Films** | `/films/` | 7 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
+  P -->|"144 non-video files (183.74 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
+  M -->|"7 MP4 films (98.07 MB)"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
+  C["apps/web/src/ (Astro 5 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
+  R2 -.->|"Images, posters, EPUB 3"| W
+  YT -.->|"Lazy youtube-nocookie embeds"| W
+```
+
+- **Pure static Astro 5** (`output: 'static'`) — zero React/Tailwind/CMS bloat, zero backend/database.
+- **Single-variable media switch** (`packages/shared/src/index.ts`): leave `PUBLIC_MEDIA_BASE_URL` unset for 100% offline `/media/...` previews, or set `https://media.nogoo9.xyz` for production R2 builds.
+- **Workers Static Assets `.assetsignore`** excludes `media/` so the deployed bundle stays tiny (`< 1 MB`) and avoids Workers’ `25 MiB` per-file cap (the largest EPUB is `102.44 MB`).
+- **Short films on YouTube** with `youtubeId` and `youtubeUrl` committed in `apps/web/src/content/films/*.md` so CI/CD materializes lazy embeds and watch links automatically.
+
+---
+
+## Quick Start (Local Development)
+
+Toolchain versions are pinned in [`.prototools`](.prototools) (`bun = 1.4.5`, `moon = 2.6.10`):
+
+```bash
+# Install pinned toolchain (optional if bun & moon are already installed)
+proto install
+
+# Install workspace dependencies (use bun only — not npm or yarn)
+bun install
+
+# Generate optimized WebP pages, thumbs, portraits, posters & copy EPUBs (requires Python + Pillow + ffmpeg)
+bun run prepare:media
+
+# Type-check & Astro diagnostics across all packages
+moon run :check
+
+# Build static production bundle (apps/web/dist/)
+moon run :build
+
+# Start local Astro dev server
+moon run web:dev
+```
+
+*(Heavy media assets in `sources/` and `apps/web/public/media/` are intentionally excluded from Git. Without local media, `moon run :check` and `moon run :build` still succeed for code changes.)*
+
+---
+
+## Production Media & Deployment
+
+### Sync Non-Video Assets to Cloudflare R2
+
+`scripts/upload-media.ts` reads `apps/web/public/media/media-manifest.json`, skips `.mp4`/`.webm` files by default (hosted on YouTube), sets `Cache-Control: public, max-age=86400`, and adds `Content-Disposition: attachment` on `.epub` downloads (because browsers ignore cross-origin `<a download>`):
+
+```bash
+# Preview upload (144 objects, zero writes)
+bun run upload:media -- --sync-dir apps/web/public/media --bucket lore-media --dry-run
+
+# Sync to R2
+bun run upload:media -- --sync-dir apps/web/public/media --bucket lore-media
+```
+
+The version-controlled CORS policy lives in [`scripts/r2-cors.json`](scripts/r2-cors.json) (read-only `GET`/`HEAD` from `https://lore.nogoo9.xyz`).
+
+### Build in R2 Mode
+
+```bash
+PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz moon run :build --force
+```
+
+Deployment targets **Cloudflare Workers Static Assets** via [`apps/web/wrangler.jsonc`](apps/web/wrangler.jsonc) (`lore.nogoo9.xyz`) and **Cloudflare Workers Builds** connected to `nogoo9/lore`. See [`.agents/skills/cloudflare-lore-deploy/SKILL.md`](.agents/skills/cloudflare-lore-deploy/SKILL.md) for the full runbook.
+
+### Hosted Short Films (`TechnicallyArt`)
+
+| Film | YouTube ID | Watch URL |
+| :--- | :--- | :--- |
+| Desire’s Fool — Act I: Where the Tethers Meet | `jIzMM6wXM20` | https://youtu.be/jIzMM6wXM20 |
+| Desire’s Fool — Act II: The Fool’s Bargain | `DDFQ4VilUUI` | https://youtu.be/DDFQ4VilUUI |
+| Desire’s Fool — Illustrated Stage Teaser | `ifRnVnRdC0k` | https://youtu.be/ifRnVnRdC0k |
+| Bittersweet — A Love Passé | `EHHynCYZHwY` | https://youtu.be/EHHynCYZHwY |
+| Bittersweet — Monochrome Perspective | `G-hJsVOge6E` | https://youtu.be/G-hJsVOge6E |
+| I Am Not Alone | `PP-ksZMSx34` | https://youtu.be/PP-ksZMSx34 |
+| A Hug — Never Forgotten, Always | `fWjMrxFUFQk` | https://youtu.be/fWjMrxFUFQk |
+
+---
+
+## Repository Structure
+
+```text
+lore/
+├── apps/web/                  # Astro 5 static portfolio (@lore/web) & wrangler.jsonc
+│   ├── public/.assetsignore   # Excludes media/ from Workers Static Assets bundle
+│   └── src/
+│       ├── content/           # Typed collections (novels, fiction, poems, characters, lore, films)
+│       ├── components/        # Nav & Lightbox
+│       ├── layouts/           # BaseLayout
+│       ├── pages/             # Static routes
+│       └── styles/            # Design tokens & responsive CSS
+├── packages/shared/           # Shared TypeScript types & mediaUrl() helper (@lore/shared)
+├── scripts/                   # prepare-media.py, upload-media.ts, r2-cors.json
+├── docs/ARCHITECTURE.md       # System & asset pipeline design
+├── .github/                   # CI, Scorecard, Dependency Review, Dependabot, templates
+└── .agents/                   # Agent rules & cloudflare-lore-deploy skill
+```
+
+---
+
+## Documentation & Policies
+
+- [Licensing (`LICENSING.md`)](LICENSING.md) — **MIT** for code, **CC BY-NC-ND 4.0** for creative works (with attribution template & commercial licensing info)
+- [Contributing (`CONTRIBUTING.md`)](CONTRIBUTING.md) — How to report issues, submit PRs, and follow repo standards
+- [Code of Conduct (`CODE_OF_CONDUCT.md`)](CODE_OF_CONDUCT.md) — Contributor Covenant v2.1
+- [Security Policy (`SECURITY.md`)](SECURITY.md) — Private vulnerability reporting & response SLA
+- [Changelog (`CHANGELOG.md`)](CHANGELOG.md) — Notable releases and changes
+- [Architecture (`docs/ARCHITECTURE.md`)](docs/ARCHITECTURE.md) — Asset pipeline & static design decisions
+
+---
+
+## OpenSSF Best Practices Posture
+
+- **Dual Licensing:** OSI-approved `MIT` license for software code (`LICENSE`) + `CC-BY-NC-ND-4.0` for original art/lore (`LICENSE-CONTENT`).
+- **CI & Supply Chain Security:** SHA-pinned GitHub Actions, least-privilege `permissions: contents: read`, `persist-credentials: false`, automated type-check/build/R2-leak checks, Dependabot updates, Dependency Review on PRs, and OpenSSF Scorecard workflow.
+- **Static Attack Surface:** Pure static HTML/CSS/vanilla JS — zero backend runtime, zero database, zero user auth.
+- **Media Transport Security:** R2 custom domain `media.nogoo9.xyz` enforced at TLS 1.2+ with read-only CORS limited to `https://lore.nogoo9.xyz`.
+
+---
+
+## Licensing & Attribution
+
+- **Software source code** is licensed under the **[MIT License](LICENSE)**.
+- **All artwork, graphic novels, prose, poems, character designs, world lore, EPUBs, and short films** are licensed under **[CC BY-NC-ND 4.0](LICENSE-CONTENT)** — you may share unmodified works with credit and a link back to [lore.nogoo9.xyz](https://lore.nogoo9.xyz), **no commercial use and no derivatives without permission**. Commercial licensing, print rights, and commissions remain reserved by **eterna2** (see [LICENSING.md](LICENSING.md)).

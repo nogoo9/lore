@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private)
+    url: https://github.com/nogoo9/lore/security/advisories/new
+    about: Please report security vulnerabilities privately rather than opening a public issue.
+  - name: Commercial Licensing & Attribution Guide
+    url: https://github.com/nogoo9/lore/blob/main/LICENSING.md
+    about: Review CC BY-NC-ND 4.0 sharing terms and MIT code licensing before asking.

@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import { mediaUrl } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+const entries = (await getCollection('lore')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="World Lore" description="Codex of places, realms, artifacts, and laws across eterna2’s dark-fantasy world.">
+  <section class="page-hero">
+    <p class="eyebrow">05 · Worldbuilding Codex</p>
+    <h1>World Lore</h1>
+    <p>
+      Places, mechanisms, artifacts, and realms connecting <em>Desire’s Fool</em>,
+      <em>I Am Not Alone</em>, and <em>A Flaw in the Heart</em>.
+    </p>
+  </section>
+
+  <div class="grid-3">
+    {entries.map((entry) => (
+      <a class="card" href={`/world/${entry.id}/`}>
+        {entry.data.image && (
+          <div class="card-cover wide">
+            <img
+              src={resolve(entry.data.imageThumb ?? entry.data.image)}
+              alt={entry.data.imageAlt || entry.data.title}
+              loading="lazy"
+              decoding="async"
+              style="object-position: center 22%;"
+            />
+          </div>
+        )}
+        <div class="card-body">
+          <div class="card-meta">
+            <span class:list={['pill', entry.data.category === 'Place' ? 'pill-moss' : entry.data.category === 'Artifact' ? 'pill-gold' : entry.data.category === 'Realm' ? 'pill-crimson' : '']}>
+              {entry.data.category}
+            </span>
+            {entry.data.era && <span>{entry.data.era}</span>}
+          </div>
+          <h2 class="card-title">{entry.data.title}</h2>
+          <p class="card-summary">{entry.data.summary}</p>
+          <div class="card-foot">
+            <span>Read entry →</span>
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+/** Zero-dependency full-resolution lightbox powered by native <dialog>. */
+---
+
+<dialog class="lightbox" id="lore-lightbox" aria-label="Artwork viewer">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption">Artwork</span>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">
+        Close (Esc)
+      </button>
+    </div>
+    <div class="lightbox-img-wrap" id="lightbox-img-wrap">
+      <img id="lightbox-img" alt="" />
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('lore-lightbox') as HTMLDialogElement | null;
+  const wrapEl = document.getElementById('lightbox-img-wrap');
+  const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const captionEl = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  if (dialog && imgEl && captionEl && closeBtn) {
+    const openLightbox = (src: string, caption: string) => {
+      imgEl.src = src;
+      imgEl.alt = caption;
+      captionEl.textContent = caption;
+      if (wrapEl) wrapEl.scrollTop = 0;
+      if (!dialog.open) dialog.showModal();
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-lightbox-src]');
+      if (!target) return;
+      const src = target.dataset.lightboxSrc;
+      if (!src) return;
+      event.preventDefault();
+      openLightbox(src, target.dataset.lightboxCaption ?? 'Artwork');
+    });
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      imgEl.removeAttribute('src');
+      imgEl.alt = '';
+    });
+  }
+</script>

@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import { mediaUrl, estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+const stories = (await getCollection('fiction')).sort((a, b) => a.data.order - b.data.order);
+const aspectRatio = (expr: string) => {
+  const [w, h] = expr.split('/').map(Number);
+  return w > 0 && h > 0 ? +(w / h).toFixed(4) : 1.3333;
+};
+const fictionCols = stories.map((s) => `minmax(0, ${aspectRatio(s.data.coverAspect)}fr)`).join(' ');
+---
+
+<BaseLayout title="Novella & Short Fiction" description="Dark-fantasy prose fiction by eterna2 with dark and parchment reading modes.">
+  <section class="page-hero">
+    <p class="eyebrow">02 · Prose Archive</p>
+    <h1>Novella &amp; Short Fiction</h1>
+    <p>
+      Read the complete companion prose in a distraction-free reading room with Dark / Parchment
+      themes, adjustable type size, and chapter jump navigation.
+    </p>
+  </section>
+
+  <div class="fiction-grid" style={`--fiction-cols: ${fictionCols};`}>
+    {stories.map((story) => (
+      <a class="card" href={`/fiction/${story.id}/`}>
+        <div class="card-cover" style={`aspect-ratio: ${story.data.coverAspect};`}>
+          <img
+            src={resolve(story.data.coverThumb ?? story.data.cover)}
+            alt={story.data.title}
+            loading="lazy"
+            decoding="async"
+            style={`object-position: ${story.data.coverPosition};`}
+          />
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>{story.data.kind}</span>
+            <span>{estimateReadingMinutes(story.body ?? '')} min read</span>
+          </div>
+          <h2 class="card-title">{story.data.title}</h2>
+          <p class="card-subtitle">{story.data.subtitle}</p>
+          <p class="card-summary">{story.data.summary}</p>
+          <div class="card-foot">
+            <span>Open Reading Room →</span>
+            <span>{story.data.originYear ? `Origin ${story.data.originYear}` : story.data.year}</span>
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

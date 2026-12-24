@@ -1,0 +1,39 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+layer: 'application'
+language: 'typescript'
+tags:
+  - 'web'
+  - 'astro'
+
+fileGroups:
+  sources:
+    - 'src/**/*'
+    - 'public/**/*'
+    - 'astro.config.mjs'
+    - 'tsconfig.json'
+
+tasks:
+  dev:
+    command: 'bun run dev'
+    preset: 'server'
+  build:
+    command: 'bun run build'
+    inputs:
+      - '@group(sources)'
+      - 'package.json'
+    outputs:
+      - 'dist'
+  check:
+    command: 'bun run check'
+    inputs:
+      - '@group(sources)'
+      - 'package.json'
+  preview:
+    command: 'bun run preview'
+    preset: 'server'
+  clean:
+    command: 'bun run clean'
+    options:
+      cache: false
+      runInCI: false

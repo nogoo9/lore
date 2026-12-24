@@ -1,0 +1,66 @@
+---
+import { SITE_META, isRemoteMedia } from '@lore/shared';
+import Nav from '../components/Nav.astro';
+import Lightbox from '../components/Lightbox.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = SITE_META.title,
+  description = SITE_META.description,
+} = Astro.props;
+
+const mediaBase = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const modeLabel = isRemoteMedia(mediaBase) ? 'Cloudflare R2' : 'Local Archive';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title === SITE_META.title ? `${title} — ${SITE_META.author}` : `${title} — ${SITE_META.title}`}</title>
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong style="font-family: var(--font-serif); letter-spacing: 0.08em; color: var(--text);">
+            {SITE_META.title.toUpperCase()}
+          </strong>
+          <span>
+            {' '}· {SITE_META.author} · Art &amp; lore:{' '}
+            <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer" style="color: var(--gold);">
+              CC BY-NC-ND 4.0
+            </a>
+            {' '}· Code:{' '}
+            <a href="https://github.com/nogoo9/lore/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
+              MIT
+            </a>
+            {' '}· {modeLabel}
+          </span>
+        </div>
+        <div class="footer-links">
+          <a href="/novels/">Graphic Novels</a>
+          <a href="/fiction/">Fiction</a>
+          <a href="/poems/">Poems</a>
+          <a href="/characters/">Characters</a>
+          <a href="/world/">World Lore</a>
+          <a href="/films/">Short Films</a>
+          <a href="/about/">About</a>
+        </div>
+      </div>
+    </footer>
+    <Lightbox />
+  </body>
+</html>

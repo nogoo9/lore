@@ -1,0 +1,345 @@
+---
+import { getCollection } from 'astro:content';
+import { mediaUrl, estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+
+const [novels, fiction, poems, characters, loreEntries, films] = await Promise.all([
+  getCollection('novels'),
+  getCollection('fiction'),
+  getCollection('poems'),
+  getCollection('characters'),
+  getCollection('lore'),
+  getCollection('films'),
+]);
+
+const sortedNovels = novels.sort((a, b) => a.data.order - b.data.order);
+const sortedFiction = fiction.sort((a, b) => a.data.order - b.data.order);
+const sortedPoems = poems.sort((a, b) => a.data.order - b.data.order);
+const sortedCharacters = characters.sort((a, b) => a.data.order - b.data.order);
+const sortedLore = loreEntries.sort((a, b) => a.data.order - b.data.order);
+const sortedFilms = films.sort((a, b) => a.data.order - b.data.order);
+
+const parseSeconds = (dur: string) => {
+  const [m = '0', s = '0'] = dur.split(':');
+  return Number(m) * 60 + Number(s);
+};
+const formatDur = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+
+const filmSeries: {
+  name: string;
+  count: number;
+  totalDuration: string;
+  coverPoster: string;
+  summary: string;
+  href: string;
+}[] = [];
+for (const film of sortedFilms) {
+  let grp = filmSeries.find((g) => g.name === film.data.series);
+  if (!grp) {
+    grp = {
+      name: film.data.series,
+      count: 0,
+      totalDuration: '0:00',
+      coverPoster: film.data.posterKey,
+      summary: film.data.summary,
+      href: `/films/?series=${encodeURIComponent(film.data.series)}`,
+    };
+    filmSeries.push(grp);
+  }
+  grp.count += 1;
+}
+for (const grp of filmSeries) {
+  const sec = sortedFilms
+    .filter((f) => f.data.series === grp.name)
+    .reduce((sum, f) => sum + parseSeconds(f.data.duration), 0);
+  grp.totalDuration = formatDur(sec);
+}
+
+const desiresFool = sortedNovels.find((n) => n.id === 'desires-fool');
+const notAlone = sortedNovels.find((n) => n.id === 'not-alone');
+const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n.data.bonusArt.length, 0);
+---
+
+<BaseLayout title="Lore">
+  <section class="hero-stage">
+    <div>
+      <p class="eyebrow">Dark Fantasy Archive · eterna2</p>
+      <h1 class="hero-title">
+        Stories bound in <em>ink</em>, light, and iron rigging.
+      </h1>
+      <p class="hero-lead">
+        A curated visual portfolio collecting graphic novels, illustrated novellas, poems,
+        character designs, worldbuilding codices, and animated short films—rooted in original
+        drawings from 2004 and 2006.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/novels/desires-fool/">Read Desire’s Fool</a>
+        <a class="btn" href="/films/">Watch Not Alone (0:41)</a>
+        <a class="btn" href="/world/">Explore World Lore</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-value">{sortedNovels.length}</div>
+          <div class="stat-label">Graphic Novels</div>
+        </div>
+        <div>
+          <div class="stat-value">{totalPages}</div>
+          <div class="stat-label">Curated Plates</div>
+        </div>
+        <div>
+          <div class="stat-value">{sortedFiction.length}</div>
+          <div class="stat-label">Novella &amp; Story</div>
+        </div>
+        <div>
+          <div class="stat-value">{sortedFilms.length}</div>
+          <div class="stat-label">{sortedFilms.length === 1 ? 'Short Film' : 'Short Films'}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-triptych">
+      {desiresFool && (
+        <a class="cover-frame" href="/novels/desires-fool/">
+          <img
+            src={resolve(desiresFool.data.cover)}
+            alt="Desire’s Fool graphic novel cover"
+            loading="eager"
+          />
+          <div class="cover-caption">
+            <span>24 Pages + Bonus</span>
+            <strong>{desiresFool.data.title}</strong>
+          </div>
+        </a>
+      )}
+      {notAlone && (
+        <a class="cover-frame offset" href="/novels/not-alone/">
+          <img
+            src={resolve(notAlone.data.cover)}
+            alt="I Am Not Alone graphic novel cover"
+            loading="eager"
+          />
+          <div class="cover-caption">
+            <span>6 Pages + Short Film</span>
+            <strong>{notAlone.data.title}</strong>
+          </div>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <!-- 01 Graphic Novels -->
+  <section class="band">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">01</span>
+        <h2>Graphic Novels</h2>
+      </div>
+      <a class="section-link" href="/novels/">View library →</a>
+    </div>
+    <div class="grid-4">
+      {sortedNovels.map((novel) => (
+        <a class="card" href={`/novels/${novel.id}/`}>
+          <div class="card-cover portrait">
+            <img
+              src={resolve(novel.data.coverThumb ?? novel.data.cover)}
+              alt={`${novel.data.title} cover`}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class:list={['pill', 'card-badge-corner', novel.data.status === 'Complete' ? 'pill-gold' : 'pill-crimson']}>
+              {novel.data.status}
+            </span>
+            <span class="card-badge-bottom">
+              {novel.data.pages.length}p{novel.data.bonusArt.length > 0 ? ` + ${novel.data.bonusArt.length}` : ''}
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>Graphic Novel</span>
+              <span>{novel.data.originYear ? `${novel.data.originYear} / ${novel.data.year}` : novel.data.year}</span>
+            </div>
+            <h3 class="card-title">{novel.data.title}</h3>
+            <p class="card-subtitle">{novel.data.subtitle}</p>
+            <p class="card-summary">{novel.data.summary}</p>
+            <div class="card-foot">
+              <span>Read online →</span>
+              {novel.data.epubKey && <span>EPUB 3</span>}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 02 Novella & Short Fiction -->
+  <section class="band">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">02</span>
+        <h2>Novella &amp; Short Fiction</h2>
+      </div>
+      <a class="section-link" href="/fiction/">Reading room →</a>
+    </div>
+    <div
+      class="fiction-grid"
+      style={`--fiction-cols: ${sortedFiction
+        .map((s) => {
+          const [w, h] = s.data.coverAspect.split('/').map(Number);
+          return `minmax(0, ${w > 0 && h > 0 ? +(w / h).toFixed(4) : 1.3333}fr)`;
+        })
+        .join(' ')};`}
+    >
+      {sortedFiction.map((story) => (
+        <a class="card" href={`/fiction/${story.id}/`}>
+          <div class="card-cover" style={`aspect-ratio: ${story.data.coverAspect};`}>
+            <img
+              src={resolve(story.data.coverThumb ?? story.data.cover)}
+              alt={`${story.data.title} illustration`}
+              loading="lazy"
+              decoding="async"
+              style={`object-position: ${story.data.coverPosition};`}
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>{story.data.kind}</span>
+              <span>{estimateReadingMinutes(story.body ?? '')} min read</span>
+            </div>
+            <h3 class="card-title">{story.data.title}</h3>
+            <p class="card-subtitle">{story.data.subtitle}</p>
+            <p class="card-summary">{story.data.summary}</p>
+            <div class="card-foot">
+              <span>Open in Reading Room →</span>
+              <span>Dark / Parchment</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 03 Poems & Inscriptions -->
+  <section class="band">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">03</span>
+        <h2>Poems &amp; Inscriptions</h2>
+      </div>
+      <a class="section-link" href="/poems/">All poems →</a>
+    </div>
+    <div class="poem-grid">
+      {sortedPoems.map((poem) => {
+        const excerpt = (poem.body ?? '').split(/\r?\n\s*\r?\n/)[0] ?? '';
+        return (
+          <article class="poem-card">
+            <div>
+              <span class="poem-source">{poem.data.sourceWork}</span>
+              <h3>{poem.data.title}</h3>
+            </div>
+            <blockquote class="poem-excerpt">{excerpt}</blockquote>
+            <a class="section-link" href={`/poems/#${poem.id}`}>Read full inscription →</a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 04 Dramatis Personae -->
+  <section class="band">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">04</span>
+        <h2>Dramatis Personae</h2>
+      </div>
+      <a class="section-link" href="/characters/">All character sheets →</a>
+    </div>
+    <div class="grid-4">
+      {sortedCharacters.filter((c) => c.data.featured).map((char) => (
+        <a class="card" href={`/characters/${char.id}/`}>
+          <div class="card-cover character">
+            <img
+              src={resolve(char.data.cardPortrait ?? char.data.portrait)}
+              alt={`${char.data.name} — ${char.data.epithet}`}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>{char.data.archetype}</span>
+            </div>
+            <h3 class="card-title">{char.data.name}</h3>
+            <p class="card-subtitle">{char.data.epithet}</p>
+            <p class="card-summary">{char.data.summary}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 05 World Codex -->
+  <section class="band">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">05</span>
+        <h2>World Lore Codex</h2>
+      </div>
+      <a class="section-link" href="/world/">Full codex →</a>
+    </div>
+    <div class="grid-3">
+      {sortedLore.map((entry) => (
+        <a class="codex-card" href={`/world/${entry.id}/`}>
+          <div class="card-meta">
+            <span class:list={['pill', entry.data.category === 'Place' ? 'pill-moss' : entry.data.category === 'Artifact' ? 'pill-gold' : entry.data.category === 'Realm' ? 'pill-crimson' : '']}>
+              {entry.data.category}
+            </span>
+            {entry.data.era && <span>{entry.data.era}</span>}
+          </div>
+          <h3>{entry.data.title}</h3>
+          <p>{entry.data.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 06 Short Films -->
+  <section class="band">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">06</span>
+        <h2>Short Films &amp; Musicals</h2>
+      </div>
+      <a class="section-link" href="/films/">Open screening room ({sortedFilms.length}) →</a>
+    </div>
+    <div class="grid-4">
+      {filmSeries.map((grp) => (
+        <a class="card" href={grp.href}>
+          <div class="card-cover landscape">
+            <img
+              src={resolve(grp.coverPoster)}
+              alt={`${grp.name} screening room preview`}
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="play-overlay"><span class="play-icon">▶</span></div>
+            <span class="card-badge-bottom">{grp.totalDuration}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>{grp.count} {grp.count === 1 ? 'Film' : 'Films'}</span>
+              <span>1280×720</span>
+            </div>
+            <h3 class="card-title">{grp.name}</h3>
+            <p class="card-summary">{grp.summary}</p>
+            <div class="card-foot">
+              <span>Watch series →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

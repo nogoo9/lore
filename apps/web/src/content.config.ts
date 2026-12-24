@@ -1,0 +1,146 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const pageSchema = z.object({
+  src: z.string(),
+  thumb: z.string().optional(),
+  label: z.string(),
+  caption: z.string().optional(),
+});
+
+const novels = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/novels' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    status: z.enum(['Complete', 'Preview', 'In Progress']).default('Complete'),
+    year: z.number().int(),
+    originYear: z.number().int().optional(),
+    summary: z.string(),
+    cover: z.string(),
+    coverThumb: z.string().optional(),
+    epubKey: z.string().optional(),
+    epubSizeLabel: z.string().optional(),
+    companionFictionSlug: z.string().optional(),
+    characterSlugs: z.array(z.string()).default([]),
+    loreSlugs: z.array(z.string()).default([]),
+    tags: z.array(z.string()).default([]),
+    featured: z.boolean().default(false),
+    order: z.number().int().default(0),
+    pages: z.array(pageSchema),
+    bonusArt: z.array(pageSchema).default([]),
+  }),
+});
+
+const fiction = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/fiction' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    kind: z.enum(['Novella', 'Short Story', 'Flash Fiction']).default('Novella'),
+    year: z.number().int(),
+    originYear: z.number().int().optional(),
+    summary: z.string(),
+    cover: z.string(),
+    coverThumb: z.string().optional(),
+    coverPosition: z.string().default('center 28%'),
+    coverAspect: z.string().default('4 / 3'),
+    companionNovelSlug: z.string().optional(),
+    characterSlugs: z.array(z.string()).default([]),
+    loreSlugs: z.array(z.string()).default([]),
+    featured: z.boolean().default(false),
+    order: z.number().int().default(0),
+    note: z.string().optional(),
+    bonusEnding: z
+      .object({
+        label: z.string(),
+        image: z.string(),
+        alt: z.string(),
+        caption: z.string().optional(),
+      })
+      .optional(),
+  }),
+});
+
+const poems = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/poems' }),
+  schema: z.object({
+    title: z.string(),
+    sourceWork: z.string(),
+    year: z.number().int(),
+    originYear: z.number().int().optional(),
+    epigraph: z.string().optional(),
+    artwork: z.string().optional(),
+    artworkThumb: z.string().optional(),
+    artworkAlt: z.string().default(''),
+    companionNovelSlug: z.string().optional(),
+    order: z.number().int().default(0),
+    featured: z.boolean().default(false),
+  }),
+});
+
+const characters = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/characters' }),
+  schema: z.object({
+    name: z.string(),
+    epithet: z.string(),
+    archetype: z.enum(['Main Cast', 'Harbinger', 'Companion Realm']).default('Main Cast'),
+    firstSeen: z.string(),
+    portrait: z.string(),
+    cardPortrait: z.string().optional(),
+    fullArt: z.string().optional(),
+    fullArtLabel: z.string().optional(),
+    conceptArt: z.array(pageSchema).default([]),
+    familiar: z.string().optional(),
+    binding: z.string().optional(),
+    currency: z.string().optional(),
+    cue: z.string().optional(),
+    accent: z.enum(['gold', 'crimson', 'moss', 'ash']).default('gold'),
+    appearances: z.array(z.string()).default([]),
+    loreSlugs: z.array(z.string()).default([]),
+    order: z.number().int().default(0),
+    featured: z.boolean().default(false),
+    summary: z.string(),
+  }),
+});
+
+const lore = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/lore' }),
+  schema: z.object({
+    title: z.string(),
+    category: z.enum(['Place', 'Concept', 'Artifact', 'Realm']),
+    era: z.string().optional(),
+    summary: z.string(),
+    image: z.string().optional(),
+    imageThumb: z.string().optional(),
+    imageAlt: z.string().default(''),
+    relatedCharacters: z.array(z.string()).default([]),
+    relatedNovels: z.array(z.string()).default([]),
+    order: z.number().int().default(0),
+    featured: z.boolean().default(false),
+  }),
+});
+
+const films = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/films' }),
+  schema: z.object({
+    title: z.string(),
+    series: z.string(),
+    sceneNumber: z.number().int(),
+    duration: z.string(),
+    resolution: z.string().default('1280×720 H.264'),
+    sizeLabel: z.string().optional(),
+    youtubeId: z.string().optional(),
+    youtubeUrl: z.string().url().optional(),
+    videoKey: z.string().optional(),
+    posterKey: z.string(),
+    summary: z.string(),
+    companionNovelSlug: z.string().optional(),
+    companionNovelLabel: z.string().optional(),
+    companionPoemId: z.string().optional(),
+    order: z.number().int().default(0),
+    featured: z.boolean().default(false),
+  }),
+});
+
+export const collections = { novels, fiction, poems, characters, lore, films };

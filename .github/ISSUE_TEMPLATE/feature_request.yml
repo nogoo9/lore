@@ -1,0 +1,21 @@
+name: Feature or licensing inquiry
+description: Suggest an improvement, report a typo, or ask about commercial licensing
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Request type
+      options:
+        - Site improvement / accessibility
+        - Typo or lore correction
+        - Commercial licensing / commission / print inquiry
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Describe the improvement, correction, or licensing request (note which work and intended use).
+    validations:
+      required: true

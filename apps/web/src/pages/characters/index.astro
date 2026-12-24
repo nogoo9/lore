@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+import { mediaUrl } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+const characters = (await getCollection('characters')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Characters" description="Dramatis Personae — character designs, bindings, familiars, and profiles.">
+  <section class="page-hero">
+    <p class="eyebrow">04 · Dramatis Personae</p>
+    <h1>Character Designs</h1>
+    <p>
+      Players, wardens, and the debt below the rafters. Select a character to view their full
+      dossier, archival artwork, bindings, and story appearances.
+    </p>
+  </section>
+
+  <div class="grid-4" style="margin-bottom: 3rem;">
+    {characters.map((char) => (
+      <a class="card" href={`/characters/${char.id}/`}>
+        <div class="card-cover character">
+          <img
+            src={resolve(char.data.cardPortrait ?? char.data.portrait)}
+            alt={`${char.data.name} — ${char.data.epithet}`}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>{char.data.archetype}</span>
+          </div>
+          <h2 class="card-title">{char.data.name}</h2>
+          <p class="card-subtitle">{char.data.epithet}</p>
+          <p class="card-summary">{char.data.summary}</p>
+          <div class="card-foot">
+            <span>Open dossier →</span>
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <section class="band">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">THELANDRIA</span>
+        <h2>Megan &amp; Lance</h2>
+      </div>
+    </div>
+    <figure
+      class="comic-frame"
+      style="max-width: 680px;"
+      data-lightbox-src={resolve('characters/concept/thelandria-megan-and-lance.webp')}
+      data-lightbox-caption="Thelandria — Megan (Priestess) & Lance (Cleric)"
+    >
+      <img
+        src={resolve('characters/concept/thelandria-megan-and-lance.webp')}
+        alt="Thelandria key art featuring Megan the Priestess with her wolf companion and Lance the Cleric"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="reader-caption" style="padding: 0.7rem 1rem;">
+        Companion realm key art: <strong>Megan</strong> (Priestess) &amp; <strong>Lance</strong> (Cleric) with wolf companion · Click to zoom
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="band">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">TRIO</span>
+        <h2>The Three Tree Sprites · Adult, Teen &amp; Child</h2>
+      </div>
+    </div>
+    <figure
+      class="comic-frame"
+      style="max-width: 100%;"
+      data-lightbox-src={resolve('characters/concept/tree-sprites-trio-lineup.webp')}
+      data-lightbox-caption="The Three Tree Sprites — Scale & Material Lineup: Elder Sentinel (Adult), Forest Weaver (Teen), Sapling Sprite (Child)"
+    >
+      <img
+        src={resolve('characters/concept/tree-sprites-trio-lineup.webp')}
+        alt="Scale lineup of the three distinct Tree Sprites: The Tall Sentinel (Adult), The Forest Weaver (Teen), and The Sapling Sprite (Child)"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="reader-caption" style="padding: 0.7rem 1rem;">
+        Three distinct woodland sprites—not one character: <strong>The Tall Sentinel</strong> (Adult), <strong>The Forest Weaver</strong> (Teen / Middle), and <strong>The Sapling Sprite</strong> (Child) · Click to zoom
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="band">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">APPENDIX</span>
+        <h2>The Players &amp; The Master</h2>
+      </div>
+    </div>
+    <figure
+      class="comic-frame"
+      style="max-width: 100%;"
+      data-lightbox-src={resolve('characters/concept/character-appendix.webp')}
+      data-lightbox-caption="Character Appendix — The Players & The Master (Desire’s Fool production reference)"
+    >
+      <img
+        src={resolve('characters/concept/character-appendix.webp')}
+        alt="Character Appendix — Anorien, Desire’s Puppeteer, and The Forest Weaver"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="reader-caption" style="padding: 0.7rem 1rem;">
+        Production reference &amp; lore sheet uniting Anorien, Desire’s Puppeteer, and The Forest Weaver · Click to zoom
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="band">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">SHEET</span>
+        <h2>Full Dramatis Personae Reference Plate</h2>
+      </div>
+    </div>
+    <figure
+      class="comic-frame"
+      data-lightbox-src={resolve('characters/dramatis-personae.webp')}
+      data-lightbox-caption="Dramatis Personae — Full character reference sheet"
+    >
+      <img
+        src={resolve('characters/dramatis-personae.webp')}
+        alt="Dramatis Personae full reference sheet"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="reader-caption" style="padding: 0.7rem 1rem;">
+        Full reference plate from <em>Desire’s Fool</em> (Page 2) · Click to zoom
+      </figcaption>
+    </figure>
+  </section>
+</BaseLayout>

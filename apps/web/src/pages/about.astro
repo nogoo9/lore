@@ -1,0 +1,111 @@
+---
+import { mediaUrl, isRemoteMedia } from '@lore/shared';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+const remote = isRemoteMedia(baseUrl);
+---
+
+<BaseLayout title="About & Archive" description="Creator notes, archival roots (2004 & 2006), EPUB editions, and Cloudflare R2 / offline setup.">
+  <section class="page-hero">
+    <p class="eyebrow">Archive Notes · eterna2</p>
+    <h1>About Lore</h1>
+    <p>
+      <strong>Lore</strong> is a dark-fantasy creative archive by <strong>eterna2</strong>—built
+      to gather sequential art, prose, poems, character sheets, world lore, and short films under
+      one fast, distraction-free roof.
+    </p>
+  </section>
+
+  <section class="band" style="padding-top: 0;">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">ROOTS</span>
+        <h2>Original Hand-Drawn Anchors (2004 &amp; 2006)</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      <figure
+        class="card"
+        style="margin: 0; cursor: zoom-in;"
+        data-lightbox-src={resolve('novels/not-alone/bonus-02.webp')}
+        data-lightbox-caption="Anorien — Original Concept Artwork (15 August 2004, eterna2)"
+      >
+        <div class="card-cover portrait">
+          <img
+            src={resolve('novels/not-alone/bonus-thumb-02.webp')}
+            alt="Original 2004 Anorien artwork by eterna2"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="card-body">
+          <div class="card-meta"><span>Signed 15 Aug 2004</span><span>Original Art</span></div>
+          <h3 class="card-title">Anorien — Original Study</h3>
+          <p class="card-summary">The candle-hat, spiral emblem, stitched mouse, and imps that grew into both <em>I Am Not Alone</em> and <em>Desire’s Fool</em>.</p>
+        </figcaption>
+      </figure>
+
+      <figure
+        class="card"
+        style="margin: 0; cursor: zoom-in;"
+        data-lightbox-src={resolve('characters/paz-eterna-2006-pencil.webp')}
+        data-lightbox-caption="Paz Eterna — Original Pencil Illustration (27 December 2006, eterna2)"
+      >
+        <div class="card-cover wide">
+          <img
+            src={resolve('characters/paz-eterna-2006-pencil.webp')}
+            alt="Original 2006 pencil illustration of Paz Eterna by eterna2"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="card-body">
+          <div class="card-meta"><span>Signed 27 Dec 2006</span><span>Pencil Study</span></div>
+          <h3 class="card-title">Paz Eterna — The Necromancer</h3>
+          <p class="card-summary">Symmetrical ink/pencil study from eterna2’s archive, linking tabletop campaigns directly into the graphic novels.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">MEDIA</span>
+        <h2>Offline Local Folder &amp; Cloudflare R2 Switching</h2>
+      </div>
+    </div>
+    <div class="info-panel" style="display: flex; flex-direction: column; gap: 0.75rem;">
+      <div>
+        <strong>Current Mode:</strong>{' '}
+        <span class:list={['pill', remote ? 'pill-gold' : 'pill-moss']}>
+          {remote ? `Cloudflare R2 (${baseUrl})` : 'Offline Local Archive (/media/...)'}
+        </span>
+      </div>
+      <p style="margin: 0;">
+        Source masters remain linked cleanly inside <code>lore/sources/ai-art/</code>
+        (Windows junction to <code>H:\My Drive\Collections\AI-art</code>, gitignored), while
+        <code>python scripts/prepare-media.py</code> compiles fast WebP pages, thumbnails, cropped
+        character portraits, extracted video posters, MP4s, and EPUB 3 bundles into
+        <code>apps/web/public/media/</code> for instant offline rendering.
+      </p>
+      <p style="margin: 0;">
+        When publishing online, sync the exact same folder structure to Cloudflare R2 with
+        <code>bun run upload:media -- --sync-dir apps/web/public/media --bucket &lt;name&gt;</code>
+        and set <code>PUBLIC_MEDIA_BASE_URL</code> in <code>apps/web/.env</code>—no content edits required.
+      </p>
+    </div>
+
+    <div class="cross-links" style="margin-top: 1.5rem;">
+      <a class="btn btn-primary btn-sm" href={resolve('epubs/Desires-Fool_eterna2.epub')} download>
+        Download Desire’s Fool (EPUB 3)
+      </a>
+      <a class="btn btn-sm" href={resolve('epubs/Not-Alone_eterna2.epub')} download>
+        Download Not Alone (EPUB 3)
+      </a>
+      <a class="btn btn-sm" href="https://github.com/nogoo9/lore" target="_blank" rel="noreferrer">
+        GitHub Repository ↗
+      </a>
+    </div>
+  </section>
+</BaseLayout>

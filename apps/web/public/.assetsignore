@@ -1,0 +1,3 @@
+# Never upload local offline media mirror to Workers Static Assets (25 MiB/file limit).
+# Heavy assets (WebPs, MP4s, EPUBs) are served from Cloudflare R2 at media.nogoo9.xyz.
+media/

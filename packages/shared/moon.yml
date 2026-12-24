@@ -1,0 +1,18 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+layer: 'library'
+language: 'typescript'
+tags:
+  - 'shared'
+
+fileGroups:
+  sources:
+    - 'src/**/*'
+    - 'tsconfig.json'
+
+tasks:
+  check:
+    command: 'bunx tsc --noEmit'
+    inputs:
+      - '@group(sources)'
+      - 'package.json'

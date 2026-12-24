@@ -1,0 +1,145 @@
+---
+import { getCollection, render } from 'astro:content';
+import { estimateReadingMinutes, isRemoteMedia, mediaUrl } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const stories = await getCollection('fiction');
+  return stories.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+const rawHtml = entry.rendered?.html ?? '';
+const renderedHtml = isRemoteMedia(baseUrl)
+  ? rawHtml.replace(/(src|srcset|data-lightbox-src)="\/media\/([^"]+)"/g, (_, attr: string, key: string) => `${attr}="${resolve(key)}"`)
+  : rawHtml;
+const readMinutes = estimateReadingMinutes(entry.body ?? '');
+const h2s = headings.filter((h) => h.depth === 2);
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.summary}>
+  <div class="novel-backdrop" aria-hidden="true">
+    <img src={resolve(entry.data.cover)} alt="" decoding="async" />
+  </div>
+
+  <section class="page-hero">
+    <p class="eyebrow">
+      <a href="/fiction/" style="color: var(--gold);">Fiction</a>
+      <span> · {entry.data.kind} · {readMinutes} min read</span>
+    </p>
+    <h1>{entry.data.title}</h1>
+    <p>{entry.data.subtitle}</p>
+    <div class="cross-links">
+      {entry.data.companionNovelSlug && (
+        <a class="btn btn-primary btn-sm" href={`/novels/${entry.data.companionNovelSlug}/`}>
+          View Companion Graphic Novel →
+        </a>
+      )}
+    </div>
+  </section>
+
+  <div class:list={['reading-layout', h2s.length === 0 && 'reading-layout--centered']}>
+    {h2s.length > 0 ? (
+      <aside class="reading-aside">
+        <h3>Chapters</h3>
+        <ul class="toc-list">
+          {h2s.map((h) => (
+            <li><a href={`#${h.slug}`}>{h.text}</a></li>
+          ))}
+        </ul>
+        <div class="prose-controls">
+          <button type="button" class="btn btn-sm" id="theme-toggle">Parchment</button>
+          <button type="button" class="btn btn-sm" id="font-dec" aria-label="Decrease font size">A−</button>
+          <button type="button" class="btn btn-sm" id="font-inc" aria-label="Increase font size">A+</button>
+        </div>
+        {entry.data.note && (
+          <p style="font-size: 0.78rem; color: var(--muted); margin: 1rem 0 0;">
+            {entry.data.note}
+          </p>
+        )}
+      </aside>
+    ) : (
+      <div class="reading-topbar" role="region" aria-label="Reading options">
+        <span class="reading-topbar__label">Reading Options</span>
+        <div class="prose-controls prose-controls--inline">
+          <button type="button" class="btn btn-sm" id="theme-toggle">Parchment</button>
+          <button type="button" class="btn btn-sm" id="font-dec" aria-label="Decrease font size">A−</button>
+          <button type="button" class="btn btn-sm" id="font-inc" aria-label="Increase font size">A+</button>
+        </div>
+      </div>
+    )}
+
+    <article class="prose-shell" id="prose-shell" data-theme="dark">
+      <div class="prose-body" id="prose-body">
+        {renderedHtml ? <Fragment set:html={renderedHtml} /> : <Content />}
+      </div>
+    </article>
+  </div>
+
+  {entry.data.bonusEnding && (
+    <details class="post-credits">
+      <summary class="post-credits__summary">
+        <span>{entry.data.bonusEnding.label}</span>
+        <span class="post-credits__chevron" aria-hidden="true">▸</span>
+      </summary>
+      <figure
+        class="post-credits__plate"
+        data-lightbox-src={resolve(entry.data.bonusEnding.image)}
+        data-lightbox-caption={entry.data.bonusEnding.label}
+      >
+        <img
+          src={resolve(entry.data.bonusEnding.image)}
+          alt={entry.data.bonusEnding.alt}
+          loading="lazy"
+          decoding="async"
+        />
+        {entry.data.bonusEnding.caption && (
+          <figcaption>{entry.data.bonusEnding.caption}</figcaption>
+        )}
+      </figure>
+    </details>
+  )}
+
+  {h2s.length === 0 && entry.data.note && (
+    <p class="reading-note">{entry.data.note}</p>
+  )}
+</BaseLayout>
+
+<script>
+  const shell = document.getElementById('prose-shell');
+  const body = document.getElementById('prose-body');
+  const themeBtn = document.getElementById('theme-toggle');
+  const incBtn = document.getElementById('font-inc');
+  const decBtn = document.getElementById('font-dec');
+
+  if (shell && body && themeBtn) {
+    let size = 1.08;
+    const applyTheme = (t: 'dark' | 'parchment') => {
+      shell.dataset.theme = t;
+      themeBtn.textContent = t === 'dark' ? 'Parchment' : 'Obsidian';
+      try { localStorage.setItem('lore-reader-theme', t); } catch {}
+    };
+    try {
+      const saved = localStorage.getItem('lore-reader-theme');
+      if (saved === 'parchment' || saved === 'dark') applyTheme(saved);
+    } catch {}
+
+    themeBtn.addEventListener('click', () => {
+      applyTheme(shell.dataset.theme === 'dark' ? 'parchment' : 'dark');
+    });
+    incBtn?.addEventListener('click', () => {
+      size = Math.min(1.45, +(size + 0.08).toFixed(2));
+      body.style.setProperty('--reader-size', `${size}rem`);
+    });
+    decBtn?.addEventListener('click', () => {
+      size = Math.max(0.92, +(size - 0.08).toFixed(2));
+      body.style.setProperty('--reader-size', `${size}rem`);
+    });
+  }
+</script>

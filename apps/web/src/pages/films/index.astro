@@ -1,0 +1,377 @@
+---
+import { getCollection } from 'astro:content';
+import { mediaUrl } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+const films = (await getCollection('films')).sort((a, b) => a.data.order - b.data.order);
+
+const parseSeconds = (dur: string) => {
+  const [m = '0', s = '0'] = dur.split(':');
+  return Number(m) * 60 + Number(s);
+};
+
+const formatDuration = (totalSec: number) => {
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+};
+
+const payload = films.map((f, idx) => ({
+  id: f.id,
+  index: idx,
+  sceneNumber: f.data.sceneNumber,
+  title: f.data.title,
+  series: f.data.series,
+  duration: f.data.duration,
+  resolution: f.data.resolution,
+  sizeLabel: f.data.sizeLabel ?? '',
+  youtubeId: f.data.youtubeId ?? '',
+  youtubeUrl: f.data.youtubeUrl ?? (f.data.youtubeId ? `https://www.youtube.com/watch?v=${f.data.youtubeId}` : ''),
+  summary: f.data.summary,
+  videoUrl: !f.data.youtubeId && f.data.videoKey ? resolve(f.data.videoKey) : '',
+  posterUrl: resolve(f.data.posterKey),
+  companionNovelSlug: f.data.companionNovelSlug ?? '',
+  companionNovelLabel: f.data.companionNovelLabel ?? '',
+  companionPoemId: f.data.companionPoemId ?? '',
+}));
+
+// Preserve display order while grouping films by series
+const seriesGroups: {
+  name: string;
+  totalDuration: string;
+  items: typeof payload;
+}[] = [];
+
+for (const item of payload) {
+  let group = seriesGroups.find((g) => g.name === item.series);
+  if (!group) {
+    group = { name: item.series, totalDuration: '0:00', items: [] };
+    seriesGroups.push(group);
+  }
+  group.items.push(item);
+}
+for (const group of seriesGroups) {
+  group.totalDuration = formatDuration(group.items.reduce((sum, x) => sum + parseSeconds(x.duration), 0));
+}
+
+const initial = payload[0];
+const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSeconds(x.duration), 0));
+---
+
+<BaseLayout title="Short Films" description="Screening room organized by series for animated short films and musicals by eterna2.">
+  <section class="page-hero">
+    <p class="eyebrow">06 · Screening Room · {payload.length} Films · {totalRuntime}</p>
+    <h1>Short Films &amp; Musicals</h1>
+    <p>
+      Grouped by series across {seriesGroups.length} dark-fantasy worlds (1280×720 H.264).
+      Filter by series below or step straight through the full screening queue.
+    </p>
+  </section>
+
+  {seriesGroups.length > 1 && (
+    <div class="series-filters" role="group" aria-label="Filter films by series">
+      <button type="button" class="filter-pill" data-series-filter="all" aria-pressed="true">
+        All Series ({payload.length})
+      </button>
+      {seriesGroups.map((g) => (
+        <button type="button" class="filter-pill" data-series-filter={g.name} aria-pressed="false">
+          {g.name} ({g.items.length})
+        </button>
+      ))}
+    </div>
+  )}
+
+  {initial && (
+    <section class="screening-grid">
+      <div class="theater-frame">
+        <div class="theater-media" id="theater-media">
+          {initial.youtubeId ? (
+            <button
+              type="button"
+              class="theater-poster-btn"
+              data-yt-play={initial.youtubeId}
+              aria-label={`Play ${initial.title} on YouTube`}
+            >
+              <img src={initial.posterUrl} alt={initial.title} decoding="async" />
+              <span class="play-overlay"><span class="play-icon" aria-hidden="true">▶</span></span>
+            </button>
+          ) : (
+            <video
+              id="theater-video"
+              controls
+              playsinline
+              preload="metadata"
+              poster={initial.posterUrl}
+              src={initial.videoUrl}
+            >
+              Your browser does not support HTML5 video playback.
+            </video>
+          )}
+        </div>
+        <div class="theater-meta">
+          <div class="card-meta">
+            <span id="theater-series">{initial.series} · 1 of {payload.length}</span>
+            <span id="theater-spec">
+              {initial.duration} · {initial.youtubeId ? 'YouTube HD' : `${initial.resolution}${initial.sizeLabel ? ` · ${initial.sizeLabel}` : ''}`}
+            </span>
+          </div>
+          <h2 id="theater-title">{initial.title}</h2>
+          <p id="theater-summary">{initial.summary}</p>
+          <div class="theater-actions">
+            <div class="reader-group">
+              <button type="button" class="btn btn-sm" id="film-prev">← Prev</button>
+              <button type="button" class="btn btn-sm" id="film-next">Next →</button>
+            </div>
+            <div class="reader-group" id="theater-links">
+              {initial.youtubeId && (
+                <a
+                  class="btn btn-sm"
+                  href={initial.youtubeUrl || `https://www.youtube.com/watch?v=${initial.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  YouTube ↗
+                </a>
+              )}
+              {initial.companionNovelSlug && (
+                <a class="btn btn-primary btn-sm" id="link-novel" href={`/novels/${initial.companionNovelSlug}/`}>
+                  Read {initial.companionNovelLabel || 'Graphic Novel'} →
+                </a>
+              )}
+              {initial.companionPoemId && (
+                <a class="btn btn-sm" id="link-poem" href={`/poems/#${initial.companionPoemId}`}>
+                  Read Poem →
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="playlist" id="film-playlist" aria-label="Films organized by series">
+        {seriesGroups.map((group) => (
+          <div class="playlist-group" data-group-series={group.name}>
+            <div class="playlist-group-head">
+              <strong>{group.name}</strong>
+              <span>{group.items.length} {group.items.length === 1 ? 'film' : 'films'} · {group.totalDuration}</span>
+            </div>
+            <div class="playlist-group-items">
+              {group.items.map((item) => (
+                <button
+                  type="button"
+                  class="playlist-item"
+                  data-film-index={String(item.index)}
+                  data-film-series={item.series}
+                  aria-current={item.index === 0 ? 'true' : 'false'}
+                >
+                  <img src={item.posterUrl} alt={item.title} loading="lazy" decoding="async" />
+                  <div>
+                    <span class="playlist-title">{item.title}</span>
+                    <span class="playlist-sub">{item.duration} · {item.youtubeId ? 'YouTube' : item.sizeLabel}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </aside>
+    </section>
+  )}
+
+  <script is:inline define:vars={{ payload }}>
+    const mediaWrap = document.getElementById('theater-media');
+    const titleEl = document.getElementById('theater-title');
+    const seriesEl = document.getElementById('theater-series');
+    const specEl = document.getElementById('theater-spec');
+    const summaryEl = document.getElementById('theater-summary');
+    const linksWrap = document.getElementById('theater-links');
+    const prevBtn = document.getElementById('film-prev');
+    const nextBtn = document.getElementById('film-next');
+    const itemBtns = Array.from(document.querySelectorAll('.playlist-item'));
+    const groupEls = Array.from(document.querySelectorAll('.playlist-group'));
+    const filterBtns = Array.from(document.querySelectorAll('[data-series-filter]'));
+
+    let currentIdx = 0;
+    let activeSeries = 'all';
+
+    const visibleIndices = () =>
+      activeSeries === 'all'
+        ? payload.map((_, i) => i)
+        : payload.filter((x) => x.series === activeSeries).map((x) => x.index);
+
+    const mountYouTubeIframe = (item) => {
+      if (!mediaWrap || !item.youtubeId) return;
+      mediaWrap.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.className = 'theater-iframe';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.youtubeId)}?autoplay=1&rel=0`;
+      iframe.title = item.title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      mediaWrap.appendChild(iframe);
+    };
+
+    const mountPlayer = (item, autoplay) => {
+      if (!mediaWrap) return;
+      if (item.youtubeId) {
+        if (autoplay) {
+          mountYouTubeIframe(item);
+          return;
+        }
+        mediaWrap.innerHTML = '';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'theater-poster-btn';
+        btn.setAttribute('aria-label', `Play ${item.title} on YouTube`);
+        const img = document.createElement('img');
+        img.src = item.posterUrl;
+        img.alt = item.title;
+        img.decoding = 'async';
+        const overlay = document.createElement('span');
+        overlay.className = 'play-overlay';
+        overlay.innerHTML = '<span class="play-icon" aria-hidden="true">▶</span>';
+        btn.append(img, overlay);
+        btn.addEventListener('click', () => mountYouTubeIframe(item));
+        mediaWrap.appendChild(btn);
+        return;
+      }
+
+      let video = mediaWrap.querySelector('video');
+      if (!video) {
+        mediaWrap.innerHTML = '';
+        video = document.createElement('video');
+        video.id = 'theater-video';
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        mediaWrap.appendChild(video);
+      }
+      video.poster = item.posterUrl;
+      video.src = item.videoUrl;
+      video.load();
+      if (autoplay) video.play().catch(() => {});
+    };
+
+    const renderLinks = (item) => {
+      if (!linksWrap) return;
+      linksWrap.innerHTML = '';
+      if (item.youtubeId) {
+        const yt = document.createElement('a');
+        yt.className = 'btn btn-sm';
+        yt.href = item.youtubeUrl || `https://www.youtube.com/watch?v=${encodeURIComponent(item.youtubeId)}`;
+        yt.target = '_blank';
+        yt.rel = 'noopener noreferrer';
+        yt.textContent = 'YouTube ↗';
+        linksWrap.appendChild(yt);
+      }
+      if (item.companionNovelSlug) {
+        const a = document.createElement('a');
+        a.className = 'btn btn-primary btn-sm';
+        a.href = `/novels/${item.companionNovelSlug}/`;
+        a.textContent = `Read ${item.companionNovelLabel || 'Graphic Novel'} →`;
+        linksWrap.appendChild(a);
+      }
+      if (item.companionPoemId) {
+        const a = document.createElement('a');
+        a.className = 'btn btn-sm';
+        a.href = `/poems/#${item.companionPoemId}`;
+        a.textContent = 'Read Poem →';
+        linksWrap.appendChild(a);
+      }
+    };
+
+    const selectFilm = (idx, autoplay = false, syncUrl = true) => {
+      const item = payload[idx];
+      if (!item || !mediaWrap) return;
+      currentIdx = idx;
+      mountPlayer(item, autoplay);
+      if (titleEl) titleEl.textContent = item.title;
+      const list = visibleIndices();
+      const pos = list.indexOf(idx);
+      if (seriesEl) seriesEl.textContent = `${item.series} · ${pos >= 0 ? pos + 1 : idx + 1} of ${list.length}`;
+      if (specEl) {
+        specEl.textContent = item.youtubeId
+          ? `${item.duration} · YouTube HD`
+          : `${item.duration} · ${item.resolution}${item.sizeLabel ? ` · ${item.sizeLabel}` : ''}`;
+      }
+      if (summaryEl) summaryEl.textContent = item.summary;
+      renderLinks(item);
+      itemBtns.forEach((b) => {
+        b.setAttribute('aria-current', String(Number(b.dataset.filmIndex) === idx));
+      });
+      if (prevBtn) prevBtn.disabled = pos <= 0;
+      if (nextBtn) nextBtn.disabled = pos < 0 || pos >= list.length - 1;
+      if (syncUrl) {
+        const u = new URL(location.href);
+        u.searchParams.delete('scene');
+        u.searchParams.set('film', item.id);
+        if (activeSeries === 'all') u.searchParams.delete('series');
+        else u.searchParams.set('series', activeSeries);
+        history.replaceState(null, '', u);
+      }
+    };
+
+    mediaWrap?.querySelector('[data-yt-play]')?.addEventListener('click', () => {
+      if (payload[0]) mountYouTubeIframe(payload[0]);
+    });
+
+    const applyFilter = (series, autoplay = false) => {
+      activeSeries = series;
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.seriesFilter === series)));
+      groupEls.forEach((g) => {
+        g.hidden = series !== 'all' && g.dataset.groupSeries !== series;
+      });
+      const list = visibleIndices();
+      if (list.length > 0 && !list.includes(currentIdx)) {
+        selectFilm(list[0], autoplay, true);
+      } else {
+        const pos = list.indexOf(currentIdx);
+        if (seriesEl && payload[currentIdx]) {
+          seriesEl.textContent = `${payload[currentIdx].series} · ${pos >= 0 ? pos + 1 : 1} of ${list.length}`;
+        }
+        if (prevBtn) prevBtn.disabled = pos <= 0;
+        if (nextBtn) nextBtn.disabled = pos < 0 || pos >= list.length - 1;
+      }
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.seriesFilter || 'all', false));
+    });
+
+    itemBtns.forEach((btn) => {
+      btn.addEventListener('click', () => selectFilm(Number(btn.dataset.filmIndex), true, true));
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      const list = visibleIndices();
+      const pos = list.indexOf(currentIdx);
+      if (pos > 0) selectFilm(list[pos - 1], true, true);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      const list = visibleIndices();
+      const pos = list.indexOf(currentIdx);
+      if (pos >= 0 && pos < list.length - 1) selectFilm(list[pos + 1], true, true);
+    });
+
+    const params = new URLSearchParams(location.search);
+    const paramSeries = params.get('series');
+    const paramFilm = params.get('film');
+    const paramScene = Number(params.get('scene'));
+
+    if (paramSeries && groupEls.some((g) => g.dataset.groupSeries === paramSeries)) {
+      applyFilter(paramSeries, false);
+    }
+    if (paramFilm) {
+      const found = payload.findIndex((p) => p.id === paramFilm);
+      if (found >= 0) selectFilm(found, false, false);
+    } else if (paramScene >= 1 && paramScene <= payload.length) {
+      selectFilm(paramScene - 1, false, false);
+    } else if (prevBtn) {
+      prevBtn.disabled = true;
+    }
+  </script>
+</BaseLayout>

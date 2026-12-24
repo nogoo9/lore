@@ -1,0 +1,150 @@
+---
+import { getCollection, render } from 'astro:content';
+import { mediaUrl } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const characters = await getCollection('characters');
+  return characters.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+const { data } = entry;
+---
+
+<BaseLayout title={data.name} description={data.summary}>
+  <section class="page-hero">
+    <p class="eyebrow">
+      <a href="/characters/" style="color: var(--gold);">Characters</a>
+      <span> · {data.archetype}</span>
+    </p>
+    <h1>{data.name}</h1>
+    <p>{data.epithet} — {data.summary}</p>
+  </section>
+
+  <div class="detail-grid">
+    <figure
+      style="margin: 0; border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; background: var(--surface);"
+      data-lightbox-src={resolve(data.portrait)}
+      data-lightbox-caption={`${data.name} — ${data.epithet}`}
+    >
+      <img
+        src={resolve(data.portrait)}
+        alt={`${data.name} character portrait`}
+        style="width: 100%; height: auto;"
+      />
+    </figure>
+
+    <div>
+      <dl class="meta-table">
+        <dt>First Seen</dt>
+        <dd>{data.firstSeen}</dd>
+        {data.familiar && (
+          <>
+            <dt>Familiar</dt>
+            <dd>{data.familiar}</dd>
+          </>
+        )}
+        {data.binding && (
+          <>
+            <dt>Binding</dt>
+            <dd>{data.binding}</dd>
+          </>
+        )}
+        {data.currency && (
+          <>
+            <dt>Currency</dt>
+            <dd>{data.currency}</dd>
+          </>
+        )}
+        {data.cue && (
+          <>
+            <dt>Cue</dt>
+            <dd style="font-family: var(--font-serif); font-style: italic; color: var(--text);">
+              {data.cue}
+            </dd>
+          </>
+        )}
+      </dl>
+
+      <div class="prose-body" style="max-width: 62ch;">
+        <Content />
+      </div>
+
+      <div class="cross-links">
+        {data.appearances.map((slug) => (
+          <a class="btn btn-sm btn-primary" href={`/novels/${slug}/`}>
+            Appears in {slug.replaceAll('-', ' ')} →
+          </a>
+        ))}
+        {data.loreSlugs.map((slug) => (
+          <a class="btn btn-sm" href={`/world/${slug}/`}>
+            Lore · {slug.replaceAll('-', ' ')}
+          </a>
+        ))}
+      </div>
+
+      {data.fullArt && (
+        <div style="margin-top: 2.25rem;">
+          <h3 style="font-family: var(--font-serif); font-size: 1.2rem; margin: 0 0 0.75rem;">
+            Companion Archival Plate
+          </h3>
+          <figure
+            style="margin: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; background: var(--bg-elev);"
+            data-lightbox-src={resolve(data.fullArt)}
+            data-lightbox-caption={data.fullArtLabel ?? data.name}
+          >
+            <img
+              src={resolve(data.fullArt)}
+              alt={data.fullArtLabel ?? data.name}
+              style="width: 100%; height: auto;"
+              loading="lazy"
+            />
+            <figcaption class="reader-caption" style="padding: 0.6rem 1rem;">
+              {data.fullArtLabel ?? data.name} · Click to zoom
+            </figcaption>
+          </figure>
+        </div>
+      )}
+    </div>
+  </div>
+
+  {data.conceptArt.length > 0 && (
+    <section class="band" style="margin-top: 3rem;">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="section-num">SHEETS</span>
+          <h2>Concept Art &amp; Turnarounds</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        {data.conceptArt.map((sheet) => (
+          <article class="card">
+            <div
+              class="card-cover concept-sheet"
+              data-lightbox-src={resolve(sheet.src)}
+              data-lightbox-caption={sheet.caption ? `${sheet.label} — ${sheet.caption}` : sheet.label}
+            >
+              <img
+                src={resolve(sheet.src)}
+                alt={sheet.label}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">{sheet.label}</h3>
+              {sheet.caption && <p class="card-summary">{sheet.caption}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>

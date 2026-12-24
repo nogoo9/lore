@@ -1,0 +1,65 @@
+---
+import { getCollection, render } from 'astro:content';
+import { mediaUrl } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('lore');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+const { data } = entry;
+---
+
+<BaseLayout title={data.title} description={data.summary}>
+  <section class="page-hero">
+    <p class="eyebrow">
+      <a href="/world/" style="color: var(--gold);">World Codex</a>
+      <span> · {data.category}{data.era ? ` · ${data.era}` : ''}</span>
+    </p>
+    <h1>{data.title}</h1>
+    <p>{data.summary}</p>
+  </section>
+
+  <div class={data.image ? 'detail-grid' : ''}>
+    {data.image && (
+      <figure
+        style="margin: 0; border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; background: var(--surface);"
+        data-lightbox-src={resolve(data.image)}
+        data-lightbox-caption={`${data.title} — ${data.imageAlt}`}
+      >
+        <img src={resolve(data.image)} alt={data.imageAlt || data.title} style="width: 100%; height: auto;" />
+        <figcaption class="reader-caption" style="padding: 0.65rem 1rem;">
+          Click plate to enlarge
+        </figcaption>
+      </figure>
+    )}
+
+    <div>
+      <div class="prose-shell" style="padding: 2rem;">
+        <div class="prose-body" style="max-width: 62ch;">
+          <Content />
+        </div>
+      </div>
+      <div class="cross-links">
+        {data.relatedNovels.map((slug) => (
+          <a class="btn btn-primary btn-sm" href={`/novels/${slug}/`}>
+            Novel · {slug.replaceAll('-', ' ')} →
+          </a>
+        ))}
+        {data.relatedCharacters.map((slug) => (
+          <a class="btn btn-sm" href={`/characters/${slug}/`}>
+            Character · {slug.replaceAll('-', ' ')}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

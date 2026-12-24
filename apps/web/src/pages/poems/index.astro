@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import { mediaUrl } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+const poems = (await getCollection('poems')).sort((a, b) => a.data.order - b.data.order);
+
+const parseStanzas = (body: string) =>
+  body
+    .trim()
+    .split(/\r?\n\s*\r?\n/)
+    .map((block) => block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean))
+    .filter((lines) => lines.length > 0);
+---
+
+<BaseLayout title="Poems & Inscriptions" description="Original poems and epigraphs inscribed across eterna2’s graphic novels.">
+  <section class="page-hero">
+    <p class="eyebrow">03 · Verse &amp; Epigraphs</p>
+    <h1>Poems &amp; Inscriptions</h1>
+    <p>
+      Closing refrains, epitaphs, and panel-inscribed verse collected across the graphic novels
+      and archival drafts. Click any companion plate to inspect full resolution.
+    </p>
+  </section>
+
+  {poems.map((entry) => {
+    const stanzas = parseStanzas(entry.body ?? '');
+    return (
+      <article class="poem-broadside" id={entry.id}>
+        <div>
+          <span class="poem-source">
+            {entry.data.sourceWork}
+            {entry.data.originYear ? ` · ${entry.data.originYear}` : ` · ${entry.data.year}`}
+          </span>
+          <h2>{entry.data.title}</h2>
+          <div class="poem-body">
+            {stanzas.map((lines) =>
+              lines.length === 1 && lines[0].startsWith('—') ? (
+                <p class="poem-sig">{lines[0]}</p>
+              ) : (
+                <p class="poem-stanza">
+                  {lines.map((line, i) => (
+                    <>
+                      {line}
+                      {i < lines.length - 1 && <br />}
+                    </>
+                  ))}
+                </p>
+              ),
+            )}
+          </div>
+          {entry.data.companionNovelSlug && (
+            <div class="cross-links">
+              <a class="btn btn-sm" href={`/novels/${entry.data.companionNovelSlug}/`}>
+                See in {entry.data.sourceWork} →
+              </a>
+            </div>
+          )}
+        </div>
+
+        {entry.data.artwork && (
+          <button
+            type="button"
+            class="poem-thumb-btn"
+            data-lightbox-src={resolve(entry.data.artwork)}
+            data-lightbox-caption={`${entry.data.title} — ${entry.data.sourceWork}`}
+          >
+            <img
+              src={resolve(entry.data.artworkThumb ?? entry.data.artwork)}
+              alt={entry.data.artworkAlt || entry.data.title}
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+        )}
+      </article>
+    );
+  })}
+</BaseLayout>

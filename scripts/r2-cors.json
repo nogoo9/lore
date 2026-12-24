@@ -1,0 +1,28 @@
+{
+  "rules": [
+    {
+      "id": "LoreWebReadOnly",
+      "allowed": {
+        "origins": [
+          "https://lore.nogoo9.xyz"
+        ],
+        "methods": [
+          "GET",
+          "HEAD"
+        ],
+        "headers": [
+          "Range",
+          "If-None-Match",
+          "If-Modified-Since"
+        ]
+      },
+      "exposeHeaders": [
+        "ETag",
+        "Content-Length",
+        "Content-Range",
+        "Content-Disposition"
+      ],
+      "maxAgeSeconds": 3600
+    }
+  ]
+}

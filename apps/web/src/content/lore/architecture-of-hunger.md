@@ -1,0 +1,22 @@
+---
+title: "The Architecture of Hunger"
+category: "Concept"
+era: "Timeless"
+summary: "In the twilight realm at the edge of the world, every longing leaves a physical tether—mistaken by mortals for free will."
+image: "novels/desires-fool/page-03.webp"
+imageThumb: "novels/desires-fool/thumb-03.webp"
+imageAlt: "Travelers bound by golden brass, damp silk, and iron tethers rising to the rafters"
+relatedCharacters: ["desires-puppeteer", "anorien", "forest-weaver"]
+relatedNovels: ["desires-fool"]
+order: 2
+featured: true
+---
+
+At the world’s twilight rim, unseen desires manifest as physical rigging:
+
+- **Spun brass** coils around a miser’s wrists—the gleaming weight of greed.
+- **Damp silk** trails behind a lover’s grief, heavy and impossible to shake dry.
+- **Iron links** calcify out of a ruler’s terror, bolted straight into the sky.
+- **Silver root-wires** braid into living bark beneath the forest, pulling everything toward the hollow.
+
+In the Ancient Theater, players and audience are bound by the same mechanism: *captives applauding captives, fools watching fools.* Only someone who arrives needing nothing from the stage remains unbound.

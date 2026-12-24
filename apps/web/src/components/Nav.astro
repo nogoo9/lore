@@ -1,0 +1,51 @@
+---
+import { SITE_META } from '@lore/shared';
+
+const pathname = Astro.url.pathname;
+const links = [
+  { href: '/novels/', label: 'Novels' },
+  { href: '/fiction/', label: 'Fiction' },
+  { href: '/poems/', label: 'Poems' },
+  { href: '/characters/', label: 'Characters' },
+  { href: '/world/', label: 'World' },
+  { href: '/films/', label: 'Films' },
+  { href: '/about/', label: 'About' },
+];
+const isActive = (href: string) => pathname === href || pathname.startsWith(href);
+---
+
+<header class="site-header">
+  <nav class="nav-inner" aria-label="Primary">
+    <a class="brand" href="/">
+      <span class="brand-mark">{SITE_META.title}</span>
+      <span class="brand-by">{SITE_META.author}</span>
+    </a>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-nav-links"
+      id="nav-toggle"
+    >
+      Menu
+    </button>
+    <div class="nav-links" id="primary-nav-links">
+      {links.map((link) => (
+        <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('primary-nav-links');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+</script>

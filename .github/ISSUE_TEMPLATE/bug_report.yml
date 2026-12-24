@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a broken link, layout bug, reader issue, or build error
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug. Do not report security vulnerabilities here (see SECURITY.md).
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page URL or file path
+      placeholder: https://lore.nogoo9.xyz/films/
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser / Device
+      placeholder: Chrome 131 on Windows 11

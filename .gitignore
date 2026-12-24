@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.bun/
+
+# Build outputs
+dist/
+.astro/
+*.tsbuildinfo
+
+# Moon & proto caches
+.moon/cache/
+.moon/docker/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Heavy local raw media & generated web bundles (linked from H:\My Drive\Collections\AI-art or uploaded to R2)
+sources/
+apps/web/public/media/
+*.psd
+*.blend
+*.blend1
+*.fbx
+*.ztl
+*.spp
+*.mov
+*.mkv
+*.epub
