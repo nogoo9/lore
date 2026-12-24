@@ -3,9 +3,9 @@ title: "Night View"
 sourceWork: "Night View"
 year: 2026
 epigraph: "Unforgotten / Unforgotten / of the Love / and Rapture"
-artwork: "novels/night-view/page-04.webp"
-artworkThumb: "novels/night-view/thumb-04.webp"
-artworkAlt: "Paz Eterna standing atop a rain-swept cliff under a full moon with his bone scythe and white weasel familiar"
+artwork: "poems/night-view-plate.webp"
+artworkThumb: "poems/night-view-plate-thumb.webp"
+artworkAlt: "Paz Eterna and his single white weasel crossing midnight rain beside a broken leather saddle and moonlit puddle beneath distant gothic ruins"
 companionNovelSlug: "night-view"
 featured: true
 order: 6

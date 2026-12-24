@@ -46,6 +46,7 @@ DF_SB = AI_ART / "2026-12-23_Desires-Fool" / "storyboard"
 DF_FILMS = AI_ART / "2026-12-23_Desires-Fool" / "films"
 CONCEPT_ROOT = AI_ART / "concept-art"
 WORLD_CODEX_DIR = CONCEPT_ROOT / "world-codex"
+POEM_PLATES_DIR = CONCEPT_ROOT / "poems"
 NA_GN = AI_ART / "2026-12-23_Not-Alone" / "graphic-novel"
 NA_VID = AI_ART / "2026-12-23_Not-Alone" / "videos"
 BT_GN = AI_ART / "2026-12-23_Bittersweet" / "graphic-novel"
@@ -193,6 +194,17 @@ WORLD_CODEX_SCENES = {
     "the-timberline-and-root-rigging": "2026-12-24_world-codex_the-timberline-and-root-rigging.jpg",
     "city-beyond-the-eclipse": "2026-12-24_world-codex_city-beyond-the-eclipse.jpg",
     "the-flawed-utopia": "2026-12-24_world-codex_the-flawed-utopia.jpg",
+}
+
+# Poems standalone 3:4 full-bleed text-free fine-art plates -> poems/<slug>-plate.webp (+ -thumb.webp)
+POEM_PLATES = {
+    "desires-fool-refrain": "2026-12-24_poem-plate_01_desires-fool-refrain.jpg",
+    "a-crack-a-seam": "2026-12-24_poem-plate_02_a-crack-a-seam.jpg",
+    "not-alone-epitaph": "2026-12-24_poem-plate_03_not-alone-epitaph.jpg",
+    "bittersweet": "2026-12-24_poem-plate_04_bittersweet.jpg",
+    "a-hug": "2026-12-24_poem-plate_05_a-hug.jpg",
+    "night-view": "2026-12-24_poem-plate_06_night-view.jpg",
+    "natures-daughter": "2026-12-24_poem-plate_07_natures-daughter.jpg",
 }
 
 # Standalone Dramatis Personae-style profile avatars (3:4 masters -> uncropped dossier + 4:5 card)
@@ -465,6 +477,16 @@ def main() -> None:
             WORLD_CODEX_DIR / fn,
             OUT_ROOT / "lore" / f"{slug}.webp",
             OUT_ROOT / "lore" / f"{slug}-thumb.webp",
+        )
+
+    # 4c. Poems standalone 3:4 full-bleed plates
+    for slug, fn in POEM_PLATES.items():
+        export_pair(
+            POEM_PLATES_DIR / fn,
+            OUT_ROOT / "poems" / f"{slug}-plate.webp",
+            OUT_ROOT / "poems" / f"{slug}-plate-thumb.webp",
+            full_w=1200,
+            thumb_w=720,
         )
 
     # 5. Short Film (final 0:41 cut; earlier scenes 01-04 in source archive are WIP)

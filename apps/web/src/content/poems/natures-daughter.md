@@ -3,9 +3,9 @@ title: "Nature’s Daughter"
 sourceWork: "Nature’s Daughters"
 year: 2026
 epigraph: "So when will the veil from thee be lifted?"
-artwork: "novels/natures-daughters/page-02.webp"
-artworkThumb: "novels/natures-daughters/thumb-02.webp"
-artworkAlt: "Three Tree Sprites keeping vigil as golden fireflies swirl over the slumbering Mother wrapped in mossy woodland roots"
+artwork: "poems/natures-daughter-plate.webp"
+artworkThumb: "poems/natures-daughter-plate-thumb.webp"
+artworkAlt: "The three Tree Sprites keeping vigil around a mossy grave mound holding the slumbering Mother as fireflies spiral upward and silver tears fade"
 companionNovelSlug: "natures-daughters"
 featured: true
 order: 7
