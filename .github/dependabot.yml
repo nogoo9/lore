@@ -3,12 +3,20 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
-      minor-and-patch:
+      all-dependencies:
+        applies-to: version-updates
+        patterns:
+          - "*"
         update-types:
+          - "major"
           - "minor"
           - "patch"
+      all-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
     labels:
       - "dependencies"
       - "security"
@@ -16,12 +24,20 @@ updates:
   - package-ecosystem: "npm"
     directory: "/apps/web"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
-      astro-minor-and-patch:
+      all-dependencies:
+        applies-to: version-updates
+        patterns:
+          - "*"
         update-types:
+          - "major"
           - "minor"
           - "patch"
+      all-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
     labels:
       - "dependencies"
       - "security"
@@ -29,7 +45,20 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      all-dependencies:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "major"
+          - "minor"
+          - "patch"
+      all-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
     labels:
       - "dependencies"
       - "ci"

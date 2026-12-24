@@ -148,7 +148,7 @@ lore/
 ## OpenSSF Best Practices Posture
 
 - **Dual Licensing:** OSI-approved `MIT` license for software code (`LICENSE`) + `CC-BY-NC-ND-4.0` for original art/lore (`LICENSE-CONTENT`).
-- **CI & Supply Chain Security:** SHA-pinned GitHub Actions, least-privilege `permissions: contents: read`, `persist-credentials: false`, automated type-check/build/R2-leak checks, Dependabot updates, Dependency Review on PRs, and OpenSSF Scorecard workflow.
+- **CI & Supply Chain Security:** SHA-pinned GitHub Actions, least-privilege `permissions`, `persist-credentials: false`, automated type-check/build/R2-leak checks, monthly grouped Dependabot updates, Dependency Review on PRs, **gitleaks** secret scanning, **bun audit**, **OSV-Scanner**, **CodeQL** (`javascript-typescript`, `python`, `actions`), and **OpenSSF Scorecard**. Run locally anytime with `bun run security` (`--report-only` for triage).
 - **Static Attack Surface:** Pure static HTML/CSS/vanilla JS — zero backend runtime, zero database, zero user auth.
 - **Media Transport Security:** R2 custom domain `media.nogoo9.xyz` enforced at TLS 1.2+ with read-only CORS limited to `https://lore.nogoo9.xyz`.
 

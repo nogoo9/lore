@@ -37,5 +37,5 @@ Please include:
 - Client-side JavaScript is limited to small vanilla scripts (lightbox, reader controls, prose theme preference in `localStorage`, lazy YouTube embed swap).
 - Short films load via `youtube-nocookie.com` **only after** user click (zero upfront third-party iframes or tracking scripts).
 - Heavy media lives on Cloudflare R2 (`media.nogoo9.xyz`) with TLS 1.2+ and read-only CORS restricted to `https://lore.nogoo9.xyz`.
-- CI workflows enforce least-privilege `permissions`, `persist-credentials: false`, SHA-pinned GitHub Actions, Dependabot updates, Dependency Review on PRs, and OpenSSF Scorecard checks.
+- CI workflows enforce least-privilege `permissions`, `persist-credentials: false`, SHA-pinned GitHub Actions, monthly grouped Dependabot updates, Dependency Review on PRs, `gitleaks` secret scanning, `bun audit`, OSV-Scanner, CodeQL (`javascript-typescript`, `python`, `actions`), and OpenSSF Scorecard checks. Run the local suite with `bun run security`.
 - No credentials, tokens, or local master archives are committed to Git.

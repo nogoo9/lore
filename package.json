@@ -12,6 +12,7 @@
     "build": "moon run :build",
     "check": "moon run :check",
     "clean": "moon run :clean",
+    "security": "bun run scripts/security-scan.ts",
     "prepare:media": "python scripts/prepare-media.py",
     "upload:media": "bun run scripts/upload-media.ts"
   }

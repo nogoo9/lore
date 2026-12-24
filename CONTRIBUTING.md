@@ -47,6 +47,7 @@ Heavy local assets (`sources/`, `apps/web/public/media/`, `*.epub`) are gitignor
 ```bash
 moon run :check
 moon run :build
+bun run security       # Runs bun audit, osv-scanner, and gitleaks when installed
 ```
 
 For R2-affecting changes, also test production URL rewriting:
