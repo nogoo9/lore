@@ -63,25 +63,46 @@ const filmResSummary = (seriesName: string) => {
 };
 
 const desiresFool = sortedNovels.find((n) => n.id === 'desires-fool');
-const notAlone = sortedNovels.find((n) => n.id === 'not-alone');
+const restNovels = sortedNovels.filter((n) => n.id !== 'desires-fool');
+const featuredPoem = sortedPoems[0];
+const restPoems = sortedPoems.slice(1);
+const featuredSeries = filmSeries[0];
+const restSeries = filmSeries.slice(1);
+const nightViewPoem = sortedPoems.find((p) => p.id === 'night-view');
+const dreamNotAlone = sortedFiction.find((s) => s.id === 'dream-not-alone');
 const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n.data.bonusArt.length, 0);
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 ---
 
-<BaseLayout title="Lore">
+<BaseLayout title="Lore" seasonal={true}>
   <section class="hero-stage">
-    <div>
-      <p class="eyebrow">Dark Fantasy Archive · eterna2</p>
+    <div class="hero-backdrop" aria-hidden="true">
+      <img src={resolve('lore/first-spark-and-lantern-watch.webp')} alt="" decoding="async" />
+    </div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <div class="hero-eyebrow-row">
+        <p class="eyebrow">Dark Fantasy Archive · eterna2</p>
+        <span class="xmas-pill">
+          <span aria-hidden="true">❄</span> Merry Christmas
+        </span>
+        <button type="button" class="xmas-toggle" id="snow-toggle" aria-pressed="true">
+          Snow On
+        </button>
+      </div>
+
       <h1 class="hero-title">
         Dark fantasy, from old pencil sketches to finished <em>pages</em>.
       </h1>
       <p class="hero-lead">
-        Graphic novels, short fiction, poems, character sheets, world notes, and animated shorts
-        by eterna2. Many started as sketches and writing from 2004 to 2006.
+        Graphic novels, short fiction, illustrated verse, character sheets, world notes, and
+        animated shorts by eterna2, rooted in drawings and drafts from 2004 to 2006.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/novels/desires-fool/">Read Desire’s Fool</a>
         <a class="btn" href="/films/?film=not-alone">Watch Not Alone (0:41)</a>
-        <a class="btn" href="/world/">Explore World Lore</a>
+        <a class="btn" href="/poems/">Illustrated Poems</a>
       </div>
       <div class="hero-stats">
         <div>
@@ -93,8 +114,8 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
           <div class="stat-label">Pages &amp; Plates</div>
         </div>
         <div>
-          <div class="stat-value">{sortedFiction.length}</div>
-          <div class="stat-label">Novella &amp; Story</div>
+          <div class="stat-value">{sortedPoems.length}</div>
+          <div class="stat-label">Poem Plates</div>
         </div>
         <div>
           <div class="stat-value">{sortedFilms.length}</div>
@@ -103,37 +124,66 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
       </div>
     </div>
 
-    <div class="hero-triptych">
+    <div class="hero-triptych" aria-label="Featured works">
+      {nightViewPoem?.data.artwork && (
+        <a class="cover-frame triptych-left" href={`/poems/#${nightViewPoem.id}`}>
+          <img
+            src={resolve(nightViewPoem.data.artworkThumb ?? nightViewPoem.data.artwork)}
+            alt="Night View illustrated poem plate"
+            loading="eager"
+          />
+          <div class="cover-caption">
+            <span>Illustrated Poem</span>
+            <strong>{nightViewPoem.data.title}</strong>
+          </div>
+        </a>
+      )}
       {desiresFool && (
-        <a class="cover-frame" href="/novels/desires-fool/">
+        <a class="cover-frame triptych-center" href="/novels/desires-fool/">
           <img
             src={resolve(desiresFool.data.cover)}
             alt="Desire’s Fool graphic novel cover"
             loading="eager"
           />
           <div class="cover-caption">
-            <span>24 Pages + Bonus</span>
+            <span>Flagship Novel · 24p + 2</span>
             <strong>{desiresFool.data.title}</strong>
           </div>
         </a>
       )}
-      {notAlone && (
-        <a class="cover-frame offset" href="/novels/not-alone/">
+      {dreamNotAlone && (
+        <a class="cover-frame triptych-right" href={`/fiction/${dreamNotAlone.id}/`}>
           <img
-            src={resolve(notAlone.data.cover)}
-            alt="I Am Not Alone graphic novel cover"
+            src={resolve(dreamNotAlone.data.coverThumb ?? dreamNotAlone.data.cover)}
+            alt="Dream – Not Alone short story cover"
             loading="eager"
           />
           <div class="cover-caption">
-            <span>6 Pages + Short Film</span>
-            <strong>{notAlone.data.title}</strong>
+            <span>Short Story</span>
+            <strong>{dreamNotAlone.data.title}</strong>
           </div>
         </a>
       )}
     </div>
   </section>
 
-  <!-- 01 Graphic Novels -->
+  <!-- Seasonal Winter Garland Divider -->
+  <div class="xmas-garland" aria-hidden="true">
+    <span class="xmas-garland-line"></span>
+    <span class="xmas-garland-sprig">
+      <svg viewBox="0 0 120 22" width="120" height="22" fill="none">
+        <path d="M4 11H44M76 11H116" stroke="currentColor" stroke-width="0.9" opacity="0.45" />
+        <path d="M60 11C55 6 49 6 45 11C49 16 55 16 60 11Z" stroke="#7a9b73" stroke-width="1.2" fill="rgba(122,155,115,0.2)" />
+        <path d="M60 11C65 6 71 6 75 11C71 16 65 16 60 11Z" stroke="#7a9b73" stroke-width="1.2" fill="rgba(122,155,115,0.2)" />
+        <circle cx="60" cy="11" r="2.6" fill="#c85a5e" />
+        <circle cx="55.5" cy="7.5" r="1.4" fill="#d4a259" />
+        <circle cx="64.5" cy="14.5" r="1.4" fill="#d4a259" />
+      </svg>
+    </span>
+    <span class="xmas-garland-line"></span>
+  </div>
+
+  <!-- 01 Graphic Novels (1 featured wide + 6 in 3x2 grid) -->
   <section class="band">
     <div class="section-head">
       <div class="section-head-left">
@@ -142,26 +192,58 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
       </div>
       <a class="section-link" href="/novels/">View library →</a>
     </div>
-    <div class="grid-4">
-      {sortedNovels.map((novel) => (
+
+    {desiresFool && (
+      <a class="card feature-novel-card" href={`/novels/${desiresFool.id}/`}>
+        <div class="feature-novel-bg" aria-hidden="true">
+          <img src={resolve('lore/the-ancient-theater.webp')} alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="card-cover portrait feature-novel-cover sheen-cover">
+          <img
+            src={resolve(desiresFool.data.cover)}
+            alt={`${desiresFool.data.title} cover`}
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="card-badge-bottom">
+            {desiresFool.data.pages.length}p{desiresFool.data.bonusArt.length > 0 ? ` + ${desiresFool.data.bonusArt.length}` : ''}
+          </span>
+        </div>
+        <div class="card-body feature-novel-body">
+          <div class="card-meta">
+            <span class="pill pill-gold">Featured · {desiresFool.data.status}</span>
+            <span>{desiresFool.data.year}</span>
+          </div>
+          <h3 class="feature-card-title">{desiresFool.data.title}</h3>
+          <p class="card-subtitle">{desiresFool.data.subtitle}</p>
+          <p class="card-summary">{desiresFool.data.summary}</p>
+          <div class="card-foot">
+            <span class="feature-cta">Read Graphic Novel →</span>
+            {desiresFool.data.epubKey && <span>EPUB 3 included</span>}
+          </div>
+        </div>
+      </a>
+    )}
+
+    <div class="grid-3 novel-subgrid">
+      {restNovels.map((novel) => (
         <a class="card" href={`/novels/${novel.id}/`}>
-          <div class="card-cover portrait">
+          <div class="card-cover portrait sheen-cover">
             <img
               src={resolve(novel.data.coverThumb ?? novel.data.cover)}
               alt={`${novel.data.title} cover`}
               loading="lazy"
               decoding="async"
             />
-            <span class:list={['pill', 'card-badge-corner', novel.data.status === 'Complete' ? 'pill-gold' : 'pill-crimson']}>
-              {novel.data.status}
-            </span>
             <span class="card-badge-bottom">
               {novel.data.pages.length}p{novel.data.bonusArt.length > 0 ? ` + ${novel.data.bonusArt.length}` : ''}
             </span>
           </div>
           <div class="card-body">
             <div class="card-meta">
-              <span>Graphic Novel</span>
+              <span class:list={['pill', novel.data.status === 'Complete' ? 'pill-gold' : 'pill-crimson']}>
+                {novel.data.status}
+              </span>
               <span>{novel.data.originYear ? `${novel.data.originYear} / ${novel.data.year}` : novel.data.year}</span>
             </div>
             <h3 class="card-title">{novel.data.title}</h3>
@@ -177,7 +259,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     </div>
   </section>
 
-  <!-- 02 Novella & Short Fiction -->
+  <!-- 02 Novella & Short Fiction (balanced full-width 2-col horizontal spread) -->
   <section class="band">
     <div class="section-head">
       <div class="section-head-left">
@@ -186,18 +268,10 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
       </div>
       <a class="section-link" href="/fiction/">Reading room →</a>
     </div>
-    <div
-      class="fiction-grid"
-      style={`--fiction-cols: ${sortedFiction
-        .map((s) => {
-          const [w, h] = s.data.coverAspect.split('/').map(Number);
-          return `minmax(0, ${w > 0 && h > 0 ? +(w / h).toFixed(4) : 1.3333}fr)`;
-        })
-        .join(' ')};`}
-    >
+    <div class="grid-2">
       {sortedFiction.map((story) => (
-        <a class="card" href={`/fiction/${story.id}/`}>
-          <div class="card-cover" style={`aspect-ratio: ${story.data.coverAspect};`}>
+        <a class="card fiction-feature-card" href={`/fiction/${story.id}/`}>
+          <div class="card-cover fiction-feature-cover sheen-cover">
             <img
               src={resolve(story.data.coverThumb ?? story.data.cover)}
               alt={`${story.data.title} illustration`}
@@ -224,27 +298,60 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     </div>
   </section>
 
-  <!-- 03 Poems & Inscriptions -->
+  <!-- 03 Poems & Inscriptions (1 featured plate + 6 in 3x2 mini-plate grid) -->
   <section class="band">
     <div class="section-head">
       <div class="section-head-left">
         <span class="section-num">03</span>
         <h2>Poems &amp; Inscriptions</h2>
       </div>
-      <a class="section-link" href="/poems/">All poems →</a>
+      <a class="section-link" href="/poems/">Open anthology →</a>
     </div>
-    <div class="poem-grid">
-      {sortedPoems.map((poem) => {
+
+    {featuredPoem && (
+      <a class="poem-feature-home" href={`/poems/#${featuredPoem.id}`}>
+        {featuredPoem.data.artwork && (
+          <div class="poem-home-plate sheen-cover">
+            <img
+              src={resolve(featuredPoem.data.artworkThumb ?? featuredPoem.data.artwork)}
+              alt={featuredPoem.data.artworkAlt || featuredPoem.data.title}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        )}
+        <div class="poem-feature-copy">
+          <span class="poem-source">Plate I · {featuredPoem.data.sourceWork}</span>
+          <h3>{featuredPoem.data.title}</h3>
+          <blockquote class="poem-excerpt">
+            {(featuredPoem.body ?? '').split(/\r?\n\s*\r?\n/)[0] ?? ''}
+          </blockquote>
+          <span class="section-link">Read full anthology →</span>
+        </div>
+      </a>
+    )}
+
+    <div class="grid-3 poem-home-grid">
+      {restPoems.map((poem, idx) => {
         const excerpt = (poem.body ?? '').split(/\r?\n\s*\r?\n/)[0] ?? '';
         return (
-          <article class="poem-card">
-            <div>
-              <span class="poem-source">{poem.data.sourceWork}</span>
+          <a class="poem-mini-card" href={`/poems/#${poem.id}`}>
+            {poem.data.artwork && (
+              <div class="poem-mini-thumb sheen-cover">
+                <img
+                  src={resolve(poem.data.artworkThumb ?? poem.data.artwork)}
+                  alt={poem.data.artworkAlt || poem.data.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+            <div class="poem-mini-copy">
+              <span class="poem-source">Plate {ROMAN[idx + 1] ?? idx + 2}</span>
               <h3>{poem.data.title}</h3>
+              <p class="poem-mini-excerpt">{excerpt}</p>
             </div>
-            <blockquote class="poem-excerpt">{excerpt}</blockquote>
-            <a class="section-link" href={`/poems/#${poem.id}`}>Read full inscription →</a>
-          </article>
+          </a>
         );
       })}
     </div>
@@ -261,7 +368,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     </div>
     <div class="grid-4">
       {sortedCharacters.filter((c) => c.data.featured).map((char) => (
-        <a class="card" href={`/characters/${char.id}/`}>
+        <a class="card char-glow-card" href={`/characters/${char.id}/`}>
           <div class="card-cover character">
             <img
               src={resolve(char.data.cardPortrait ?? char.data.portrait)}
@@ -283,7 +390,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     </div>
   </section>
 
-  <!-- 05 World Codex -->
+  <!-- 05 World Lore Codex (3x2 illustrated plates) -->
   <section class="band">
     <div class="section-head">
       <div class="section-head-left">
@@ -294,21 +401,33 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     </div>
     <div class="grid-3">
       {sortedLore.map((entry) => (
-        <a class="codex-card" href={`/world/${entry.id}/`}>
-          <div class="card-meta">
-            <span class:list={['pill', entry.data.category === 'Place' ? 'pill-moss' : entry.data.category === 'Artifact' ? 'pill-gold' : entry.data.category === 'Realm' ? 'pill-crimson' : '']}>
-              {entry.data.category}
-            </span>
-            {entry.data.era && <span>{entry.data.era}</span>}
+        <a class="card codex-visual-card" href={`/world/${entry.id}/`}>
+          {entry.data.image && (
+            <div class="card-cover wide sheen-cover">
+              <img
+                src={resolve(entry.data.imageThumb ?? entry.data.image)}
+                alt={entry.data.imageAlt || entry.data.title}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          )}
+          <div class="card-body">
+            <div class="card-meta">
+              <span class:list={['pill', entry.data.category === 'Place' ? 'pill-moss' : entry.data.category === 'Artifact' ? 'pill-gold' : entry.data.category === 'Realm' ? 'pill-crimson' : '']}>
+                {entry.data.category}
+              </span>
+              {entry.data.era && <span>{entry.data.era}</span>}
+            </div>
+            <h3 class="card-title">{entry.data.title}</h3>
+            <p class="card-summary">{entry.data.summary}</p>
           </div>
-          <h3>{entry.data.title}</h3>
-          <p>{entry.data.summary}</p>
         </a>
       ))}
     </div>
   </section>
 
-  <!-- 06 Short Films -->
+  <!-- 06 Short Films (1 featured cinema banner + 4 series row) -->
   <section class="band">
     <div class="section-head">
       <div class="section-head-left">
@@ -317,10 +436,37 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
       </div>
       <a class="section-link" href="/films/">Open screening room ({sortedFilms.length}) →</a>
     </div>
-    <div class="grid-4">
-      {filmSeries.map((grp) => (
+
+    {featuredSeries && (
+      <a class="card film-home-feature" href={featuredSeries.href}>
+        <div class="card-cover landscape sheen-cover">
+          <img
+            src={resolve(featuredSeries.coverPoster)}
+            alt={`${featuredSeries.name} screening room preview`}
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="play-overlay"><span class="play-icon">▶</span></div>
+          <span class="card-badge-bottom">{featuredSeries.totalDuration}</span>
+        </div>
+        <div class="card-body feature-novel-body">
+          <div class="card-meta">
+            <span class="pill pill-gold">Featured Series · {featuredSeries.count} Films</span>
+            <span>{filmResSummary(featuredSeries.name)}</span>
+          </div>
+          <h3 class="feature-card-title">{featuredSeries.name}</h3>
+          <p class="card-summary">{featuredSeries.summary}</p>
+          <div class="card-foot">
+            <span class="feature-cta">Watch series →</span>
+          </div>
+        </div>
+      </a>
+    )}
+
+    <div class="grid-4 film-home-grid">
+      {restSeries.map((grp) => (
         <a class="card" href={grp.href}>
-          <div class="card-cover landscape">
+          <div class="card-cover landscape sheen-cover">
             <img
               src={resolve(grp.coverPoster)}
               alt={`${grp.name} screening room preview`}
@@ -346,3 +492,28 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const snowBtn = document.getElementById('snow-toggle');
+  const snowLayer = document.getElementById('xmas-snow');
+
+  if (snowBtn && snowLayer) {
+    const applySnow = (enabled: boolean) => {
+      snowLayer.classList.toggle('is-paused', !enabled);
+      snowBtn.setAttribute('aria-pressed', String(enabled));
+      snowBtn.textContent = enabled ? 'Snow On' : 'Snow Off';
+      try {
+        localStorage.setItem('lore-snow-enabled', enabled ? '1' : '0');
+      } catch {}
+    };
+
+    try {
+      const saved = localStorage.getItem('lore-snow-enabled');
+      if (saved === '0') applySnow(false);
+    } catch {}
+
+    snowBtn.addEventListener('click', () => {
+      applySnow(snowLayer.classList.contains('is-paused'));
+    });
+  }
+</script>

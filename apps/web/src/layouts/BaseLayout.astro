@@ -7,11 +7,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  seasonal?: boolean;
 }
 
 const {
   title = SITE_META.title,
   description = SITE_META.description,
+  seasonal = false,
 } = Astro.props;
 
 const mediaBase = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
@@ -27,7 +29,14 @@ const modeLabel = isRemoteMedia(mediaBase) ? 'Cloudflare R2' : 'Local Archive';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title === SITE_META.title ? `${title} — ${SITE_META.author}` : `${title} — ${SITE_META.title}`}</title>
   </head>
-  <body>
+  <body data-seasonal={seasonal ? 'winter' : undefined}>
+    {seasonal && (
+      <div class="xmas-snow" id="xmas-snow" aria-hidden="true">
+        <span class="snow-layer snow-layer--far"></span>
+        <span class="snow-layer snow-layer--mid"></span>
+        <span class="snow-layer snow-layer--near"></span>
+      </div>
+    )}
     <Nav />
     <main>
       <slot />
