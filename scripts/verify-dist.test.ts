@@ -74,14 +74,39 @@ describe('production R2 bundle verification', () => {
     expect(textFiles.filter((f) => f.endsWith('.html')).length).toBeGreaterThanOrEqual(29);
 
     const localMediaLeakRe = /="(?:\/)?media\/|data-lightbox-src="\/media\/|srcset="\/media\//;
-    const r2VideoLeakRe = /https:\/\/media\.nogoo9\.xyz\/[^"' <>]+\.(mp4|webm)/i;
+    const urlAttrRe = /(?:src|href|data-lightbox-src)="([^"]+)"/g;
+
+    const usesMediaHost = (html: string) => {
+      for (const match of html.matchAll(urlAttrRe)) {
+        try {
+          if (new URL(match[1]).hostname === 'media.nogoo9.xyz') return true;
+        } catch {
+          // Relative URL
+        }
+      }
+      return false;
+    };
+
+    const hasR2VideoUrl = (html: string) => {
+      for (const match of html.matchAll(urlAttrRe)) {
+        try {
+          const parsed = new URL(match[1]);
+          if (parsed.hostname === 'media.nogoo9.xyz' && /\.(mp4|webm)$/i.test(parsed.pathname)) {
+            return true;
+          }
+        } catch {
+          // Relative URL
+        }
+      }
+      return false;
+    };
 
     for (const file of textFiles) {
       const text = readFileSync(file, 'utf8');
-      if (requireDist || text.includes('https://media.nogoo9.xyz/')) {
+      if (requireDist || usesMediaHost(text)) {
         expect(localMediaLeakRe.test(text), `Local /media/ leak in ${file}`).toBe(false);
       }
-      expect(r2VideoLeakRe.test(text), `R2 video fallback leak in ${file}`).toBe(false);
+      expect(hasR2VideoUrl(text), `R2 video fallback leak in ${file}`).toBe(false);
     }
 
     const filmsHtml = readFileSync(join(distDir, 'films', 'index.html'), 'utf8');

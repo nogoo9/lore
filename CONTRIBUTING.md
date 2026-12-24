@@ -42,7 +42,7 @@ Heavy local assets (`sources/`, `apps/web/public/media/`, `*.epub`) are gitignor
    - Validate all frontmatter strictly against Zod.
    - Keep film `youtubeId` + `youtubeUrl` fields in sync.
    - Validate rebuilt EPUB 3 files with W3C EPUBCheck (`epubcheck <file.epub>`) with zero errors/warnings before syncing to R2.
-5. Run required checks locally before opening a PR:
+5. Add or update automated tests (`*.test.ts`) when changing shared helpers, content schemas, security headers, or build verification, then run required checks locally before opening a PR:
 
 ```bash
 moon run :check
