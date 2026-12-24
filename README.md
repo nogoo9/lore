@@ -21,7 +21,7 @@
 | :--- | :--- | :---: | :--- |
 | **Graphic Novels** | `/novels/` | 7 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, bonus art, and 3 W3C EPUBCheck 3.4 verified EPUB 3 downloads. |
 | **Fiction** | `/fiction/` | 2 | *Desire’s Fool* novella & *Dream – Not Alone* illustrated short story with Dark/Parchment themes and spoiler-safe bonus ending. |
-| **Poems & Inscriptions** | `/poems/` | 7 | Broadside anthology with companion plate lightbox. |
+| **Poems & Inscriptions** | `/poems/` | 20 (+ 22 haiku) | Hub-and-spoke anthology: era-filtered plate gallery (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK support, and standalone Haiku chapbook (`/poems/haiku/`). |
 | **Characters** | `/characters/` | 8 | Dramatis Personae cards, turnaround studies, and dossiers. |
 | **World Lore** | `/world/` | 6 | Cross-linked places, concepts, artifacts, and realms. |
 | **Short Films** | `/films/` | 9 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
@@ -128,7 +128,7 @@ lore/
 │       ├── content/           # Typed collections (novels, fiction, poems, characters, lore, films)
 │       ├── components/        # Nav & Lightbox
 │       ├── layouts/           # BaseLayout
-│       ├── pages/             # Static routes
+│       ├── pages/             # Static routes (incl. /poems/[slug]/ and /poems/haiku/)
 │       └── styles/            # Design tokens & responsive CSS
 ├── packages/shared/           # Shared TypeScript types & mediaUrl() helper (@lore/shared)
 ├── scripts/                   # prepare-media.py, upload-media.ts, r2-cors.json
