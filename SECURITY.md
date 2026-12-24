@@ -17,8 +17,6 @@ Report vulnerabilities privately using **GitHub Private Vulnerability Reporting*
 
 - **Report URL:** https://github.com/nogoo9/lore/security/advisories/new
 
-*(Once the repository is public, ensure Settings → Code security → Private vulnerability reporting is enabled.)*
-
 Please include:
 
 - A clear description of the issue and potential impact (e.g., XSS in reader scripts, open redirect, misconfigured CORS/headers, dependency CVE, or accidental secret/PII exposure).
@@ -37,5 +35,6 @@ Please include:
 - Client-side JavaScript is limited to small vanilla scripts (lightbox, reader controls, prose theme preference in `localStorage`, lazy YouTube embed swap).
 - Short films load via `youtube-nocookie.com` **only after** user click (zero upfront third-party iframes or tracking scripts).
 - Heavy media lives on Cloudflare R2 (`media.nogoo9.xyz`) with TLS 1.2+ and read-only CORS restricted to `https://lore.nogoo9.xyz`.
-- CI workflows enforce least-privilege `permissions`, `persist-credentials: false`, SHA-pinned GitHub Actions, monthly grouped Dependabot updates, Dependency Review on PRs, `gitleaks` secret scanning, `bun audit`, OSV-Scanner, CodeQL (`javascript-typescript`, `python`, `actions`), and OpenSSF Scorecard checks. Run the local suite with `bun run security`.
+- Deployed edge responses enforce `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, and `Cross-Origin-Resource-Policy` via `apps/web/public/_headers`.
+- CI workflows enforce least-privilege `permissions`, `persist-credentials: false`, SHA-pinned GitHub Actions, automated `bun test` checks, monthly grouped Dependabot updates, Dependency Review on PRs, `gitleaks` secret scanning, `bun audit`, OSV-Scanner, CodeQL (`javascript-typescript`, `python`, `actions`), and OpenSSF Scorecard checks. Run the local suite with `bun test` and `bun run security`.
 - No credentials, tokens, or local master archives are committed to Git.

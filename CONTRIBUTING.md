@@ -34,7 +34,7 @@ Heavy local assets (`sources/`, `apps/web/public/media/`, `*.epub`) are gitignor
 2. Keep changes minimal—reuse existing Astro components, CSS tokens, and `@lore/shared` helpers; avoid adding new frameworks or unnecessary dependencies.
 3. Follow the repository conventions:
    - Strict TypeScript across all workspaces.
-   - Pure static Astro 5 output (`output: 'static'`).
+   - Pure static Astro 7 output (`output: 'static'`).
    - Run `bun` (never `npm` or `yarn`) so `bun.lock` stays canonical.
    - Keep formatting consistent with [`.editorconfig`](.editorconfig).
    - If you update `.github/workflows/*.yml`, pin third-party actions to full commit SHAs (not mutable tags).
@@ -42,11 +42,12 @@ Heavy local assets (`sources/`, `apps/web/public/media/`, `*.epub`) are gitignor
    - Validate all frontmatter strictly against Zod.
    - Keep film `youtubeId` + `youtubeUrl` fields in sync.
    - Validate rebuilt EPUB 3 files with W3C EPUBCheck (`epubcheck <file.epub>`) with zero errors/warnings before syncing to R2.
-5. Run required checks locally before opening a PR:
+5. Add or update automated tests (`*.test.ts`) when changing shared helpers, content schemas, security headers, or build verification, then run required checks locally before opening a PR:
 
 ```bash
 moon run :check
 moon run :build
+bun test               # Runs shared unit tests and R2/header integrity checks
 bun run security       # Runs bun audit, osv-scanner, and gitleaks when installed
 ```
 
@@ -60,4 +61,4 @@ PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz moon run :build --force
 
 ## Review Expectations
 
-All PRs targeting `main` must pass CI (`check`, `build`, R2-mode leak check, and Dependency Review on GitHub) before merge. Security vulnerabilities are handled privately per [SECURITY.md](SECURITY.md).
+All PRs targeting `main` must pass CI (`check`, `build`, `bun test`, R2-mode leak check, `gitleaks`, and Dependency Review on GitHub) before merge. Security vulnerabilities are handled privately per [SECURITY.md](SECURITY.md).
