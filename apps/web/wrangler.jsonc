@@ -1,5 +1,5 @@
 {
-  // Cloudflare Workers Static Assets configuration for Lore (pure static Astro 5)
+  // Cloudflare Workers Static Assets configuration for Lore (pure static Astro 7)
   "name": "lore",
   "compatibility_date": "2026-12-24",
   "assets": {

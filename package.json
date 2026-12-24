@@ -7,6 +7,10 @@
     "apps/*",
     "packages/*"
   ],
+  "overrides": {
+    "css-what": ">=8.1.0",
+    "domutils": ">=4.1.0"
+  },
   "scripts": {
     "dev": "moon run web:dev",
     "build": "moon run :build",
