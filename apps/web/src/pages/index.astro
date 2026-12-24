@@ -65,7 +65,7 @@ const filmResSummary = (seriesName: string) => {
 const desiresFool = sortedNovels.find((n) => n.id === 'desires-fool');
 const restNovels = sortedNovels.filter((n) => n.id !== 'desires-fool');
 const featuredPoem = sortedPoems[0];
-const restPoems = sortedPoems.slice(1);
+const restPoems = sortedPoems.slice(1, 7);
 const featuredSeries = filmSeries[0];
 const restSeries = filmSeries.slice(1);
 const nightViewPoem = sortedPoems.find((p) => p.id === 'night-view');
@@ -348,7 +348,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
         <span class="section-num">03</span>
         <h2>Poems &amp; Inscriptions</h2>
       </div>
-      <a class="section-link" href="/poems/">Open anthology →</a>
+      <a class="section-link" href="/poems/">Open anthology ({sortedPoems.length}) →</a>
     </div>
 
     {featuredPoem && (

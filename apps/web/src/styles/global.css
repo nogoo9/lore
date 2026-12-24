@@ -1508,6 +1508,19 @@ a:hover .sheen-cover::after {
   color: var(--anthology-accent);
 }
 
+.poem-stage-cue {
+  margin: 1.25em 0;
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--anthology-muted);
+}
+
+.acrostic-lead {
+  color: var(--anthology-accent);
+  font-weight: 600;
+}
+
 .poem-links {
   display: flex;
   flex-wrap: wrap;

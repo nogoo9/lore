@@ -28,7 +28,21 @@ const shortFilmLabel = (title: string, total: number, duration: string) => {
   return `${tail} (${duration})`;
 };
 
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const toRoman = (num: number): string => {
+  const pairs: Array<[number, string]> = [
+    [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
+    [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I'],
+  ];
+  let n = num;
+  let out = '';
+  for (const [val, sym] of pairs) {
+    while (n >= val) {
+      out += sym;
+      n -= val;
+    }
+  }
+  return out;
+};
 
 const parseStanzas = (body: string) =>
   body
@@ -55,7 +69,7 @@ const parseStanzas = (body: string) =>
     <div class="poem-toc-links">
       {poems.map((entry, idx) => (
         <a class="poem-toc-link" href={`#${entry.id}`}>
-          <span class="poem-toc-num">{ROMAN[idx] ?? idx + 1}.</span>
+          <span class="poem-toc-num">{toRoman(idx + 1)}.</span>
           <span>{entry.data.title}</span>
         </a>
       ))}
@@ -76,11 +90,12 @@ const parseStanzas = (body: string) =>
       );
       const isShort = lineCount <= 8;
       const isFlip = idx % 2 === 1;
-      const plateNum = ROMAN[idx] ?? String(idx + 1);
+      const plateNum = toRoman(idx + 1);
       const companionFilms = filmsForPoem(entry.id);
-      const displayYear = entry.data.originYear
-        ? `${entry.data.originYear} / ${entry.data.year}`
-        : String(entry.data.year);
+      const displayYear =
+        entry.data.originYear && entry.data.originYear !== entry.data.year
+          ? `${entry.data.originYear} / ${entry.data.year}`
+          : String(entry.data.year);
 
       return (
         <>
@@ -109,7 +124,7 @@ const parseStanzas = (body: string) =>
 
               <h2 class="poem-title">{entry.data.title}</h2>
 
-              <div class="poem-body">
+              <div class:list={['poem-body', entry.data.acrostic && 'poem-body--acrostic']}>
                 {stanzas.map((lines) => {
                   if (lines.length === 1 && lines[0] === '.') {
                     return (
@@ -121,11 +136,18 @@ const parseStanzas = (body: string) =>
                   if (lines.length === 1 && lines[0].startsWith('—')) {
                     return <p class="poem-sig">{lines[0]}</p>;
                   }
+                  if (lines.length === 1 && /^\*[^*]+\*$/.test(lines[0])) {
+                    return <p class="poem-stage-cue">{lines[0].slice(1, -1)}</p>;
+                  }
                   return (
                     <p class="poem-stanza">
                       {lines.map((line, i) => (
                         <>
-                          {line}
+                          {entry.data.acrostic ? (
+                            <><span class="acrostic-lead">{line.charAt(0)}</span>{line.slice(1)}</>
+                          ) : (
+                            line
+                          )}
                           {i < lines.length - 1 && <br />}
                         </>
                       ))}
