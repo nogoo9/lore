@@ -182,7 +182,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
               </a>
             )}
             {initial.companionPoemId && (
-              <a class="btn btn-sm" id="link-poem" href={`/poems/#${initial.companionPoemId}`}>
+              <a class="btn btn-sm" id="link-poem" href={`/poems/${initial.companionPoemId}/`}>
                 Read Poem →
               </a>
             )}
@@ -404,7 +404,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       if (item.companionPoemId) {
         const a = document.createElement('a');
         a.className = 'btn btn-sm';
-        a.href = `/poems/#${item.companionPoemId}`;
+        a.href = `/poems/${item.companionPoemId}/`;
         a.textContent = 'Read Poem →';
         linksWrap.appendChild(a);
       }

@@ -34,4 +34,4 @@ bonusArt:
 
 A 12-page graphic novel adapting eterna2’s poem **A Crack, A Seam**, plus 4 bonus plates (two posters and two earlier 2005 *Shattered Desert Utopia* draft pages). **Echoes**, **Anorien**, and **The Dark Knight** cross a desert that erases every footprint, until a freezing crack reveals what lies beneath.
 
-Read the poem in [Poems & Inscriptions](/poems/#a-flaw-in-the-heart) or watch the **9:16** animated short film in the [Screening Room](/films/?film=a-crack-a-seam).
+Read the poem in [Poems & Inscriptions](/poems/a-flaw-in-the-heart/) or watch the **9:16** animated short film in the [Screening Room](/films/?film=a-crack-a-seam).

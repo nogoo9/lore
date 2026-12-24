@@ -2,322 +2,156 @@
 import { getCollection } from 'astro:content';
 import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPoemYear, poemEra, toRoman } from '../../lib/poems';
 
 const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
 const resolve = (key: string) => mediaUrl(key, baseUrl);
 
-const [poemsRaw, novels, films] = await Promise.all([
+const [poemsRaw, films] = await Promise.all([
   getCollection('poems'),
-  getCollection('novels'),
   getCollection('films'),
 ]);
 
-const sortedAllPoems = poemsRaw.sort((a, b) => a.data.order - b.data.order);
-const poems = sortedAllPoems.filter((p) => p.data.form !== 'haiku');
-const haiku = sortedAllPoems.filter((p) => p.data.form === 'haiku');
-const haikuYears = [...new Set(haiku.map((h) => h.data.year))].sort((a, b) => b - a);
-const haikuByYear = haikuYears.map((year) => ({
-  year,
-  items: haiku.filter((h) => h.data.year === year),
-}));
-const haikuYearRange =
-  haikuYears.length > 1
-    ? `${haikuYears[haikuYears.length - 1]}\u2013${haikuYears[0]}`
-    : haikuYears[0]
-      ? String(haikuYears[0])
-      : '';
-const novelTitle = (slug: string) =>
-  novels.find((n) => n.id === slug)?.data.title ?? slug;
+const sortedAll = poemsRaw.sort((a, b) => a.data.order - b.data.order);
+const poems = sortedAll.filter((p) => p.data.form !== 'haiku');
+const haikuCount = sortedAll.filter((p) => p.data.form === 'haiku').length;
 
-const filmsForPoem = (poemId: string) =>
-  films
-    .filter((f) => f.data.companionPoemId === poemId)
-    .sort((a, b) => a.data.order - b.data.order);
+const hasFilm = (poemId: string) => films.some((f) => f.data.companionPoemId === poemId);
 
-const shortFilmLabel = (title: string, total: number, duration: string) => {
-  if (total === 1) return `Watch Short Film (${duration})`;
-  const parts = title.split(' — ');
-  const tail = parts.length > 1 ? parts.slice(1).join(' · ') : title;
-  return `${tail} (${duration})`;
+const eraOrder: Array<{ key: string; label: string }> = [];
+for (const p of poems) {
+  const era = poemEra(p.data.year);
+  if (!eraOrder.some((e) => e.key === era.key)) eraOrder.push(era);
+}
+
+const firstSnippet = (entry: (typeof poems)[number]) => {
+  if (entry.data.epigraph) return entry.data.epigraph;
+  const line = (entry.body ?? '')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .find((l) => l && l !== '.' && !l.startsWith('—'));
+  return line ?? '';
 };
 
-const toRoman = (num: number): string => {
-  const pairs: Array<[number, string]> = [
-    [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
-    [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I'],
-  ];
-  let n = num;
-  let out = '';
-  for (const [val, sym] of pairs) {
-    while (n >= val) {
-      out += sym;
-      n -= val;
-    }
-  }
-  return out;
-};
-
-const parseStanzas = (body: string) =>
-  body
-    .trim()
-    .split(/\r?\n\s*\r?\n/)
-    .map((block) => block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean))
-    .filter((lines) => lines.length > 0);
+const poemIds = poems.map((p) => p.id);
 ---
 
 <BaseLayout
   title="Poems & Inscriptions"
-  description="Illustrated poems, closing refrains, and epitaphs by eterna2, paired with standalone plates and companion works."
+  description="Illustrated anthology of poems, bilingual verse, refrains, and haiku by eterna2 from 2002 to 2026."
 >
   <section class="page-hero">
     <p class="eyebrow">03 · Illustrated Anthology</p>
     <h1>Poems &amp; Inscriptions</h1>
     <p>
-      Closing refrains, epitaphs, and standalone verse by eterna2. Each poem sits opposite a
-      text-free ink-and-watercolor plate; click any plate to enlarge.
+      Standalone verse, closing refrains, and epitaphs by eterna2, paired with ink-and-watercolor
+      plates. Open any plate for its full reading room.
     </p>
   </section>
 
-  <nav class="poem-toc-bar" aria-label="Anthology contents">
-    <div class="poem-toc-links">
-      {poems.map((entry, idx) => (
-        <a class="poem-toc-link" href={`#${entry.id}`}>
-          <span class="poem-toc-num">{toRoman(idx + 1)}.</span>
-          <span>{entry.data.title}</span>
-        </a>
-      ))}
-      {haiku.length > 0 && (
-        <a class="poem-toc-link poem-toc-link--section" href="#haiku">
-          <span class="poem-toc-num">§</span>
-          <span>Haiku ({haiku.length})</span>
-        </a>
-      )}
+  <nav class="anthology-nav-bar" aria-label="Poetry sections and filters">
+    <div class="anthology-tabs" role="tablist" aria-label="Verse form">
+      <a class="anthology-tab is-active" href="/poems/" aria-current="page">
+        Verses &amp; Plates <span>{poems.length}</span>
+      </a>
+      <a class="anthology-tab" href="/poems/haiku/">
+        Haiku <span>{haikuCount}</span>
+      </a>
     </div>
-    <div class="poem-controls">
-      <button type="button" class="btn btn-sm" id="poems-theme-toggle" aria-pressed="false">
-        Parchment
+
+    <div class="anthology-filters" role="group" aria-label="Filter poems by era">
+      <button type="button" class="filter-chip is-active" data-era-filter="all" aria-pressed="true">
+        All ({poems.length})
       </button>
+      {eraOrder.map((era) => {
+        const count = poems.filter((p) => poemEra(p.data.year).key === era.key).length;
+        return (
+          <button type="button" class="filter-chip" data-era-filter={era.key} aria-pressed="false">
+            {era.label} ({count})
+          </button>
+        );
+      })}
     </div>
   </nav>
 
-  <section class="poem-anthology" id="poem-anthology" data-theme="dark">
+  <section class="poem-index-grid" id="poem-index-grid" aria-label="Illustrated poems">
     {poems.map((entry, idx) => {
-      const stanzas = parseStanzas(entry.body ?? '');
-      const lineCount = stanzas.reduce(
-        (sum, s) => sum + (s.length === 1 && (s[0] === '.' || s[0].startsWith('—')) ? 0 : s.length),
-        0,
-      );
-      const isShort = lineCount <= 8;
-      const isFlip = idx % 2 === 1;
+      const era = poemEra(entry.data.year);
       const plateNum = toRoman(idx + 1);
-      const companionFilms = filmsForPoem(entry.id);
-      const displayYear =
-        entry.data.originYear && entry.data.originYear !== entry.data.year
-          ? `${entry.data.originYear} / ${entry.data.year}`
-          : String(entry.data.year);
+      const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
+      const snippet = firstSnippet(entry);
 
       return (
-        <>
-          {idx > 0 && (
-            <div class="poem-divider" aria-hidden="true">
-              <span>◆</span>
+        <a
+          class="poem-index-card"
+          href={`/poems/${entry.id}/`}
+          data-era={era.key}
+        >
+          {entry.data.artwork && (
+            <div class="poem-index-thumb sheen-cover">
+              <img
+                src={resolve(entry.data.artworkThumb ?? entry.data.artwork)}
+                alt={entry.data.artworkAlt || entry.data.title}
+                loading={idx < 6 ? 'eager' : 'lazy'}
+                decoding="async"
+                width="720"
+                height="960"
+              />
             </div>
           )}
-
-          <article
-            id={entry.id}
-            class:list={[
-              'poem-spread',
-              isFlip && 'poem-spread--flip',
-              isShort && 'poem-spread--short',
-            ]}
-          >
-            <div class="poem-verse-col">
-              <div class="poem-plate-meta">
-                <span class="poem-numeral">Plate {plateNum}</span>
-                <span aria-hidden="true">·</span>
-                <span class="poem-source">{entry.data.sourceWork}</span>
-                <span aria-hidden="true">·</span>
-                <span>{displayYear}</span>
-              </div>
-
-              <h2 class="poem-title">{entry.data.title}</h2>
-
-              <div class:list={['poem-body', entry.data.acrostic && 'poem-body--acrostic']}>
-                {stanzas.map((lines) => {
-                  if (lines.length === 1 && lines[0] === '.') {
-                    return (
-                      <div class="poem-stanza-break" aria-hidden="true">
-                        <span>✦</span>
-                      </div>
-                    );
-                  }
-                  if (lines.length === 1 && lines[0].startsWith('—')) {
-                    return <p class="poem-sig">{lines[0]}</p>;
-                  }
-                  if (lines.length === 1 && /^\*[^*]+\*$/.test(lines[0])) {
-                    return <p class="poem-stage-cue">{lines[0].slice(1, -1)}</p>;
-                  }
-                  return (
-                    <p class="poem-stanza">
-                      {lines.map((line, i) => (
-                        <>
-                          {entry.data.acrostic ? (
-                            <><span class="acrostic-lead">{line.charAt(0)}</span>{line.slice(1)}</>
-                          ) : (
-                            line
-                          )}
-                          {i < lines.length - 1 && <br />}
-                        </>
-                      ))}
-                    </p>
-                  );
-                })}
-              </div>
-
-              {(entry.data.companionNovelSlug || companionFilms.length > 0) && (
-                <div class="poem-links">
-                  {entry.data.companionNovelSlug && (
-                    <a class="btn btn-sm btn-primary" href={`/novels/${entry.data.companionNovelSlug}/`}>
-                      Novel · {novelTitle(entry.data.companionNovelSlug)} →
-                    </a>
-                  )}
-                  {companionFilms.map((film) => (
-                    <a class="btn btn-sm poem-film-link" href={`/films/?film=${film.id}`}>
-                      ▶ {shortFilmLabel(film.data.title, companionFilms.length, film.data.duration)}
-                    </a>
-                  ))}
-                </div>
+          <div class="poem-index-copy">
+            <div class="poem-index-meta">
+              <span class="poem-numeral">Plate {plateNum}</span>
+              <span aria-hidden="true">·</span>
+              <span>{displayYear}</span>
+              {entry.data.companionNovelSlug && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>Novel</span>
+                </>
+              )}
+              {hasFilm(entry.id) && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>Film</span>
+                </>
               )}
             </div>
-
-            {entry.data.artwork && (
-              <figure class="poem-plate">
-                <button
-                  type="button"
-                  class="poem-plate-btn"
-                  data-lightbox-src={resolve(entry.data.artwork)}
-                  data-lightbox-caption={`Plate ${plateNum} — ${entry.data.title}`}
-                  aria-label={`Enlarge illustration for ${entry.data.title}`}
-                >
-                  <img
-                    src={resolve(entry.data.artworkThumb ?? entry.data.artwork)}
-                    alt={entry.data.artworkAlt || entry.data.title}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                  />
-                </button>
-                <figcaption class="poem-plate-caption">
-                  <span>Plate {plateNum} · {entry.data.title}</span>
-                  <span>Click to enlarge</span>
-                </figcaption>
-              </figure>
-            )}
-          </article>
-        </>
+            <h2 class="poem-index-title">{entry.data.title}</h2>
+            {snippet && <p class="poem-index-snippet">{snippet}</p>}
+          </div>
+        </a>
       );
     })}
-
-    {haiku.length > 0 && (
-      <>
-        <div class="poem-divider" aria-hidden="true">
-          <span>◆</span>
-        </div>
-
-        <section id="haiku" class="haiku-section" aria-labelledby="haiku-heading">
-          <header class="haiku-head">
-            <figure class="haiku-scroll">
-              <button
-                type="button"
-                class="haiku-scroll-btn"
-                data-lightbox-src={resolve('poems/haiku-scroll-banner.webp')}
-                data-lightbox-caption="Haiku (2002–2009) — Ink-wash scroll"
-                aria-label="Enlarge Haiku header illustration"
-              >
-                <img
-                  src={resolve('poems/haiku-scroll-banner-thumb.webp')}
-                  alt="Panoramic ink and watercolor landscape passing from autumn maple leaves and a mossy tortoise on a misty lake through a butterfly on dewy reeds to snowy pines, a full moon, and a crimson petal on snow"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </button>
-            </figure>
-            <div class="haiku-head-copy">
-              <div class="poem-plate-meta">
-                <span class="poem-numeral">Section II</span>
-                <span aria-hidden="true">·</span>
-                <span class="poem-source">Haiku</span>
-                {haikuYearRange && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{haikuYearRange}</span>
-                  </>
-                )}
-              </div>
-              <h2 id="haiku-heading" class="poem-title">Haiku</h2>
-              <p class="haiku-intro">
-                {haiku.length} short pieces by eterna2, newest years first, spanning August 2002 to July 2009.
-              </p>
-            </div>
-          </header>
-
-          {haikuByYear.map(({ year, items }) => (
-            <div class="haiku-year-row">
-              <div class="haiku-year-label">{year}</div>
-              <div class="haiku-grid">
-                {items.map((entry) => {
-                  const lines = (entry.body ?? '')
-                    .trim()
-                    .split(/\r?\n/)
-                    .map((l) => l.trim())
-                    .filter((l) => l.length > 0 && !l.startsWith('—'));
-                  return (
-                    <article id={entry.id} class="haiku-entry">
-                      <h3 class="haiku-entry-title">{entry.data.title}</h3>
-                      <p class="haiku-verse">
-                        {lines.map((line, i) => (
-                          <>{line}{i < lines.length - 1 && <br />}</>
-                        ))}
-                      </p>
-                      <p class="haiku-date">
-                        {entry.data.dateLabel ? `${entry.data.dateLabel} ${entry.data.year}` : String(entry.data.year)}
-                      </p>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-
-          <p class="haiku-colophon">— eterna2</p>
-        </section>
-      </>
-    )}
   </section>
 </BaseLayout>
 
-<script>
-  const anthology = document.getElementById('poem-anthology');
-  const toggleBtn = document.getElementById('poems-theme-toggle');
+<script define:vars={{ poemIds }}>
+  // Preserve legacy #anchor links from older bookmarks (/poems/#slug -> /poems/slug/).
+  const rawHash = window.location.hash.replace(/^#/, '');
+  if (rawHash === 'haiku') {
+    window.location.replace('/poems/haiku/');
+  } else if (rawHash.startsWith('haiku-')) {
+    window.location.replace(`/poems/haiku/#${rawHash}`);
+  } else if (rawHash && poemIds.includes(rawHash)) {
+    window.location.replace(`/poems/${rawHash}/`);
+  }
 
-  if (anthology && toggleBtn) {
-    const applyTheme = (theme: 'dark' | 'parchment') => {
-      anthology.dataset.theme = theme;
-      const isParchment = theme === 'parchment';
-      toggleBtn.textContent = isParchment ? 'Obsidian' : 'Parchment';
-      toggleBtn.setAttribute('aria-pressed', String(isParchment));
-      try {
-        localStorage.setItem('lore-reader-theme', theme);
-      } catch {}
-    };
+  const buttons = Array.from(document.querySelectorAll('[data-era-filter]'));
+  const cards = Array.from(document.querySelectorAll('.poem-index-card'));
 
-    try {
-      const saved = localStorage.getItem('lore-reader-theme');
-      if (saved === 'parchment' || saved === 'dark') applyTheme(saved);
-    } catch {}
-
-    toggleBtn.addEventListener('click', () => {
-      applyTheme(anthology.dataset.theme === 'dark' ? 'parchment' : 'dark');
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-era-filter') || 'all';
+      for (const b of buttons) {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      }
+      for (const card of cards) {
+        const era = card.getAttribute('data-era');
+        card.hidden = target !== 'all' && era !== target;
+      }
     });
   }
 </script>

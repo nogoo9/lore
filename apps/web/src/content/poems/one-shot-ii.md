@@ -8,7 +8,7 @@ artwork: "poems/one-shot-ii-plate.webp"
 artworkThumb: "poems/one-shot-ii-plate-thumb.webp"
 artworkAlt: "A pale weeping actor waking on damp stone in curling mist, reaching upward toward translucent crystal stairs fading into pale sky"
 featured: false
-order: 15
+order: 20
 ---
 
 Misty vision, pounding heart, one raced

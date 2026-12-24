@@ -213,6 +213,11 @@ POEM_PLATES = {
     "blood-in-snow": "2026-12-25_poem-plate_13_blood-in-snow.jpg",
     "sun-chaser-terminator": "2026-12-25_poem-plate_14_sun-chaser-v2-terminator.jpg",
     "words": "2026-12-25_poem-plate_15_words.jpg",
+    "not-tonight": "2026-12-25_poem-plate_16_not-tonight.jpg",
+    "love-and-fate": "2026-12-25_poem-plate_17_love-and-fate.jpg",
+    "her-pepper-tree": "2026-12-25_poem-plate_18_her-pepper-tree.jpg",
+    "as-you-sow": "2026-12-25_poem-plate_19_as-you-sow.jpg",
+    "valentine-winter-song": "2026-12-25_poem-plate_20_valentine-winter-song.jpg",
 }
 
 # Standalone Dramatis Personae-style profile avatars (3:4 masters -> uncropped dossier + 4:5 card)
