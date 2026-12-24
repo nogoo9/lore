@@ -493,6 +493,17 @@ def main() -> None:
             thumb_w=720,
         )
 
+    # 4d. Haiku section wide 16:9 ink-and-watercolor scroll header
+    haiku_scroll = AI_ART / "2002-2009_Haiku" / "2026-12-24_haiku-header-scroll.jpg"
+    if haiku_scroll.is_file():
+        export_pair(
+            haiku_scroll,
+            OUT_ROOT / "poems" / "haiku-scroll-banner.webp",
+            OUT_ROOT / "poems" / "haiku-scroll-banner-thumb.webp",
+            full_w=1344,
+            thumb_w=1280,
+        )
+
     # 5. Short Film (final 0:41 cut; earlier scenes 01-04 in source archive are WIP)
     src_mp4 = NA_VID / "2026-12-23_not-alone_scene-05.mp4"
     if not src_mp4.is_file():

@@ -226,21 +226,39 @@ const parseStanzas = (body: string) =>
 
         <section id="haiku" class="haiku-section" aria-labelledby="haiku-heading">
           <header class="haiku-head">
-            <div class="poem-plate-meta">
-              <span class="poem-numeral">Section II</span>
-              <span aria-hidden="true">·</span>
-              <span class="poem-source">Haiku</span>
-              {haikuYearRange && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>{haikuYearRange}</span>
-                </>
-              )}
+            <div class="haiku-head-copy">
+              <div class="poem-plate-meta">
+                <span class="poem-numeral">Section II</span>
+                <span aria-hidden="true">·</span>
+                <span class="poem-source">Haiku</span>
+                {haikuYearRange && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{haikuYearRange}</span>
+                  </>
+                )}
+              </div>
+              <h2 id="haiku-heading" class="poem-title">Haiku</h2>
+              <p class="haiku-intro">
+                {haiku.length} short pieces by eterna2, arranged chronologically from August 2002 to July 2009.
+              </p>
             </div>
-            <h2 id="haiku-heading" class="poem-title">Haiku</h2>
-            <p class="haiku-intro">
-              {haiku.length} short pieces by eterna2, arranged chronologically from August 2002 to July 2009.
-            </p>
+            <figure class="haiku-scroll">
+              <button
+                type="button"
+                class="haiku-scroll-btn"
+                data-lightbox-src={resolve('poems/haiku-scroll-banner.webp')}
+                data-lightbox-caption="Haiku (2002–2009) — Ink-wash scroll"
+                aria-label="Enlarge Haiku header illustration"
+              >
+                <img
+                  src={resolve('poems/haiku-scroll-banner-thumb.webp')}
+                  alt="Panoramic ink and watercolor landscape passing from autumn maple leaves and a mossy tortoise on a misty lake through a butterfly on dewy reeds to snowy pines, a full moon, and a crimson petal on snow"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </figure>
           </header>
 
           {haikuByYear.map(({ year, items }) => (

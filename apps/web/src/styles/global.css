@@ -1595,8 +1595,15 @@ a:hover .sheen-cover::after {
 }
 
 .haiku-head {
-  max-width: 56ch;
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: end;
   margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.haiku-head-copy {
+  min-width: 0;
 }
 
 .haiku-head .poem-plate-meta {
@@ -1612,6 +1619,53 @@ a:hover .sheen-cover::after {
   color: var(--anthology-soft);
   font-size: 0.98rem;
   line-height: 1.6;
+  max-width: 38ch;
+}
+
+.haiku-scroll {
+  margin: 0;
+}
+
+.haiku-scroll-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: #0d0c10;
+  border: 1px solid var(--anthology-plate-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+  transition: transform 0.3s ease, border-color 0.25s ease;
+}
+
+.poem-anthology[data-theme='parchment'] .haiku-scroll-btn {
+  box-shadow: 0 14px 36px rgba(28, 25, 23, 0.16);
+}
+
+.haiku-scroll-btn:hover {
+  border-color: var(--anthology-accent);
+  transform: translateY(-2px);
+}
+
+.haiku-scroll-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (max-width: 860px) {
+  .haiku-head {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+    align-items: start;
+  }
+
+  .haiku-intro {
+    max-width: 56ch;
+  }
 }
 
 .haiku-year-row {
