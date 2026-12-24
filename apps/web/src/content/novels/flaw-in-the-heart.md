@@ -5,16 +5,16 @@ status: "Complete"
 year: 2026
 originYear: 2005
 summary: "Across an endless, unchanging desert plain, Echoes the Faerie Piper, Anorien, and the Dark Knight discover a lone freezing seam—fracturing a seemingly perfect utopia into a bottomless, weeping void."
-cover: "novels/flaw-in-the-heart/page-01.webp"
-coverThumb: "novels/flaw-in-the-heart/thumb-01.webp"
+cover: "novels/flaw-in-the-heart/page-01.webp?v=2"
+coverThumb: "novels/flaw-in-the-heart/thumb-01.webp?v=2"
 characterSlugs: ["anorien", "dark-knight", "faerie-piper"]
 loreSlugs: ["the-flawed-utopia"]
 tags: ["complete", "poem", "desert", "gothic-beholder", "short-film"]
 featured: true
 order: 7
 pages:
-  - { src: "novels/flaw-in-the-heart/page-01.webp", thumb: "novels/flaw-in-the-heart/thumb-01.webp", label: "Cover", caption: "A FLAW — All It Takes Is Only a Crack · Based on the poem by eterna2." }
-  - { src: "novels/flaw-in-the-heart/page-02.webp", thumb: "novels/flaw-in-the-heart/thumb-02.webp", label: "Character Profiles", caption: "The Travelers of the Gaze — Echoes (The Faerie Piper), Anorien (The Faerie), and The Dark Knight." }
+  - { src: "novels/flaw-in-the-heart/page-01.webp?v=2", thumb: "novels/flaw-in-the-heart/thumb-01.webp?v=2", label: "Cover", caption: "A FLAW — All It Takes Is Only a Crack · Based on the poem by eterna2." }
+  - { src: "novels/flaw-in-the-heart/page-02.webp?v=2", thumb: "novels/flaw-in-the-heart/thumb-02.webp?v=2", label: "Character Profiles", caption: "The Travelers of the Gaze — Echoes (The Faerie Piper), Anorien (The Faerie), and The Dark Knight." }
   - { src: "novels/flaw-in-the-heart/page-03.webp", thumb: "novels/flaw-in-the-heart/thumb-03.webp", label: "Page 1", caption: "An endless plain… All seemed to be perfect." }
   - { src: "novels/flaw-in-the-heart/page-04.webp", thumb: "novels/flaw-in-the-heart/thumb-04.webp", label: "Page 2", caption: "Everything, anything, except one… A paradise unbroken, or a cage unaware." }
   - { src: "novels/flaw-in-the-heart/page-05.webp", thumb: "novels/flaw-in-the-heart/thumb-05.webp", label: "Page 3", caption: "An unchanging desert… All seemed to be perfect. Everything, anything…" }
