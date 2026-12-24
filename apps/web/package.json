@@ -13,10 +13,10 @@
   },
   "dependencies": {
     "@lore/shared": "workspace:*",
-    "astro": "^5.7.0"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "typescript": "^5.7.0"
+    "typescript": "^7.1.2"
   }
 }
