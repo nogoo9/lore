@@ -1830,7 +1830,7 @@ html.is-film-maximized {
 
 .theater-stage {
   grid-area: stage;
-  background: #040405;
+  background: #000;
   border: 1px solid var(--border-strong);
   border-bottom: none;
   border-radius: var(--radius) var(--radius) 0 0;
@@ -2146,7 +2146,8 @@ html.is-film-maximized {
 
 .theater-media {
   position: relative;
-  width: 100%;
+  width: min(100%, calc((100dvh - 180px) * var(--film-aspect-num, 1.7778)));
+  margin: 0 auto;
   aspect-ratio: var(--film-aspect, 16 / 9);
   background: #000;
   overflow: hidden;
@@ -2414,6 +2415,10 @@ dialog.lightbox::backdrop {
     width: 100%;
     border-radius: var(--radius) var(--radius) 0 0;
     scroll-margin-top: 60px;
+  }
+
+  .theater-stage:not(:fullscreen):not(.is-maximized) .theater-media {
+    width: min(100%, calc(50dvh * var(--film-aspect-num, 1.7778)));
   }
 
   .theater-meta {
