@@ -15,14 +15,14 @@ const [poemsRaw, novels, films] = await Promise.all([
 const sortedAllPoems = poemsRaw.sort((a, b) => a.data.order - b.data.order);
 const poems = sortedAllPoems.filter((p) => p.data.form !== 'haiku');
 const haiku = sortedAllPoems.filter((p) => p.data.form === 'haiku');
-const haikuYears = [...new Set(haiku.map((h) => h.data.year))].sort((a, b) => a - b);
+const haikuYears = [...new Set(haiku.map((h) => h.data.year))].sort((a, b) => b - a);
 const haikuByYear = haikuYears.map((year) => ({
   year,
   items: haiku.filter((h) => h.data.year === year),
 }));
 const haikuYearRange =
   haikuYears.length > 1
-    ? `${haikuYears[0]}\u2013${haikuYears[haikuYears.length - 1]}`
+    ? `${haikuYears[haikuYears.length - 1]}\u2013${haikuYears[0]}`
     : haikuYears[0]
       ? String(haikuYears[0])
       : '';
@@ -226,23 +226,6 @@ const parseStanzas = (body: string) =>
 
         <section id="haiku" class="haiku-section" aria-labelledby="haiku-heading">
           <header class="haiku-head">
-            <div class="haiku-head-copy">
-              <div class="poem-plate-meta">
-                <span class="poem-numeral">Section II</span>
-                <span aria-hidden="true">·</span>
-                <span class="poem-source">Haiku</span>
-                {haikuYearRange && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{haikuYearRange}</span>
-                  </>
-                )}
-              </div>
-              <h2 id="haiku-heading" class="poem-title">Haiku</h2>
-              <p class="haiku-intro">
-                {haiku.length} short pieces by eterna2, arranged chronologically from August 2002 to July 2009.
-              </p>
-            </div>
             <figure class="haiku-scroll">
               <button
                 type="button"
@@ -259,6 +242,23 @@ const parseStanzas = (body: string) =>
                 />
               </button>
             </figure>
+            <div class="haiku-head-copy">
+              <div class="poem-plate-meta">
+                <span class="poem-numeral">Section II</span>
+                <span aria-hidden="true">·</span>
+                <span class="poem-source">Haiku</span>
+                {haikuYearRange && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{haikuYearRange}</span>
+                  </>
+                )}
+              </div>
+              <h2 id="haiku-heading" class="poem-title">Haiku</h2>
+              <p class="haiku-intro">
+                {haiku.length} short pieces by eterna2, newest years first, spanning August 2002 to July 2009.
+              </p>
+            </div>
           </header>
 
           {haikuByYear.map(({ year, items }) => (

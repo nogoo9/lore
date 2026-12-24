@@ -1595,76 +1595,86 @@ a:hover .sheen-cover::after {
 }
 
 .haiku-head {
-  display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-  gap: clamp(1.5rem, 3.5vw, 3rem);
-  align-items: end;
+  display: block;
+  padding-top: clamp(1rem, 2.5vw, 2rem);
   margin-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.haiku-head-copy {
-  min-width: 0;
-}
-
-.haiku-head .poem-plate-meta {
-  margin-bottom: 0.45rem;
-}
-
-.haiku-head .poem-title {
-  margin-bottom: 0.75rem;
-}
-
-.haiku-intro {
-  margin: 0;
-  color: var(--anthology-soft);
-  font-size: 0.98rem;
-  line-height: 1.6;
-  max-width: 38ch;
 }
 
 .haiku-scroll {
   margin: 0;
 }
 
-.haiku-scroll-btn {
-  display: block;
-  width: 100%;
-  padding: 0;
-  background: #0d0c10;
-  border: 1px solid var(--anthology-plate-border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  cursor: zoom-in;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
-  transition: transform 0.3s ease, border-color 0.25s ease;
+.poem-anthology[data-theme='parchment'] .haiku-scroll {
+  margin-inline: calc(-1 * clamp(1.25rem, 4.5vw, 3.75rem));
 }
 
-.poem-anthology[data-theme='parchment'] .haiku-scroll-btn {
-  box-shadow: 0 14px 36px rgba(28, 25, 23, 0.16);
+.haiku-scroll-btn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  cursor: zoom-in;
+  transition: opacity 0.25s ease;
 }
 
 .haiku-scroll-btn:hover {
-  border-color: var(--anthology-accent);
-  transform: translateY(-2px);
+  opacity: 0.94;
 }
 
 .haiku-scroll-btn img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: clamp(260px, 60dvh, 660px);
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 88%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 88%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-composite: intersect;
+  transition: transform 0.45s ease;
 }
 
-@media (max-width: 860px) {
-  .haiku-head {
-    grid-template-columns: 1fr;
-    gap: 1.35rem;
-    align-items: start;
-  }
+.haiku-scroll-btn:hover img {
+  transform: scale(1.01);
+}
 
-  .haiku-intro {
-    max-width: 56ch;
+.haiku-head-copy {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin: 0.45rem auto 0;
+  max-width: 52ch;
+}
+
+.haiku-head .poem-plate-meta {
+  justify-content: center;
+  margin-bottom: 0.45rem;
+}
+
+.haiku-head .poem-title {
+  margin-bottom: 0.65rem;
+}
+
+.haiku-intro {
+  margin: 0 auto;
+  color: var(--anthology-soft);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 46ch;
+}
+
+@media (max-width: 680px) {
+  .haiku-head-copy {
+    margin-top: 0.35rem;
   }
 }
 
