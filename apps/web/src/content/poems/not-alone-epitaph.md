@@ -3,9 +3,9 @@ title: "Not Alone (Epitaph)"
 sourceWork: "I Am Not Alone"
 year: 2026
 epigraph: "Even in the deepest dark, he found me."
-artwork: "novels/not-alone/page-06.webp"
-artworkThumb: "novels/not-alone/thumb-06.webp"
-artworkAlt: "Paz Eterna watching Anorien dissolve into sunrise above the ancient city"
+artwork: "poems/not-alone-epitaph-plate.webp"
+artworkThumb: "poems/not-alone-epitaph-plate-thumb.webp"
+artworkAlt: "Paz Eterna watching blind Anorien turn her face into golden sunrise light above a ruined city beneath a fading eclipse"
 companionNovelSlug: "not-alone"
 featured: true
 order: 3

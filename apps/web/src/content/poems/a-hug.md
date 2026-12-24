@@ -4,9 +4,9 @@ sourceWork: "Never Forgotten, Always (2005)"
 year: 2026
 originYear: 2005
 epigraph: "Never forgotten, always."
-artwork: "novels/never-forgotten-always/page-01.webp"
-artworkThumb: "novels/never-forgotten-always/thumb-01.webp"
-artworkAlt: "Anorien facing a giant stitched patchwork hound on a mossy woodland trail"
+artwork: "poems/a-hug-plate.webp"
+artworkThumb: "poems/a-hug-plate-thumb.webp"
+artworkAlt: "Anorien kneeling on a rainy twilight forest path hugging a giant stitched hound whose eyes are shut in relief"
 companionNovelSlug: "never-forgotten-always"
 featured: true
 order: 5

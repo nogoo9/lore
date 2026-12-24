@@ -3,9 +3,9 @@ title: "Bittersweet"
 sourceWork: "Bittersweet — A Love Passé"
 year: 2026
 epigraph: "yet still I dream / Bittersweet"
-artwork: "novels/bittersweet/page-05.webp"
-artworkThumb: "novels/bittersweet/thumb-05.webp"
-artworkAlt: "Paz Eterna dreaming beneath an ancient tree as glowing letters drift toward a spectral couple while Anorien and the Tree Sprites keep watch"
+artwork: "poems/bittersweet-plate.webp"
+artworkThumb: "poems/bittersweet-plate-thumb.webp"
+artworkAlt: "Paz Eterna resting beneath an ancient twilight tree as blank luminous letters drift toward ghostly embracing figures while Anorien and the three Tree Sprites keep watch"
 companionNovelSlug: "bittersweet"
 featured: true
 order: 4

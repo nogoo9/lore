@@ -4,9 +4,9 @@ sourceWork: "A Flaw (All It Takes Is Only a Crack)"
 year: 2026
 originYear: 2005
 epigraph: "A crack, a seam / Was all it took"
-artwork: "novels/flaw-in-the-heart/bonus-01.webp"
-artworkThumb: "novels/flaw-in-the-heart/bonus-thumb-01.webp"
-artworkAlt: "Echoes the Faerie Piper, Anorien, and The Dark Knight before the shattering cosmic beholder"
+artwork: "poems/a-crack-a-seam-plate.webp"
+artworkThumb: "poems/a-crack-a-seam-plate-thumb.webp"
+artworkAlt: "Echoes, Anorien, and The Dark Knight kneeling beside a freezing fissure in a bone-strewn ash desert beneath a ringed eclipse"
 companionNovelSlug: "flaw-in-the-heart"
 featured: true
 order: 2
