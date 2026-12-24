@@ -18,24 +18,38 @@ const formatDuration = (totalSec: number) => {
   return `${m}:${String(s).padStart(2, '0')}`;
 };
 
-const payload = films.map((f, idx) => ({
-  id: f.id,
-  index: idx,
-  sceneNumber: f.data.sceneNumber,
-  title: f.data.title,
-  series: f.data.series,
-  duration: f.data.duration,
-  resolution: f.data.resolution,
-  sizeLabel: f.data.sizeLabel ?? '',
-  youtubeId: f.data.youtubeId ?? '',
-  youtubeUrl: f.data.youtubeUrl ?? (f.data.youtubeId ? `https://www.youtube.com/watch?v=${f.data.youtubeId}` : ''),
-  summary: f.data.summary,
-  videoUrl: !f.data.youtubeId && f.data.videoKey ? resolve(f.data.videoKey) : '',
-  posterUrl: resolve(f.data.posterKey),
-  companionNovelSlug: f.data.companionNovelSlug ?? '',
-  companionNovelLabel: f.data.companionNovelLabel ?? '',
-  companionPoemId: f.data.companionPoemId ?? '',
-}));
+const parseAspect = (raw?: string) => {
+  const m = /^(\d+(?:\.\d+)?)\s*[/:x×]\s*(\d+(?:\.\d+)?)$/i.exec((raw ?? '').trim());
+  if (!m) return { css: '16 / 9', num: 16 / 9 };
+  const w = Number(m[1]);
+  const h = Number(m[2]);
+  if (!(w > 0) || !(h > 0)) return { css: '16 / 9', num: 16 / 9 };
+  return { css: `${w} / ${h}`, num: w / h };
+};
+
+const payload = films.map((f, idx) => {
+  const aspect = parseAspect(f.data.aspectRatio);
+  return {
+    id: f.id,
+    index: idx,
+    sceneNumber: f.data.sceneNumber,
+    title: f.data.title,
+    series: f.data.series,
+    duration: f.data.duration,
+    resolution: f.data.resolution,
+    aspectRatio: aspect.css,
+    aspectNum: aspect.num,
+    sizeLabel: f.data.sizeLabel ?? '',
+    youtubeId: f.data.youtubeId ?? '',
+    youtubeUrl: f.data.youtubeUrl ?? (f.data.youtubeId ? `https://www.youtube.com/watch?v=${f.data.youtubeId}` : ''),
+    summary: f.data.summary,
+    videoUrl: !f.data.youtubeId && f.data.videoKey ? resolve(f.data.videoKey) : '',
+    posterUrl: resolve(f.data.posterKey),
+    companionNovelSlug: f.data.companionNovelSlug ?? '',
+    companionNovelLabel: f.data.companionNovelLabel ?? '',
+    companionPoemId: f.data.companionPoemId ?? '',
+  };
+});
 
 // Preserve display order while grouping films by series
 const seriesGroups: {
@@ -61,32 +75,31 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
 ---
 
 <BaseLayout title="Short Films" description="Screening room organized by series for animated short films and musicals by eterna2.">
-  <section class="page-hero">
+  <section class="page-hero films-hero">
     <p class="eyebrow">06 · Screening Room · {payload.length} Films · {totalRuntime}</p>
     <h1>Short Films &amp; Musicals</h1>
-    <p>
+    <p class="films-hero-desc">
       Grouped by series across {seriesGroups.length} dark-fantasy worlds (1280×720 H.264).
       Filter by series below or step straight through the full screening queue.
     </p>
   </section>
 
-  {seriesGroups.length > 1 && (
-    <div class="series-filters" role="group" aria-label="Filter films by series">
-      <button type="button" class="filter-pill" data-series-filter="all" aria-pressed="true">
-        All Series ({payload.length})
-      </button>
-      {seriesGroups.map((g) => (
-        <button type="button" class="filter-pill" data-series-filter={g.name} aria-pressed="false">
-          {g.name} ({g.items.length})
-        </button>
-      ))}
-    </div>
-  )}
-
   {initial && (
-    <section class="screening-grid">
-      <div class="theater-frame">
-        <div class="theater-media" id="theater-media">
+    <section class="screening-layout" id="screening-layout">
+      <div class="theater-stage" id="theater-stage">
+        <div class="theater-fs-bar" role="region" aria-label="Maximized player controls">
+          <strong id="theater-fs-title">{initial.title}</strong>
+          <div class="reader-group">
+            <button type="button" class="btn btn-sm" id="fs-prev" aria-label="Previous film">←</button>
+            <button type="button" class="btn btn-sm" id="fs-next" aria-label="Next film">→</button>
+            <button type="button" class="btn btn-sm" id="fs-exit" aria-label="Exit maximized view">✕ Exit</button>
+          </div>
+        </div>
+        <div
+          class="theater-media"
+          id="theater-media"
+          style={`--film-aspect: ${initial.aspectRatio}; --film-aspect-num: ${initial.aspectNum};`}
+        >
           {initial.youtubeId ? (
             <button
               type="button"
@@ -110,85 +123,135 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
             </video>
           )}
         </div>
-        <div class="theater-meta">
-          <div class="card-meta">
-            <span id="theater-series">{initial.series} · 1 of {payload.length}</span>
-            <span id="theater-spec">
-              {initial.duration} · {initial.youtubeId ? 'YouTube HD' : `${initial.resolution}${initial.sizeLabel ? ` · ${initial.sizeLabel}` : ''}`}
-            </span>
-          </div>
-          <h2 id="theater-title">{initial.title}</h2>
+      </div>
+
+      <div class="theater-meta">
+        <div class="card-meta">
+          <span id="theater-series">{initial.series} · 1 of {payload.length}</span>
+          <span id="theater-spec">
+            {initial.duration} · {initial.youtubeId ? 'YouTube HD' : `${initial.resolution}${initial.sizeLabel ? ` · ${initial.sizeLabel}` : ''}`}
+          </span>
+        </div>
+        <h2 id="theater-title">{initial.title}</h2>
+        <details class="theater-synopsis" id="theater-synopsis" open>
+          <summary>Synopsis</summary>
           <p id="theater-summary">{initial.summary}</p>
-          <div class="theater-actions">
-            <div class="reader-group">
-              <button type="button" class="btn btn-sm" id="film-prev">← Prev</button>
-              <button type="button" class="btn btn-sm" id="film-next">Next →</button>
-            </div>
-            <div class="reader-group" id="theater-links">
-              {initial.youtubeId && (
-                <a
-                  class="btn btn-sm"
-                  href={initial.youtubeUrl || `https://www.youtube.com/watch?v=${initial.youtubeId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  YouTube ↗
-                </a>
-              )}
-              {initial.companionNovelSlug && (
-                <a class="btn btn-primary btn-sm" id="link-novel" href={`/novels/${initial.companionNovelSlug}/`}>
-                  Read {initial.companionNovelLabel || 'Graphic Novel'} →
-                </a>
-              )}
-              {initial.companionPoemId && (
-                <a class="btn btn-sm" id="link-poem" href={`/poems/#${initial.companionPoemId}`}>
-                  Read Poem →
-                </a>
-              )}
-            </div>
+        </details>
+        <div class="theater-actions">
+          <div class="reader-group">
+            <button type="button" class="btn btn-sm" id="film-prev" aria-label="Previous film">
+              <span aria-hidden="true">←</span><span class="btn-label"> Prev</span>
+            </button>
+            <button type="button" class="btn btn-sm" id="film-next" aria-label="Next film">
+              <span class="btn-label">Next </span><span aria-hidden="true">→</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm hide-narrow"
+              id="toggle-theater"
+              aria-pressed="false"
+              title="Toggle wide theater mode (T)"
+            >
+              ▭ Theater
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm"
+              id="toggle-maximize"
+              aria-pressed="false"
+              aria-label="Maximize player"
+              title="Maximize player for any aspect ratio (F)"
+            >
+              <span class="max-glyph" aria-hidden="true">⤢</span><span class="max-label"> Maximize</span>
+            </button>
+          </div>
+          <div class="reader-group" id="theater-links">
+            {initial.youtubeId && (
+              <a
+                class="btn btn-sm"
+                href={initial.youtubeUrl || `https://www.youtube.com/watch?v=${initial.youtubeId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                YouTube ↗
+              </a>
+            )}
+            {initial.companionNovelSlug && (
+              <a class="btn btn-primary btn-sm" id="link-novel" href={`/novels/${initial.companionNovelSlug}/`}>
+                Read {initial.companionNovelLabel || 'Graphic Novel'} →
+              </a>
+            )}
+            {initial.companionPoemId && (
+              <a class="btn btn-sm" id="link-poem" href={`/poems/#${initial.companionPoemId}`}>
+                Read Poem →
+              </a>
+            )}
           </div>
         </div>
       </div>
 
-      <aside class="playlist" id="film-playlist" aria-label="Films organized by series">
-        {seriesGroups.map((group) => (
-          <div class="playlist-group" data-group-series={group.name}>
-            <div class="playlist-group-head">
-              <strong>{group.name}</strong>
-              <span>{group.items.length} {group.items.length === 1 ? 'film' : 'films'} · {group.totalDuration}</span>
-            </div>
-            <div class="playlist-group-items">
-              {group.items.map((item) => (
-                <button
-                  type="button"
-                  class="playlist-item"
-                  data-film-index={String(item.index)}
-                  data-film-series={item.series}
-                  aria-current={item.index === 0 ? 'true' : 'false'}
-                >
-                  <img src={item.posterUrl} alt={item.title} loading="lazy" decoding="async" />
-                  <div>
-                    <span class="playlist-title">{item.title}</span>
-                    <span class="playlist-sub">{item.duration} · {item.youtubeId ? 'YouTube' : item.sizeLabel}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
+      <aside class="playlist-panel" aria-label="Films organized by series">
+        {seriesGroups.length > 1 && (
+          <div class="series-filters" role="group" aria-label="Filter films by series">
+            <button type="button" class="filter-pill" data-series-filter="all" aria-pressed="true">
+              All ({payload.length})
+            </button>
+            {seriesGroups.map((g) => (
+              <button type="button" class="filter-pill" data-series-filter={g.name} aria-pressed="false">
+                {g.name} ({g.items.length})
+              </button>
+            ))}
           </div>
-        ))}
+        )}
+        <div class="playlist" id="film-playlist">
+          {seriesGroups.map((group) => (
+            <div class="playlist-group" data-group-series={group.name}>
+              <div class="playlist-group-head">
+                <strong>{group.name}</strong>
+                <span>{group.items.length} {group.items.length === 1 ? 'film' : 'films'} · {group.totalDuration}</span>
+              </div>
+              <div class="playlist-group-items">
+                {group.items.map((item) => (
+                  <button
+                    type="button"
+                    class="playlist-item"
+                    data-film-index={String(item.index)}
+                    data-film-series={item.series}
+                    aria-current={item.index === 0 ? 'true' : 'false'}
+                  >
+                    <img src={item.posterUrl} alt={item.title} loading="lazy" decoding="async" />
+                    <div>
+                      <span class="playlist-title">{item.title}</span>
+                      <span class="playlist-sub">{item.duration} · {item.youtubeId ? 'YouTube' : item.sizeLabel}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </aside>
     </section>
   )}
 
   <script is:inline define:vars={{ payload }}>
+    const layoutEl = document.getElementById('screening-layout');
+    const stageEl = document.getElementById('theater-stage');
     const mediaWrap = document.getElementById('theater-media');
+    const fsTitleEl = document.getElementById('theater-fs-title');
     const titleEl = document.getElementById('theater-title');
     const seriesEl = document.getElementById('theater-series');
     const specEl = document.getElementById('theater-spec');
+    const synopsisEl = document.getElementById('theater-synopsis');
     const summaryEl = document.getElementById('theater-summary');
     const linksWrap = document.getElementById('theater-links');
     const prevBtn = document.getElementById('film-prev');
     const nextBtn = document.getElementById('film-next');
+    const fsPrevBtn = document.getElementById('fs-prev');
+    const fsNextBtn = document.getElementById('fs-next');
+    const fsExitBtn = document.getElementById('fs-exit');
+    const theaterBtn = document.getElementById('toggle-theater');
+    const maxBtn = document.getElementById('toggle-maximize');
     const itemBtns = Array.from(document.querySelectorAll('.playlist-item'));
     const groupEls = Array.from(document.querySelectorAll('.playlist-group'));
     const filterBtns = Array.from(document.querySelectorAll('[data-series-filter]'));
@@ -196,10 +259,72 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
     let currentIdx = 0;
     let activeSeries = 'all';
 
+    if (synopsisEl && window.matchMedia('(max-width: 980px)').matches) {
+      synopsisEl.open = false;
+    }
+
     const visibleIndices = () =>
       activeSeries === 'all'
         ? payload.map((_, i) => i)
         : payload.filter((x) => x.series === activeSeries).map((x) => x.index);
+
+    const isMaximized = () =>
+      !!stageEl && (document.fullscreenElement === stageEl || stageEl.classList.contains('is-maximized'));
+
+    const syncMaximizeUi = () => {
+      const max = isMaximized();
+      if (maxBtn) {
+        maxBtn.setAttribute('aria-pressed', String(max));
+        maxBtn.setAttribute('aria-label', max ? 'Exit maximized view' : 'Maximize player');
+        const glyph = maxBtn.querySelector('.max-glyph');
+        const label = maxBtn.querySelector('.max-label');
+        if (glyph) glyph.textContent = max ? '✕' : '⤢';
+        if (label) label.textContent = max ? ' Exit' : ' Maximize';
+      }
+      document.documentElement.classList.toggle('is-film-maximized', max);
+    };
+
+    const toggleMaximize = async () => {
+      if (!stageEl) return;
+      if (isMaximized()) {
+        if (document.fullscreenElement === stageEl) {
+          await document.exitFullscreen().catch(() => {});
+        }
+        stageEl.classList.remove('is-maximized');
+        syncMaximizeUi();
+        return;
+      }
+      try {
+        await stageEl.requestFullscreen();
+      } catch {
+        stageEl.classList.add('is-maximized');
+      }
+      syncMaximizeUi();
+    };
+
+    const toggleTheater = () => {
+      if (!layoutEl || !theaterBtn) return;
+      const on = layoutEl.classList.toggle('is-theater');
+      theaterBtn.setAttribute('aria-pressed', String(on));
+      theaterBtn.textContent = on ? '◫ Split' : '▭ Theater';
+    };
+
+    const syncNavButtons = (pos, length) => {
+      const disablePrev = pos <= 0;
+      const disableNext = pos < 0 || pos >= length - 1;
+      if (prevBtn) prevBtn.disabled = disablePrev;
+      if (nextBtn) nextBtn.disabled = disableNext;
+      if (fsPrevBtn) fsPrevBtn.disabled = disablePrev;
+      if (fsNextBtn) fsNextBtn.disabled = disableNext;
+    };
+
+    const ensurePlayerVisible = () => {
+      if (!stageEl || isMaximized()) return;
+      const rect = stageEl.getBoundingClientRect();
+      if (rect.top < 0 || rect.top > window.innerHeight * 0.45) {
+        stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
 
     const mountYouTubeIframe = (item) => {
       if (!mediaWrap || !item.youtubeId) return;
@@ -216,6 +341,8 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
 
     const mountPlayer = (item, autoplay) => {
       if (!mediaWrap) return;
+      mediaWrap.style.setProperty('--film-aspect', item.aspectRatio || '16 / 9');
+      mediaWrap.style.setProperty('--film-aspect-num', String(item.aspectNum || 16 / 9));
       if (item.youtubeId) {
         if (autoplay) {
           mountYouTubeIframe(item);
@@ -283,12 +410,13 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       }
     };
 
-    const selectFilm = (idx, autoplay = false, syncUrl = true) => {
+    const selectFilm = (idx, autoplay = false, syncUrl = true, scrollIfHidden = false) => {
       const item = payload[idx];
       if (!item || !mediaWrap) return;
       currentIdx = idx;
       mountPlayer(item, autoplay);
       if (titleEl) titleEl.textContent = item.title;
+      if (fsTitleEl) fsTitleEl.textContent = item.title;
       const list = visibleIndices();
       const pos = list.indexOf(idx);
       if (seriesEl) seriesEl.textContent = `${item.series} · ${pos >= 0 ? pos + 1 : idx + 1} of ${list.length}`;
@@ -302,8 +430,8 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       itemBtns.forEach((b) => {
         b.setAttribute('aria-current', String(Number(b.dataset.filmIndex) === idx));
       });
-      if (prevBtn) prevBtn.disabled = pos <= 0;
-      if (nextBtn) nextBtn.disabled = pos < 0 || pos >= list.length - 1;
+      syncNavButtons(pos, list.length);
+      if (scrollIfHidden) ensurePlayerVisible();
       if (syncUrl) {
         const u = new URL(location.href);
         u.searchParams.delete('scene');
@@ -311,6 +439,15 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
         if (activeSeries === 'all') u.searchParams.delete('series');
         else u.searchParams.set('series', activeSeries);
         history.replaceState(null, '', u);
+      }
+    };
+
+    const stepFilm = (dir) => {
+      const list = visibleIndices();
+      const pos = list.indexOf(currentIdx);
+      const nextPos = pos + dir;
+      if (pos >= 0 && nextPos >= 0 && nextPos < list.length) {
+        selectFilm(list[nextPos], true, true, true);
       }
     };
 
@@ -326,14 +463,13 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       });
       const list = visibleIndices();
       if (list.length > 0 && !list.includes(currentIdx)) {
-        selectFilm(list[0], autoplay, true);
+        selectFilm(list[0], autoplay, true, false);
       } else {
         const pos = list.indexOf(currentIdx);
         if (seriesEl && payload[currentIdx]) {
           seriesEl.textContent = `${payload[currentIdx].series} · ${pos >= 0 ? pos + 1 : 1} of ${list.length}`;
         }
-        if (prevBtn) prevBtn.disabled = pos <= 0;
-        if (nextBtn) nextBtn.disabled = pos < 0 || pos >= list.length - 1;
+        syncNavButtons(pos, list.length);
       }
     };
 
@@ -342,19 +478,35 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
     });
 
     itemBtns.forEach((btn) => {
-      btn.addEventListener('click', () => selectFilm(Number(btn.dataset.filmIndex), true, true));
+      btn.addEventListener('click', () => selectFilm(Number(btn.dataset.filmIndex), true, true, true));
     });
 
-    prevBtn?.addEventListener('click', () => {
-      const list = visibleIndices();
-      const pos = list.indexOf(currentIdx);
-      if (pos > 0) selectFilm(list[pos - 1], true, true);
-    });
+    prevBtn?.addEventListener('click', () => stepFilm(-1));
+    nextBtn?.addEventListener('click', () => stepFilm(1));
+    fsPrevBtn?.addEventListener('click', () => stepFilm(-1));
+    fsNextBtn?.addEventListener('click', () => stepFilm(1));
+    fsExitBtn?.addEventListener('click', () => toggleMaximize());
+    theaterBtn?.addEventListener('click', toggleTheater);
+    maxBtn?.addEventListener('click', () => toggleMaximize());
+    document.addEventListener('fullscreenchange', syncMaximizeUi);
 
-    nextBtn?.addEventListener('click', () => {
-      const list = visibleIndices();
-      const pos = list.indexOf(currentIdx);
-      if (pos >= 0 && pos < list.length - 1) selectFilm(list[pos + 1], true, true);
+    document.addEventListener('keydown', (e) => {
+      const tag = e.target?.tagName;
+      if (document.querySelector('dialog[open]') || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleMaximize();
+      } else if ((e.key === 't' || e.key === 'T') && window.matchMedia('(min-width: 981px)').matches) {
+        e.preventDefault();
+        toggleTheater();
+      } else if (e.key === 'Escape' && stageEl?.classList.contains('is-maximized')) {
+        stageEl.classList.remove('is-maximized');
+        syncMaximizeUi();
+      } else if (e.key === 'ArrowLeft') {
+        stepFilm(-1);
+      } else if (e.key === 'ArrowRight') {
+        stepFilm(1);
+      }
     });
 
     const params = new URLSearchParams(location.search);
@@ -367,11 +519,11 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
     }
     if (paramFilm) {
       const found = payload.findIndex((p) => p.id === paramFilm);
-      if (found >= 0) selectFilm(found, false, false);
+      if (found >= 0) selectFilm(found, false, false, false);
     } else if (paramScene >= 1 && paramScene <= payload.length) {
-      selectFilm(paramScene - 1, false, false);
-    } else if (prevBtn) {
-      prevBtn.disabled = true;
+      selectFilm(paramScene - 1, false, false, false);
+    } else {
+      syncNavButtons(0, visibleIndices().length);
     }
   </script>
 </BaseLayout>
