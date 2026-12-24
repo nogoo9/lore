@@ -45,8 +45,6 @@ jobs:
     name: Dependency audit (bun audit)
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # Non-blocking while Astro 5.18.2 -> 7.x upgrade clears existing transitive advisories.
-    continue-on-error: true
     permissions:
       contents: read
     steps:
@@ -75,7 +73,7 @@ jobs:
       scan-args: |-
         -r
         ./
-      fail-on-vuln: false
+      fail-on-vuln: true
       upload-sarif: true
 
   codeql:

@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const pageSchema = z.object({
@@ -131,7 +132,7 @@ const films = defineCollection({
     resolution: z.string().default('1280×720 H.264'),
     sizeLabel: z.string().optional(),
     youtubeId: z.string().optional(),
-    youtubeUrl: z.string().url().optional(),
+    youtubeUrl: z.url().optional(),
     videoKey: z.string().optional(),
     posterKey: z.string(),
     summary: z.string(),

@@ -35,12 +35,12 @@ flowchart LR
   M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
   P -->|"144 non-video files (183.74 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
   M -->|"7 MP4 films (98.07 MB)"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
-  C["apps/web/src/ (Astro 5 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
+  C["apps/web/src/ (Astro 7 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
   R2 -.->|"Images, posters, EPUB 3"| W
   YT -.->|"Lazy youtube-nocookie embeds"| W
 ```
 
-- **Pure static Astro 5** (`output: 'static'`) — zero React/Tailwind/CMS bloat, zero backend/database.
+- **Pure static Astro 7** (`output: 'static'`) — zero React/Tailwind/CMS bloat, zero backend/database.
 - **Single-variable media switch** (`packages/shared/src/index.ts`): leave `PUBLIC_MEDIA_BASE_URL` unset for 100% offline `/media/...` previews, or set `https://media.nogoo9.xyz` for production R2 builds.
 - **Workers Static Assets `.assetsignore`** excludes `media/` so the deployed bundle stays tiny (`< 1 MB`) and avoids Workers’ `25 MiB` per-file cap (the largest EPUB is `102.44 MB`).
 - **Short films on YouTube** with `youtubeId` and `youtubeUrl` committed in `apps/web/src/content/films/*.md` so CI/CD materializes lazy embeds and watch links automatically.
