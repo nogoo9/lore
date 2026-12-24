@@ -14,6 +14,7 @@ Outputs organized, web-ready files (gitignored) into:
       novels/bittersweet/page-01.webp ... page-06.webp (+ thumbs)
       novels/never-forgotten-always/page-01.webp, page-02.webp (+ thumbs)
       novels/night-view/page-01.webp ... page-04.webp (+ thumbs)
+      novels/natures-daughters/page-01.webp ... page-05.webp (+ thumbs)
       fiction/dream-not-alone-cover.webp (+ thumb), dream-not-alone-00..04.webp
       characters/<slug>.webp (+ dramatis-personae.webp, paz-eterna-2006-pencil.webp)
       films/desires-fool-act-01.mp4, desires-fool-act-02.mp4, desires-fool-teaser.mp4 (+ posters)
@@ -51,6 +52,7 @@ BT_VID = AI_ART / "2026-12-23_Bittersweet" / "videos"
 NFA_GN = AI_ART / "2026-12-23_Never-Forgotten-Always" / "graphic-novel"
 NFA_VID = AI_ART / "2026-12-23_Never-Forgotten-Always" / "videos"
 NV_GN = AI_ART / "2026-12-23_Night-View" / "graphic-novel"
+ND_GN = AI_ART / "2026-12-24_Natures-Daughters" / "graphic-novel"
 FLAW_DIR = AI_ART / "2026-12-23_Flaw-In-The-Heart-And-Echoes"
 
 # Exact latest pages matching the compiled EPUB 3s
@@ -124,6 +126,14 @@ NV_PAGES = [
     "2026-12-24_night-view_p02.jpg",
     "2026-12-24_night-view_p03.jpg",
     "2026-12-24_night-view_p04-end.jpg",
+]
+
+ND_PAGES = [
+    "2026-12-24_natures-daughters_p01-cover.jpg",
+    "2026-12-24_natures-daughters_p02.jpg",
+    "2026-12-24_natures-daughters_p03.jpg",
+    "2026-12-24_natures-daughters_p04.jpg",
+    "2026-12-24_natures-daughters_p05-end.jpg",
 ]
 
 # Character concept art & turnaround sheets -> characters/concept/<name>.webp
@@ -322,6 +332,14 @@ def main() -> None:
             NV_GN / fn,
             OUT_ROOT / "novels" / "night-view" / f"page-{i:02d}.webp",
             OUT_ROOT / "novels" / "night-view" / f"thumb-{i:02d}.webp",
+        )
+
+    # 3c-iii. Nature's Daughters (5 comic pages)
+    for i, fn in enumerate(ND_PAGES, start=1):
+        export_pair(
+            ND_GN / fn,
+            OUT_ROOT / "novels" / "natures-daughters" / f"page-{i:02d}.webp",
+            OUT_ROOT / "novels" / "natures-daughters" / f"thumb-{i:02d}.webp",
         )
 
     # 3d. Short story dedicated cover art & inline illustrations
