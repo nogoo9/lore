@@ -13,13 +13,13 @@ conceptArt:
     caption: "Full-body, portrait, and familiar companion reference sheet paired with The Forest Weaver."
   - src: "characters/concept/character-appendix.webp"
     label: "Character Appendix — The Players & The Master"
-    caption: "Widescreen production reference uniting Anorien, Desire’s Puppeteer, and The Forest Weaver."
+    caption: "Reference sheet uniting Anorien, Desire’s Puppeteer, and The Forest Weaver."
   - src: "characters/concept/anorien-turnaround-v1-spiral.webp"
-    label: "Turnaround & Model Sheet — Spiral Gold Halter"
-    caption: "Front, three-quarter, side, and back 3D production reference with candle hat, striped ornaments, and Little Imp familiar."
+    label: "Turnaround — Spiral Gold Halter"
+    caption: "Front, three-quarter, side, and back views with candle hat, striped scarf, and Little Imp familiar."
   - src: "characters/concept/anorien-turnaround-v2-corset.webp"
     label: "Turnaround Alt — Striped Corset"
-    caption: "Alternate costume variant replacing the spiral halter with a yellow-and-black striped lace corset."
+    caption: "Alternate outfit swapping the spiral halter for a yellow-and-black striped lace corset."
 familiar: "Little Imp Familiar"
 binding: "Throat collar & striped scarf"
 currency: "One more hour of light"
@@ -29,12 +29,12 @@ appearances: ["desires-fool", "not-alone", "never-forgotten-always", "flaw-in-th
 loreSlugs: ["first-spark-and-lantern-watch", "the-ancient-theater", "city-beyond-the-eclipse"]
 order: 2
 featured: true
-summary: "An ancient, golden-eyed elf who tends dying borderland flames—reimagined across Desire’s Fool, I Am Not Alone, and the 2004 original artwork."
+summary: "An ancient elf who tends dying borderland flames, featured across Desire’s Fool, I Am Not Alone, and the August 2004 original drawing."
 ---
 
-Across the archive, **Anorien** wears two intertwined faces born from eterna2’s original **August 15, 2004** concept art:
+Across the archive, **Anorien** draws on eterna2’s **August 15, 2004** sketch in two distinct roles:
 
-- In ***Desire’s Fool***, she is the **Lantern-Watch Scout** of the borderlands—taught to trim tallow wicks before she could read. Bearing a coil of rope, a wooden staff, her brim-mounted watch-candle, and a leathery imp familiar, she journeys beyond the timberline in search of the **First Spark** to save her freezing home.
-- In ***I Am Not Alone***, she is the **sightless ancient elf** standing beneath a darkened sky—weary, longing to remember her first sunrise, and finding quiet companionship in Paz Eterna as the morning finally breaks.
+- In ***Desire’s Fool***, she is the **Lantern-Watch Scout** of the borderlands, taught to trim tallow wicks before she could read. Carrying rope, a wooden staff, her brim watch-candle, and her imp familiar, she heads past the timberline for the **First Spark** to save her freezing home.
+- In ***I Am Not Alone***, she is the **blind ancient elf** standing in darkness, trying to remember her first sunrise until Paz Eterna leads her out to meet the dawn.
 
-Her spiral emblem, yellow-and-black striped scarf, brim candle, and watchful imp thread continuity through every era of the portfolio.
+Her spiral mark, yellow-and-black striped scarf, brim candle, and imp keep her recognizable across every story.

@@ -3,7 +3,7 @@ title: "Desire’s Fool"
 subtitle: "A Dark Fantasy Graphic Novella"
 status: "Complete"
 year: 2026
-summary: "In the twilight hollow where longing leaves physical tethers, Lantern-Watch scout Anorien and the Forest Weaver follow silver wires into the Ancient Theater—where the chain-bound Puppeteer offers each her deepest hunger."
+summary: "Lantern-Watch scout Anorien and the Forest Weaver follow silver wires into the Ancient Theater, where the chained Puppeteer offers each what she wants most."
 cover: "novels/desires-fool/page-01.webp"
 coverThumb: "novels/desires-fool/thumb-01.webp"
 epubKey: "epubs/Desires-Fool_eterna2.epub"
@@ -15,11 +15,11 @@ tags: ["graphic-novel", "dark-fantasy", "ancient-theater", "epub"]
 featured: true
 order: 1
 pages:
-  - { src: "novels/desires-fool/page-01.webp", thumb: "novels/desires-fool/thumb-01.webp", label: "Cover", caption: "Revised Cover (v3) — Desire’s Fool by eterna2" }
-  - { src: "novels/desires-fool/page-02.webp", thumb: "novels/desires-fool/thumb-02.webp", label: "Dramatis Personae", caption: "Players, wardens, and the debt below the rafters" }
+  - { src: "novels/desires-fool/page-01.webp", thumb: "novels/desires-fool/thumb-01.webp", label: "Cover", caption: "Desire’s Fool by eterna2" }
+  - { src: "novels/desires-fool/page-02.webp", thumb: "novels/desires-fool/thumb-02.webp", label: "Dramatis Personae", caption: "Cast sheet: Puppeteer, Anorien, Forest Weaver, and Paz Eterna" }
   - { src: "novels/desires-fool/page-03.webp", thumb: "novels/desires-fool/thumb-03.webp", label: "Page 3 · Prologue I", caption: "The Architecture of Hunger" }
   - { src: "novels/desires-fool/page-04.webp", thumb: "novels/desires-fool/thumb-04.webp", label: "Page 4 · Prologue II", caption: "The playwright’s bargain with the rafters" }
-  - { src: "novels/desires-fool/page-05.webp", thumb: "novels/desires-fool/thumb-05.webp", label: "Page 5 · Prologue III", caption: "The Thousand-Year Fool (revised 2-arm edition)" }
+  - { src: "novels/desires-fool/page-05.webp", thumb: "novels/desires-fool/thumb-05.webp", label: "Page 5 · Prologue III", caption: "The Thousand-Year Fool" }
   - { src: "novels/desires-fool/page-06.webp", thumb: "novels/desires-fool/thumb-06.webp", label: "Page 6 · Chapter I", caption: "The Dying Hearth & the blind cartographer" }
   - { src: "novels/desires-fool/page-07.webp", thumb: "novels/desires-fool/thumb-07.webp", label: "Page 7", caption: "Chapter I — The First Spark" }
   - { src: "novels/desires-fool/page-08.webp", thumb: "novels/desires-fool/thumb-08.webp", label: "Page 8", caption: "Chapter I — Stepping beyond the map" }
@@ -35,7 +35,7 @@ pages:
   - { src: "novels/desires-fool/page-18.webp", thumb: "novels/desires-fool/thumb-18.webp", label: "Page 18", caption: "The silver threads drop" }
   - { src: "novels/desires-fool/page-19.webp", thumb: "novels/desires-fool/thumb-19.webp", label: "Page 19", caption: "Iron collars snap shut" }
   - { src: "novels/desires-fool/page-20.webp", thumb: "novels/desires-fool/thumb-20.webp", label: "Page 20 · Chapter V", caption: "Fools Until the End — Encore!" }
-  - { src: "novels/desires-fool/page-21.webp", thumb: "novels/desires-fool/thumb-21.webp", label: "Page 21", caption: "The applause never ends (anatomy-corrected edition)" }
+  - { src: "novels/desires-fool/page-21.webp", thumb: "novels/desires-fool/thumb-21.webp", label: "Page 21", caption: "The applause never ends" }
   - { src: "novels/desires-fool/page-22.webp", thumb: "novels/desires-fool/thumb-22.webp", label: "Page 22", caption: "Now the theater held two more puppets" }
   - { src: "novels/desires-fool/page-23.webp", thumb: "novels/desires-fool/thumb-23.webp", label: "Page 23 · Epilogue", caption: "The Necromancer’s Cue" }
   - { src: "novels/desires-fool/page-24.webp", thumb: "novels/desires-fool/thumb-24.webp", label: "Page 24 · FIN", caption: "Somewhere in the dark, a single pair of masked hands began to clap." }
@@ -44,4 +44,4 @@ bonusArt:
   - { src: "novels/desires-fool/bonus-02.webp", thumb: "novels/desires-fool/bonus-thumb-02.webp", label: "Bonus Plate II — Puppeteer & Jester", caption: "Sepia etching-style study with the closing quote" }
 ---
 
-*Desire’s Fool* brings together the Ancient Theater lore, **Desire’s Puppeteer**, **Anorien**, **The Forest Weaver**, and a cliffhanger entrance by **Paz Eterna**. This web edition uses the exact curated page set from the compiled EPUB 3, including the revised cover (v3), the 2-arm Prologue Page 3 fix, the anatomy-corrected Page 21, the restored Page 24 finale, and the two selected bonus plates.
+*Desire’s Fool* brings together **Desire’s Puppeteer**, **Anorien**, **The Forest Weaver**, and a closing appearance by **Paz Eterna**. Includes the 24 story pages from the EPUB 3 edition and two bonus plates.

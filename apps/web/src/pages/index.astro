@@ -57,6 +57,10 @@ for (const grp of filmSeries) {
     .reduce((sum, f) => sum + parseSeconds(f.data.duration), 0);
   grp.totalDuration = formatDur(sec);
 }
+const filmResSummary = (seriesName: string) => {
+  const aspects = [...new Set(sortedFilms.filter((f) => f.data.series === seriesName).map((f) => f.data.aspectRatio || '16 / 9'))];
+  return aspects.length === 1 ? aspects[0].replace(/\s*\/\s*/g, ':') : 'Mixed';
+};
 
 const desiresFool = sortedNovels.find((n) => n.id === 'desires-fool');
 const notAlone = sortedNovels.find((n) => n.id === 'not-alone');
@@ -68,16 +72,15 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     <div>
       <p class="eyebrow">Dark Fantasy Archive · eterna2</p>
       <h1 class="hero-title">
-        Stories bound in <em>ink</em>, light, and iron rigging.
+        Dark fantasy, from old pencil sketches to finished <em>pages</em>.
       </h1>
       <p class="hero-lead">
-        A curated visual portfolio collecting graphic novels, illustrated novellas, poems,
-        character designs, worldbuilding codices, and animated short films—rooted in original
-        drawings from 2004 and 2006.
+        Graphic novels, short fiction, poems, character sheets, world notes, and animated shorts
+        by eterna2. Many started as sketches and writing from 2004 to 2006.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/novels/desires-fool/">Read Desire’s Fool</a>
-        <a class="btn" href="/films/">Watch Not Alone (0:41)</a>
+        <a class="btn" href="/films/?film=not-alone">Watch Not Alone (0:41)</a>
         <a class="btn" href="/world/">Explore World Lore</a>
       </div>
       <div class="hero-stats">
@@ -87,7 +90,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
         </div>
         <div>
           <div class="stat-value">{totalPages}</div>
-          <div class="stat-label">Curated Plates</div>
+          <div class="stat-label">Pages &amp; Plates</div>
         </div>
         <div>
           <div class="stat-value">{sortedFiction.length}</div>
@@ -330,7 +333,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
           <div class="card-body">
             <div class="card-meta">
               <span>{grp.count} {grp.count === 1 ? 'Film' : 'Films'}</span>
-              <span>1280×720</span>
+              <span>{filmResSummary(grp.name)}</span>
             </div>
             <h3 class="card-title">{grp.name}</h3>
             <p class="card-summary">{grp.summary}</p>

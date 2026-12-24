@@ -4,7 +4,7 @@ subtitle: "All It Takes Is Only a Crack · Based on “A Crack, A Seam” by ete
 status: "Complete"
 year: 2026
 originYear: 2005
-summary: "Across an endless, unchanging desert plain, Echoes the Faerie Piper, Anorien, and the Dark Knight discover a lone freezing seam—fracturing a seemingly perfect utopia into a bottomless, weeping void."
+summary: "Across an unchanging desert plain, Echoes, Anorien, and the Dark Knight find a freezing crack that splits their world open into a weeping void."
 cover: "novels/flaw-in-the-heart/page-01.webp?v=2"
 coverThumb: "novels/flaw-in-the-heart/thumb-01.webp?v=2"
 characterSlugs: ["anorien", "dark-knight", "faerie-piper"]
@@ -32,6 +32,6 @@ bonusArt:
   - { src: "novels/flaw-in-the-heart/bonus-04.webp", thumb: "novels/flaw-in-the-heart/bonus-thumb-04.webp", label: "Alt-Draft Plate 2 (2005 Concept)", caption: "Recovered Shattered Desert Utopia draft plate — A bottomless pit… For a heart to die." }
 ---
 
-A complete 12-page graphic novel adapting eterna2’s poem **A Crack, A Seam** (with 4 bonus plates including two full-bleed posters and the recovered 2005 *Shattered Desert Utopia* draft pages). Following **Echoes** (*The Faerie Piper*), **Anorien**, and **The Dark Knight** across an endless plain that remembers no footprints—until a single freezing tear in the desert exposes a dying god beneath their feet.
+A 12-page graphic novel adapting eterna2’s poem **A Crack, A Seam**, plus 4 bonus plates (two posters and two earlier 2005 *Shattered Desert Utopia* draft pages). **Echoes**, **Anorien**, and **The Dark Knight** cross a desert that erases every footprint, until a freezing crack reveals what lies beneath.
 
 Read the poem in [Poems & Inscriptions](/poems/#a-flaw-in-the-heart) or watch the **9:16** animated short film in the [Screening Room](/films/?film=a-crack-a-seam).

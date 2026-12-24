@@ -4,7 +4,7 @@ subtitle: "A Short Story — Adapted for Anorien"
 kind: "Short Story"
 year: 2026
 originYear: 2003
-summary: "In darkness, a sightless ancient elf accepts the cold hand of a familiar stranger who promises her one final gift: the warmth of a morning sunrise."
+summary: "In darkness, a blind ancient elf takes a cold-handed stranger’s hand and walks with him toward one last sunrise."
 cover: "fiction/dream-not-alone-cover.webp"
 coverThumb: "fiction/dream-not-alone-cover-thumb.webp"
 coverPosition: "center center"

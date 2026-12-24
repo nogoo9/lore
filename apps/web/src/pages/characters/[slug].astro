@@ -16,6 +16,9 @@ const { Content } = await render(entry);
 const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
 const resolve = (key: string) => mediaUrl(key, baseUrl);
 const { data } = entry;
+const [allNovels, allLore] = await Promise.all([getCollection('novels'), getCollection('lore')]);
+const novelTitle = (slug: string) => allNovels.find((n) => n.id === slug)?.data.title ?? slug.replaceAll('-', ' ');
+const loreTitle = (slug: string) => allLore.find((l) => l.id === slug)?.data.title ?? slug.replaceAll('-', ' ');
 ---
 
 <BaseLayout title={data.name} description={data.summary}>
@@ -80,12 +83,12 @@ const { data } = entry;
       <div class="cross-links">
         {data.appearances.map((slug) => (
           <a class="btn btn-sm btn-primary" href={`/novels/${slug}/`}>
-            Appears in {slug.replaceAll('-', ' ')} →
+            Appears in {novelTitle(slug)} →
           </a>
         ))}
         {data.loreSlugs.map((slug) => (
           <a class="btn btn-sm" href={`/world/${slug}/`}>
-            Lore · {slug.replaceAll('-', ' ')}
+            Lore · {loreTitle(slug)}
           </a>
         ))}
       </div>

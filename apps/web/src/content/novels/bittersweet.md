@@ -3,7 +3,7 @@ title: "Bittersweet"
 subtitle: "A Love Passé · Based on the Poem by eterna2"
 status: "Complete"
 year: 2026
-summary: "In a sunlit ancient forest, Paz Eterna, Anorien, and the three Tree Sprites gather over letters sealed in wax—counting years, mourning a love overgrown by roots, and dreaming beneath the boughs."
+summary: "In a sunlit forest, Paz Eterna, Anorien, and the three Tree Sprites gather over wax-sealed letters, counting years and mourning a love overgrown by roots."
 cover: "novels/bittersweet/page-01.webp"
 coverThumb: "novels/bittersweet/thumb-01.webp"
 epubKey: "epubs/Bittersweet_eterna2.epub"

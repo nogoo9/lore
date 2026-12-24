@@ -12,7 +12,7 @@ export const SITE_META: SiteMeta = {
   author: 'eterna2',
   tagline: 'Dark Fantasy Graphic Novels, Fiction, Poems, Worldbuilding & Short Films',
   description:
-    'A dark-fantasy archive by eterna2 — collecting graphic novels, illustrated novellas, poems, character studies, world lore, and animated shorts.',
+    'Graphic novels, short fiction, poems, character sheets, world notes, and animated shorts by eterna2.',
 };
 
 const ABSOLUTE_URL_RE = /^https?:\/\//i;

@@ -3,7 +3,7 @@ title: "Nature’s Daughters"
 subtitle: "Book One: The Veil of the Slumbering Mother · Based on “Nature’s daughter” by eterna2"
 status: "Complete"
 year: 2026
-summary: "In an ancient mossy forest, the three Tree Sprites gather around an earthen mound woven with roots and fireflies—keeping vigil over the slumbering Mother as fairies weep silver tears."
+summary: "The three Tree Sprites gather around a mossy mound lit by fireflies, watching over the slumbering Mother as fairies weep silver tears."
 cover: "novels/natures-daughters/page-01.webp"
 coverThumb: "novels/natures-daughters/thumb-01.webp"
 characterSlugs: ["forest-weaver"]

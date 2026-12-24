@@ -16,6 +16,9 @@ const { Content } = await render(entry);
 const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
 const resolve = (key: string) => mediaUrl(key, baseUrl);
 const { data } = entry;
+const [allChars, allLore] = await Promise.all([getCollection('characters'), getCollection('lore')]);
+const charName = (slug: string) => allChars.find((c) => c.id === slug)?.data.name ?? slug.replaceAll('-', ' ');
+const loreTitle = (slug: string) => allLore.find((l) => l.id === slug)?.data.title ?? slug.replaceAll('-', ' ');
 const readerItems = [
   ...data.pages.map((p) => ({ ...p, isBonus: false })),
   ...data.bonusArt.map((p) => ({ ...p, isBonus: true })),
@@ -205,10 +208,10 @@ const firstBonusIndex = data.pages.length;
       </div>
       <div class="cross-links">
         {data.characterSlugs.map((slug) => (
-          <a class="pill pill-gold" href={`/characters/${slug}/`}>Character · {slug.replaceAll('-', ' ')}</a>
+          <a class="pill pill-gold" href={`/characters/${slug}/`}>Character · {charName(slug)}</a>
         ))}
         {data.loreSlugs.map((slug) => (
-          <a class="pill pill-moss" href={`/world/${slug}/`}>Lore · {slug.replaceAll('-', ' ')}</a>
+          <a class="pill pill-moss" href={`/world/${slug}/`}>Lore · {loreTitle(slug)}</a>
         ))}
       </div>
     </section>
