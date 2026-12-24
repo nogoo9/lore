@@ -20,4 +20,4 @@ summary: "A silver-haired knight weeping crimson tears—clad in bone-and-skull 
 
 **The Dark Knight** is a standalone character—separate from **Paz Eterna (The Necromancer)**—sharing the archive’s dark-fantasy bone, crimson, and weeping-blood visual language.
 
-Clad in layered skull pauldrons, an articulated rib cuirass, bone-taloned gauntlets, and tattered crimson skirts, she wields a crystalline **blood sword** and a fanged **demonic horned shield**, appearing in the *A Flaw in the Heart* draft plates confronting the shattering desert horizon alongside Anorien and The Faerie Piper.
+Clad in layered skull pauldrons, an articulated rib cuirass, bone-taloned gauntlets, and tattered crimson skirts, she wields a crystalline **blood sword** and a fanged **demonic horned shield**, appearing in ***A Flaw: All It Takes Is Only a Crack*** confronting the shattering desert horizon alongside Anorien and Echoes (The Faerie Piper).

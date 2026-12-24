@@ -10,7 +10,7 @@ Outputs organized, web-ready files (gitignored) into:
       novels/desires-fool/bonus-01.webp, bonus-02.webp (+ thumbs)
       novels/not-alone/page-01.webp ... page-06.webp (+ thumbs)
       novels/not-alone/bonus-01.webp, bonus-02.webp (+ thumbs)
-      novels/flaw-in-the-heart/page-01.webp, page-02.webp (+ thumbs)
+      novels/flaw-in-the-heart/page-01.webp ... page-12.webp, bonus-01.webp ... bonus-04.webp (+ thumbs)
       novels/bittersweet/page-01.webp ... page-06.webp (+ thumbs)
       novels/never-forgotten-always/page-01.webp, page-02.webp (+ thumbs)
       novels/night-view/page-01.webp ... page-04.webp (+ thumbs)
@@ -22,6 +22,7 @@ Outputs organized, web-ready files (gitignored) into:
       films/bittersweet.mp4 + bittersweet-poster.webp (0:15 short musical)
       films/bittersweet-monochrome.mp4 + bittersweet-monochrome-poster.webp (0:15 monochrome duet perspective)
       films/a-hug.mp4 + a-hug-poster.webp (0:15 narrated short film)
+      films/a-crack-a-seam.mp4 + a-crack-a-seam-poster.webp (0:15 9:16 vertical short film)
       epubs/Desires-Fool_eterna2.epub, Not-Alone_eterna2.epub
       media-manifest.json
 """
@@ -54,6 +55,8 @@ NFA_VID = AI_ART / "2026-12-23_Never-Forgotten-Always" / "videos"
 NV_GN = AI_ART / "2026-12-23_Night-View" / "graphic-novel"
 ND_GN = AI_ART / "2026-12-24_Natures-Daughters" / "graphic-novel"
 FLAW_DIR = AI_ART / "2026-12-23_Flaw-In-The-Heart-And-Echoes"
+FLAW_GN = FLAW_DIR / "graphic-novel"
+FLAW_VID = FLAW_DIR / "videos"
 
 # Exact latest pages matching the compiled EPUB 3s
 DF_PAGES = [
@@ -103,6 +106,23 @@ NA_BONUS = [
 ]
 
 FLAW_PAGES = [
+    "2026-12-24_a-flaw_p01-cover.jpeg",
+    "2026-12-24_a-flaw_p02-character-profiles.jpeg",
+    "2026-12-24_a-flaw_p03.jpeg",
+    "2026-12-24_a-flaw_p04.jpeg",
+    "2026-12-24_a-flaw_p05.jpeg",
+    "2026-12-24_a-flaw_p06.jpeg",
+    "2026-12-24_a-flaw_p07.jpeg",
+    "2026-12-24_a-flaw_p08.jpeg",
+    "2026-12-24_a-flaw_p09.jpeg",
+    "2026-12-24_a-flaw_p10.jpeg",
+    "2026-12-24_a-flaw_p11.jpeg",
+    "2026-12-24_a-flaw_p12-end.jpeg",
+]
+
+FLAW_BONUS = [
+    "2026-12-24_a-flaw_bonus-01-beholder-trio-poster.jpeg",
+    "2026-12-24_a-flaw_bonus-02-canyon-eye-poster.jpeg",
     "2026-12-23_shattered-desert-utopia_alt-draft-02.jpeg",
     "2026-12-23_shattered-desert-utopia_alt-draft-01.jpeg",
 ]
@@ -302,12 +322,18 @@ def main() -> None:
             OUT_ROOT / "novels" / "not-alone" / f"bonus-thumb-{i:02d}.webp",
         )
 
-    # 3. A Flaw in the Heart (2 preview draft plates)
+    # 3. A Flaw — All It Takes Is Only a Crack (12 story pages + 4 bonus plates)
     for i, fn in enumerate(FLAW_PAGES, start=1):
         export_pair(
-            FLAW_DIR / fn,
+            FLAW_GN / fn,
             OUT_ROOT / "novels" / "flaw-in-the-heart" / f"page-{i:02d}.webp",
             OUT_ROOT / "novels" / "flaw-in-the-heart" / f"thumb-{i:02d}.webp",
+        )
+    for i, fn in enumerate(FLAW_BONUS, start=1):
+        export_pair(
+            FLAW_GN / fn,
+            OUT_ROOT / "novels" / "flaw-in-the-heart" / f"bonus-{i:02d}.webp",
+            OUT_ROOT / "novels" / "flaw-in-the-heart" / f"bonus-thumb-{i:02d}.webp",
         )
 
     # 3b. Bittersweet (6 comic pages)
@@ -469,6 +495,16 @@ def main() -> None:
     if not dst_ahug.exists() or dst_ahug.stat().st_size != ahug_mp4.stat().st_size:
         shutil.copy2(ahug_mp4, dst_ahug)
     extract_poster(dst_ahug, OUT_ROOT / "films" / "a-hug-poster.webp", seek_sec=13.2)
+
+    # 5f. A Crack, A Seam — A Flaw (0:15 9:16 vertical short film)
+    flaw_mp4 = FLAW_VID / "2026-12-24_a-crack-a-seam_short-film.mp4"
+    if not flaw_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {flaw_mp4}")
+    dst_flaw = OUT_ROOT / "films" / "a-crack-a-seam.mp4"
+    dst_flaw.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_flaw.exists() or dst_flaw.stat().st_size != flaw_mp4.stat().st_size:
+        shutil.copy2(flaw_mp4, dst_flaw)
+    extract_poster(dst_flaw, OUT_ROOT / "films" / "a-crack-a-seam-poster.webp", seek_sec=11.0)
 
     # 6. EPUB 3 downloadable editions
     epubs = [
