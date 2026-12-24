@@ -4,9 +4,9 @@ sourceWork: "Standalone Verse · 10 Jan"
 year: 2010
 originYear: 2010
 epigraph: "She was / We were / I am"
-artwork: "poems/was-plate.webp"
-artworkThumb: "poems/was-plate-thumb.webp"
-artworkAlt: "A solitary figure kneeling in a dim empty room as grey ashes scatter across dark wooden floorboards beside an open urn, a pale curtain lifting by an ajar doorway"
+artwork: "poems/was-noir-plate.webp"
+artworkThumb: "poems/was-noir-plate-thumb.webp"
+artworkAlt: "Paz Eterna kneeling in cold moonlight from a rain-streaked window, scattering pale ashes beside an open urn and his white weasel while a translucent unknown young woman fades near an ajar doorway"
 featured: false
 order: 8
 ---
