@@ -1,19 +1,19 @@
 ---
-import { mediaUrl, isRemoteMedia } from '@lore/shared';
+import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
 const resolve = (key: string) => mediaUrl(key, baseUrl);
-const remote = isRemoteMedia(baseUrl);
 ---
 
-<BaseLayout title="About & Archive" description="Creator notes, archival roots (2004 & 2006), EPUB editions, and Cloudflare R2 / offline setup.">
+<BaseLayout title="About & Archive" description="About eterna2, the 2004 and 2006 hand-drawn sketches behind Lore, EPUB 3 editions, and sharing terms.">
   <section class="page-hero">
     <p class="eyebrow">Archive Notes · eterna2</p>
     <h1>About Lore</h1>
     <p>
       <strong>Lore</strong> gathers eterna2’s graphic novels, short fiction, poems, character
-      sheets, world notes, and short films in one place.
+      sheets, world notes, and short films in one place. Many of the characters and stories trace
+      back to pencil drawings and early writing from 2003 to 2006.
     </p>
   </section>
 
@@ -41,7 +41,7 @@ const remote = isRemoteMedia(baseUrl);
         <figcaption class="card-body">
           <div class="card-meta"><span>Signed 15 Aug 2004</span><span>Original Art</span></div>
           <h3 class="card-title">Anorien — Original Study</h3>
-          <p style="margin: 0;">
+          <p class="card-summary">
             The candle-hat, spiral emblem, stitched mouse, and imps that grew into both <em>I Am Not Alone</em> and <em>Desire’s Fool</em>.
           </p>
         </figcaption>
@@ -63,7 +63,9 @@ const remote = isRemoteMedia(baseUrl);
         <figcaption class="card-body">
           <div class="card-meta"><span>Signed 27 Dec 2006</span><span>Pencil Study</span></div>
           <h3 class="card-title">Paz Eterna — The Necromancer</h3>
-          <p class="card-summary">Symmetrical ink/pencil study from eterna2’s archive, linking tabletop campaigns directly into the graphic novels.</p>
+          <p class="card-summary">
+            Symmetrical pencil study from eterna2’s archive, linking older tabletop characters directly into the graphic novels.
+          </p>
         </figcaption>
       </figure>
     </div>
@@ -72,27 +74,22 @@ const remote = isRemoteMedia(baseUrl);
   <section class="band">
     <div class="section-head">
       <div class="section-head-left">
-        <span class="section-num">MEDIA</span>
-        <h2>Offline Local Folder &amp; Cloudflare R2 Switching</h2>
+        <span class="section-num">EDITIONS</span>
+        <h2>EPUB 3 Downloads &amp; Sharing Terms</h2>
       </div>
     </div>
     <div class="info-panel" style="display: flex; flex-direction: column; gap: 0.75rem;">
-      <div>
-        <strong>Current Mode:</strong>{' '}
-        <span class:list={['pill', remote ? 'pill-gold' : 'pill-moss']}>
-          {remote ? `Cloudflare R2 (${baseUrl})` : 'Offline Local Archive (/media/...)'}
-        </span>
-      </div>
       <p style="margin: 0;">
-        Images, thumbnails, character portraits, posters, and EPUB 3 files are generated from
-        the master archive with <code>python scripts/prepare-media.py</code> and stored in
-        <code>apps/web/public/media/</code> (gitignored) for offline preview.
+        All original artwork, graphic novels, prose, poems, character designs, world lore, EPUBs,
+        and short films on this site are by <strong>eterna2</strong> and shared under{' '}
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer" style="color: var(--gold);">
+          CC BY-NC-ND 4.0
+        </a>. You may share unmodified copies with credit and a link back to <code>lore.nogoo9.xyz</code>.
+        Commercial use, print rights, and derivatives remain reserved.
       </p>
       <p style="margin: 0;">
-        For production, non-video assets sync to Cloudflare R2 (<code>media.nogoo9.xyz</code>) via
-        <code>bun run upload:media</code> and switch on automatically when
-        <code>PUBLIC_MEDIA_BASE_URL</code> is set. Short films are hosted on YouTube and loaded
-        only when you click play.
+        Short films are published on the <strong>TechnicallyArt</strong> YouTube channel and only
+        load when you press play.
       </p>
     </div>
 
@@ -106,8 +103,11 @@ const remote = isRemoteMedia(baseUrl);
       <a class="btn btn-sm" href={resolve('epubs/Bittersweet_eterna2.epub')} download>
         Download Bittersweet (EPUB 3)
       </a>
-      <a class="btn btn-sm" href="https://github.com/nogoo9/lore" target="_blank" rel="noreferrer">
-        GitHub Repository ↗
+      <a class="btn btn-sm" href="https://www.youtube.com/channel/UCqRfWyUUi3erIbMPmhg7_0g" target="_blank" rel="noopener noreferrer">
+        YouTube · TechnicallyArt ↗
+      </a>
+      <a class="btn btn-sm" href="https://github.com/nogoo9/lore" target="_blank" rel="noopener noreferrer">
+        Source &amp; License on GitHub ↗
       </a>
     </div>
   </section>

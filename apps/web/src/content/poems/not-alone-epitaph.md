@@ -20,3 +20,5 @@ finally went away—
 and this time, she left with them.
 
 She was not alone.
+
+— eterna2
