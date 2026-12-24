@@ -195,6 +195,14 @@ WORLD_CODEX_SCENES = {
     "the-flawed-utopia": "2026-12-24_world-codex_the-flawed-utopia.jpg",
 }
 
+# Standalone Dramatis Personae-style profile avatars (3:4 masters -> uncropped dossier + 4:5 card)
+PROFILE_AVATARS = {
+    "faerie-piper": CONCEPT_ROOT / "faerie-piper" / "2026-12-24_echoes-faerie-piper_profile-avatar.jpg",
+    "dark-knight": CONCEPT_ROOT / "dark-knight" / "2026-12-24_dark-knight_profile-avatar.jpg",
+    "megan": CONCEPT_ROOT / "thelandria" / "2026-12-24_thelandria_megan_profile-avatar.jpg",
+    "lance": CONCEPT_ROOT / "thelandria" / "2026-12-24_thelandria_lance_profile-avatar.jpg",
+}
+
 # Front-view portrait crops extracted from widescreen turnaround sheets (padded onto 4:5 parchment canvas)
 TURNAROUND_CARD_CROPS = {
     "faerie-piper-card": (
@@ -411,6 +419,25 @@ def main() -> None:
         if src_path.is_file():
             with Image.open(src_path) as im:
                 save_webp(im, OUT_ROOT / "characters" / "concept" / f"{out_name}.webp", max_w=1280, quality=88)
+
+    # Standalone Dramatis Personae-style profile avatars (full 3:4 portrait + 4:5 edge-padded card)
+    for slug, src_path in PROFILE_AVATARS.items():
+        if src_path.is_file():
+            with Image.open(src_path) as im:
+                rgb = im.convert("RGB")
+                save_webp(rgb, OUT_ROOT / "characters" / f"{slug}-avatar.webp", max_w=900, quality=88)
+                w, h = rgb.size
+                canvas_w = max(w, round(h * 4 / 5))
+                if canvas_w > w:
+                    canvas = Image.new("RGB", (canvas_w, h))
+                    pad_l = (canvas_w - w) // 2
+                    pad_r = canvas_w - w - pad_l
+                    canvas.paste(rgb.crop((0, 0, 1, h)).resize((pad_l, h), Image.Resampling.NEAREST), (0, 0))
+                    canvas.paste(rgb, (pad_l, 0))
+                    canvas.paste(rgb.crop((w - 1, 0, w, h)).resize((pad_r, h), Image.Resampling.NEAREST), (pad_l + w, 0))
+                    save_webp(canvas, OUT_ROOT / "characters" / f"{slug}-avatar-card.webp", max_w=720, quality=86)
+                else:
+                    save_webp(rgb, OUT_ROOT / "characters" / f"{slug}-avatar-card.webp", max_w=720, quality=86)
 
     # Front-view card crops for standalone turnaround dossiers (centered on 4:5 parchment matching sheet edge)
     for out_name, (src_path, box) in TURNAROUND_CARD_CROPS.items():

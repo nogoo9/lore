@@ -25,16 +25,19 @@ binding: "Throat collar & striped scarf"
 currency: "One more hour of light"
 cue: "\"Just one more act—then we save them all.\""
 accent: "gold"
-appearances: ["desires-fool", "not-alone", "never-forgotten-always", "flaw-in-the-heart"]
-loreSlugs: ["first-spark-and-lantern-watch", "the-ancient-theater", "city-beyond-the-eclipse"]
+appearances: ["desires-fool", "not-alone", "bittersweet", "never-forgotten-always", "flaw-in-the-heart"]
+loreSlugs: ["first-spark-and-lantern-watch", "the-ancient-theater", "city-beyond-the-eclipse", "the-flawed-utopia"]
 order: 2
 featured: true
-summary: "An ancient elf who tends dying borderland flames, featured across Desire’s Fool, I Am Not Alone, and the August 2004 original drawing."
+summary: "An ancient elf carrying a living candle and imp familiar, traced from eterna2’s August 2004 drawing across Desire’s Fool, I Am Not Alone, Bittersweet, Never Forgotten Always, and A Flaw."
 ---
 
-Across the archive, **Anorien** draws on eterna2’s **August 15, 2004** sketch in two distinct roles:
+Across the archive, **Anorien** draws on eterna2’s **August 15, 2004** sketch in several roles:
 
-- In ***Desire’s Fool***, she is the **Lantern-Watch Scout** of the borderlands, taught to trim tallow wicks before she could read. Carrying rope, a wooden staff, her brim watch-candle, and her imp familiar, she heads past the timberline for the **First Spark** to save her freezing home.
-- In ***I Am Not Alone***, she is the **blind ancient elf** standing in darkness, trying to remember her first sunrise until Paz Eterna leads her out to meet the dawn.
+- In ***Desire’s Fool***, she is the **Lantern-Watch Scout** of the borderlands, taught to trim tallow wicks before she could read. With rope, staff, brim watch-candle, and imp familiar, she heads past the timberline for the **First Spark** to save her freezing home.
+- In ***I Am Not Alone***, she is the **blind ancient elf** waiting in darkness, struggling to remember her first sunrise until Paz Eterna leads her out to meet the dawn.
+- In ***Bittersweet***, she watches from an overgrown forest arch with a lit candle as Paz Eterna and the three Tree Sprites gather over old letters.
+- In ***Never Forgotten, Always*** (*A Hug*), she stands in rainy woods before a massive stitched hound and kneels to whisper, *"Never forgotten, always."*
+- In ***A Flaw*** (*The Travelers of the Gaze*), she serves as **Light-Bearer & Seeker**. Her candle burns on her own lifeforce and leans toward the first freezing crack, warning her that paradise is an illusion.
 
 Her spiral mark, yellow-and-black striped scarf, brim candle, and imp keep her recognizable across every story.
