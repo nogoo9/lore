@@ -28,8 +28,13 @@ const ABSOLUTE_URL_RE = /^https?:\/\//i;
  */
 export function mediaUrl(path: string, baseUrl = ''): string {
   if (!path || ABSOLUTE_URL_RE.test(path)) return path;
-  const cleanPath = path.replace(/^\/+/, '');
-  const cleanBase = baseUrl.trim().replace(/\/+$/, '');
+  let start = 0;
+  while (start < path.length && path.charCodeAt(start) === 47) start++;
+  const cleanPath = path.slice(start);
+  const trimmedBase = baseUrl.trim();
+  let end = trimmedBase.length;
+  while (end > 0 && trimmedBase.charCodeAt(end - 1) === 47) end--;
+  const cleanBase = trimmedBase.slice(0, end);
   return cleanBase ? `${cleanBase}/${cleanPath}` : `/media/${cleanPath}`;
 }
 

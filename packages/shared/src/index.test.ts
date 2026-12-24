@@ -23,6 +23,9 @@ describe('mediaUrl', () => {
     expect(mediaUrl('///films/a-hug-poster.webp', ' https://media.nogoo9.xyz/// ')).toBe(
       'https://media.nogoo9.xyz/films/a-hug-poster.webp',
     );
+    expect(mediaUrl('a.webp', `https://media.nogoo9.xyz${'/'.repeat(5000)}`)).toBe(
+      'https://media.nogoo9.xyz/a.webp',
+    );
   });
 
   test('preserves empty paths and absolute http(s) URLs', () => {
