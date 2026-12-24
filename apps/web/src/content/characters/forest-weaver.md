@@ -37,7 +37,7 @@ binding: "Silver root-wires"
 currency: "One more season of sap"
 cue: "\"Just one more season…\""
 accent: "moss"
-appearances: ["desires-fool"]
+appearances: ["desires-fool", "natures-daughters"]
 loreSlugs: ["the-timberline-and-root-rigging", "architecture-of-hunger"]
 order: 3
 featured: true

@@ -11,7 +11,7 @@ characterSlugs: ["anorien", "dark-knight", "faerie-piper"]
 loreSlugs: ["the-flawed-utopia"]
 tags: ["preview", "desert", "gothic-beholder", "poem"]
 featured: true
-order: 6
+order: 7
 pages:
   - { src: "novels/flaw-in-the-heart/page-01.webp", thumb: "novels/flaw-in-the-heart/thumb-01.webp", label: "Draft Plate 1", caption: "An endless plain… A lone crack… A flawed seam…" }
   - { src: "novels/flaw-in-the-heart/page-02.webp", thumb: "novels/flaw-in-the-heart/thumb-02.webp", label: "Draft Plate 2", caption: "A bottomless pit… Was all it took… For a heart to die." }

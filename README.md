@@ -19,9 +19,9 @@
 
 | Section | Route | Count | Highlights |
 | :--- | :--- | :---: | :--- |
-| **Graphic Novels** | `/novels/` | 6 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, bonus art, and 3 W3C EPUBCheck 3.4 verified EPUB 3 downloads. |
+| **Graphic Novels** | `/novels/` | 7 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, bonus art, and 3 W3C EPUBCheck 3.4 verified EPUB 3 downloads. |
 | **Fiction** | `/fiction/` | 2 | *Desire’s Fool* novella & *Dream – Not Alone* illustrated short story with Dark/Parchment themes and spoiler-safe bonus ending. |
-| **Poems & Inscriptions** | `/poems/` | 6 | Broadside anthology with companion plate lightbox. |
+| **Poems & Inscriptions** | `/poems/` | 7 | Broadside anthology with companion plate lightbox. |
 | **Characters** | `/characters/` | 8 | Dramatis Personae cards, turnaround studies, and dossiers. |
 | **World Lore** | `/world/` | 6 | Cross-linked places, concepts, artifacts, and realms. |
 | **Short Films** | `/films/` | 7 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
