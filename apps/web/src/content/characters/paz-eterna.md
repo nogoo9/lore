@@ -22,7 +22,7 @@ binding: "Unbound"
 currency: "What remains after the applause"
 cue: "A single clap in the dark."
 accent: "crimson"
-appearances: ["desires-fool", "not-alone"]
+appearances: ["desires-fool", "not-alone", "night-view"]
 loreSlugs: ["the-ancient-theater", "city-beyond-the-eclipse"]
 order: 4
 featured: true
