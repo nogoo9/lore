@@ -1,10 +1,12 @@
 ---
-name: "The Faerie Piper"
-epithet: "Echoes · Musician of the Bone Flute"
+name: "Echoes"
+epithet: "The Faerie Piper · Keeper of Melody"
 archetype: "Companion Realm"
-firstSeen: "Echoes / Shattered Desert Utopia"
-portrait: "characters/concept/faerie-piper-v1.webp"
-cardPortrait: "characters/faerie-piper-card.webp"
+firstSeen: "Echoes / A Flaw"
+portrait: "characters/faerie-piper-avatar.webp"
+cardPortrait: "characters/faerie-piper-avatar-card.webp"
+fullArt: "novels/flaw-in-the-heart/page-02.webp?v=2"
+fullArtLabel: "The Travelers of the Gaze — Character Profiles (A Flaw)"
 conceptArt:
   - src: "characters/concept/faerie-piper-v1.webp"
     label: "Turnaround — Armored Pauldron"
@@ -13,14 +15,17 @@ conceptArt:
     label: "Turnaround Alt — Wrapped Straps"
     caption: "Lighter outfit swapping the pauldron for crossed chest straps and wrapped leg bindings."
 familiar: "Bone Flute / Pipe"
+cue: "\"The lone piper pipes throughout eternity.\""
 accent: "gold"
 appearances: ["flaw-in-the-heart"]
 loreSlugs: ["the-flawed-utopia"]
 order: 5
 featured: false
-summary: "A faerie musician from Echoes, wearing spiral markings, tattered moth wings, and an antennaed leather hood."
+summary: "Born of the Whispering Roots, Echoes serves as Compass and Keeper of Melody among the Travelers of the Gaze in A Flaw, reading silent tremors through his bone flute."
 ---
 
-**Echoes (The Faerie Piper)** appears in the **Echoes** concept art and ***A Flaw*** alongside Anorien and The Dark Knight, framed by ragged moth wings and trailing ribbons.
+Born of the **Whispering Roots**, **Echoes** (*The Faerie Piper*) plays a carved bone flute whose resonance carries across stone and dust to reveal what lies unseen.
 
-Two turnaround sheets cover his outfit: an armored single-pauldron version and a lighter wrapped-strap version, both carrying the carved **bone pipe** and coiled antennae hood.
+In ***A Flaw*** and its vertical short film ***A Crack, A Seam***, he walks the endless plain with **Anorien** and **The Dark Knight** as the **Compass & Keeper of Melody**. Sensitive to faint vibrations beneath the terrain, he notices the desert erasing their footprints and hears the splitting fissure gasp like tearing flesh. After the sky opens around the dying beholder, only his song continues through the dark.
+
+Two turnaround sheets document his costume: an armored single-pauldron version and a lighter wrapped-strap variant, both keeping the spiral body markings, ragged moth wings, and coiled antennaed hood.

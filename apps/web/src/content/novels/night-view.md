@@ -7,6 +7,7 @@ summary: "In pouring rain beneath ruined arches and a pale moon, Paz Eterna walk
 cover: "novels/night-view/page-01.webp"
 coverThumb: "novels/night-view/thumb-01.webp"
 characterSlugs: ["paz-eterna"]
+loreSlugs: ["city-beyond-the-eclipse"]
 tags: ["complete", "poem", "paz-eterna", "rain", "nocturne"]
 featured: true
 order: 5

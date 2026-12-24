@@ -37,17 +37,21 @@ binding: "Silver root-wires"
 currency: "One more season of sap"
 cue: "\"Just one more season…\""
 accent: "moss"
-appearances: ["desires-fool", "natures-daughters"]
+appearances: ["desires-fool", "bittersweet", "natures-daughters"]
 loreSlugs: ["the-timberline-and-root-rigging", "architecture-of-hunger"]
 order: 3
 featured: true
-summary: "The middle (teen) of three distinct Tree Sprites (Adult, Teen, and Child), made of moss, bark, and gnarled antlers along the northern timberline."
+summary: "The middle (teen) of three distinct Tree Sprites (Adult, Teen, and Child), made of moss, bark, and gnarled antlers across Desire’s Fool, Bittersweet, and Nature’s Daughters."
 ---
 
 The **Tree Sprites are three distinct characters** across three ages of the wood:
 
 - **The Elder Sentinel (Adult · 01 of 03):** Tall guardian in weathered bark and moss.
-- **The Forest Weaver (Teen / Middle · 02 of 03):** The sprite in *Desire’s Fool*, carrying a gnarled staff with a pale field mouse on her shoulder.
+- **The Forest Weaver (Teen / Middle · 02 of 03):** The sprite featured in *Desire’s Fool*, carrying a gnarled staff with a pale field mouse on her shoulder.
 - **The Sapling Sprite (Child / Young · 03 of 03):** Smallest of the three, sprouting fresh shoots and budding leaves.
 
-Long before loggers reached the northern timberline, the Forest Weaver tended the sap and bark. She knew *The House of Applause* only as a pale shape in the autumn fog until she knelt in the loam and felt silver wires braided straight into the roots beneath her feet.
+Across the woodland stories, the trio appears together:
+
+- In ***Desire’s Fool***, the Forest Weaver tends the northern timberline and discovers silver wires braided straight into the roots beneath *The House of Applause*.
+- In ***Bittersweet***, all three sprites gather beside Paz Eterna and Anorien among overgrown stone arches and gravestones.
+- In ***Nature’s Daughters***, they keep vigil over the mossy earthen mound of the slumbering Mother as fireflies spin through the dark and the younger sprites shed fading silver tears.
