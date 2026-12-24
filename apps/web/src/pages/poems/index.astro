@@ -12,7 +12,20 @@ const [poemsRaw, novels, films] = await Promise.all([
   getCollection('films'),
 ]);
 
-const poems = poemsRaw.sort((a, b) => a.data.order - b.data.order);
+const sortedAllPoems = poemsRaw.sort((a, b) => a.data.order - b.data.order);
+const poems = sortedAllPoems.filter((p) => p.data.form !== 'haiku');
+const haiku = sortedAllPoems.filter((p) => p.data.form === 'haiku');
+const haikuYears = [...new Set(haiku.map((h) => h.data.year))].sort((a, b) => a - b);
+const haikuByYear = haikuYears.map((year) => ({
+  year,
+  items: haiku.filter((h) => h.data.year === year),
+}));
+const haikuYearRange =
+  haikuYears.length > 1
+    ? `${haikuYears[0]}\u2013${haikuYears[haikuYears.length - 1]}`
+    : haikuYears[0]
+      ? String(haikuYears[0])
+      : '';
 const novelTitle = (slug: string) =>
   novels.find((n) => n.id === slug)?.data.title ?? slug;
 
@@ -73,6 +86,12 @@ const parseStanzas = (body: string) =>
           <span>{entry.data.title}</span>
         </a>
       ))}
+      {haiku.length > 0 && (
+        <a class="poem-toc-link poem-toc-link--section" href="#haiku">
+          <span class="poem-toc-num">§</span>
+          <span>Haiku ({haiku.length})</span>
+        </a>
+      )}
     </div>
     <div class="poem-controls">
       <button type="button" class="btn btn-sm" id="poems-theme-toggle" aria-pressed="false">
@@ -198,6 +217,64 @@ const parseStanzas = (body: string) =>
         </>
       );
     })}
+
+    {haiku.length > 0 && (
+      <>
+        <div class="poem-divider" aria-hidden="true">
+          <span>◆</span>
+        </div>
+
+        <section id="haiku" class="haiku-section" aria-labelledby="haiku-heading">
+          <header class="haiku-head">
+            <div class="poem-plate-meta">
+              <span class="poem-numeral">Section II</span>
+              <span aria-hidden="true">·</span>
+              <span class="poem-source">Haiku</span>
+              {haikuYearRange && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{haikuYearRange}</span>
+                </>
+              )}
+            </div>
+            <h2 id="haiku-heading" class="poem-title">Haiku</h2>
+            <p class="haiku-intro">
+              {haiku.length} short pieces by eterna2, arranged chronologically from August 2002 to July 2009.
+            </p>
+          </header>
+
+          {haikuByYear.map(({ year, items }) => (
+            <div class="haiku-year-row">
+              <div class="haiku-year-label">{year}</div>
+              <div class="haiku-grid">
+                {items.map((entry) => {
+                  const lines = (entry.body ?? '')
+                    .trim()
+                    .split(/\r?\n/)
+                    .map((l) => l.trim())
+                    .filter((l) => l.length > 0 && !l.startsWith('—'));
+                  return (
+                    <article id={entry.id} class="haiku-entry">
+                      <h3 class="haiku-entry-title">{entry.data.title}</h3>
+                      <p class="haiku-verse">
+                        {lines.map((line, i) => (
+                          <>{line}{i < lines.length - 1 && <br />}</>
+                        ))}
+                      </p>
+                      <p class="haiku-date">
+                        {entry.data.dateLabel ? `${entry.data.dateLabel} ${entry.data.year}` : String(entry.data.year)}
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+
+          <p class="haiku-colophon">— eterna2</p>
+        </section>
+      </>
+    )}
   </section>
 </BaseLayout>
 

@@ -17,7 +17,9 @@ const [novels, fiction, poems, characters, loreEntries, films] = await Promise.a
 
 const sortedNovels = novels.sort((a, b) => a.data.order - b.data.order);
 const sortedFiction = fiction.sort((a, b) => a.data.order - b.data.order);
-const sortedPoems = poems.sort((a, b) => a.data.order - b.data.order);
+const allPoems = poems.sort((a, b) => a.data.order - b.data.order);
+const sortedPoems = allPoems.filter((p) => p.data.form !== 'haiku');
+const haikuCount = allPoems.filter((p) => p.data.form === 'haiku').length;
 const sortedCharacters = characters.sort((a, b) => a.data.order - b.data.order);
 const sortedLore = loreEntries.sort((a, b) => a.data.order - b.data.order);
 const sortedFilms = films.sort((a, b) => a.data.order - b.data.order);
@@ -348,7 +350,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
         <span class="section-num">03</span>
         <h2>Poems &amp; Inscriptions</h2>
       </div>
-      <a class="section-link" href="/poems/">Open anthology ({sortedPoems.length}) →</a>
+      <a class="section-link" href="/poems/">Open anthology ({sortedPoems.length} · {haikuCount} haiku) →</a>
     </div>
 
     {featuredPoem && (

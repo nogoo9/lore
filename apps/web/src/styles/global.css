@@ -1584,6 +1584,127 @@ a:hover .sheen-cover::after {
   color: var(--anthology-muted);
 }
 
+.poem-toc-link--section {
+  border-color: rgba(212, 175, 114, 0.42);
+  color: var(--text);
+}
+
+.haiku-section {
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+  scroll-margin-top: 88px;
+}
+
+.haiku-head {
+  max-width: 56ch;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.haiku-head .poem-plate-meta {
+  margin-bottom: 0.45rem;
+}
+
+.haiku-head .poem-title {
+  margin-bottom: 0.75rem;
+}
+
+.haiku-intro {
+  margin: 0;
+  color: var(--anthology-soft);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.haiku-year-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.75rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  border-top: 1px solid var(--anthology-rule);
+}
+
+.haiku-year-label {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--anthology-accent);
+  line-height: 1.2;
+}
+
+.haiku-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.haiku-entry {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  scroll-margin-top: 96px;
+}
+
+.haiku-entry-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--anthology-text);
+  line-height: 1.25;
+}
+
+.haiku-verse {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: var(--anthology-soft);
+}
+
+.haiku-date {
+  margin: auto 0 0;
+  padding-top: 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--anthology-muted);
+}
+
+.haiku-colophon {
+  margin: 1rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--anthology-rule);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  letter-spacing: 0.05em;
+  color: var(--anthology-accent);
+}
+
+@media (max-width: 960px) {
+  .haiku-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .haiku-year-row {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .haiku-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .haiku-entry + .haiku-entry {
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--anthology-rule);
+  }
+}
+
 /* ---------- Graphic Novel Reader ---------- */
 
 .comic-reader {

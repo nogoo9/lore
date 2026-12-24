@@ -75,6 +75,8 @@ const poems = defineCollection({
     artworkThumb: z.string().optional(),
     artworkAlt: z.string().default(''),
     companionNovelSlug: z.string().optional(),
+    form: z.enum(['poem', 'haiku']).default('poem'),
+    dateLabel: z.string().optional(),
     acrostic: z.boolean().default(false),
     order: z.number().int().default(0),
     featured: z.boolean().default(false),
