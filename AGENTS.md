@@ -10,7 +10,7 @@ Canonical instructions for **Antigravity** and **Claude Code** agents working in
 - **Poems & Inscriptions** (`poems/` — 7 entries, broadside anthology with lightbox plates)
 - **Character Designs** (`characters/` — 8 Dramatis Personae dossiers & turnaround studies)
 - **World Lore Codex** (`lore/` — 6 cross-linked places, concepts, artifacts, realms)
-- **Short Films** (`films/` — 8 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
+- **Short Films** (`films/` — 9 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
 
 See `INTENT.md` for product direction and non-goals, and `docs/ARCHITECTURE.md` for asset pipeline decisions.
 

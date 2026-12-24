@@ -70,6 +70,7 @@ const featuredSeries = filmSeries[0];
 const restSeries = filmSeries.slice(1);
 const nightViewPoem = sortedPoems.find((p) => p.id === 'night-view');
 const dreamNotAlone = sortedFiction.find((s) => s.id === 'dream-not-alone');
+const xmasFilm = sortedFilms.find((f) => f.id === 'a-flaw-xmas');
 const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n.data.bonusArt.length, 0);
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 ---
@@ -182,6 +183,48 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
     </span>
     <span class="xmas-garland-line"></span>
   </div>
+
+  <!-- Seasonal Xmas Screening Feature -->
+  {xmasFilm && (
+    <section class="xmas-feature" aria-label="Christmas special screening">
+      <div
+        class="xmas-feature-stage"
+        id="xmas-stage"
+        data-youtube-id={xmasFilm.data.youtubeId ?? ''}
+        data-video-src={!xmasFilm.data.youtubeId && xmasFilm.data.videoKey ? resolve(xmasFilm.data.videoKey) : ''}
+        data-title={xmasFilm.data.title}
+      >
+        <button type="button" class="xmas-play-btn" id="xmas-play-btn" aria-label={`Play ${xmasFilm.data.title}`}>
+          <img
+            src={resolve(xmasFilm.data.posterKey)}
+            alt="Echoes, Anorien, and The Dark Knight standing before a glowing Christmas tree erupting from the canyon eye in A Flaw"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="play-overlay"><span class="play-icon">▶</span></span>
+          <span class="card-badge-bottom">{xmasFilm.data.duration} · 16:9</span>
+        </button>
+      </div>
+      <div class="xmas-feature-copy">
+        <div class="card-meta" style="justify-content: flex-start; gap: 0.6rem;">
+          <span class="xmas-pill"><span aria-hidden="true">❄</span> Holiday Special</span>
+          <span>{xmasFilm.data.series} · {xmasFilm.data.duration}</span>
+        </div>
+        <h2>{xmasFilm.data.title}</h2>
+        <p>{xmasFilm.data.summary}</p>
+        <div class="xmas-feature-actions">
+          <a class="btn btn-primary btn-sm" href={`/films/?film=${xmasFilm.id}`}>
+            Open in Screening Room →
+          </a>
+          {xmasFilm.data.companionNovelSlug && (
+            <a class="btn btn-sm" href={`/novels/${xmasFilm.data.companionNovelSlug}/`}>
+              Read A Flaw →
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- 01 Graphic Novels (1 featured wide + 6 in 3x2 grid) -->
   <section class="band">
@@ -514,6 +557,33 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
     snowBtn.addEventListener('click', () => {
       applySnow(snowLayer.classList.contains('is-paused'));
+    });
+  }
+
+  const xmasPlayBtn = document.getElementById('xmas-play-btn');
+  const xmasStage = document.getElementById('xmas-stage');
+  if (xmasPlayBtn && xmasStage) {
+    xmasPlayBtn.addEventListener('click', () => {
+      const ytId = xmasStage.dataset.youtubeId;
+      const localSrc = xmasStage.dataset.videoSrc;
+      const title = xmasStage.dataset.title || 'Merry Christmas Special';
+      if (ytId) {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
+        iframe.title = title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.className = 'xmas-embed';
+        xmasStage.replaceChildren(iframe);
+      } else if (localSrc) {
+        const video = document.createElement('video');
+        video.src = localSrc;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.className = 'xmas-embed';
+        xmasStage.replaceChildren(video);
+      }
     });
   }
 </script>

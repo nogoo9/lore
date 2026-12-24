@@ -24,7 +24,7 @@
 | **Poems & Inscriptions** | `/poems/` | 7 | Broadside anthology with companion plate lightbox. |
 | **Characters** | `/characters/` | 8 | Dramatis Personae cards, turnaround studies, and dossiers. |
 | **World Lore** | `/world/` | 6 | Cross-linked places, concepts, artifacts, and realms. |
-| **Short Films** | `/films/` | 8 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
+| **Short Films** | `/films/` | 9 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
 
 ---
 
@@ -114,6 +114,7 @@ Deployment targets **Cloudflare Workers Static Assets** via [`apps/web/wrangler.
 | I Am Not Alone | `PP-ksZMSx34` | https://youtu.be/PP-ksZMSx34 |
 | A Hug — Never Forgotten, Always | `fWjMrxFUFQk` | https://youtu.be/fWjMrxFUFQk |
 | A Crack, A Seam — A Flaw | `GKnnqKC3XlU` | https://youtube.com/shorts/GKnnqKC3XlU |
+| A Flaw — Merry Christmas Special | `Yefqh5slBy8` | https://youtu.be/Yefqh5slBy8 |
 
 ---
 

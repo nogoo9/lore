@@ -555,6 +555,16 @@ def main() -> None:
         shutil.copy2(flaw_mp4, dst_flaw)
     extract_poster(dst_flaw, OUT_ROOT / "films" / "a-crack-a-seam-poster.webp", seek_sec=11.0)
 
+    # 5g. A Flaw — Merry Xmas Special (0:15 16:9 seasonal short film)
+    flaw_xmas_mp4 = FLAW_VID / "2026-12-24_a-flaw_xmas-special.mp4"
+    if not flaw_xmas_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {flaw_xmas_mp4}")
+    dst_flaw_xmas = OUT_ROOT / "films" / "a-flaw-xmas.mp4"
+    dst_flaw_xmas.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_flaw_xmas.exists() or dst_flaw_xmas.stat().st_size != flaw_xmas_mp4.stat().st_size:
+        shutil.copy2(flaw_xmas_mp4, dst_flaw_xmas)
+    extract_poster(dst_flaw_xmas, OUT_ROOT / "films" / "a-flaw-xmas-poster.webp", seek_sec=12.0)
+
     # 6. EPUB 3 downloadable editions
     epubs = [
         (DF_SB / "Desires-Fool_eterna2.epub", OUT_ROOT / "epubs" / "Desires-Fool_eterna2.epub"),
