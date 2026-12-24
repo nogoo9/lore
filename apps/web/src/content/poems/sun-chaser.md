@@ -4,9 +4,9 @@ sourceWork: "Standalone Verse · 26 Jul"
 year: 2009
 originYear: 2009
 epigraph: "He flees from dusk and ran to dawn"
-artwork: "poems/sun-chaser-plate.webp"
-artworkThumb: "poems/sun-chaser-plate-thumb.webp"
-artworkAlt: "Paz Eterna sprinting across cracked sun-scorched earth out of indigo dusk shadows toward blinding golden dawn light, his white weasel clinging to his shoulder as startled birds scatter"
+artwork: "poems/sun-chaser-terminator-plate.webp"
+artworkThumb: "poems/sun-chaser-terminator-plate-thumb.webp"
+artworkAlt: "A sharp diagonal wall of night and blazing dawn splitting cracked desert badlands far below as a small flying Paz Eterna soars rightward out of indigo dusk shadows toward the sun, his bone scythe trailing behind"
 featured: false
 order: 10
 ---
