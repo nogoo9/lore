@@ -28,7 +28,6 @@ const entries = (await getCollection('lore')).sort((a, b) => a.data.order - b.da
               alt={entry.data.imageAlt || entry.data.title}
               loading="lazy"
               decoding="async"
-              style="object-position: center 22%;"
             />
           </div>
         )}

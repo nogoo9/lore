@@ -3,9 +3,9 @@ title: "The Architecture of Hunger"
 category: "Concept"
 era: "Timeless"
 summary: "In the twilight realm at the edge of the world, every longing leaves a physical tether—mistaken by mortals for free will."
-image: "novels/desires-fool/page-03.webp"
-imageThumb: "novels/desires-fool/thumb-03.webp"
-imageAlt: "Travelers bound by golden brass, damp silk, and iron tethers rising to the rafters"
+image: "lore/architecture-of-hunger.webp"
+imageThumb: "lore/architecture-of-hunger-thumb.webp"
+imageAlt: "Low-angle view inside a colossal darkened rotunda where torch-bearing pilgrims walk diagonally into a pitch-black arch, linked by glowing silver and gold threads fading into thick upper fog"
 relatedCharacters: ["desires-puppeteer", "anorien", "forest-weaver"]
 relatedNovels: ["desires-fool"]
 order: 2

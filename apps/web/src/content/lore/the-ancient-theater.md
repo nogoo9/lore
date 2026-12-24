@@ -3,9 +3,9 @@ title: "The Ancient Theater"
 category: "Place"
 era: "Dawn of the World"
 summary: "Carved from stone and ancient timber to give mortal craving a stage—now a living cage known to woodland lore as The House of Applause."
-image: "novels/desires-fool/page-04.webp"
-imageThumb: "novels/desires-fool/thumb-04.webp"
-imageAlt: "Ruined stone arch and scaffolding of the Ancient Theater in the misty hollow"
+image: "lore/the-ancient-theater.webp"
+imageThumb: "lore/the-ancient-theater-thumb.webp"
+imageAlt: "Ruined stone-and-timber Ancient Theater framed by gnarled trees in a misty hollow, tattered crimson curtains parted over an amber stage flame"
 relatedCharacters: ["desires-puppeteer", "anorien", "forest-weaver", "paz-eterna"]
 relatedNovels: ["desires-fool"]
 order: 1
