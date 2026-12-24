@@ -69,40 +69,33 @@ const firstBonusIndex = data.pages.length;
           <button type="button" id="mode-scroll" aria-pressed="false">Scroll</button>
           <button type="button" id="mode-gallery" aria-pressed="false" title="Thumbnail overview (G)">Gallery</button>
         </div>
-        <select class="reader-select" id="page-select" aria-label="Jump to page">
-          {data.bonusArt.length > 0 ? (
-            <>
-              <optgroup label="Story">
-                {data.pages.map((p, i) => (
-                  <option value={String(i)}>{i + 1} / {totalItems} — {p.label}</option>
-                ))}
-              </optgroup>
-              <optgroup label="Bonus Art">
-                {data.bonusArt.map((p, j) => (
-                  <option value={String(firstBonusIndex + j)}>
-                    {firstBonusIndex + j + 1} / {totalItems} — {p.label}
-                  </option>
-                ))}
-              </optgroup>
-            </>
-          ) : (
-            data.pages.map((p, i) => (
-              <option value={String(i)}>{i + 1} / {totalItems} — {p.label}</option>
-            ))
-          )}
-        </select>
       </div>
-      <div class="reader-group">
+      <div class="reader-group reader-nav-top hide-mobile">
         <button type="button" class="btn btn-sm" id="prev-page">← Prev</button>
         <span id="page-indicator" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted);">
           1 / {totalItems}
         </span>
         <button type="button" class="btn btn-sm" id="next-page">Next →</button>
-        <button type="button" class="btn btn-sm" id="zoom-current" title="Inspect page at actual size (Z)">
-          ⊕ Zoom
+      </div>
+      <div class="reader-group reader-actions">
+        <button
+          type="button"
+          class="btn btn-sm reader-icon-btn"
+          id="zoom-current"
+          aria-label="Inspect page at actual size"
+          title="Inspect page at actual size (Z)"
+        >
+          <span aria-hidden="true">⊕</span><span class="btn-label"> Zoom</span>
         </button>
-        <button type="button" class="btn btn-sm" id="toggle-fullscreen" aria-pressed="false" title="Toggle fullscreen (F)">
-          ⛶ Fullscreen
+        <button
+          type="button"
+          class="btn btn-sm reader-icon-btn"
+          id="toggle-fullscreen"
+          aria-pressed="false"
+          aria-label="Enter fullscreen"
+          title="Toggle fullscreen (F)"
+        >
+          <span class="fs-glyph" aria-hidden="true">⛶</span><span class="btn-label fs-label"> Fullscreen</span>
         </button>
       </div>
     </div>
@@ -170,11 +163,34 @@ const firstBonusIndex = data.pages.length;
       </div>
 
       <div class="reader-nav-bottom">
-        <button type="button" class="btn" id="prev-page-bottom">← Previous</button>
-        <span id="page-indicator-bottom" style="font-family: var(--font-mono); font-size: 0.84rem; color: var(--muted);">
-          Page 1 of {totalItems}
-        </span>
-        <button type="button" class="btn btn-primary" id="next-page-bottom">Next →</button>
+        <button type="button" class="btn btn-sm reader-step-btn" id="prev-page-bottom" aria-label="Previous page">
+          <span aria-hidden="true">←</span><span class="btn-label"> Previous</span>
+        </button>
+        <select class="reader-select" id="page-select" aria-label="Jump to page">
+          {data.bonusArt.length > 0 ? (
+            <>
+              <optgroup label="Story">
+                {data.pages.map((p, i) => (
+                  <option value={String(i)}>{i + 1} / {totalItems} — {p.label}</option>
+                ))}
+              </optgroup>
+              <optgroup label="Bonus Art">
+                {data.bonusArt.map((p, j) => (
+                  <option value={String(firstBonusIndex + j)}>
+                    {firstBonusIndex + j + 1} / {totalItems} — {p.label}
+                  </option>
+                ))}
+              </optgroup>
+            </>
+          ) : (
+            data.pages.map((p, i) => (
+              <option value={String(i)}>{i + 1} / {totalItems} — {p.label}</option>
+            ))
+          )}
+        </select>
+        <button type="button" class="btn btn-primary btn-sm reader-step-btn" id="next-page-bottom" aria-label="Next page">
+          <span class="btn-label">Next </span><span aria-hidden="true">→</span>
+        </button>
       </div>
     </div>
   </section>
@@ -208,7 +224,6 @@ const firstBonusIndex = data.pages.length;
   const thumbBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-tile'));
   const select = document.getElementById('page-select') as HTMLSelectElement | null;
   const indTop = document.getElementById('page-indicator');
-  const indBot = document.getElementById('page-indicator-bottom');
   const btnPaged = document.getElementById('mode-paged');
   const btnSpread = document.getElementById('mode-spread');
   const btnScroll = document.getElementById('mode-scroll');
@@ -251,7 +266,11 @@ const firstBonusIndex = data.pages.length;
       const fs = isFullscreen();
       if (btnFs) {
         btnFs.setAttribute('aria-pressed', String(fs));
-        btnFs.textContent = fs ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
+        btnFs.setAttribute('aria-label', fs ? 'Exit fullscreen' : 'Enter fullscreen');
+        const glyph = btnFs.querySelector('.fs-glyph');
+        const label = btnFs.querySelector('.fs-label');
+        if (glyph) glyph.textContent = fs ? '✕' : '⛶';
+        if (label) label.textContent = fs ? ' Exit Fullscreen' : ' Fullscreen';
       }
     };
 
@@ -329,11 +348,9 @@ const firstBonusIndex = data.pages.length;
       });
 
       const labelTop = visible.length === 2 ? `${first + 1}–${last + 1} / ${total}` : `${first + 1} / ${total}`;
-      const labelBot = visible.length === 2 ? `Pages ${first + 1}–${last + 1} of ${total}` : `Page ${first + 1} of ${total}`;
 
       if (select) select.value = String(first);
       if (indTop) indTop.textContent = labelTop;
-      if (indBot) indBot.textContent = labelBot;
 
       prevBtns.forEach((b) => b && ((b as HTMLButtonElement).disabled = first === 0));
       nextBtns.forEach((b) => b && ((b as HTMLButtonElement).disabled = last >= total - 1));
