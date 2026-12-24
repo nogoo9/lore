@@ -5,12 +5,12 @@ Canonical instructions for **Antigravity** and **Claude Code** agents working in
 ## Project Summary
 
 **Lore** is a static-first dark-fantasy portfolio monorepo by **eterna2** showcasing:
-- **Graphic Novels** (`novels/` — 5 titles, comic reader + bonus art + 3 EPUB 3 downloads)
+- **Graphic Novels** (`novels/` — 7 titles, comic reader + bonus art + 3 EPUB 3 downloads)
 - **Novella & Short Fiction** (`fiction/` — 2 works, Dark/Parchment reading room)
-- **Poems & Inscriptions** (`poems/` — 5 entries, broadside anthology with lightbox plates)
+- **Poems & Inscriptions** (`poems/` — 7 entries, broadside anthology with lightbox plates)
 - **Character Designs** (`characters/` — 8 Dramatis Personae dossiers & turnaround studies)
 - **World Lore Codex** (`lore/` — 6 cross-linked places, concepts, artifacts, realms)
-- **Short Films** (`films/` — 7 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
+- **Short Films** (`films/` — 8 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
 
 See `INTENT.md` for product direction and non-goals, and `docs/ARCHITECTURE.md` for asset pipeline decisions.
 
@@ -35,9 +35,9 @@ Do not use `npm` or `yarn` for installs or lockfiles. Use `bun` only.
 
 - `.prototools` — Pinned `bun` and `moon` versions
 - `.moon/` — Moon v2 workspace and toolchain configs
-- `apps/web/` — Astro 5 static portfolio site (`@lore/web`)
+- `apps/web/` — Astro 7 static portfolio site (`@lore/web`)
 - `packages/shared/` — Shared TypeScript types and constants (`@lore/shared`)
-- `.agents/rules/` — Modular rules for architecture, media/3D, and code style
+- `.agents/rules/` — Modular rules for architecture, media/3D, code style, and content/voice/codex sync
 - `.agents/skills/cloudflare-lore-deploy/` — Cloudflare R2 + Workers Static Assets + YouTube deploy runbook
 - `docs/ARCHITECTURE.md` — Asset strategy, 3D viewer design, and scaling brainstorm
 - `LICENSING.md` / `LICENSE` / `LICENSE-CONTENT` — Split license (`MIT` code, `CC-BY-NC-ND-4.0` art & lore)
@@ -52,4 +52,6 @@ Do not use `npm` or `yarn` for installs or lockfiles. Use `bun` only.
   - `egm` (Elephant-Goldfish Model) for design specs, multi-lens reviews, and drift checks
 - **Respect `INTENT.md`** before proposing new features, frameworks, or CMS layers.
 - **Never commit heavy raw media** (`.psd`, `.blend`, `.fbx`, `.mov`, uncompressed `.gltf`). Follow `.agents/rules/media-and-3d.md`.
+- **Avoid AI-writing anti-patterns in all copy.** Before finalizing any text, blurb, bio, caption, or story edit, read and cross-reference `.agents/rules/content-and-voice.md` (no em-dash overuse, binary contrast formulas, stock LLM adjectives, calm-adverb stacking, rule-of-three padding, SaaS phrasing, prompt-changelog leaks, museum-placard distancing, or stale facts/local paths; third-person bios; creator-focused `/about/`).
+- **Keep Characters & World Codex synced on new content.** Whenever adding a graphic novel, poem, fiction piece, short film, or concept sheet, follow Section 2 of `.agents/rules/content-and-voice.md` to update affected `characters/*.md`, `lore/*.md`, symmetrical `loreSlugs`/`appearances`, `characters/index.astro` profile-sheet bands, and cohesive profile avatars (fresh R2 keys).
 - **Always run verification** (`moon run :check` and `moon run :build`) before claiming work is done.
