@@ -218,6 +218,16 @@ POEM_PLATES = {
     "her-pepper-tree": "2026-12-25_poem-plate_18_her-pepper-tree.jpg",
     "as-you-sow": "2026-12-25_poem-plate_19_as-you-sow.jpg",
     "valentine-winter-song": "2026-12-25_poem-plate_20_valentine-winter-song.jpg",
+    "i-heard-i": "2026-12-25_poem-plate_21_i-heard-i.jpg",
+    "i-heard-ii": "2026-12-25_poem-plate_22_i-heard-ii.jpg",
+    "no-more": "2026-12-25_poem-plate_23_no-more.jpg",
+    "thursday-night": "2026-12-25_poem-plate_24_thursday-night.jpg",
+    "thursday-night-ii": "2026-12-25_poem-plate_25_thursday-night-ii.jpg",
+    "thursday-night-iii": "2026-12-25_poem-plate_26_thursday-night-iii.jpg",
+    "cannot": "2026-12-25_poem-plate_27_cannot.jpg",
+    "a-dozen-of-red-roses": "2026-12-25_poem-plate_28_a-dozen-of-red-roses.jpg",
+    "valentine": "2026-12-25_poem-plate_29_valentine.jpg",
+    "haku": "2026-12-25_poem-plate_30_haku.jpg",
 }
 
 # Standalone Dramatis Personae-style profile avatars (3:4 masters -> uncropped dossier + 4:5 card)
