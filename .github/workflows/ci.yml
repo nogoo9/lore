@@ -44,20 +44,10 @@ jobs:
           PUBLIC_MEDIA_BASE_URL: https://media.nogoo9.xyz
         run: bun run --cwd apps/web build
 
-      - name: Verify .assetsignore, _headers, and zero local media or video leaks
-        run: |
-          test -f apps/web/dist/.assetsignore
-          test -f apps/web/dist/_headers
-          if grep -rnE '="(/?)media/|data-lightbox-src="/media/|srcset="/media/' apps/web/dist/; then
-            echo "::error::Found unrewritten local /media/ reference in apps/web/dist/"
-            exit 1
-          fi
-          if grep -rnE 'https://media\.nogoo9\.xyz/[^"'\'' <>]+\.(mp4|webm)' apps/web/dist/; then
-            echo "::error::Found R2 video fallback reference in apps/web/dist/ (videos must use YouTube)"
-            exit 1
-          fi
-          grep -q 'jIzMM6wXM20' apps/web/dist/films/index.html
-          echo "R2 production bundle verified cleanly."
+      - name: Verify .assetsignore, _headers, unit tests, and zero R2 leaks
+        env:
+          REQUIRE_DIST: '1'
+        run: bun test
 
   dependency-review:
     name: Dependency review

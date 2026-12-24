@@ -67,6 +67,9 @@ moon run :check
 # Build static production bundle (apps/web/dist/)
 moon run :build
 
+# Run unit tests & production bundle verification
+bun test
+
 # Start local Astro dev server
 moon run web:dev
 ```
@@ -117,7 +120,7 @@ Deployment targets **Cloudflare Workers Static Assets** via [`apps/web/wrangler.
 
 ```text
 lore/
-├── apps/web/                  # Astro 5 static portfolio (@lore/web) & wrangler.jsonc
+├── apps/web/                  # Astro 7 static portfolio (@lore/web) & wrangler.jsonc
 │   ├── public/.assetsignore   # Excludes media/ from Workers Static Assets bundle
 │   └── src/
 │       ├── content/           # Typed collections (novels, fiction, poems, characters, lore, films)
@@ -148,8 +151,8 @@ lore/
 ## OpenSSF Best Practices Posture
 
 - **Dual Licensing:** OSI-approved `MIT` license for software code (`LICENSE`) + `CC-BY-NC-ND-4.0` for original art/lore (`LICENSE-CONTENT`).
-- **CI & Supply Chain Security:** SHA-pinned GitHub Actions, least-privilege `permissions`, `persist-credentials: false`, automated type-check/build/R2-leak checks, monthly grouped Dependabot updates, Dependency Review on PRs, **gitleaks** secret scanning, **bun audit**, **OSV-Scanner**, **CodeQL** (`javascript-typescript`, `python`, `actions`), and **OpenSSF Scorecard**. Run locally anytime with `bun run security` (`--report-only` for triage).
-- **Static Attack Surface:** Pure static HTML/CSS/vanilla JS — zero backend runtime, zero database, zero user auth.
+- **CI & Supply Chain Security:** SHA-pinned GitHub Actions, least-privilege `permissions`, `persist-credentials: false`, automated type-check/build/`bun test`/R2-leak checks, monthly grouped Dependabot updates, Dependency Review on PRs, **gitleaks** secret scanning, **bun audit**, **OSV-Scanner**, **CodeQL** (`javascript-typescript`, `python`, `actions`), and **OpenSSF Scorecard**. Run locally anytime with `bun test` and `bun run security` (`--report-only` for triage).
+- **Static Attack Surface & HTTP Hardening:** Pure static HTML/CSS/vanilla JS — zero backend runtime, zero database, zero user auth — served with `Content-Security-Policy`, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, and `CORP` (`apps/web/public/_headers`).
 - **Media Transport Security:** R2 custom domain `media.nogoo9.xyz` enforced at TLS 1.2+ with read-only CORS limited to `https://lore.nogoo9.xyz`.
 
 ---

@@ -15,6 +15,7 @@
     "dev": "moon run web:dev",
     "build": "moon run :build",
     "check": "moon run :check",
+    "test": "bun test",
     "clean": "moon run :clean",
     "security": "bun run scripts/security-scan.ts",
     "prepare:media": "python scripts/prepare-media.py",
