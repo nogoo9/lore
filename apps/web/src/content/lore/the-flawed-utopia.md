@@ -12,6 +12,6 @@ order: 6
 featured: true
 ---
 
-Preserved in the two recovered *Shattered Desert Utopia* plates, the **Flawed Utopia** imagines perfection made monumental: a vast, unchanging desert presided over by a planet-scale entity built from gothic arches, shattered stone, and a towering central eye.
+Preserved in ***A Flaw: All It Takes Is Only a Crack*** and its recovered *Shattered Desert Utopia* draft plates, the **Flawed Utopia** imagines perfection made monumental: a vast, unchanging desert presided over by a planet-scale entity built from gothic arches, shattered stone, and a towering central eye.
 
-A single flaw—*a lone crack, a flawed seam*—fractures its certainty until the heart inside bleeds away into a smoking crater beneath the feet of three watching travelers: the **Lady Dark Knight**, **Anorien**, and the **Faerie Piper**.
+A single flaw—*a lone crack, a flawed seam*—fractures its certainty until the heart inside bleeds away into a smoking crater beneath the feet of three watching travelers: the **Lady Dark Knight**, **Anorien**, and **Echoes** (*The Faerie Piper*).

@@ -21,6 +21,6 @@ featured: false
 summary: "A slender faerie musician from the Echoes realm, adorned in inked spiral markings, tattered moth-like wings, and an antennaed leather hood."
 ---
 
-Appearing in the **Echoes** concept art and *A Flaw in the Heart* previews alongside Anorien and the Dark Knight, **The Faerie Piper** is a poised, enigmatic wanderer framed by ragged chitin-brown wings and trailing ribbon tails.
+Appearing in the **Echoes** concept art and ***A Flaw: All It Takes Is Only a Crack*** alongside Anorien and the Dark Knight, **Echoes (The Faerie Piper)** is a poised, enigmatic wanderer framed by ragged chitin-brown wings and trailing ribbon tails.
 
 Two turnaround explorations chart his outfit: an armored single-pauldron study and a stripped-back wrapped-strap variant, both anchored by the carved **bone pipe** and coiled antennae hood.
