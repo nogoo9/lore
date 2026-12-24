@@ -4,9 +4,9 @@ sourceWork: "Standalone Verse · 10 Jan"
 year: 2010
 originYear: 2010
 epigraph: "She was / We were / I am"
-artwork: "poems/was-noir-plate.webp"
-artworkThumb: "poems/was-noir-plate-thumb.webp"
-artworkAlt: "Paz Eterna kneeling in cold moonlight from a rain-streaked window, scattering pale ashes beside an open urn and his white weasel while a translucent unknown young woman fades near an ajar doorway"
+artwork: "poems/was-battlefield-plate.webp"
+artworkThumb: "poems/was-battlefield-plate-thumb.webp"
+artworkAlt: "Paz Eterna kneeling in bloodstained woods beside a scorched ember-flecked crater, his scythe, and white weasel, scattering pale ashes as the Elder Tree Sprite stands in drifting mist beneath a shattered rune-carved druidic archway"
 featured: false
 order: 8
 ---

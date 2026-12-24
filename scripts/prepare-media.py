@@ -209,8 +209,10 @@ POEM_PLATES = {
     "love-sonnet-only": "2026-12-24_poem-plate_09_love-sonnet-only.jpg",
     "one-shot-i": "2026-12-24_poem-plate_10_one-shot-i.jpg",
     "one-shot-ii": "2026-12-24_poem-plate_11_one-shot-ii.jpg",
-    "was-noir": "2026-12-25_poem-plate_12_was-v2-noir.jpg",
+    "was-battlefield": "2026-12-25_poem-plate_12_was-v3-battlefield.jpg",
     "blood-in-snow": "2026-12-25_poem-plate_13_blood-in-snow.jpg",
+    "sun-chaser": "2026-12-25_poem-plate_14_sun-chaser.jpg",
+    "words": "2026-12-25_poem-plate_15_words.jpg",
 }
 
 # Standalone Dramatis Personae-style profile avatars (3:4 masters -> uncropped dossier + 4:5 card)
