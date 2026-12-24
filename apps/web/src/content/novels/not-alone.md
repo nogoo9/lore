@@ -4,7 +4,7 @@ subtitle: "Chapter 1 — A Graphic Novel Adaptation"
 status: "Complete"
 year: 2026
 originYear: 2004
-summary: "In deep darkness beneath a solar eclipse, a sightless ancient elf accepts the cold hand of a quiet stranger. Together they walk through ruined streets toward her final gift: the warmth of sunrise."
+summary: "In darkness beneath an eclipse, a sightless elf takes a cold-handed stranger’s hand and walks with him toward one last sunrise."
 cover: "novels/not-alone/page-01.webp"
 coverThumb: "novels/not-alone/thumb-01.webp"
 epubKey: "epubs/Not-Alone_eterna2.epub"
@@ -27,4 +27,4 @@ bonusArt:
   - { src: "novels/not-alone/bonus-02.webp", thumb: "novels/not-alone/bonus-thumb-02.webp", label: "Original Concept Artwork (15 Aug 2004)", caption: "Original signed illustration by eterna2 that seeded the visual design" }
 ---
 
-Adapted from eterna2’s short story *Dream – Not Alone* and anchored by the original 2004 concept artwork of Anorien. This edition pairs all 6 finalized 2K pages with the framed special edition plate and the original 2004 illustration, and connects directly to the 41-second animated short film.
+Adapted from the short story *Dream – Not Alone* and anchored by the August 2004 Anorien sketch. Collects all 6 pages, the special edition plate, the original 2004 drawing, and the 41-second short film.

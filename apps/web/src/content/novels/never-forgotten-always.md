@@ -4,7 +4,7 @@ subtitle: "Anorien: The Faerie · Based on the 2005 Poem “A Hug”"
 status: "Complete"
 year: 2026
 originYear: 2005
-summary: "In a quiet rain-soaked forest, Anorien pauses before a massive, stitched patchwork hound with sorrowed, jealous eyes—choosing tenderness over instinct with the words, “Never forgotten, always.”"
+summary: "In a rain-soaked forest, Anorien faces a huge stitched hound with sorrowful eyes and kneels to say, “Never forgotten, always.”"
 cover: "novels/never-forgotten-always/page-01.webp"
 coverThumb: "novels/never-forgotten-always/thumb-01.webp"
 characterSlugs: ["anorien"]

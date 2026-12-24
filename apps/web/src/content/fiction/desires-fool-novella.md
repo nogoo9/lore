@@ -3,7 +3,7 @@ title: "Desire’s Fool"
 subtitle: "A Dark Fantasy Novella — Based on the concept art by eterna2"
 kind: "Novella"
 year: 2026
-summary: "Complete prose novella spanning the Prologue, Chapters I–V, and the Epilogue: The Necromancer’s Cue. Read in dark obsidian or warm parchment mode alongside the companion graphic novel."
+summary: "Prologue, Chapters I–V, and Epilogue (The Necromancer’s Cue), written alongside the Desire’s Fool graphic novel."
 cover: "novels/desires-fool/page-01.webp"
 coverThumb: "novels/desires-fool/thumb-01.webp"
 coverPosition: "center center"

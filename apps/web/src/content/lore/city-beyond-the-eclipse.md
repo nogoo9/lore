@@ -12,6 +12,6 @@ order: 5
 featured: true
 ---
 
-In *I Am Not Alone*, the world rests in near-total silence beneath a red-ringed eclipse. Broken stone arches lead outward to a high ridge overlooking an ancient walled city shrouded in dusk.
+In *I Am Not Alone*, a ruined city sits in silence beneath a red-ringed eclipse. Broken stone arches lead out to a ridge above the walls.
 
-Unlike the freezing borderlands of *Desire’s Fool*, this realm ends not in iron rigging, but in release: a cool morning breeze, cascading sunrise colors remembered from childhood, and the quiet assurance that the voices left behind are finally at peace.
+Where *Desire’s Fool* ends on iron rigging, this story ends in release: cool morning wind, remembered sunrise colors, and the voices in Anorien’s head finally going still.

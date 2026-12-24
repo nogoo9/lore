@@ -2,7 +2,7 @@
 title: "The First Spark & Lantern-Watch"
 category: "Artifact"
 era: "Age of Frost"
-summary: "The legendary smokeless flame rumored to burn on the proscenium of the Ancient Theater—powerful enough to rekindle a thousand dead hearths."
+summary: "A smokeless flame rumored to burn on the Ancient Theater’s stage, strong enough to relight a thousand cold hearths."
 image: "lore/first-spark-and-lantern-watch.webp"
 imageThumb: "lore/first-spark-and-lantern-watch-thumb.webp"
 imageAlt: "Snowbound Lantern-Watch outpost and watchtower lit by tallow braziers, with a distant golden ember glimmering beyond the northern treeline"
@@ -12,8 +12,8 @@ order: 3
 featured: true
 ---
 
-For generations, Anorien’s people served as the **Lantern-Watch** of the borderlands, tending tallow braziers to push back a creeping frost that was less a season than the world running out of fire.
+For generations, Anorien’s people served as the **Lantern-Watch** of the borderlands, tending tallow braziers against a creeping frost as the world ran out of fire.
 
-When the sky-wells began to freeze, a blind cartographer stumbled into the watchtower bearing a map drawn in tallow and soot. On a blank stretch past the northern timberline, he named the **First Spark**: a flame that never smokes and never cools, hidden upon the Ancient Theater’s stage.
+When the sky-wells froze, a blind cartographer stumbled into the watchtower with a map drawn in tallow and soot. Past the northern timberline, he marked the **First Spark**: a smokeless flame on the Ancient Theater’s stage.
 
-His warning proved prophetic: *"Mind the price, though. Everything on that stage has strings attached."*
+He left one warning: *"Mind the price, though. Everything on that stage has strings attached."*
