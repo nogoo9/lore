@@ -1813,11 +1813,166 @@ main {
 
 /* ---------- Short Film Screening Room ---------- */
 
-.screening-grid {
+html.is-film-maximized {
+  overflow: hidden;
+}
+
+.screening-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.75fr) minmax(290px, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'stage playlist'
+    'meta  playlist';
+  gap: 0 1.5rem;
   align-items: start;
+}
+
+.theater-stage {
+  grid-area: stage;
+  background: #040405;
+  border: 1px solid var(--border-strong);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+  scroll-margin-top: 60px;
+}
+
+.theater-fs-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  background: rgba(9, 8, 10, 0.94);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.theater-fs-bar .reader-group {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.theater-fs-bar strong {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.theater-meta {
+  grid-area: meta;
+  padding: 1.15rem 1.35rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.playlist-panel {
+  grid-area: playlist;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+/* Desktop wide Theater mode: break out to fill widescreen monitors */
+.screening-layout.is-theater {
+  width: min(96vw, 1680px);
+  margin-left: calc(50% - min(48vw, 840px));
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    'stage'
+    'meta'
+    'playlist';
+  gap: 0;
+}
+
+.screening-layout.is-theater .theater-media {
+  width: min(100%, calc((100dvh - 150px) * var(--film-aspect-num, 1.7778)));
+  margin: 0 auto;
+}
+
+.screening-layout.is-theater .playlist-panel {
+  margin-top: 1.35rem;
+}
+
+.screening-layout.is-theater .playlist-group-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.65rem;
+}
+
+/* Full-viewport Maximize mode (native Fullscreen API + CSS fixed fallback) */
+.theater-stage:fullscreen,
+.theater-stage.is-maximized {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100vw;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: #000;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.theater-stage:fullscreen .theater-fs-bar,
+.theater-stage.is-maximized .theater-fs-bar {
+  display: flex;
+}
+
+.theater-stage:fullscreen .theater-media,
+.theater-stage.is-maximized .theater-media {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  margin: 0;
+}
+
+.theater-synopsis {
+  margin-top: 0.35rem;
+}
+
+.theater-synopsis summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0.35rem;
+  list-style: none;
+}
+
+.theater-synopsis summary::-webkit-details-marker {
+  display: none;
+}
+
+.theater-synopsis summary::before {
+  content: '▸';
+  display: inline-block;
+  transition: transform 0.16s ease;
+}
+
+.theater-synopsis[open] summary::before {
+  transform: rotate(90deg);
 }
 
 .screening-single {
@@ -1841,35 +1996,17 @@ main {
   justify-content: center;
 }
 
-.theater-frame {
-  background: #040405;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.theater-frame video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-}
-
-.theater-meta {
-  padding: 1.25rem 1.35rem;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-}
-
 .theater-meta h2 {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
-  margin: 0.3rem 0 0.45rem;
+  font-size: 1.4rem;
+  margin: 0.25rem 0 0.2rem;
 }
 
 .theater-meta p {
   margin: 0;
   color: var(--text-soft);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 .playlist {
@@ -1881,17 +2018,18 @@ main {
 .series-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+  gap: 0.45rem;
 }
 
 .filter-pill {
-  padding: 0.42rem 0.9rem;
+  padding: 0.38rem 0.82rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  flex: 0 0 auto;
   cursor: pointer;
   transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
@@ -2009,8 +2147,8 @@ main {
 .theater-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #050506;
+  aspect-ratio: var(--film-aspect, 16 / 9);
+  background: #000;
   overflow: hidden;
 }
 
@@ -2020,6 +2158,11 @@ main {
   width: 100%;
   height: 100%;
   border: 0;
+  background: #000;
+}
+
+.theater-media video {
+  object-fit: contain;
 }
 
 .theater-poster-btn {
@@ -2029,7 +2172,7 @@ main {
   height: 100%;
   padding: 0;
   border: 0;
-  background: #050506;
+  background: #000;
   cursor: pointer;
 }
 
@@ -2037,7 +2180,7 @@ main {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .theater-poster-btn:hover .play-overlay {
@@ -2247,13 +2390,89 @@ dialog.lightbox::backdrop {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .screening-grid,
+  .screening-layout,
   .film-feature-card,
   .fiction-grid,
   .reading-layout,
   .detail-grid,
   .poem-broadside {
     grid-template-columns: 1fr;
+  }
+
+  .screening-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .screening-layout.is-theater {
+    width: auto;
+    margin-left: 0;
+  }
+
+  .theater-stage:not(:fullscreen):not(.is-maximized) {
+    width: 100%;
+    border-radius: var(--radius) var(--radius) 0 0;
+    scroll-margin-top: 60px;
+  }
+
+  .theater-meta {
+    width: 100%;
+    padding: 0.85rem 1rem 0.95rem;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .theater-meta h2 {
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  .theater-actions {
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    gap: 0.5rem;
+  }
+
+  .playlist-panel {
+    width: 100%;
+    margin-top: 0.9rem;
+    gap: 0.75rem;
+  }
+
+  .series-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.15rem;
+  }
+
+  .series-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .films-hero {
+    padding: 0.85rem 0 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: none;
+  }
+
+  .films-hero .eyebrow {
+    margin-bottom: 0.3rem;
+  }
+
+  .films-hero h1 {
+    font-size: clamp(1.45rem, 5vw, 2rem);
+    margin-bottom: 0.25rem;
+  }
+
+  @media (min-height: 520px) {
+    .theater-stage:not(:fullscreen):not(.is-maximized) {
+      position: sticky;
+      top: 60px;
+      z-index: 25;
+      border-bottom: 1px solid var(--border);
+    }
   }
 
   .fiction-grid {
@@ -2326,6 +2545,88 @@ dialog.lightbox::backdrop {
 
   .comic-reader {
     scroll-margin-top: 52px;
+  }
+
+  main:has(.screening-layout) {
+    padding-top: 0.4rem;
+  }
+
+  .films-hero {
+    padding: 0.3rem 0 0.5rem;
+    margin-bottom: 0;
+  }
+
+  .films-hero .eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    gap: 0.35rem;
+    margin-bottom: 0.18rem;
+  }
+
+  .films-hero .eyebrow::before {
+    width: 12px;
+  }
+
+  .films-hero h1 {
+    font-size: 1.38rem;
+    margin-bottom: 0;
+  }
+
+  .films-hero-desc {
+    display: none;
+  }
+
+  .theater-stage:not(:fullscreen):not(.is-maximized) {
+    margin: 0 -0.75rem;
+    width: calc(100% + 1.5rem);
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    scroll-margin-top: 52px;
+  }
+
+  @media (min-height: 520px) {
+    .theater-stage:not(:fullscreen):not(.is-maximized) {
+      top: 52px;
+    }
+  }
+
+  .theater-meta {
+    margin: 0 -0.75rem;
+    width: calc(100% + 1.5rem);
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    padding: 0.6rem 0.8rem 0.7rem;
+  }
+
+  .theater-meta .theater-actions {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    gap: 0.4rem;
+  }
+
+  .theater-meta .theater-actions .btn-sm {
+    padding: 0.34rem 0.58rem;
+    font-size: 0.75rem;
+  }
+
+  .theater-meta .theater-actions .btn-label {
+    display: none;
+  }
+
+  .theater-synopsis summary {
+    margin-bottom: 0;
+  }
+
+  .theater-synopsis[open] summary {
+    margin-bottom: 0.3rem;
+  }
+
+  .series-filters {
+    margin: 0 -0.75rem;
+    padding: 0 0.75rem 0.15rem;
   }
 
   .reader-toolbar {

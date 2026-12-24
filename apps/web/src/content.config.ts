@@ -130,6 +130,7 @@ const films = defineCollection({
     sceneNumber: z.number().int(),
     duration: z.string(),
     resolution: z.string().default('1280×720 H.264'),
+    aspectRatio: z.string().optional(),
     sizeLabel: z.string().optional(),
     youtubeId: z.string().optional(),
     youtubeUrl: z.url().optional(),
