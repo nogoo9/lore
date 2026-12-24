@@ -4,10 +4,7 @@
 [![Content License: CC BY-NC-ND 4.0](https://img.shields.io/badge/art%20%26%20lore-CC%20BY--NC--ND%204.0-b54549.svg)](LICENSING.md)
 [![CI](https://github.com/nogoo9/lore/actions/workflows/ci.yml/badge.svg)](https://github.com/nogoo9/lore/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nogoo9/lore/badge)](https://scorecard.dev/viewer/?uri=github.com/nogoo9/lore)
-[![OpenSSF Best Practices](https://img.shields.io/badge/OpenSSF%20Best%20Practices-ready%20to%20register-7a9b73.svg)](https://www.bestpractices.dev/en)
-
-> **Once you make `nogoo9/lore` public and register it at [bestpractices.dev](https://www.bestpractices.dev/en/projects/new), replace the `OpenSSF Best Practices` badge line above with:**
-> `[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/<PROJECT_ID>/badge)](https://www.bestpractices.dev/projects/<PROJECT_ID>)`
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18648/badge)](https://www.bestpractices.dev/projects/18648)
 
 **Lore** is a fast, static-first dark-fantasy portfolio and visual archive created by **eterna2**, gathering graphic novels, prose fiction, poems, character designs, world lore, EPUB 3 downloads, and animated short films under one distraction-free site.
 
