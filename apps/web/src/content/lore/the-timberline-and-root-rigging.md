@@ -18,3 +18,4 @@ Later woodland stories return to these older groves:
 
 - In ***Bittersweet***, mossy stone arches and root-bound gravestones mark the clearing where Paz Eterna, Anorien, and all three sprites gather over wax-sealed letters.
 - In ***Nature’s Daughters***, the trio keeps vigil over the **Slumbering Mother** beneath a mossy earthen mound lit by spinning fireflies, shedding silver tears that fade into the soil.
+- In the poem [*Was*](/poems/was/), a ruined rune-carved druidic archway stands scorched in bloodstained woods where Paz Eterna scatters the Elder Sentinel’s ashes after a war with the sprites.

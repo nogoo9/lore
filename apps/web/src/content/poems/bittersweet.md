@@ -1,7 +1,8 @@
 ---
 title: "Bittersweet"
-sourceWork: "Bittersweet — A Love Passé"
+sourceWork: "Bittersweet — A Love Passé · 10 Jan"
 year: 2026
+originYear: 2010
 epigraph: "yet still I dream / Bittersweet"
 artwork: "poems/bittersweet-plate.webp"
 artworkThumb: "poems/bittersweet-plate-thumb.webp"

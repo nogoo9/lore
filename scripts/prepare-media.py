@@ -205,6 +205,19 @@ POEM_PLATES = {
     "a-hug": "2026-12-24_poem-plate_05_a-hug.jpg",
     "night-view": "2026-12-24_poem-plate_06_night-view.jpg",
     "natures-daughter": "2026-12-24_poem-plate_07_natures-daughter.jpg",
+    "silent-autumn-love": "2026-12-24_poem-plate_08_silent-autumn-love.jpg",
+    "love-sonnet-only": "2026-12-24_poem-plate_09_love-sonnet-only.jpg",
+    "one-shot-i": "2026-12-24_poem-plate_10_one-shot-i.jpg",
+    "one-shot-ii": "2026-12-24_poem-plate_11_one-shot-ii.jpg",
+    "was-battlefield": "2026-12-25_poem-plate_12_was-v3-battlefield.jpg",
+    "blood-in-snow": "2026-12-25_poem-plate_13_blood-in-snow.jpg",
+    "sun-chaser-terminator": "2026-12-25_poem-plate_14_sun-chaser-v2-terminator.jpg",
+    "words": "2026-12-25_poem-plate_15_words.jpg",
+    "not-tonight": "2026-12-25_poem-plate_16_not-tonight.jpg",
+    "love-and-fate": "2026-12-25_poem-plate_17_love-and-fate.jpg",
+    "her-pepper-tree": "2026-12-25_poem-plate_18_her-pepper-tree.jpg",
+    "as-you-sow": "2026-12-25_poem-plate_19_as-you-sow.jpg",
+    "valentine-winter-song": "2026-12-25_poem-plate_20_valentine-winter-song.jpg",
 }
 
 # Standalone Dramatis Personae-style profile avatars (3:4 masters -> uncropped dossier + 4:5 card)
@@ -487,6 +500,17 @@ def main() -> None:
             OUT_ROOT / "poems" / f"{slug}-plate-thumb.webp",
             full_w=1200,
             thumb_w=720,
+        )
+
+    # 4d. Haiku section wide 16:9 ink-and-watercolor scroll header
+    haiku_scroll = AI_ART / "2002-2009_Haiku" / "2026-12-24_haiku-header-scroll.jpg"
+    if haiku_scroll.is_file():
+        export_pair(
+            haiku_scroll,
+            OUT_ROOT / "poems" / "haiku-scroll-banner.webp",
+            OUT_ROOT / "poems" / "haiku-scroll-banner-thumb.webp",
+            full_w=1344,
+            thumb_w=1280,
         )
 
     # 5. Short Film (final 0:41 cut; earlier scenes 01-04 in source archive are WIP)

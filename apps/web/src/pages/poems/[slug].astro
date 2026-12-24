@@ -1,0 +1,215 @@
+---
+import { getCollection } from 'astro:content';
+import { mediaUrl } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPoemYear, hasCjk, parseStanzas, toRoman } from '../../lib/poems';
+
+export async function getStaticPaths() {
+  const poemsRaw = await getCollection('poems');
+  const poems = poemsRaw
+    .filter((p) => p.data.form !== 'haiku')
+    .sort((a, b) => a.data.order - b.data.order);
+
+  return poems.map((entry, idx) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      plateNum: toRoman(idx + 1),
+      index: idx,
+      total: poems.length,
+      prev: idx > 0 ? poems[idx - 1] : null,
+      next: idx < poems.length - 1 ? poems[idx + 1] : null,
+    },
+  }));
+}
+
+const { entry, plateNum, index, total, prev, next } = Astro.props;
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+
+const [novels, films] = await Promise.all([
+  getCollection('novels'),
+  getCollection('films'),
+]);
+
+const novelTitle = (slug: string) =>
+  novels.find((n) => n.id === slug)?.data.title ?? slug;
+
+const companionFilms = films
+  .filter((f) => f.data.companionPoemId === entry.id)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const shortFilmLabel = (title: string, count: number, duration: string) => {
+  if (count === 1) return `Watch Short Film (${duration})`;
+  const parts = title.split(' — ');
+  const tail = parts.length > 1 ? parts.slice(1).join(' · ') : title;
+  return `${tail} (${duration})`;
+};
+
+const stanzas = parseStanzas(entry.body ?? '');
+const lineCount = stanzas.reduce(
+  (sum, s) => sum + (s.length === 1 && (s[0] === '.' || s[0].startsWith('—')) ? 0 : s.length),
+  0,
+);
+const isShort = lineCount <= 8;
+const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.epigraph || `${entry.data.title} by eterna2 (${displayYear}).`}
+>
+  <nav class="poem-detail-bar" aria-label="Poem navigation">
+    <a class="poem-back-link" href="/poems/">← All Poems ({total})</a>
+    <div class="poem-detail-bar-right">
+      <span class="poem-detail-pos">{index + 1} / {total}</span>
+      <button type="button" class="btn btn-sm" id="poems-theme-toggle" aria-pressed="false">
+        Parchment
+      </button>
+    </div>
+  </nav>
+
+  <section class="poem-anthology poem-anthology--single" id="poem-anthology" data-theme="dark">
+    <article
+      class:list={[
+        'poem-spread',
+        'poem-spread--single',
+        isShort && 'poem-spread--short',
+      ]}
+    >
+      <div class="poem-verse-col">
+        <div class="poem-plate-meta">
+          <span class="poem-numeral">Plate {plateNum}</span>
+          <span aria-hidden="true">·</span>
+          <span class="poem-source">{entry.data.sourceWork}</span>
+          <span aria-hidden="true">·</span>
+          <span>{displayYear}</span>
+        </div>
+
+        <h1 class="poem-title poem-title--detail">{entry.data.title}</h1>
+
+        <div class:list={['poem-body', entry.data.acrostic && 'poem-body--acrostic']}>
+          {stanzas.map((lines) => {
+            if (lines.length === 1 && lines[0] === '.') {
+              return (
+                <div class="poem-stanza-break" aria-hidden="true">
+                  <span>✦</span>
+                </div>
+              );
+            }
+            if (lines.length === 1 && lines[0].startsWith('—')) {
+              return <p class="poem-sig">{lines[0]}</p>;
+            }
+            if (lines.length === 1 && /^\*[^*]+\*$/.test(lines[0])) {
+              return <p class="poem-stage-cue">{lines[0].slice(1, -1)}</p>;
+            }
+            const cjkBlock = lines.some((l) => hasCjk(l));
+            return (
+              <p class:list={['poem-stanza', cjkBlock && 'poem-stanza--cjk']} lang={cjkBlock ? 'zh' : undefined}>
+                {lines.map((line, i) => (
+                  <>
+                    {entry.data.acrostic ? (
+                      <><span class="acrostic-lead">{line.charAt(0)}</span>{line.slice(1)}</>
+                    ) : (
+                      line
+                    )}
+                    {i < lines.length - 1 && <br />}
+                  </>
+                ))}
+              </p>
+            );
+          })}
+        </div>
+
+        {(entry.data.companionNovelSlug || companionFilms.length > 0) && (
+          <div class="poem-links">
+            {entry.data.companionNovelSlug && (
+              <a class="btn btn-sm btn-primary" href={`/novels/${entry.data.companionNovelSlug}/`}>
+                Novel · {novelTitle(entry.data.companionNovelSlug)} →
+              </a>
+            )}
+            {companionFilms.map((film) => (
+              <a class="btn btn-sm poem-film-link" href={`/films/?film=${film.id}`}>
+                ▶ {shortFilmLabel(film.data.title, companionFilms.length, film.data.duration)}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {entry.data.artwork && (
+        <figure class="poem-plate">
+          <button
+            type="button"
+            class="poem-plate-btn"
+            data-lightbox-src={resolve(entry.data.artwork)}
+            data-lightbox-caption={`Plate ${plateNum} — ${entry.data.title}`}
+            aria-label={`Enlarge illustration for ${entry.data.title}`}
+          >
+            <img
+              src={resolve(entry.data.artworkThumb ?? entry.data.artwork)}
+              alt={entry.data.artworkAlt || entry.data.title}
+              loading="eager"
+              decoding="async"
+              width="720"
+              height="960"
+            />
+          </button>
+          <figcaption class="poem-plate-caption">
+            <span>Plate {plateNum} · {entry.data.title}</span>
+            <span>Click to enlarge</span>
+          </figcaption>
+        </figure>
+      )}
+    </article>
+
+    <nav class="poem-pager" aria-label="Previous and next poem">
+      {prev ? (
+        <a class="poem-pager-link poem-pager-prev" href={`/poems/${prev.id}/`}>
+          <span class="poem-pager-label">← Previous</span>
+          <span class="poem-pager-title">{prev.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      <a class="poem-pager-center" href="/poems/">Index</a>
+      {next ? (
+        <a class="poem-pager-link poem-pager-next" href={`/poems/${next.id}/`}>
+          <span class="poem-pager-label">Next →</span>
+          <span class="poem-pager-title">{next.data.title}</span>
+        </a>
+      ) : (
+        <a class="poem-pager-link poem-pager-next" href="/poems/haiku/">
+          <span class="poem-pager-label">Next Section →</span>
+          <span class="poem-pager-title">Haiku (2002–2009)</span>
+        </a>
+      )}
+    </nav>
+  </section>
+</BaseLayout>
+
+<script>
+  const anthology = document.getElementById('poem-anthology');
+  const toggleBtn = document.getElementById('poems-theme-toggle');
+
+  if (anthology && toggleBtn) {
+    const applyTheme = (theme: 'dark' | 'parchment') => {
+      anthology.dataset.theme = theme;
+      const isParchment = theme === 'parchment';
+      toggleBtn.textContent = isParchment ? 'Obsidian' : 'Parchment';
+      toggleBtn.setAttribute('aria-pressed', String(isParchment));
+      try {
+        localStorage.setItem('lore-reader-theme', theme);
+      } catch {}
+    };
+
+    try {
+      const saved = localStorage.getItem('lore-reader-theme');
+      if (saved === 'parchment' || saved === 'dark') applyTheme(saved);
+    } catch {}
+
+    toggleBtn.addEventListener('click', () => {
+      applyTheme(anthology.dataset.theme === 'dark' ? 'parchment' : 'dark');
+    });
+  }
+</script>

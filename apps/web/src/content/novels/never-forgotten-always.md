@@ -19,4 +19,4 @@ bonusArt: []
 
 A special-edition 2-page comic adapting eterna2’s 2005 poem **A Hug**, paired with a hand-drawn **0:15** narrated short film set in a twilight woodland rain.
 
-Read the full poem in [Poems & Inscriptions](/poems/#a-hug) or watch the animated adaptation in the [Screening Room](/films/?film=a-hug).
+Read the full poem in [Poems & Inscriptions](/poems/a-hug/) or watch the animated adaptation in the [Screening Room](/films/?film=a-hug).

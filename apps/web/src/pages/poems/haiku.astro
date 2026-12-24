@@ -1,0 +1,144 @@
+---
+import { getCollection } from 'astro:content';
+import { mediaUrl } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
+const resolve = (key: string) => mediaUrl(key, baseUrl);
+
+const poemsRaw = await getCollection('poems');
+const sortedAll = poemsRaw.sort((a, b) => a.data.order - b.data.order);
+const poemsCount = sortedAll.filter((p) => p.data.form !== 'haiku').length;
+const haiku = sortedAll.filter((p) => p.data.form === 'haiku');
+const haikuYears = [...new Set(haiku.map((h) => h.data.year))].sort((a, b) => b - a);
+const haikuByYear = haikuYears.map((year) => ({
+  year,
+  items: haiku.filter((h) => h.data.year === year),
+}));
+const haikuYearRange =
+  haikuYears.length > 1
+    ? `${haikuYears[haikuYears.length - 1]}\u2013${haikuYears[0]}`
+    : haikuYears[0]
+      ? String(haikuYears[0])
+      : '';
+---
+
+<BaseLayout
+  title="Haiku (2002–2009)"
+  description="Twenty-two short haiku by eterna2 arranged newest years first from July 2009 back to August 2002."
+>
+  <nav class="anthology-nav-bar" aria-label="Poetry sections">
+    <div class="anthology-tabs" role="tablist" aria-label="Verse form">
+      <a class="anthology-tab" href="/poems/">
+        Verses &amp; Plates <span>{poemsCount}</span>
+      </a>
+      <a class="anthology-tab is-active" href="/poems/haiku/" aria-current="page">
+        Haiku <span>{haiku.length}</span>
+      </a>
+    </div>
+
+    <div class="poem-controls">
+      <button type="button" class="btn btn-sm" id="poems-theme-toggle" aria-pressed="false">
+        Parchment
+      </button>
+    </div>
+  </nav>
+
+  <section class="poem-anthology poem-anthology--single" id="poem-anthology" data-theme="dark">
+    <section id="haiku" class="haiku-section haiku-section--standalone" aria-labelledby="haiku-heading">
+      <header class="haiku-head">
+        <figure class="haiku-scroll">
+          <button
+            type="button"
+            class="haiku-scroll-btn"
+            data-lightbox-src={resolve('poems/haiku-scroll-banner.webp')}
+            data-lightbox-caption="Haiku (2002–2009) — Ink-wash scroll"
+            aria-label="Enlarge Haiku header illustration"
+          >
+            <img
+              src={resolve('poems/haiku-scroll-banner-thumb.webp')}
+              alt="Panoramic ink and watercolor landscape passing from autumn maple leaves and a mossy tortoise on a misty lake through a butterfly on dewy reeds to snowy pines, a full moon, and a crimson petal on snow"
+              loading="eager"
+              decoding="async"
+              width="1280"
+              height="720"
+            />
+          </button>
+        </figure>
+        <div class="haiku-head-copy">
+          <div class="poem-plate-meta">
+            <span class="poem-numeral">Section II</span>
+            <span aria-hidden="true">·</span>
+            <span class="poem-source">Haiku</span>
+            {haikuYearRange && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{haikuYearRange}</span>
+              </>
+            )}
+          </div>
+          <h1 id="haiku-heading" class="poem-title">Haiku</h1>
+          <p class="haiku-intro">
+            {haiku.length} short pieces by eterna2, newest years first, spanning August 2002 to July 2009.
+          </p>
+        </div>
+      </header>
+
+      {haikuByYear.map(({ year, items }) => (
+        <div class="haiku-year-row">
+          <div class="haiku-year-label">{year}</div>
+          <div class="haiku-grid">
+            {items.map((entry) => {
+              const lines = (entry.body ?? '')
+                .trim()
+                .split(/\r?\n/)
+                .map((l) => l.trim())
+                .filter((l) => l.length > 0 && !l.startsWith('—'));
+              return (
+                <article id={entry.id} class="haiku-entry">
+                  <h2 class="haiku-entry-title">{entry.data.title}</h2>
+                  <p class="haiku-verse">
+                    {lines.map((line, i) => (
+                      <>{line}{i < lines.length - 1 && <br />}</>
+                    ))}
+                  </p>
+                  <p class="haiku-date">
+                    {entry.data.dateLabel ? `${entry.data.dateLabel} ${entry.data.year}` : String(entry.data.year)}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+
+      <p class="haiku-colophon">— eterna2</p>
+    </section>
+  </section>
+</BaseLayout>
+
+<script>
+  const anthology = document.getElementById('poem-anthology');
+  const toggleBtn = document.getElementById('poems-theme-toggle');
+
+  if (anthology && toggleBtn) {
+    const applyTheme = (theme: 'dark' | 'parchment') => {
+      anthology.dataset.theme = theme;
+      const isParchment = theme === 'parchment';
+      toggleBtn.textContent = isParchment ? 'Obsidian' : 'Parchment';
+      toggleBtn.setAttribute('aria-pressed', String(isParchment));
+      try {
+        localStorage.setItem('lore-reader-theme', theme);
+      } catch {}
+    };
+
+    try {
+      const saved = localStorage.getItem('lore-reader-theme');
+      if (saved === 'parchment' || saved === 'dark') applyTheme(saved);
+    } catch {}
+
+    toggleBtn.addEventListener('click', () => {
+      applyTheme(anthology.dataset.theme === 'dark' ? 'parchment' : 'dark');
+    });
+  }
+</script>

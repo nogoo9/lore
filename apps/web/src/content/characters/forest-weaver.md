@@ -55,3 +55,4 @@ Across the woodland stories, the trio appears together:
 - In ***Desire’s Fool***, the Forest Weaver tends the northern timberline and discovers silver wires braided straight into the roots beneath *The House of Applause*.
 - In ***Bittersweet***, all three sprites gather beside Paz Eterna and Anorien among overgrown stone arches and gravestones.
 - In ***Nature’s Daughters***, they keep vigil over the mossy earthen mound of the slumbering Mother as fireflies spin through the dark and the younger sprites shed fading silver tears.
+- In the illustrated poems, **The Elder Sentinel** appears in the scorched aftermath beyond the shattered druidic gateway ([*Was*](/poems/was/)), and the young **Forest Weaver** stands beneath rose-pink peppercorn branches in spring mist ([*Her Pepper Tree*](/poems/her-pepper-tree/)).

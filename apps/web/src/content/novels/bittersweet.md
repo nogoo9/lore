@@ -25,4 +25,4 @@ bonusArt: []
 
 A 6-page graphic novel adapting eterna2’s poem **Bittersweet** alongside the companion **0:15** animated forest duet musical. Featuring **Paz Eterna**, **Anorien**, and all three **Tree Sprites** (*The Elder Sentinel*, *The Forest Weaver*, and *The Sapling Sprite*).
 
-Read the original verse in [Poems & Inscriptions](/poems/#bittersweet) or watch the duet in the [Screening Room](/films/?film=bittersweet).
+Read the original verse in [Poems & Inscriptions](/poems/bittersweet/) or watch the duet in the [Screening Room](/films/?film=bittersweet).

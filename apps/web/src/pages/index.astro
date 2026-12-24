@@ -17,7 +17,9 @@ const [novels, fiction, poems, characters, loreEntries, films] = await Promise.a
 
 const sortedNovels = novels.sort((a, b) => a.data.order - b.data.order);
 const sortedFiction = fiction.sort((a, b) => a.data.order - b.data.order);
-const sortedPoems = poems.sort((a, b) => a.data.order - b.data.order);
+const allPoems = poems.sort((a, b) => a.data.order - b.data.order);
+const sortedPoems = allPoems.filter((p) => p.data.form !== 'haiku');
+const haikuCount = allPoems.filter((p) => p.data.form === 'haiku').length;
 const sortedCharacters = characters.sort((a, b) => a.data.order - b.data.order);
 const sortedLore = loreEntries.sort((a, b) => a.data.order - b.data.order);
 const sortedFilms = films.sort((a, b) => a.data.order - b.data.order);
@@ -65,7 +67,7 @@ const filmResSummary = (seriesName: string) => {
 const desiresFool = sortedNovels.find((n) => n.id === 'desires-fool');
 const restNovels = sortedNovels.filter((n) => n.id !== 'desires-fool');
 const featuredPoem = sortedPoems[0];
-const restPoems = sortedPoems.slice(1);
+const restPoems = sortedPoems.slice(1, 7);
 const featuredSeries = filmSeries[0];
 const restSeries = filmSeries.slice(1);
 const nightViewPoem = sortedPoems.find((p) => p.id === 'night-view');
@@ -127,7 +129,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
     <div class="hero-triptych" aria-label="Featured works">
       {nightViewPoem?.data.artwork && (
-        <a class="cover-frame triptych-left" href={`/poems/#${nightViewPoem.id}`}>
+        <a class="cover-frame triptych-left" href={`/poems/${nightViewPoem.id}/`}>
           <img
             src={resolve(nightViewPoem.data.artworkThumb ?? nightViewPoem.data.artwork)}
             alt="Night View illustrated poem plate"
@@ -348,11 +350,11 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
         <span class="section-num">03</span>
         <h2>Poems &amp; Inscriptions</h2>
       </div>
-      <a class="section-link" href="/poems/">Open anthology →</a>
+      <a class="section-link" href="/poems/">Open anthology ({sortedPoems.length} · {haikuCount} haiku) →</a>
     </div>
 
     {featuredPoem && (
-      <a class="poem-feature-home" href={`/poems/#${featuredPoem.id}`}>
+      <a class="poem-feature-home" href={`/poems/${featuredPoem.id}/`}>
         {featuredPoem.data.artwork && (
           <div class="poem-home-plate sheen-cover">
             <img
@@ -378,7 +380,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
       {restPoems.map((poem, idx) => {
         const excerpt = (poem.body ?? '').split(/\r?\n\s*\r?\n/)[0] ?? '';
         return (
-          <a class="poem-mini-card" href={`/poems/#${poem.id}`}>
+          <a class="poem-mini-card" href={`/poems/${poem.id}/`}>
             {poem.data.artwork && (
               <div class="poem-mini-thumb sheen-cover">
                 <img
