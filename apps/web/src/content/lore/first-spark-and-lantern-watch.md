@@ -3,9 +3,9 @@ title: "The First Spark & Lantern-Watch"
 category: "Artifact"
 era: "Age of Frost"
 summary: "The legendary smokeless flame rumored to burn on the proscenium of the Ancient Theater—powerful enough to rekindle a thousand dead hearths."
-image: "novels/desires-fool/page-06.webp"
-imageThumb: "novels/desires-fool/thumb-06.webp"
-imageAlt: "Snowbound borderland watchtower and the blind cartographer unrolling his tallow map"
+image: "lore/first-spark-and-lantern-watch.webp"
+imageThumb: "lore/first-spark-and-lantern-watch-thumb.webp"
+imageAlt: "Snowbound Lantern-Watch outpost and watchtower lit by tallow braziers, with a distant golden ember glimmering beyond the northern treeline"
 relatedCharacters: ["anorien"]
 relatedNovels: ["desires-fool"]
 order: 3

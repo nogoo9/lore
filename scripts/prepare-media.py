@@ -42,6 +42,7 @@ OUT_ROOT = REPO_ROOT / "apps" / "web" / "public" / "media"
 DF_SB = AI_ART / "2026-12-23_Desires-Fool" / "storyboard"
 DF_FILMS = AI_ART / "2026-12-23_Desires-Fool" / "films"
 CONCEPT_ROOT = AI_ART / "concept-art"
+WORLD_CODEX_DIR = CONCEPT_ROOT / "world-codex"
 NA_GN = AI_ART / "2026-12-23_Not-Alone" / "graphic-novel"
 NA_VID = AI_ART / "2026-12-23_Not-Alone" / "videos"
 BT_GN = AI_ART / "2026-12-23_Bittersweet" / "graphic-novel"
@@ -143,6 +144,16 @@ CONCEPT_SHEETS = {
     "thelandria-megan-and-lance": CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_megan-and-lance_key-art.jpg",
     "thelandria-megan-turnaround": CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_megan-priestess_turnaround.jpg",
     "thelandria-lance-turnaround": CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_lance-cleric_turnaround.jpg",
+}
+
+# World Codex standalone 4:3 key-art scenes -> lore/<slug>.webp (+ -thumb.webp)
+WORLD_CODEX_SCENES = {
+    "the-ancient-theater": "2026-12-24_world-codex_the-ancient-theater.jpg",
+    "architecture-of-hunger": "2026-12-24_world-codex_architecture-of-hunger.jpg",
+    "first-spark-and-lantern-watch": "2026-12-24_world-codex_first-spark-and-lantern-watch.jpg",
+    "the-timberline-and-root-rigging": "2026-12-24_world-codex_the-timberline-and-root-rigging.jpg",
+    "city-beyond-the-eclipse": "2026-12-24_world-codex_city-beyond-the-eclipse.jpg",
+    "the-flawed-utopia": "2026-12-24_world-codex_the-flawed-utopia.jpg",
 }
 
 # Front-view portrait crops extracted from widescreen turnaround sheets (padded onto 4:5 parchment canvas)
@@ -359,6 +370,14 @@ def main() -> None:
                 if pad_r > 0:
                     canvas.paste(crop.crop((cw - 1, 0, cw, ch)).resize((pad_r, ch), Image.Resampling.NEAREST), (pad_l + cw, 0))
                 save_webp(canvas, OUT_ROOT / "characters" / f"{out_name}.webp", max_w=640, quality=86)
+
+    # 4b. World Codex standalone 4:3 key-art scenes
+    for slug, fn in WORLD_CODEX_SCENES.items():
+        export_pair(
+            WORLD_CODEX_DIR / fn,
+            OUT_ROOT / "lore" / f"{slug}.webp",
+            OUT_ROOT / "lore" / f"{slug}-thumb.webp",
+        )
 
     # 5. Short Film (final 0:41 cut; earlier scenes 01-04 in source archive are WIP)
     src_mp4 = NA_VID / "2026-12-23_not-alone_scene-05.mp4"

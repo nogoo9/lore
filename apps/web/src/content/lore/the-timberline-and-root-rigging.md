@@ -3,9 +3,9 @@ title: "The Timberline & Root-Rigging"
 category: "Place"
 era: "Age of Frost"
 summary: "The ancient woodland border where living bark, moss, and winter snow meet the theater’s hidden metallic wires."
-image: "novels/desires-fool/page-10.webp"
-imageThumb: "novels/desires-fool/thumb-10.webp"
-imageAlt: "The Forest Weaver discovering silver wires braided into mossy woodland roots"
+image: "lore/the-timberline-and-root-rigging.webp"
+imageThumb: "lore/the-timberline-and-root-rigging-thumb.webp"
+imageAlt: "The Forest Weaver and her white mouse lifting glowing silver wires braided into mossy roots leading toward a misty ruined stone arch"
 relatedCharacters: ["forest-weaver", "anorien"]
 relatedNovels: ["desires-fool"]
 order: 4

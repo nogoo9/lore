@@ -3,9 +3,9 @@ title: "The Flawed Utopia"
 category: "Realm"
 era: "2005 Concept Era"
 summary: "An unchanging desert plain dominated by a scarred, cathedral-ribbed gothic beholder whose single crack collapses into a weeping void."
-image: "novels/flaw-in-the-heart/page-01.webp"
-imageThumb: "novels/flaw-in-the-heart/thumb-01.webp"
-imageAlt: "Three travelers confronting a colossal ruined gothic beholder in an endless desert"
+image: "lore/the-flawed-utopia.webp"
+imageThumb: "lore/the-flawed-utopia-thumb.webp"
+imageAlt: "Lady Dark Knight, Anorien, and the Faerie Piper facing a colossal ruined gothic beholder with a bleeding crack across its central eye"
 relatedCharacters: ["anorien"]
 relatedNovels: ["flaw-in-the-heart"]
 order: 6

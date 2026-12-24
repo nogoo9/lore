@@ -3,9 +3,9 @@ title: "The City Beyond the Eclipse"
 category: "Realm"
 era: "Twilight & First Dawn"
 summary: "A shadowed ruin watched over by a solar eclipse, whose long darkness finally scatters beneath a single promised sunrise."
-image: "novels/not-alone/page-04.webp"
-imageThumb: "novels/not-alone/thumb-04.webp"
-imageAlt: "Paz Eterna and Anorien looking over a ruined city at sunrise"
+image: "lore/city-beyond-the-eclipse.webp"
+imageThumb: "lore/city-beyond-the-eclipse-thumb.webp"
+imageAlt: "Paz Eterna, Anorien, and a translucent winged spirit overlooking a misty ruined city beneath a crimson-ringed eclipse and rising golden sun"
 relatedCharacters: ["paz-eterna", "anorien"]
 relatedNovels: ["not-alone"]
 order: 5
