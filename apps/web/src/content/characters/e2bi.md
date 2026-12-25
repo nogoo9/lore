@@ -24,4 +24,7 @@ summary: "A barefoot imp boy from eterna2’s 2002 illustrated poems who wanders
 
 - **Artifacts:** A red-striped **wooden spinning top** he winds and launches hoping it stays upright, a **swirl lollipop**, and a **patched blanket** carried across cold ground.
 - **Home Ground:** Abandoned corners of the faerie woods near the **Bubbly Spring** after its water turned cold, drifting between winter stumps and empty playgrounds.
-- **Beside Novel:** Hurt memories and careless words stick to him, and he braces for things to fall silent. Sitting with **Novel** and a root beer bottle on a snowy Christmas morning pulls him out of his slump.
+
+### Dynamic Together
+
+E2bi carries sorrow and stillness while **Novel** brings wonder and motion. Hurt memories and careless words stick to him, and he braces for things to fall silent. When his spinning top topples and the clearing goes cold, Novel steps in with a pine-scented breeze, a crooked smile, and her reminder that *"a caring friend [is] an eternal bliss."* On a snowy Christmas morning, sharing laughter and a root beer bottle with her breaks the gloom.
