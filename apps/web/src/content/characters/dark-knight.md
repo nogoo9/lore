@@ -26,3 +26,5 @@ summary: "A sworn warrior of the weeping order carrying a bleeding sword and hor
 A sworn warrior of the **weeping order**, she fights in layered skull pauldrons, a rib cuirass, bone gauntlets, and torn crimson skirts, carrying the **Signature Blood Sword** and **Demonic Horned Shield**. Immune to cosmic dread, she believes all living things must bleed.
 
 In ***A Flaw*** (*The Travelers of the Gaze*) and the vertical short film ***A Crack, A Seam***, she serves as **Vanguard & Protector** alongside **Anorien** and **Echoes**. She notes that the plain lacks decay or tracks, drives her blade into the freezing fissure, and is the first to recognize the dying pulse beneath their feet.
+
+In the illustrated poems, she stands beside a round stone table ringed with broadswords inside a ruined gothic hall ([*The Knights of Camelot*](/poems/the-knights-of-camelot/)).

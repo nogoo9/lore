@@ -9,7 +9,7 @@ artworkThumb: "poems/love-sonnet-only-plate-thumb.webp"
 artworkAlt: "Megan and Lance standing beneath climbing crimson roses at twilight with an emerald butterfly near her hand and a singing nightingale perched above them"
 acrostic: true
 featured: false
-order: 39
+order: 61
 ---
 
 Love in sorrow is bitter with sweetness

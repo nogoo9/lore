@@ -8,7 +8,7 @@ artwork: "poems/one-shot-i-plate.webp"
 artworkThumb: "poems/one-shot-i-plate-thumb.webp"
 artworkAlt: "A tearful masked actor kneeling on a green meadow beside a winding river beneath a blue sky, a cracked porcelain theater mask lying in the grass"
 featured: false
-order: 40
+order: 62
 ---
 
 One was dancing under the sky so blue
