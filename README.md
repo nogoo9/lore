@@ -20,7 +20,7 @@
 | Section | Route | Count | Highlights |
 | :--- | :--- | :---: | :--- |
 | **Graphic Novels** | `/novels/` | 7 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, bonus art, and 3 W3C EPUBCheck 3.4 verified EPUB 3 downloads. |
-| **Fiction** | `/fiction/` | 2 | *Desire’s Fool* novella & *Dream – Not Alone* illustrated short story with Dark/Parchment themes and spoiler-safe bonus ending. |
+| **Fiction** | `/fiction/` | 2 | Illustrated *Desire’s Fool* novella & *Dream – Not Alone* short story with Dark/Parchment themes and spoiler-safe bonus panels. |
 | **Poems & Inscriptions** | `/poems/` | 30 (+ 23 haiku) | Hub-and-spoke anthology: era-filtered plate gallery (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK support, and standalone Haiku chapbook (`/poems/haiku/`). |
 | **Characters** | `/characters/` | 8 | Dramatis Personae cards, turnaround studies, and dossiers. |
 | **World Lore** | `/world/` | 6 | Cross-linked places, concepts, artifacts, and realms. |

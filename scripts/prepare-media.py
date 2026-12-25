@@ -43,6 +43,7 @@ ETERNA2_PENCIL = REPO_ROOT.parent / "eterna2" / "assets" / "061227_eterna_pencil
 OUT_ROOT = REPO_ROOT / "apps" / "web" / "public" / "media"
 
 DF_SB = AI_ART / "2026-12-23_Desires-Fool" / "storyboard"
+DF_NOVELLA_PLATES = AI_ART / "2026-12-23_Desires-Fool" / "novella-plates"
 DF_FILMS = AI_ART / "2026-12-23_Desires-Fool" / "films"
 CONCEPT_ROOT = AI_ART / "concept-art"
 WORLD_CODEX_DIR = CONCEPT_ROOT / "world-codex"
@@ -430,6 +431,24 @@ def main() -> None:
             raise FileNotFoundError(f"Missing story illustration: {src_img}")
         with Image.open(src_img) as im:
             save_webp(im, OUT_ROOT / "fiction" / out_name, max_w=max_w, quality=86)
+
+    # 3e. Desire's Fool novella bespoke inline plates (Option C)
+    df_novella_inserts = [
+        ("2026-12-25_desires-fool-novella_00_empty-stage_16x9.jpg", "00-empty-stage-banner.webp", 1920),
+        ("2026-12-25_desires-fool-novella_01_cartographer-map_16x9.jpg", "01-cartographer-map.webp", 1600),
+        ("2026-12-25_desires-fool-novella_02_root-rigging_4x3.jpg", "02-root-rigging.webp", 1280),
+        ("2026-12-25_desires-fool-novella_03_threshold-arch_16x9.jpg", "03-threshold-arch-banner.webp", 1920),
+        ("2026-12-25_desires-fool-novella_04a_puppeteer-descent_3x4.jpg", "04a-puppeteer-descent.webp", 1200),
+        ("2026-12-25_desires-fool-novella_04b_twin-visions_16x9.jpg", "04b-twin-visions.webp", 1600),
+        ("2026-12-25_desires-fool-novella_05_fools-finale_16x9.jpg", "05-fools-finale-banner.webp", 1920),
+        ("2026-12-25_desires-fool-novella_06_necromancers-cue_3x4.jpg", "06-necromancers-cue.webp", 1200),
+    ]
+    for src_name, out_name, max_w in df_novella_inserts:
+        src_img = DF_NOVELLA_PLATES / src_name
+        if not src_img.is_file():
+            raise FileNotFoundError(f"Missing novella plate: {src_img}")
+        with Image.open(src_img) as im:
+            save_webp(im, OUT_ROOT / "fiction" / "desires-fool" / out_name, max_w=max_w, quality=86)
 
     # 4. Character portraits from Dramatis Personae (t02_p02.jpeg)
     dp_src = DF_SB / "2026-12-23_desires-fool_t02_p02.jpeg"
