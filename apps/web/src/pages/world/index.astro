@@ -2,10 +2,20 @@
 import { getCollection } from 'astro:content';
 import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FilterChips from '../../components/FilterChips.astro';
 
 const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
 const resolve = (key: string) => mediaUrl(key, baseUrl);
 const entries = (await getCollection('lore')).sort((a, b) => a.data.order - b.data.order);
+
+const categoryOrder = ['Place', 'Realm', 'Artifact', 'Concept'] as const;
+const categoryItems = categoryOrder
+  .map((cat) => ({
+    key: cat,
+    label: cat,
+    count: entries.filter((entry) => entry.data.category === cat).length,
+  }))
+  .filter((item) => item.count > 0);
 ---
 
 <BaseLayout title="World Lore" description="Codex of places, realms, artifacts, and laws across eterna2’s dark-fantasy world.">
@@ -18,9 +28,21 @@ const entries = (await getCollection('lore')).sort((a, b) => a.data.order - b.da
     </p>
   </section>
 
+  {categoryItems.length > 1 && (
+    <div class="filter-bar-wrap">
+      <FilterChips
+        label="Filter world lore by category"
+        total={entries.length}
+        items={categoryItems}
+        dataAttr="data-category-filter"
+        className="world-filters"
+      />
+    </div>
+  )}
+
   <div class="grid-3">
     {entries.map((entry) => (
-      <a class="card" href={`/world/${entry.id}/`}>
+      <a class="card" href={`/world/${entry.id}/`} data-category={entry.data.category}>
         {entry.data.image && (
           <div class="card-cover wide">
             <img
@@ -48,3 +70,32 @@ const entries = (await getCollection('lore')).sort((a, b) => a.data.order - b.da
     ))}
   </div>
 </BaseLayout>
+
+<script>
+  import { readUrlParam, syncUrlParam } from '../../lib/filter-url';
+
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-category-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-category]'));
+  const allowed = buttons.map((btn) => btn.dataset.categoryFilter || 'all');
+
+  let active = readUrlParam('category', allowed, 'all');
+
+  const render = () => {
+    for (const btn of buttons) {
+      btn.setAttribute('aria-pressed', String((btn.dataset.categoryFilter || 'all') === active));
+    }
+    for (const card of cards) {
+      card.hidden = active !== 'all' && card.dataset.category !== active;
+    }
+  };
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      active = btn.dataset.categoryFilter || 'all';
+      syncUrlParam('category', active, 'all');
+      render();
+    });
+  }
+
+  render();
+</script>
