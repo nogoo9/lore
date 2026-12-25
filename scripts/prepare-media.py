@@ -237,6 +237,12 @@ POEM_PLATES = {
     "remembered-pain": "2026-12-25_poem-plate_33_remembered-pain.jpg",
     "where": "2026-12-25_poem-plate_34_where.jpg",
     "rhymes-thread": "2026-12-25_poem-plate_35_rhymes-thread.jpg",
+    "come-true": "2026-12-25_poem-plate_36_come-true.jpg",
+    "truly": "2026-12-25_poem-plate_37_truly.jpg",
+    "sad-things-in-life-ii": "2026-12-25_poem-plate_38_sad-things-in-life-ii.jpg",
+    "sad-things-in-life-i": "2026-12-25_poem-plate_39_sad-things-in-life-i.jpg",
+    "couple-of-words": "2026-12-25_poem-plate_40_couple-of-words.jpg",
+    "hanging-on": "2026-12-25_poem-plate_41_hanging-on.jpg",
 }
 
 # Standalone Dramatis Personae-style profile avatars (3:4 masters -> uncropped dossier + 4:5 card)

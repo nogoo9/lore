@@ -39,6 +39,6 @@ Across the archive, **Anorien** draws on eterna2’s **August 15, 2004** sketch 
 - In ***Bittersweet***, she watches from an overgrown forest arch with a lit candle as Paz Eterna and the three Tree Sprites gather over old letters.
 - In ***Never Forgotten, Always*** (*A Hug*), she stands in rainy woods before a massive stitched hound and kneels to whisper, *"Never forgotten, always."*
 - In ***A Flaw*** (*The Travelers of the Gaze*), she serves as **Light-Bearer & Seeker**. Her candle burns on her own lifeforce and leans toward the first freezing crack, warning her that paradise is an illusion.
-- In the illustrated poems, she appears amidst swirling silk ribbons, silver needles, and crimson thread ([*Words*](/poems/words/)), and alone at a wooden table beside an untouched bowl as her candle burns low ([*Cannot*](/poems/cannot/)).
+- In the illustrated poems, she appears amidst swirling silk ribbons, silver needles, and crimson thread ([*Words*](/poems/words/)), alone at a wooden table beside an untouched bowl as her candle burns low ([*Cannot*](/poems/cannot/)), and sightless beneath fading stars with golden dust rising from her open palms ([*Come True*](/poems/come-true/)).
 
 Her spiral mark, yellow-and-black striped scarf, brim candle, and imp keep her recognizable across every story.

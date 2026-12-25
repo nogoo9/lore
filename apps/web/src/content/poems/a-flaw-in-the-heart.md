@@ -1,6 +1,6 @@
 ---
 title: "A Crack, A Seam"
-sourceWork: "A Flaw (All It Takes Is Only a Crack)"
+sourceWork: "A Flaw (All It Takes Is Only a Crack) · 26 May"
 year: 2026
 originYear: 2005
 epigraph: "A crack, a seam / Was all it took"

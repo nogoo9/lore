@@ -1,7 +1,8 @@
 ---
 title: "Night View"
-sourceWork: "Night View"
+sourceWork: "Night View · 5 Oct"
 year: 2026
+originYear: 2005
 epigraph: "Unforgotten / Unforgotten / of the Love / and Rapture"
 artwork: "poems/night-view-plate.webp"
 artworkThumb: "poems/night-view-plate-thumb.webp"
