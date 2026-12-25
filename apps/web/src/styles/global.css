@@ -1093,9 +1093,9 @@ a:hover .sheen-cover::after {
 
 .fiction-grid {
   display: grid;
-  grid-template-columns: var(--fiction-cols, repeat(2, minmax(0, 1fr)));
+  grid-template-columns: var(--fiction-cols, repeat(3, minmax(0, 1fr)));
   gap: 1.35rem;
-  max-width: 720px;
+  max-width: 1060px;
 }
 
 .grid-4 {

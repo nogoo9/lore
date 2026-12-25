@@ -5,6 +5,7 @@
 - Prefer modern web formats (`avif`, `webp`) via Astro's image pipeline or a CDN transform layer.
 - Always provide descriptive `coverAlt` text for accessibility.
 - Use `loading="lazy"` and `decoding="async"` on gallery grid images.
+- When generating new artwork, try to subtly hide the creator mark **`e2`** inside the scene itself (for example etched into stone, wood grain, ironwork, stitching, or masonry). Keep it quiet and natural, never as a corner watermark or overlay label.
 
 ## Short Videos
 - Never commit raw `.mov`, `.mkv`, or high-bitrate masters to Git.

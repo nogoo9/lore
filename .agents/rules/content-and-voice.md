@@ -10,13 +10,13 @@ Every piece of prose written for this site (UI copy, page intros, card summaries
 - Keep `/about/` **purely creator-focused** (artwork, editions, licensing, and creator links). Keep build tooling, R2 commands, and local paths strictly in GitHub docs.
 - Preserve **eterna2**'s original poems, fiction, and dialogue verbatim unless the user explicitly asks for a line-edit. End every poem entry with `— eterna2`.
 
-Before finishing any text change, cross-reference this 9-point checklist and remove offending patterns:
+Before finishing any text change, cross-reference this 14-point checklist and remove offending patterns:
 
-1. **Em-dash overuse (`—`):** Do not use em-dashes as the default pause or appositive across blurbs and captions. Prefer periods, commas, colons, or semicolons. Reserve `—` for attribution (`— eterna2`) and occasional `Label — Title` headings.
-2. **Binary contrast formulas:** Cut *"not X, but Y"*, *"less X than Y"*, and *"neither X nor Y"* phrasing (e.g. avoid *"ends not in iron rigging, but in release"*). State the concrete fact directly.
+1. **Em-dash overuse (`—`):** Do not use em-dashes as the default pause, appositive, tacked-on punchline, or clarifying clause across blurbs, character sheets, and captions. Prefer periods, commas, colons, or semicolons. Reserve `—` for attribution (`— eterna2`) and occasional `Label — Title` headings.
+2. **Binary contrast formulas:** Cut *"not X, but Y"*, *"less X than Y"*, *"neither X nor Y"*, *"unlike traditional X..."*, *"to everyone else X; around Y..."*, and balanced *"treats X as Y and A as B"* cadences (e.g. avoid *"ends not in iron rigging, but in release"*). State the concrete fact directly.
 3. **Stock LLM atmospheric words:** Avoid gratuitous use or stacking of filler adjectives such as *intertwined, enigmatic, melancholic, enchanted, enduring, monolithic, dizzying, tattered, billowing, weathered, shadowy*. Prefer specific visual details visible on the page.
-4. **Calm-adverb stacking:** Do not repeat *quiet / quietly / softly / gently / tenderly / slowly / silently* across short summaries or consecutive beats.
-5. **Rule-of-three padding:** Avoid forcing triple noun or verb lists for rhythm (e.g. *"ink, light, and iron rigging"*). List only what actually matters.
+4. **Overused adverbs & intensifiers:** Do not repeat calm adverbs (*quiet / quietly / softly / gently / tenderly / slowly / silently*) or LLM intensifiers (*fiercely, irreversibly, blissfully, deeply, morbidly, genuinely, all-consuming, unbothered*) across short summaries or consecutive beats. Cut pairs like *"fiercely observant"*, *"blissfully blank"*, *"deeply suspicious"*, or *"genuinely unhealthy, all-consuming"*.
+5. **Rule-of-three padding & gag lists:** Avoid forcing triple noun, verb, or descriptor lists for rhythm (e.g. *"ink, light, and iron rigging"*, *"quietly, fiercely, and irreversibly"*, *"brightest, quietest, most well-ventilated"*), and avoid 4-item escalating gag lists stuffed into one sentence. List only what actually matters.
 6. **SaaS / template marketing phrasing:** Cut hype terms like *"under one fast, distraction-free roof"*, *"distraction-free reading room"*, *"curated visual portfolio"*, or *"exact curated page set"*.
 7. **Prompt-changelog and production-meta leaks:** Never expose drafting notes in public captions (no *"3D production reference"*, *"orthographic views"*, *"Colorway exploration"*, *"Revised Cover (v3)"*, *"revised 2-arm edition"*, *"anatomy-corrected edition"*, or repeating character disclaimers multiple times in one dossier).
 8. **Museum-placard distancing:** Avoid repeating *"eterna2's original…"* in every sentence and avoid over-explaining moods (*"choosing tenderness over instinct"*). Describe what happens on the page.
@@ -27,9 +27,14 @@ Before finishing any text change, cross-reference this 9-point checklist and rem
    - Keep canonical character names consistent across all entries (e.g. *The Elder Sentinel*, *Echoes*).
    - Keep counts (`README.md`, `AGENTS.md`, `/about/` download buttons) synced with collections.
    - Never expose local Windows paths (`H:\My Drive\...`) on public pages.
+10. **Over-formatted headers & bold lead-ins:** Do not format every bullet as `**Bold Label:**` followed by 1 to 2 uniform medium-length sentences, separated by `---` horizontal rules between every section. Vary structure, keep raw fragments where they fit, and hold a single cohesive voice.
+11. **Generic "quirky indie" humor:** Cut Tumblr-era dry-humor templates (burnt coffee counts, unsanctioned taxidermy at potlucks, damp-sock insults). Ground any humor in details specific to the character and setting.
+12. **Prompt-echo telling instead of showing:** Do not repeat a prompt requirement back with inflated adjectives (e.g. *"Beyond a normal fondness, X has a genuinely unhealthy, all-consuming love for cats"*). Show concrete behavior or an observable detail once.
+13. **Contradictory carryover across edits:** When adding or revising traits across iterations, rewrite affected lines instead of bolting new clauses onto old copy. Re-read the full sheet for clashes (such as pairing *"empty, blank mind"* with *"fiercely observant"*, or *"night blindness"* with *"moonlit swamps"*).
+14. **Over-polished essay-bow endings:** Stop tying every paragraph or section back to an earlier trait with a neat callback line. End notes plainly once the fact is down.
 
 ### Quick Pre-Finish Check
-Search edited files for `—`, `not .* but `, `neither .* nor`, `less .* than`, `\b(quiet|quietly|softly|gently|tenderly|silently)\b`, stock words above, and `H:\\My Drive` before opening a PR. Confirm any remaining hit is intentional (verbatim poem/dialogue, title label, or technical metadata).
+Search edited files for `—`, `not .* but `, `neither .* nor`, `less .* than`, `unlike traditional`, `to everyone else`, `\b(quiet|quietly|softly|gently|tenderly|silently|fiercely|irreversibly|blissfully|deeply|morbidly|genuinely|all-consuming|unbothered)\b`, stock words above, and `H:\\My Drive` before opening a PR. Also scan character sheets manually for uniform `**Bold Label:**` + `---` formatting, generic indie jokes, prompt-echo lines, cross-section contradictions, and callback-bow endings. Confirm any remaining hit is intentional (verbatim poem/dialogue, title label, or technical metadata).
 
 ## 2. Characters & World Codex Sync on New Content
 

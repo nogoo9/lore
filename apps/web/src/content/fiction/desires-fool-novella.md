@@ -4,10 +4,10 @@ subtitle: "A Dark Fantasy Novella · Based on the concept art by eterna2"
 kind: "Novella"
 year: 2026
 summary: "Prologue, Chapters I–V, and Epilogue (The Necromancer’s Cue), written alongside the Desire’s Fool graphic novel."
-cover: "novels/desires-fool/page-01.webp"
-coverThumb: "novels/desires-fool/thumb-01.webp"
+cover: "fiction/desires-fool-novella-cover.webp"
+coverThumb: "fiction/desires-fool-novella-cover-thumb.webp"
 coverPosition: "center center"
-coverAspect: "2 / 3"
+coverAspect: "3 / 4"
 companionNovelSlug: "desires-fool"
 characterSlugs: ["desires-puppeteer", "anorien", "forest-weaver", "paz-eterna"]
 loreSlugs: ["the-ancient-theater", "architecture-of-hunger", "first-spark-and-lantern-watch", "the-timberline-and-root-rigging"]

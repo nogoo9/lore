@@ -5,8 +5,8 @@ kind: "Short Story"
 year: 2026
 originYear: 2003
 summary: "In darkness, a blind ancient elf takes a cold-handed stranger’s hand and walks with him toward one last sunrise."
-cover: "fiction/dream-not-alone-cover.webp"
-coverThumb: "fiction/dream-not-alone-cover-thumb.webp"
+cover: "fiction/dream-not-alone-cover-v3.webp"
+coverThumb: "fiction/dream-not-alone-cover-thumb-v3.webp"
 coverPosition: "center center"
 coverAspect: "3 / 4"
 companionNovelSlug: "not-alone"
