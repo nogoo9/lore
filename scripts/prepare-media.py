@@ -185,6 +185,8 @@ CONCEPT_SHEETS = {
     "thelandria-megan-and-lance": CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_megan-and-lance_key-art.jpg",
     "thelandria-megan-turnaround": CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_megan-priestess_turnaround.jpg",
     "thelandria-lance-turnaround": CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_lance-cleric_turnaround.jpg",
+    "princess-xia-turnaround": CONCEPT_ROOT / "princess-xia" / "2026-12-25_princess-xia_turnaround-sheet.jpg",
+    "princess-xia-key-art": CONCEPT_ROOT / "princess-xia" / "2026-12-25_princess-xia_summer-phoenix-key-art.jpg",
 }
 
 # World Codex standalone 4:3 key-art scenes -> lore/<slug>.webp (+ -thumb.webp)
@@ -195,6 +197,7 @@ WORLD_CODEX_SCENES = {
     "the-timberline-and-root-rigging": "2026-12-24_world-codex_the-timberline-and-root-rigging.jpg",
     "city-beyond-the-eclipse": "2026-12-24_world-codex_city-beyond-the-eclipse.jpg",
     "the-flawed-utopia": "2026-12-24_world-codex_the-flawed-utopia.jpg",
+    "sun-gorge-and-vermilion-peaks": "2026-12-25_world-codex_sun-gorge-and-vermilion-peaks.jpg",
 }
 
 # Poems standalone 3:4 full-bleed text-free fine-art plates -> poems/<slug>-plate.webp (+ -thumb.webp)
@@ -237,6 +240,7 @@ PROFILE_AVATARS = {
     "dark-knight": CONCEPT_ROOT / "dark-knight" / "2026-12-24_dark-knight_profile-avatar.jpg",
     "megan": CONCEPT_ROOT / "thelandria" / "2026-12-24_thelandria_megan_profile-avatar.jpg",
     "lance": CONCEPT_ROOT / "thelandria" / "2026-12-24_thelandria_lance_profile-avatar.jpg",
+    "princess-xia": CONCEPT_ROOT / "princess-xia" / "2026-12-25_princess-xia_profile-avatar.jpg",
 }
 
 # Front-view portrait crops extracted from widescreen turnaround sheets (padded onto 4:5 parchment canvas)
