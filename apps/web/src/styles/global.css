@@ -2828,7 +2828,9 @@ a:hover .sheen-cover::after {
   display: inline-block;
   width: auto;
   max-width: 100%;
+  max-height: 78vh;
   height: auto;
+  object-fit: contain;
 }
 
 .post-credits__plate figcaption {
@@ -2996,6 +2998,11 @@ a:hover .sheen-cover::after {
 .story-plate--portrait {
   width: min(100%, 480px);
   margin: 2.3rem auto;
+}
+
+.story-plate--codex {
+  width: min(100%, 700px);
+  margin: 2.15rem auto;
 }
 
 .story-plate--banner {

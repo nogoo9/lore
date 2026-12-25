@@ -14,11 +14,24 @@ loreSlugs: ["the-ancient-theater", "architecture-of-hunger", "first-spark-and-la
 note: "Originally compiled as the bonus novella inside Desires-Fool_eterna2.epub."
 featured: true
 order: 1
+bonusEnding:
+  label: "Archival Etching · Puppeteer & Jester"
+  image: "novels/desires-fool/bonus-02.webp"
+  alt: "Sepia etching study of Desire’s Puppeteer hanging in chains above his jester marionette with the closing refrain"
 ---
+
+<figure class="story-plate story-plate--banner-top" data-lightbox-src="/media/fiction/desires-fool/00-empty-stage-banner.webp" data-lightbox-caption="The Empty Stage — Desire’s Fool">
+  <img src="/media/fiction/desires-fool/00-empty-stage-banner.webp" alt="Wide interior of the ruined Ancient Theater seen from broken pit seating, with torn crimson curtains parted over a single amber flame burning on rotting floorboards beneath chains and dark rafters" decoding="async" />
+</figure>
 
 ## Prologue: The Architecture of Hunger
 
 Where the edge of the world forgets the sun, every longing leaves a physical tether. A miser’s greed coils around his wrists like spun brass. A lover’s grief drags behind like damp silk. A ruler’s fear turns into iron links bolted straight to the sky. Most mortals never notice the lines pulling them forward and mistake the tug in their chests for will.
+
+<figure class="story-plate story-plate--codex" data-lightbox-src="/media/lore/architecture-of-hunger.webp" data-lightbox-caption="The Architecture of Hunger — Desire’s Fool">
+  <img src="/media/lore/architecture-of-hunger.webp" alt="Monumental fog-filled stone colonnade with heavy chains hanging from darkness and scattered robed figures carrying torches linked by glowing gold and silver threads" loading="lazy" decoding="async" />
+  <figcaption>Tethers running into the upper dark.</figcaption>
+</figure>
 
 At the center of that web stands the Ancient Theater.
 
@@ -48,6 +61,11 @@ One bitter dusk, snow packed hard against the shutters, a blind cartographer stu
 
 Anorien leaned in, the candle on her hat throwing a shaky ring of gold over the parchment. "Where does it burn?"
 
+<figure class="story-plate story-plate--wide" data-lightbox-src="/media/fiction/desires-fool/01-cartographer-map.webp" data-lightbox-caption="The Cartographer’s Map — Desire’s Fool">
+  <img src="/media/fiction/desires-fool/01-cartographer-map.webp" alt="Inside the frosted watchtower, the blindfolded cartographer points across a soot-drawn parchment map beside a steaming broth bowl while Anorien leans forward beneath her lit brim-candle and her winged imp watches from the chair back" loading="lazy" decoding="async" />
+  <figcaption>The blind cartographer’s map, drawn in tallow and soot.</figcaption>
+</figure>
+
 "On the proscenium of the Ancient Theater, buried in the hollow beyond the oldest trees. It never smokes, never cools, and could rekindle a thousand dead hearths." The cartographer angled his blind face toward her flame. "Mind the price, though. Everything on that stage has strings attached."
 
 She did not sleep that night. At dawn she packed a coil of rope, a wooden staff, and the last stub of her watch-candle mounted on her brim. Her imp familiar, a leathery little thing no bigger than a crow, dropped onto her shoulder and twitched its tail at the wind.
@@ -65,6 +83,11 @@ She had known of the Ancient Theater for decades as a pale outline through the f
 She assumed those stories were meant for mortal fools, so she never checked beneath the loam.
 
 A hum in the dirt finally warned her: a metallic tremor running up through the roots under her bare feet. Kneeling in the damp leaves, she brushed aside the moss and stopped cold. Fine silver wires, frost-cold and pulled tight, were braided right into the living wood. They did not grow there. They hauled the entire hollow inward like a drawstring.
+
+<figure class="story-plate story-plate--codex" data-lightbox-src="/media/fiction/desires-fool/02-root-rigging.webp" data-lightbox-caption="Silver in the Roots — Desire’s Fool">
+  <img src="/media/fiction/desires-fool/02-root-rigging.webp" alt="The Forest Weaver kneels in damp autumn leaves with her white mouse on her shoulder, lifting cold silver wires braided inside a split root as tree trunks overhead join timber crossbeams, pulleys, and hanging hooks" loading="lazy" decoding="async" />
+  <figcaption>Silver wires braided through the hollow’s roots.</figcaption>
+</figure>
 
 "Silver in the moss..." she whispered, lifting a strand between bark-rough fingers. Her mouse squeaked, whiskers shaking. "Why does the earth pull toward the hollow?"
 
@@ -86,6 +109,10 @@ The Forest Weaver looked like a sapling standing upright, tired dark eyes under 
 
 Before Anorien could reply, the mist ahead split apart. Between two huge trunks rose the ruined stone arch of the Ancient Theater. Torn crimson curtains hung in the opening, swaying as if brushed by a crowd. From deep inside came a steady amber light, a flame untouched by the draft.
 
+<figure class="story-plate story-plate--banner" data-lightbox-src="/media/fiction/desires-fool/03-threshold-arch-banner.webp" data-lightbox-caption="Threshold of the Ancient Theater — Desire’s Fool">
+  <img src="/media/fiction/desires-fool/03-threshold-arch-banner.webp" alt="Rear view of Anorien and the Forest Weaver standing where winter snow meets rotting floorboards with silver wires circling their boots and bare ankles as mist opens onto the Ancient Theater’s crimson curtains and glowing amber flame" loading="lazy" decoding="async" />
+</figure>
+
 "The light..." Anorien said, fingers tightening on her staff. "It's inside."
 
 The Sprite clenched her jaw. Even from here, the silver wires buzzed around her ankles. "And the strings pull us toward it."
@@ -102,6 +129,11 @@ Then the chains groaned overhead.
 
 Out of the top beam dropped Desire’s Puppeteer, his wide black-and-white cloak spreading like a raven’s wings through the dust. Iron links rattled from his shoulders, wrists, and ankles, stopping him a few feet above the boards. One long bandaged hand dangled the red-and-black jester marionette, making it tip its hat in a mocking bow.
 
+<figure class="story-plate story-plate--portrait" data-lightbox-src="/media/fiction/desires-fool/04a-puppeteer-descent.webp" data-lightbox-caption="The Thousand-Year Fool — Desire’s Fool">
+  <img src="/media/fiction/desires-fool/04a-puppeteer-descent.webp" alt="Low-angle view beneath timber rafters showing Desire’s Puppeteer suspended in iron chains, striped cloak flared outward, working silver threads attached to a bowing red-and-black jester marionette" loading="lazy" decoding="async" />
+  <figcaption>Master of the stage, prisoner of the rafters.</figcaption>
+</figure>
+
 "I built the stage to escape my masters," he rasped, the voice coming from his throat and the rafters at once. "Now their iron keeps my joints dancing."
 
 Anorien stepped forward, pulse hammering. "We didn't come to watch your play. We only want the flame."
@@ -117,6 +149,11 @@ The imp on Anorien’s shoulder hissed, digging claws into her scarf. The white 
 "Just one more season..." the Forest Weaver answered, kneeling as her fingers brushed the phantom sapling.
 
 The second their fingertips touched the visions, the silver threads dropped.
+
+<figure class="story-plate story-plate--wide" data-lightbox-src="/media/fiction/desires-fool/04b-twin-visions.webp" data-lightbox-caption="The Fool’s Bargain — Desire’s Fool">
+  <img src="/media/fiction/desires-fool/04b-twin-visions.webp" alt="On the Ancient Theater stage, Anorien reaches toward a floating golden candle flame while her imp hisses on her scarf, and the Forest Weaver kneels toward a glowing emerald sapling with her white mouse on her shoulder as silver loops drop from the rafters" loading="lazy" decoding="async" />
+  <figcaption>A flame that never cools, and a season that never turns.</figcaption>
+</figure>
 
 They fell like silk instead of blades. Loops wrapped Anorien’s wrists and slipped under her striped scarf. Hooks caught the bark along the Sprite’s shoulders and ankles. The warm illusions broke into cold mist, and iron collars snapped shut around their throats.
 
@@ -140,6 +177,10 @@ One by one, the great wooden winches ground to a stop and locked the chains. Mis
 
 Now the theater held two more puppets.
 
+<figure class="story-plate story-plate--banner" data-lightbox-src="/media/fiction/desires-fool/05-fools-finale-banner.webp" data-lightbox-caption="Fools Until the End — Desire’s Fool">
+  <img src="/media/fiction/desires-fool/05-fools-finale-banner.webp" alt="Wide theater view showing locked timber winches, swept crimson curtains, and three sleeping figures suspended above amber footlights while masked spectators in the balconies and pit clap with thin gray threads tied to their wrists" loading="lazy" decoding="async" />
+</figure>
+
 Between the torn curtains, Desire’s Puppeteer hung limp above his tiny jester. To his left hung the Forest Weaver, mossy head bowed in dreamless sleep, her white mouse curled on her shoulder. To his right hung Anorien, striped scarf hanging still above the boards, her imp tucked beneath her chin beside the guttering candle.
 
 They would wait there, idle and bound, until the next wave of desire pulled the strings awake.
@@ -159,5 +200,10 @@ Out of the mist walked a tall, gaunt figure in torn crimson robes. His limbs wer
 In his right hand he rested the weathered shaft of a heavy bone scythe.
 
 Paz Eterna stopped beneath the rafters. Loose silver threads curled toward his fingers as if testing his measure, then fell away. He glanced up at the dark beams, then back down at the three sleeping figures on stage.
+
+<figure class="story-plate story-plate--portrait" data-lightbox-src="/media/fiction/desires-fool/06-necromancers-cue.webp" data-lightbox-caption="The Necromancer’s Cue — Desire’s Fool">
+  <img src="/media/fiction/desires-fool/06-necromancers-cue.webp" alt="Inside the Ancient Theater, Paz Eterna stands unbound on the misty stage with his bone scythe and white weasel as loose silver threads fall away from his skeletal hand beneath the three sleeping puppets; in the lower-right box a single pair of gloved hands claps" loading="lazy" decoding="async" />
+  <figcaption>The curtain stays open.</figcaption>
+</figure>
 
 The curtains stayed open. Somewhere in the dark, a single pair of masked hands began to clap.
