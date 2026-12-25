@@ -6,7 +6,7 @@ originYear: 2004
 epigraph: "Soft pearls of water / Falling falling / upon my crown"
 artwork: "poems/whispering-tears-plate.webp"
 artworkThumb: "poems/whispering-tears-plate-thumb.webp"
-artworkAlt: "Pale misty rain pearls falling onto a woven twig crown resting atop a weathered moss stone beneath thick evening fog"
+artworkAlt: "Pale misty rain pearls falling onto a woven twig crown resting atop a moss-covered stone beneath thick evening fog"
 featured: false
 order: 57
 ---

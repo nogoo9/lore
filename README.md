@@ -22,8 +22,8 @@
 | **Graphic Novels** | `/novels/` | 7 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, bonus art, and 3 W3C EPUBCheck 3.4 verified EPUB 3 downloads. |
 | **Fiction** | `/fiction/` | 2 | Illustrated *Desire’s Fool* novella & *Dream – Not Alone* short story with Dark/Parchment themes and spoiler-safe bonus panels. |
 | **Poems & Inscriptions** | `/poems/` | 87 (+ 23 haiku) | Hub-and-spoke anthology: era-filtered plate gallery (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK support, and standalone Haiku chapbook (`/poems/haiku/`). |
-| **Characters** | `/characters/` | 9 | Dramatis Personae cards, turnaround studies, and dossiers. |
-| **World Lore** | `/world/` | 7 | Cross-linked places, concepts, artifacts, and realms. |
+| **Characters** | `/characters/` | 11 | Dramatis Personae cards, turnaround studies, and dossiers. |
+| **World Lore** | `/world/` | 8 | Cross-linked places, concepts, artifacts, and realms. |
 | **Short Films** | `/films/` | 9 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
 
 ---

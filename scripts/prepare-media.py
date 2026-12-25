@@ -187,6 +187,8 @@ CONCEPT_SHEETS = {
     "thelandria-lance-turnaround": CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_lance-cleric_turnaround.jpg",
     "princess-xia-turnaround": CONCEPT_ROOT / "princess-xia" / "2026-12-25_princess-xia_turnaround-sheet.jpg",
     "princess-xia-key-art": CONCEPT_ROOT / "princess-xia" / "2026-12-25_princess-xia_summer-phoenix-key-art.jpg",
+    "e2bi-turnaround": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi_turnaround-sheet.jpg",
+    "novel-turnaround": CONCEPT_ROOT / "novel" / "2026-12-25_novel_turnaround-sheet.jpg",
 }
 
 # World Codex standalone 4:3 key-art scenes -> lore/<slug>.webp (+ -thumb.webp)
@@ -198,6 +200,7 @@ WORLD_CODEX_SCENES = {
     "city-beyond-the-eclipse": "2026-12-24_world-codex_city-beyond-the-eclipse.jpg",
     "the-flawed-utopia": "2026-12-24_world-codex_the-flawed-utopia.jpg",
     "sun-gorge-and-vermilion-peaks": "2026-12-25_world-codex_sun-gorge-and-vermilion-peaks.jpg",
+    "forgotten-playground-and-bubbly-spring": "2026-12-25_world-codex_forgotten-playground-and-bubbly-spring.jpg",
 }
 
 # Poems standalone 3:4 full-bleed text-free fine-art plates -> poems/<slug>-plate.webp (+ -thumb.webp)
@@ -220,7 +223,7 @@ POEM_PLATES = {
     "not-tonight": "2026-12-25_poem-plate_16_not-tonight.jpg",
     "love-and-fate": "2026-12-25_poem-plate_17_love-and-fate.jpg",
     "her-pepper-tree": "2026-12-25_poem-plate_18_her-pepper-tree.jpg",
-    "as-you-sow": "2026-12-25_poem-plate_19_as-you-sow.jpg",
+    "as-you-sow": "2026-12-25_poem-plate_15_as-you-sow_novel-v2.jpg",
     "valentine-winter-song": "2026-12-25_poem-plate_20_valentine-winter-song.jpg",
     "i-heard-i": "2026-12-25_poem-plate_21_i-heard-i.jpg",
     "i-heard-ii": "2026-12-25_poem-plate_22_i-heard-ii.jpg",
@@ -298,6 +301,8 @@ PROFILE_AVATARS = {
     "megan": CONCEPT_ROOT / "thelandria" / "2026-12-24_thelandria_megan_profile-avatar.jpg",
     "lance": CONCEPT_ROOT / "thelandria" / "2026-12-24_thelandria_lance_profile-avatar.jpg",
     "princess-xia": CONCEPT_ROOT / "princess-xia" / "2026-12-25_princess-xia_profile-avatar.jpg",
+    "e2bi": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi_profile-avatar.jpg",
+    "novel": CONCEPT_ROOT / "novel" / "2026-12-25_novel_profile-avatar.jpg",
 }
 PROFILE_AVATAR_SUFFIX = {
     "princess-xia": "-v2",
@@ -587,11 +592,13 @@ def main() -> None:
         )
 
     # 4c. Poems standalone 3:4 full-bleed plates
+    poem_plate_suffix = {"as-you-sow": "-v2"}
     for slug, fn in POEM_PLATES.items():
+        suffix = poem_plate_suffix.get(slug, "")
         export_pair(
             POEM_PLATES_DIR / fn,
-            OUT_ROOT / "poems" / f"{slug}-plate.webp",
-            OUT_ROOT / "poems" / f"{slug}-plate-thumb.webp",
+            OUT_ROOT / "poems" / f"{slug}-plate{suffix}.webp",
+            OUT_ROOT / "poems" / f"{slug}-plate-thumb{suffix}.webp",
             full_w=1200,
             thumb_w=720,
         )

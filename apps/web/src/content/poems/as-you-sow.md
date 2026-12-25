@@ -4,9 +4,9 @@ sourceWork: "Standalone Verse · 27 Feb"
 year: 2008
 originYear: 2008
 epigraph: "But where comes the seeds? / And who made the hoe?"
-artwork: "poems/as-you-sow-plate.webp"
-artworkThumb: "poems/as-you-sow-plate-thumb.webp"
-artworkAlt: "A lone hooded figure standing with a wooden hoe in endless dark furrowed soil under sweeping rain clouds, holding a single pale golden seed in an open palm"
+artwork: "poems/as-you-sow-plate-v2.webp"
+artworkThumb: "poems/as-you-sow-plate-thumb-v2.webp"
+artworkAlt: "Novel kneeling beside a wooden garden hoe in furrowed dark soil under rain clouds breaking with golden sunbeams, holding a glowing sprouting golden seed with her crowned plush familiar at her hip"
 featured: false
 order: 15
 ---

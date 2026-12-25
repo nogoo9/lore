@@ -20,6 +20,6 @@ pages:
 bonusArt: []
 ---
 
-A 5-page woodland elegy adapting eterna2’s poem **Nature’s daughter**. Featuring all three **Tree Sprites** (*The Elder Sentinel*, *The Forest Weaver* with her pale field mouse, and *The Sapling Sprite*) keeping quiet watch over the Mother beneath the roots.
+A 5-page woodland elegy adapting eterna2’s poem **Nature’s daughter**. Featuring all three **Tree Sprites** (*The Elder Sentinel*, *The Forest Weaver* with her pale field mouse, and *The Sapling Sprite*) keeping watch over the Mother beneath the roots.
 
 Read the full poem in [Poems & Inscriptions](/poems/natures-daughter/).

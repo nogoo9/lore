@@ -20,6 +20,6 @@ pages:
 bonusArt: []
 ---
 
-A 4-page nocturnal graphic novel adapting eterna2’s poem **Night View**. Featuring **Paz Eterna** and his white weasel familiar wandering rain-soaked ruins between sorrow, memory, and enduring love.
+A 4-page nocturnal graphic novel adapting eterna2’s poem **Night View**. Featuring **Paz Eterna** and his white weasel familiar wandering rain-soaked ruins through grief, memory, and lasting love.
 
 Read the full poem in [Poems & Inscriptions](/poems/night-view/).
