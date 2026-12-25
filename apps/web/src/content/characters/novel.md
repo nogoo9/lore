@@ -26,4 +26,7 @@ summary: "A faerie dreamer from eterna2’s 2002 illustrated poems who travels t
 
 - **Artifacts:** A stitched, bodiless **plush familiar** made of a round head, pointed ears, a tiny gold crown, striped dangling arms, and bird-like feet, plus a brass **pocket watch** on a chain marking passing time while leaving her dreams open to shape.
 - **Role in the Archive:** Novel crosses the same cold woods and dark fields as E2bi, spotting glistening frost, pine-scented air, and sunbreaks through storm clouds. She treats imagination as seed and soil, reflected in her plate for [***As you sow so shall you reap***](/poems/as-you-sow/).
-- **Beside E2bi:** When E2bi’s spinning top drops to the stones, Novel steps in with her plush toy, a crooked grin, and another adventure to chase.
+
+### Dynamic Together
+
+Novel brings wonder and motion against **E2bi**’s sorrow and stillness. When his spinning top topples and the clearing goes cold, she steps in with a pine-scented breeze, a crooked smile, her crowned plush familiar, and a reminder that *"a caring friend [is] an eternal bliss."*
