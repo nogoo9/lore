@@ -275,6 +275,9 @@ PROFILE_AVATARS = {
     "lance": CONCEPT_ROOT / "thelandria" / "2026-12-24_thelandria_lance_profile-avatar.jpg",
     "princess-xia": CONCEPT_ROOT / "princess-xia" / "2026-12-25_princess-xia_profile-avatar.jpg",
 }
+PROFILE_AVATAR_SUFFIX = {
+    "princess-xia": "-v2",
+}
 
 # Front-view portrait crops extracted from widescreen turnaround sheets (padded onto 4:5 parchment canvas)
 TURNAROUND_CARD_CROPS = {
@@ -514,9 +517,10 @@ def main() -> None:
     # Standalone Dramatis Personae-style profile avatars (full 3:4 portrait + 4:5 edge-padded card)
     for slug, src_path in PROFILE_AVATARS.items():
         if src_path.is_file():
+            suffix = PROFILE_AVATAR_SUFFIX.get(slug, "")
             with Image.open(src_path) as im:
                 rgb = im.convert("RGB")
-                save_webp(rgb, OUT_ROOT / "characters" / f"{slug}-avatar.webp", max_w=900, quality=88)
+                save_webp(rgb, OUT_ROOT / "characters" / f"{slug}-avatar{suffix}.webp", max_w=900, quality=88)
                 w, h = rgb.size
                 canvas_w = max(w, round(h * 4 / 5))
                 if canvas_w > w:
@@ -526,9 +530,9 @@ def main() -> None:
                     canvas.paste(rgb.crop((0, 0, 1, h)).resize((pad_l, h), Image.Resampling.NEAREST), (0, 0))
                     canvas.paste(rgb, (pad_l, 0))
                     canvas.paste(rgb.crop((w - 1, 0, w, h)).resize((pad_r, h), Image.Resampling.NEAREST), (pad_l + w, 0))
-                    save_webp(canvas, OUT_ROOT / "characters" / f"{slug}-avatar-card.webp", max_w=720, quality=86)
+                    save_webp(canvas, OUT_ROOT / "characters" / f"{slug}-avatar-card{suffix}.webp", max_w=720, quality=86)
                 else:
-                    save_webp(rgb, OUT_ROOT / "characters" / f"{slug}-avatar-card.webp", max_w=720, quality=86)
+                    save_webp(rgb, OUT_ROOT / "characters" / f"{slug}-avatar-card{suffix}.webp", max_w=720, quality=86)
 
     # Front-view card crops for standalone turnaround dossiers (centered on 4:5 parchment matching sheet edge)
     for out_name, (src_path, box) in TURNAROUND_CARD_CROPS.items():
