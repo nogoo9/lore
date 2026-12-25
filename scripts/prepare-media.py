@@ -232,6 +232,11 @@ POEM_PLATES = {
     "a-dozen-of-red-roses": "2026-12-25_poem-plate_28_a-dozen-of-red-roses.jpg",
     "valentine": "2026-12-25_poem-plate_29_valentine.jpg",
     "haku": "2026-12-25_poem-plate_30_haku.jpg",
+    "eternity": "2026-12-25_poem-plate_31_eternity.jpg",
+    "i-wanna-cry": "2026-12-25_poem-plate_32_i-wanna-cry.jpg",
+    "remembered-pain": "2026-12-25_poem-plate_33_remembered-pain.jpg",
+    "where": "2026-12-25_poem-plate_34_where.jpg",
+    "rhymes-thread": "2026-12-25_poem-plate_35_rhymes-thread.jpg",
 }
 
 # Standalone Dramatis Personae-style profile avatars (3:4 masters -> uncropped dossier + 4:5 card)

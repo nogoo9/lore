@@ -28,4 +28,6 @@ Born of the **Whispering Roots**, **Echoes** (*The Faerie Piper*) plays a carved
 
 In ***A Flaw*** and its vertical short film ***A Crack, A Seam***, he walks the endless plain with **Anorien** and **The Dark Knight** as the **Compass & Keeper of Melody**. Sensitive to faint vibrations beneath the terrain, he notices the desert erasing their footprints and hears the splitting fissure gasp like tearing flesh. After the sky opens around the dying beholder, only his song continues through the dark.
 
+In the illustrated poems, he stands among wind-bent golden plains beside a dark silver stream leading toward a distant misty island ([*Where*](/poems/where/)).
+
 Two turnaround sheets document his costume: an armored single-pauldron version and a lighter wrapped-strap variant, both keeping the spiral body markings, ragged moth wings, and coiled antennaed hood.
