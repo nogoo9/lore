@@ -11,6 +11,9 @@ conceptArt:
   - src: "characters/concept/monday-turnaround.webp"
     label: "Monday, Kopi & Horlicks"
     caption: "Turnaround showing her charcoal plaid flannel, brass M hat badge, twig wand, and kibble bag with both stitched dolls."
+  - src: "characters/concept/monday-alt-red-plaid.webp"
+    label: "Alternate Costume — Crimson Plaid"
+    caption: "Red plaid tied shirt, pleated tartan skirt, patterned lace stockings, and crimson hatband; Horlicks wears a lavender knit sweater with a harness and small backpack."
   - src: "characters/concept/monday-riding-horlicks.webp"
     label: "Riding Colossal Horlicks"
     caption: "Scale study of Horlicks in his six-meter form with leather saddle, harness, and stretched green sweater."
@@ -31,7 +34,7 @@ featured: false
 summary: "A deadpan witch who wears black flannel, has actual night blindness, and travels with two stitched cat dolls: Kopi on her hat brim and Horlicks, who grows past six meters tall."
 ---
 
-Monday wears charcoal plaid flannel because picking out clothes takes too long. She has actual night blindness and dislikes sitting in the dark. Give her open air, steady daylight, and nothing to think about, and she will stare at a wall for an hour without complaint. Asking her to brainstorm or unpack feelings gets a flat glare through round wire-rimmed glasses.
+Monday wears charcoal plaid flannel because picking out clothes takes too long. An alternate crimson-plaid outfit swaps in a cropped tied shirt, pleated tartan skirt, patterned lace thigh-high stockings, and red hatband. She has actual night blindness and dislikes sitting in the dark. Give her open air, steady daylight, and nothing to think about, and she will stare at a wall for an hour without complaint. Asking her to brainstorm or unpack feelings gets a flat glare through round wire-rimmed glasses.
 
 Loud rooms set her off quickly, along with squeaky shoes, heavy breathing, and people chewing nearby. Strong perfume, wet mud, and stale incense make her leave the room until there is decent airflow again.
 
@@ -39,10 +42,10 @@ She loses all discipline around cats. If one looks mildly put out, she drops her
 
 Paz Eterna is the sole exception to her flat expression. She keeps speeches out of it. Instead she holds a sunny spot out of the breeze, brings extra lanterns once evening drops, and tells Kopi to behave when Paz Eterna stops by. On dark marsh crossings where her night sight fails her, she rides Horlicks above the mud rather than picking her way across on foot.
 
-She appears with both familiars in the vertical short film [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush) and grafts Paz Eterna's ivory right forearm in the short story [***The Whispering Hand***](/fiction/the-whispering-hand/).
+She appears with both familiars in the vertical short film [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush) and grafts Paz Eterna's ivory right arm in the short story [***The Whispering Hand***](/fiction/the-whispering-hand/).
 
 ### Kopi & Horlicks
 
 **Kopi** is a stitched tuxedo cat doll with four-hole button eyes and long claws, perched on Monday's hat brim next to the brass **M** badge. Whenever nearby chatter gets too loud, Kopi settles it from above by dropping a dead beetle or a bit of wire onto the speaker's head.
 
-**Horlicks** is a stitched ginger tabby wearing a patched green knit sweater, normally clipped to her back or riding inside her satchel. A tap from Monday's charm-strung twig wand scales him past six meters tall, sweater included. With the leather saddle and harness buckled on, he acts as her mount across flooded ground and bad light.
+**Horlicks** is a stitched ginger tabby wearing a patched green knit sweater, normally clipped to her back or riding inside her satchel. A tap from Monday's charm-strung twig wand scales him past six meters tall, sweater included. With the leather saddle and harness buckled on, he acts as her mount across flooded ground and bad light. In the crimson-plaid variant, he wears a lavender knit sweater with a harness and small backpack.
