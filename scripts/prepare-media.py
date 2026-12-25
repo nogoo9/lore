@@ -193,6 +193,7 @@ CONCEPT_SHEETS = {
     "novel-turnaround": CONCEPT_ROOT / "novel" / "2026-12-25_novel_turnaround-sheet.jpg",
     "e2bi-and-novel-together": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi-and-novel_dynamic-together.jpg",
     "monday-turnaround": MONDAY_DIR / "2026-12-26_monday_turnaround-sheet.jpg",
+    "monday-alt-red-plaid": MONDAY_DIR / "2026-12-26_monday_alt-costume-red-plaid_turnaround.jpg",
     "monday-riding-horlicks": MONDAY_DIR / "2026-12-26_monday_riding-colossal-horlicks_turnaround.jpg",
     "monday-ambush-key-art": MONDAY_DIR / "2026-12-26_monday_ambush-blood-moon_key-art.jpg",
     "monday-and-paz-eterna": MONDAY_DIR / "2026-12-26_monday-and-paz-eterna_rainy-ruins.jpg",
@@ -512,17 +513,17 @@ def main() -> None:
         OUT_ROOT / "fiction" / "desires-fool-novella-cover-thumb.webp",
     )
 
-    # 3f. The Whispering Hand short story cover & inline plates
+    # 3f. The Whispering Hand short story cover & inline plates (dark polluted steampunk set)
     wh_ss = AI_ART / "2026-12-26_The-Whispering-Hand" / "short-story"
     export_pair(
-        wh_ss / "2026-12-26_the-whispering-hand_cover_3x4.jpg",
-        OUT_ROOT / "fiction" / "the-whispering-hand-cover.webp",
-        OUT_ROOT / "fiction" / "the-whispering-hand-cover-thumb.webp",
+        wh_ss / "2026-12-26_the-whispering-hand_cover-v2-steampunk_3x4.jpg",
+        OUT_ROOT / "fiction" / "the-whispering-hand-cover-v2.webp",
+        OUT_ROOT / "fiction" / "the-whispering-hand-cover-thumb-v2.webp",
     )
     wh_inserts = [
-        ("2026-12-26_the-whispering-hand_01_shack-and-easel_16x9.jpg", "01-shack-and-easel.webp", 1920),
-        ("2026-12-26_the-whispering-hand_02_ivory-arm-tabletop_4x3.jpg", "02-ivory-arm-tabletop.webp", 1600),
-        ("2026-12-26_the-whispering-hand_03_single-shadow-v3_16x9.jpg", "03-single-shadow-v3.webp", 1920),
+        ("2026-12-26_the-whispering-hand_01_shack-and-easel-v2-steampunk_16x9.jpg", "01-shack-and-easel-v2.webp", 1920),
+        ("2026-12-26_the-whispering-hand_02_ivory-arm-tabletop-v2-steampunk_4x3.jpg", "02-ivory-arm-tabletop-v2.webp", 1600),
+        ("2026-12-26_the-whispering-hand_03_single-shadow-v4-steampunk_16x9.jpg", "03-single-shadow-v4.webp", 1920),
     ]
     for src_name, out_name, max_w in wh_inserts:
         src_img = wh_ss / src_name
