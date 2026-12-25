@@ -3,6 +3,7 @@ title: "Night View"
 subtitle: "Featuring Paz Eterna · Based on the Poem by eterna2"
 status: "Complete"
 year: 2026
+originYear: 2005
 summary: "In pouring rain beneath ruined arches and a pale moon, Paz Eterna walks with his white weasel, breaking puddles and carrying a bruised heart into the night."
 cover: "novels/night-view/page-01.webp"
 coverThumb: "novels/night-view/thumb-01.webp"
