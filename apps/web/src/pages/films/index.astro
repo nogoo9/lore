@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FilterChips from '../../components/FilterChips.astro';
 
 const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
 const resolve = (key: string) => mediaUrl(key, baseUrl);
@@ -192,16 +193,13 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
 
       <aside class="playlist-panel" aria-label="Films organized by series">
         {seriesGroups.length > 1 && (
-          <div class="series-filters" role="group" aria-label="Filter films by series">
-            <button type="button" class="filter-pill" data-series-filter="all" aria-pressed="true">
-              All ({payload.length})
-            </button>
-            {seriesGroups.map((g) => (
-              <button type="button" class="filter-pill" data-series-filter={g.name} aria-pressed="false">
-                {g.name} ({g.items.length})
-              </button>
-            ))}
-          </div>
+          <FilterChips
+            label="Filter films by series"
+            total={payload.length}
+            items={seriesGroups.map((g) => ({ key: g.name, label: g.name, count: g.items.length }))}
+            dataAttr="data-series-filter"
+            className="series-filters"
+          />
         )}
         <div class="playlist" id="film-playlist">
           {seriesGroups.map((group) => (

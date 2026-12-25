@@ -2,10 +2,12 @@
 import { getCollection } from 'astro:content';
 import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FilterChips from '../../components/FilterChips.astro';
 import { formatPoemYear, poemEra, toRoman } from '../../lib/poems';
 
 const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
 const resolve = (key: string) => mediaUrl(key, baseUrl);
+const PAGE_SIZE = 24;
 
 const [poemsRaw, films] = await Promise.all([
   getCollection('poems'),
@@ -24,6 +26,27 @@ for (const p of poems) {
   if (!eraOrder.some((e) => e.key === era.key)) eraOrder.push(era);
 }
 
+const eraItems = eraOrder.map((era) => ({
+  key: era.key,
+  label: era.label,
+  count: poems.filter((p) => poemEra(p.data.year).key === era.key).length,
+}));
+
+const indexedPoems = poems.map((entry, idx) => ({
+  entry,
+  era: poemEra(entry.data.year),
+  plateNum: toRoman(idx + 1),
+  displayYear: formatPoemYear(entry.data.year, entry.data.originYear),
+  hasNovel: Boolean(entry.data.companionNovelSlug),
+  hasFilm: hasFilm(entry.id),
+}));
+
+const indexYears = [...new Set(indexedPoems.map((item) => item.entry.data.year))].sort((a, b) => b - a);
+const poemsByYear = indexYears.map((year) => ({
+  year,
+  items: indexedPoems.filter((item) => item.entry.data.year === year),
+}));
+
 const firstSnippet = (entry: (typeof poems)[number]) => {
   if (entry.data.epigraph) return entry.data.epigraph;
   const line = (entry.body ?? '')
@@ -33,7 +56,8 @@ const firstSnippet = (entry: (typeof poems)[number]) => {
   return line ?? '';
 };
 
-const poemIds = poems.map((p) => p.id);
+const initialVisible = Math.min(PAGE_SIZE, poems.length);
+const initialRemaining = Math.max(0, poems.length - initialVisible);
 ---
 
 <BaseLayout
@@ -50,42 +74,57 @@ const poemIds = poems.map((p) => p.id);
   </section>
 
   <nav class="anthology-nav-bar" aria-label="Poetry sections and filters">
-    <div class="anthology-tabs" role="tablist" aria-label="Verse form">
-      <a class="anthology-tab is-active" href="/poems/" aria-current="page">
-        Verses &amp; Plates <span>{poems.length}</span>
-      </a>
-      <a class="anthology-tab" href="/poems/haiku/">
-        Haiku <span>{haikuCount}</span>
-      </a>
+    <div class="anthology-bar-top">
+      <div class="anthology-tabs" role="tablist" aria-label="Verse form">
+        <a class="anthology-tab is-active" href="/poems/" aria-current="page">
+          Verses &amp; Plates <span>{poems.length}</span>
+        </a>
+        <a class="anthology-tab" href="/poems/haiku/">
+          Haiku <span>{haikuCount}</span>
+        </a>
+      </div>
+
+      <div class="view-toggle" role="group" aria-label="Poem layout">
+        <button type="button" class="view-toggle-btn" data-view-toggle="grid" aria-pressed="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="4.5" height="4.5" rx="0.7" />
+            <rect x="8" y="1.5" width="4.5" height="4.5" rx="0.7" />
+            <rect x="1.5" y="8" width="4.5" height="4.5" rx="0.7" />
+            <rect x="8" y="8" width="4.5" height="4.5" rx="0.7" />
+          </svg>
+          <span>Grid</span>
+        </button>
+        <button type="button" class="view-toggle-btn" data-view-toggle="index" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <line x1="1.5" y1="3" x2="12.5" y2="3" />
+            <line x1="1.5" y1="7" x2="12.5" y2="7" />
+            <line x1="1.5" y1="11" x2="12.5" y2="11" />
+          </svg>
+          <span>Index</span>
+        </button>
+      </div>
     </div>
 
-    <div class="anthology-filters" role="group" aria-label="Filter poems by era">
-      <button type="button" class="filter-chip is-active" data-era-filter="all" aria-pressed="true">
-        All ({poems.length})
-      </button>
-      {eraOrder.map((era) => {
-        const count = poems.filter((p) => poemEra(p.data.year).key === era.key).length;
-        return (
-          <button type="button" class="filter-chip" data-era-filter={era.key} aria-pressed="false">
-            {era.label} ({count})
-          </button>
-        );
-      })}
-    </div>
+    <FilterChips
+      label="Filter poems by era"
+      total={poems.length}
+      items={eraItems}
+      dataAttr="data-era-filter"
+      className="anthology-filters"
+    />
   </nav>
 
-  <section class="poem-index-grid" id="poem-index-grid" aria-label="Illustrated poems">
-    {poems.map((entry, idx) => {
-      const era = poemEra(entry.data.year);
-      const plateNum = toRoman(idx + 1);
-      const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
+  <section class="poem-index-grid" id="poem-index-grid" aria-label="Illustrated poems" data-page-size={String(PAGE_SIZE)}>
+    {indexedPoems.map(({ entry, era, plateNum, displayYear, hasNovel, hasFilm: filmLinked }, idx) => {
       const snippet = firstSnippet(entry);
 
       return (
         <a
           class="poem-index-card"
           href={`/poems/${entry.id}/`}
+          data-poem-id={entry.id}
           data-era={era.key}
+          hidden={idx >= PAGE_SIZE}
         >
           {entry.data.artwork && (
             <div class="poem-index-thumb sheen-cover">
@@ -104,13 +143,13 @@ const poemIds = poems.map((p) => p.id);
               <span class="poem-numeral">Plate {plateNum}</span>
               <span aria-hidden="true">·</span>
               <span>{displayYear}</span>
-              {entry.data.companionNovelSlug && (
+              {hasNovel && (
                 <>
                   <span aria-hidden="true">·</span>
                   <span>Novel</span>
                 </>
               )}
-              {hasFilm(entry.id) && (
+              {filmLinked && (
                 <>
                   <span aria-hidden="true">·</span>
                   <span>Film</span>
@@ -124,9 +163,67 @@ const poemIds = poems.map((p) => p.id);
       );
     })}
   </section>
+
+  <div class="load-more-bar" id="poem-load-more-bar">
+    <p class="load-more-status" id="poem-showing-count" aria-live="polite">
+      Showing {initialVisible} of {poems.length} {poems.length === 1 ? 'poem' : 'poems'}
+    </p>
+    <div class="load-more-actions" id="poem-load-more-actions" hidden={initialRemaining === 0}>
+      <button type="button" class="btn btn-primary btn-sm" id="poem-show-more">
+        Show {Math.min(PAGE_SIZE, initialRemaining)} more
+      </button>
+      <button type="button" class="btn btn-sm" id="poem-show-all" hidden={initialRemaining <= PAGE_SIZE}>
+        Show all {poems.length}
+      </button>
+    </div>
+  </div>
+
+  <section class="poem-index-list" id="poem-index-list" aria-label="Poem index by year" hidden>
+    {poemsByYear.map(({ year, items }) => (
+      <div class="poem-index-year-group" data-year-group={String(year)}>
+        <div class="poem-index-year-head">
+          <h2 class="poem-index-year">{year}</h2>
+          <span class="poem-index-year-count" data-year-count>
+            {items.length} {items.length === 1 ? 'poem' : 'poems'}
+          </span>
+        </div>
+        <div class="poem-index-rows">
+          {items.map(({ entry, era, plateNum, displayYear, hasNovel, hasFilm: filmLinked }) => (
+            <a class="poem-index-row" href={`/poems/${entry.id}/`} data-era={era.key}>
+              <span class="poem-index-row-plate">{plateNum}</span>
+              <span class="poem-index-row-title">{entry.data.title}</span>
+              <span class="poem-index-row-tags">
+                {hasNovel && <span class="poem-index-row-tag">Novel</span>}
+                {filmLinked && <span class="poem-index-row-tag">Film</span>}
+              </span>
+              <span class="poem-index-row-year">{displayYear}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
 </BaseLayout>
 
-<script define:vars={{ poemIds }}>
+<script>
+  import { readUrlParam, syncUrlParam } from '../../lib/filter-url';
+
+  const gridEl = document.getElementById('poem-index-grid');
+  const listEl = document.getElementById('poem-index-list');
+  const loadMoreBar = document.getElementById('poem-load-more-bar');
+  const showingEl = document.getElementById('poem-showing-count');
+  const actionsEl = document.getElementById('poem-load-more-actions');
+  const showMoreBtn = document.getElementById('poem-show-more');
+  const showAllBtn = document.getElementById('poem-show-all');
+
+  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('.poem-index-card'));
+  const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>('.poem-index-row'));
+  const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('.poem-index-year-group'));
+  const eraButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-era-filter]'));
+  const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]'));
+
+  const poemIds = cards.map((card) => card.dataset.poemId ?? '').filter(Boolean);
+
   // Preserve legacy #anchor links from older bookmarks (/poems/#slug -> /poems/slug/).
   const rawHash = window.location.hash.replace(/^#/, '');
   if (rawHash === 'haiku') {
@@ -137,21 +234,95 @@ const poemIds = poems.map((p) => p.id);
     window.location.replace(`/poems/${rawHash}/`);
   }
 
-  const buttons = Array.from(document.querySelectorAll('[data-era-filter]'));
-  const cards = Array.from(document.querySelectorAll('.poem-index-card'));
+  const pageSize = Number(gridEl?.dataset.pageSize || 24);
+  const allowedEras = eraButtons.map((btn) => btn.dataset.eraFilter || 'all');
 
-  for (const btn of buttons) {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-era-filter') || 'all';
-      for (const b of buttons) {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      }
+  let activeEra = readUrlParam('era', allowedEras, 'all');
+  let activeView = readUrlParam('view', ['grid', 'index'], 'grid');
+  let visibleLimit = pageSize;
+
+  const render = () => {
+    for (const btn of eraButtons) {
+      btn.setAttribute('aria-pressed', String((btn.dataset.eraFilter || 'all') === activeEra));
+    }
+    for (const btn of viewButtons) {
+      btn.setAttribute('aria-pressed', String((btn.dataset.viewToggle || 'grid') === activeView));
+    }
+
+    const isGrid = activeView === 'grid';
+    if (gridEl) gridEl.hidden = !isGrid;
+    if (listEl) listEl.hidden = isGrid;
+    if (loadMoreBar) loadMoreBar.hidden = !isGrid;
+
+    if (isGrid) {
+      const matching = cards.filter((card) => activeEra === 'all' || card.dataset.era === activeEra);
+      const shown = Math.min(visibleLimit, matching.length);
+      const remaining = Math.max(0, matching.length - shown);
+
+      let seen = 0;
       for (const card of cards) {
-        const era = card.getAttribute('data-era');
-        card.hidden = target !== 'all' && era !== target;
+        const matches = activeEra === 'all' || card.dataset.era === activeEra;
+        if (!matches) {
+          card.hidden = true;
+          continue;
+        }
+        card.hidden = seen >= visibleLimit;
+        seen += 1;
       }
+
+      if (showingEl) {
+        const noun = matching.length === 1 ? 'poem' : 'poems';
+        showingEl.textContent = `Showing ${shown} of ${matching.length} ${noun}`;
+      }
+      if (actionsEl) actionsEl.hidden = remaining === 0;
+      if (showMoreBtn) {
+        showMoreBtn.textContent = `Show ${Math.min(pageSize, remaining)} more`;
+      }
+      if (showAllBtn) {
+        showAllBtn.hidden = remaining <= pageSize;
+        showAllBtn.textContent = `Show all ${matching.length}`;
+      }
+      return;
+    }
+
+    for (const row of rows) {
+      row.hidden = activeEra !== 'all' && row.dataset.era !== activeEra;
+    }
+    for (const group of yearGroups) {
+      const groupRows = Array.from(group.querySelectorAll<HTMLAnchorElement>('.poem-index-row'));
+      const count = groupRows.filter((row) => !row.hidden).length;
+      group.hidden = count === 0;
+      const countEl = group.querySelector('[data-year-count]');
+      if (countEl) countEl.textContent = `${count} ${count === 1 ? 'poem' : 'poems'}`;
+    }
+  };
+
+  for (const btn of eraButtons) {
+    btn.addEventListener('click', () => {
+      activeEra = btn.dataset.eraFilter || 'all';
+      visibleLimit = pageSize;
+      syncUrlParam('era', activeEra, 'all');
+      render();
     });
   }
+
+  for (const btn of viewButtons) {
+    btn.addEventListener('click', () => {
+      activeView = btn.dataset.viewToggle || 'grid';
+      syncUrlParam('view', activeView, 'grid');
+      render();
+    });
+  }
+
+  showMoreBtn?.addEventListener('click', () => {
+    visibleLimit += pageSize;
+    render();
+  });
+
+  showAllBtn?.addEventListener('click', () => {
+    visibleLimit = cards.length;
+    render();
+  });
+
+  render();
 </script>

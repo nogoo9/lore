@@ -1,0 +1,38 @@
+---
+interface ChipItem {
+  key: string;
+  label: string;
+  count: number;
+}
+
+interface Props {
+  label: string;
+  total: number;
+  items: ChipItem[];
+  dataAttr: string;
+  allLabel?: string;
+  className?: string;
+}
+
+const {
+  label,
+  total,
+  items,
+  dataAttr,
+  allLabel = 'All',
+  className = '',
+} = Astro.props;
+
+const attr = (value: string): Record<string, string> => ({ [dataAttr]: value });
+---
+
+<div class:list={['filter-bar', className]} role="group" aria-label={label}>
+  <button type="button" class="filter-chip" aria-pressed="true" {...attr('all')}>
+    {allLabel} ({total})
+  </button>
+  {items.map((item) => (
+    <button type="button" class="filter-chip" aria-pressed="false" {...attr(item.key)}>
+      {item.label} ({item.count})
+    </button>
+  ))}
+</div>
