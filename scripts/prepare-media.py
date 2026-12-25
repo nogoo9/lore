@@ -59,6 +59,8 @@ ND_GN = AI_ART / "2026-12-24_Natures-Daughters" / "graphic-novel"
 FLAW_DIR = AI_ART / "2026-12-23_Flaw-In-The-Heart-And-Echoes"
 FLAW_GN = FLAW_DIR / "graphic-novel"
 FLAW_VID = FLAW_DIR / "videos"
+MONDAY_DIR = CONCEPT_ROOT / "monday"
+MONDAY_VID = MONDAY_DIR / "videos"
 
 # Exact latest pages matching the compiled EPUB 3s
 DF_PAGES = [
@@ -190,6 +192,10 @@ CONCEPT_SHEETS = {
     "e2bi-turnaround": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi_turnaround-sheet.jpg",
     "novel-turnaround": CONCEPT_ROOT / "novel" / "2026-12-25_novel_turnaround-sheet.jpg",
     "e2bi-and-novel-together": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi-and-novel_dynamic-together.jpg",
+    "monday-turnaround": MONDAY_DIR / "2026-12-26_monday_turnaround-sheet.jpg",
+    "monday-riding-horlicks": MONDAY_DIR / "2026-12-26_monday_riding-colossal-horlicks_turnaround.jpg",
+    "monday-ambush-key-art": MONDAY_DIR / "2026-12-26_monday_ambush-blood-moon_key-art.jpg",
+    "monday-and-paz-eterna": MONDAY_DIR / "2026-12-26_monday-and-paz-eterna_rainy-ruins.jpg",
 }
 
 # World Codex standalone 4:3 key-art scenes -> lore/<slug>.webp (+ -thumb.webp)
@@ -304,6 +310,7 @@ PROFILE_AVATARS = {
     "princess-xia": CONCEPT_ROOT / "princess-xia" / "2026-12-25_princess-xia_profile-avatar.jpg",
     "e2bi": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi_profile-avatar.jpg",
     "novel": CONCEPT_ROOT / "novel" / "2026-12-25_novel_profile-avatar.jpg",
+    "monday": MONDAY_DIR / "2026-12-26_monday_profile-avatar.jpg",
 }
 PROFILE_AVATAR_SUFFIX = {
     "princess-xia": "-v2",
@@ -465,9 +472,9 @@ def main() -> None:
     # 3d. Short story dedicated cover art & inline illustrations
     na_ss = AI_ART / "2026-12-23_Not-Alone" / "short-story"
     export_pair(
-        na_ss / "2026-12-23_dream-not-alone_cover_3x4.jpg",
-        OUT_ROOT / "fiction" / "dream-not-alone-cover.webp",
-        OUT_ROOT / "fiction" / "dream-not-alone-cover-thumb.webp",
+        na_ss / "2026-12-26_dream-not-alone_cover-sun-moon_3x4.jpg",
+        OUT_ROOT / "fiction" / "dream-not-alone-cover-v3.webp",
+        OUT_ROOT / "fiction" / "dream-not-alone-cover-thumb-v3.webp",
     )
     story_inserts = [
         (na_ss / "2026-12-23_dream-not-alone_00_candlelit-embrace_16x9.jpeg", "dream-not-alone-00-candlelit-embrace-still.webp", 1920),
@@ -499,6 +506,30 @@ def main() -> None:
             raise FileNotFoundError(f"Missing novella plate: {src_img}")
         with Image.open(src_img) as im:
             save_webp(im, OUT_ROOT / "fiction" / "desires-fool" / out_name, max_w=max_w, quality=86)
+    export_pair(
+        DF_NOVELLA_PLATES / "2026-12-26_desires-fool-novella_cover-text-free_3x4.jpg",
+        OUT_ROOT / "fiction" / "desires-fool-novella-cover.webp",
+        OUT_ROOT / "fiction" / "desires-fool-novella-cover-thumb.webp",
+    )
+
+    # 3f. The Whispering Hand short story cover & inline plates
+    wh_ss = AI_ART / "2026-12-26_The-Whispering-Hand" / "short-story"
+    export_pair(
+        wh_ss / "2026-12-26_the-whispering-hand_cover_3x4.jpg",
+        OUT_ROOT / "fiction" / "the-whispering-hand-cover.webp",
+        OUT_ROOT / "fiction" / "the-whispering-hand-cover-thumb.webp",
+    )
+    wh_inserts = [
+        ("2026-12-26_the-whispering-hand_01_shack-and-easel_16x9.jpg", "01-shack-and-easel.webp", 1920),
+        ("2026-12-26_the-whispering-hand_02_ivory-arm-tabletop_4x3.jpg", "02-ivory-arm-tabletop.webp", 1600),
+        ("2026-12-26_the-whispering-hand_03_single-shadow-v3_16x9.jpg", "03-single-shadow-v3.webp", 1920),
+    ]
+    for src_name, out_name, max_w in wh_inserts:
+        src_img = wh_ss / src_name
+        if not src_img.is_file():
+            raise FileNotFoundError(f"Missing Whispering Hand plate: {src_img}")
+        with Image.open(src_img) as im:
+            save_webp(im, OUT_ROOT / "fiction" / "whispering-hand" / out_name, max_w=max_w, quality=86)
 
     # 4. Character portraits from Dramatis Personae (t02_p02.jpeg)
     dp_src = DF_SB / "2026-12-23_desires-fool_t02_p02.jpeg"
@@ -656,6 +687,16 @@ def main() -> None:
     if not dst_flaw_xmas.exists() or dst_flaw_xmas.stat().st_size != flaw_xmas_mp4.stat().st_size:
         shutil.copy2(flaw_xmas_mp4, dst_flaw_xmas)
     extract_poster(dst_flaw_xmas, OUT_ROOT / "films" / "a-flaw-xmas-poster.webp", seek_sec=12.0)
+
+    # 5h. Monday — Blood Moon Ambush (0:15 9:16 vertical short film)
+    monday_mp4 = MONDAY_VID / "2026-12-26_monday_ambush_short-film.mp4"
+    if not monday_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {monday_mp4}")
+    dst_monday = OUT_ROOT / "films" / "monday-blood-moon-ambush.mp4"
+    dst_monday.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_monday.exists() or dst_monday.stat().st_size != monday_mp4.stat().st_size:
+        shutil.copy2(monday_mp4, dst_monday)
+    extract_poster(dst_monday, OUT_ROOT / "films" / "monday-blood-moon-ambush-poster.webp", seek_sec=0.3)
 
     # 6. EPUB 3 downloadable editions
     epubs = [

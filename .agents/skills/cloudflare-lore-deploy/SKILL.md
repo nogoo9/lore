@@ -75,7 +75,7 @@ moon run :build --force
 5. Cache headers: `scripts/upload-media.ts` sets `Cache-Control: public, max-age=86400` because updated assets reuse the same object keys (e.g., `novels/bittersweet/page-01.webp`).
 
 ### 2. YouTube Short Films (`TechnicallyArt` / `@TechnicallyArt-eterna2`)
-All 9 films (`115.96 MB`) are published as **Public** on [TechnicallyArt](https://www.youtube.com/channel/UCqRfWyUUi3erIbMPmhg7_0g) (`@TechnicallyArt-eterna2`) with **AI use = Yes, AI was used** and **Not made for kids**, and their `youtubeId` + `youtubeUrl` fields are stored directly in `apps/web/src/content/films/<slug>.md` so CI/CD materializes lazy `youtube-nocookie.com` embeds and watch links automatically:
+All 10 films (`126.96 MB`) are published as **Public** on [TechnicallyArt](https://www.youtube.com/channel/UCqRfWyUUi3erIbMPmhg7_0g) (`@TechnicallyArt-eterna2`) with **AI use = Yes, AI was used** and **Not made for kids**, and their `youtubeId` + `youtubeUrl` fields are stored directly in `apps/web/src/content/films/<slug>.md` so CI/CD materializes lazy `youtube-nocookie.com` embeds and watch links automatically:
 
 | Film Markdown | Duration / Size | YouTube ID / URL | Master MP4 Path |
 | :--- | :--- | :--- | :--- |
@@ -88,6 +88,7 @@ All 9 films (`115.96 MB`) are published as **Public** on [TechnicallyArt](https:
 | `apps/web/src/content/films/a-hug.md` | `0:15` / `8.16 MB` | `fWjMrxFUFQk` / https://youtu.be/fWjMrxFUFQk | `2026-12-23_Never-Forgotten-Always\videos\2026-12-23_a-hug_short-film.mp4` |
 | `apps/web/src/content/films/a-crack-a-seam.md` | `0:15` / `9.4 MB` | `GKnnqKC3XlU` / https://youtube.com/shorts/GKnnqKC3XlU | `2026-12-23_Flaw-In-The-Heart-And-Echoes\videos\...` |
 | `apps/web/src/content/films/a-flaw-xmas.md` | `0:15` / `8.5 MB` | `Yefqh5slBy8` / https://youtu.be/Yefqh5slBy8 | `2026-12-23_Flaw-In-The-Heart-And-Echoes\videos\...` |
+| `apps/web/src/content/films/monday-blood-moon-ambush.md` | `0:15` / `11.0 MB` | `TjNR8qPunSc` / https://youtube.com/shorts/TjNR8qPunSc | `concept-art\monday\videos\2026-12-26_monday_ambush_short-film.mp4` |
 
 ### 3. Validate EPUBs, Prepare Media & Sync R2
 - Master archive lives at `H:\My Drive\Collections\AI-art\` (linked read-only via Windows junction `lore/sources/ai-art/`).
