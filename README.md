@@ -25,6 +25,7 @@
 | **Characters** | `/characters/` | 11 | Dramatis Personae cards, turnaround studies, and dossiers. |
 | **World Lore** | `/world/` | 8 | Cross-linked places, concepts, artifacts, and realms. |
 | **Short Films** | `/films/` | 9 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
+| **3D Lab** | `/lab/` | 1 | Click-to-load Three.js isometric diorama of E2bi and Novel with 4 render modes (`Raw`, `Pixel 3x`, `Soft`, `Scale2x`), stationary idle loops, and 6 skills. |
 
 ---
 

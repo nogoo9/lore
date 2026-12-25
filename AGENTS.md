@@ -11,6 +11,7 @@ Canonical instructions for **Antigravity** and **Claude Code** agents working in
 - **Character Designs** (`characters/` — 11 Dramatis Personae dossiers & turnaround studies)
 - **World Lore Codex** (`lore/` — 8 cross-linked places, concepts, artifacts, realms)
 - **Short Films** (`films/` — 9 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
+- **3D Lab** (`/lab/` — click-to-load Three.js isometric diorama of E2bi and Novel using R2 sprites under `lab/`)
 
 See `INTENT.md` for product direction and non-goals, and `docs/ARCHITECTURE.md` for asset pipeline decisions.
 
@@ -39,6 +40,7 @@ Do not use `npm` or `yarn` for installs or lockfiles. Use `bun` only.
 - `packages/shared/` — Shared TypeScript types and constants (`@lore/shared`)
 - `.agents/rules/` — Modular rules for architecture, media/3D, code style, and content/voice/codex sync
 - `.agents/skills/cloudflare-lore-deploy/` — Cloudflare R2 + Workers Static Assets + YouTube deploy runbook
+- `.agents/skills/fft-isometric-sprite-pipeline/` — Gemini isometric pixel-art sprite slicing, scale calibration, and diorama integration
 - `docs/ARCHITECTURE.md` — Asset strategy, 3D viewer design, and scaling brainstorm
 - `LICENSING.md` / `LICENSE` / `LICENSE-CONTENT` — Split license (`MIT` code, `CC-BY-NC-ND-4.0` art & lore)
 - `SECURITY.md` / `CONTRIBUTING.md` / `CODE_OF_CONDUCT.md` — OpenSSF community & security docs

@@ -15,15 +15,15 @@ description: >-
 Deploys **Lore** (`https://github.com/nogoo9/lore.git`) as a split architecture on Cloudflare:
 
 - **Site shell → `https://lore.nogoo9.xyz` (Cloudflare Workers Static Assets)**
-  - Serves `apps/web/dist/` excluding `media/` (`~1.1 MB`, 124 static HTML pages + CSS/JS/SVG).
+  - Serves `apps/web/dist/` excluding `media/` (static HTML pages + bundled JS/CSS/SVG, including the Three.js `3D Lab` chunk).
   - Pure static Astro 7 (`output: 'static'`), so no `@astrojs/cloudflare` SSR adapter is needed.
   - Configured via `apps/web/wrangler.jsonc` and auto-deployed from GitHub via **Workers Builds**.
 - **Heavy media archive → `https://media.nogoo9.xyz` (Cloudflare R2 bucket `lore-media`, Standard)**
-  - Hosts all `407` non-video files (`240.18 MB`) from `apps/web/public/media/` (`media-manifest.json`).
+  - Hosts non-video assets from `apps/web/public/media/` (`media-manifest.json`), including the `28` `lab/` files (`~482 KB` sprites, FX, and `poster.webp`).
   - Required because Workers Static Assets caps individual files at **`25 MiB`**, and two EPUBs exceed it:
     - `epubs/Desires-Fool_eterna2.epub` (`102.44 MB`)
     - `epubs/Not-Alone_eterna2.epub` (`51.70 MB`)
-  - Fits inside R2 Standard free tier (`10 GB`/mo storage → ~2.4% used, `1M` Class A, `10M` Class B, `$0` egress).
+  - Fits inside R2 Standard free tier (`10 GB`/mo storage → ~2.5% used, `1M` Class A, `10M` Class B, `$0` egress).
 - **Short films & musicals → YouTube (`youtube-nocookie.com` lazy embed)**
   - Offloads all `9` MP4 films (`115.96 MB`) to YouTube for free HD streaming, mobile playback, and captions.
   - Poster thumbnails (`films/*-poster.webp`) stay on R2 so `/films/` loads instantly with zero upfront YouTube cookies or script bloat.
@@ -56,7 +56,7 @@ Reference these installed skills rather than duplicating generic platform docs:
 # 1. Regenerate local web derivatives + media-manifest.json
 bun run prepare:media
 
-# 2. Preview R2 upload (144 objects; skips 7 YouTube MP4s, zero writes)
+# 2. Preview R2 upload (skips YouTube MP4s, zero writes)
 $env:R2_BUCKET = "lore-media"
 bun run upload:media -- --sync-dir apps/web/public/media --dry-run
 
@@ -75,7 +75,7 @@ moon run :build --force
 5. Cache headers: `scripts/upload-media.ts` sets `Cache-Control: public, max-age=86400` because updated assets reuse the same object keys (e.g., `novels/bittersweet/page-01.webp`).
 
 ### 2. YouTube Short Films (`TechnicallyArt` / `@TechnicallyArt-eterna2`)
-All 7 films (`98.07 MB`) are published as **Public** on [TechnicallyArt](https://www.youtube.com/channel/UCqRfWyUUi3erIbMPmhg7_0g) (`@TechnicallyArt-eterna2`) with **AI use = Yes, AI was used** and **Not made for kids**, and their `youtubeId` + `youtubeUrl` fields are stored directly in `apps/web/src/content/films/<slug>.md` so CI/CD materializes lazy `youtube-nocookie.com` embeds and watch links automatically:
+All 9 films (`115.96 MB`) are published as **Public** on [TechnicallyArt](https://www.youtube.com/channel/UCqRfWyUUi3erIbMPmhg7_0g) (`@TechnicallyArt-eterna2`) with **AI use = Yes, AI was used** and **Not made for kids**, and their `youtubeId` + `youtubeUrl` fields are stored directly in `apps/web/src/content/films/<slug>.md` so CI/CD materializes lazy `youtube-nocookie.com` embeds and watch links automatically:
 
 | Film Markdown | Duration / Size | YouTube ID / URL | Master MP4 Path |
 | :--- | :--- | :--- | :--- |
@@ -86,6 +86,8 @@ All 7 films (`98.07 MB`) are published as **Public** on [TechnicallyArt](https:/
 | `apps/web/src/content/films/bittersweet-monochrome.md` | `0:15` / `6.67 MB` | `G-hJsVOge6E` / https://youtu.be/G-hJsVOge6E | `2026-12-23_Bittersweet\videos\2026-12-23_bittersweet_monochrome-alternate.mp4` |
 | `apps/web/src/content/films/not-alone.md` | `0:41` / `19.31 MB` | `PP-ksZMSx34` / https://youtu.be/PP-ksZMSx34 | `2026-12-23_Not-Alone\videos\2026-12-23_not-alone_scene-05.mp4` |
 | `apps/web/src/content/films/a-hug.md` | `0:15` / `8.16 MB` | `fWjMrxFUFQk` / https://youtu.be/fWjMrxFUFQk | `2026-12-23_Never-Forgotten-Always\videos\2026-12-23_a-hug_short-film.mp4` |
+| `apps/web/src/content/films/a-crack-a-seam.md` | `0:15` / `9.4 MB` | `GKnnqKC3XlU` / https://youtube.com/shorts/GKnnqKC3XlU | `2026-12-23_Flaw-In-The-Heart-And-Echoes\videos\...` |
+| `apps/web/src/content/films/a-flaw-xmas.md` | `0:15` / `8.5 MB` | `Yefqh5slBy8` / https://youtu.be/Yefqh5slBy8 | `2026-12-23_Flaw-In-The-Heart-And-Echoes\videos\...` |
 
 ### 3. Validate EPUBs, Prepare Media & Sync R2
 - Master archive lives at `H:\My Drive\Collections\AI-art\` (linked read-only via Windows junction `lore/sources/ai-art/`).
@@ -137,7 +139,7 @@ In **Cloudflare Dashboard → Compute → Workers & Pages → Create application
 Deploying `apps/web/wrangler.jsonc` attaches **`lore.nogoo9.xyz`** via `routes` (`custom_domain: true`), automatically creating the DNS record and TLS certificate on `nogoo9.xyz`.
 
 ### 7. Smoke-Test Live Production
-- Confirm `https://lore.nogoo9.xyz/` loads all 29 routes and fetches artwork/posters/EPUBs from `https://media.nogoo9.xyz/`.
+- Confirm `https://lore.nogoo9.xyz/` loads all routes (including `/lab/`) and fetches artwork/posters/EPUBs/sprites from `https://media.nogoo9.xyz/`.
 - Verify every film plays smoothly on `/films/` via lazy `youtube-nocookie.com` embed (zero upfront YouTube requests until clicked).
 - Verify EPUB downloads (`Desires-Fool`, `Not-Alone`, `Bittersweet`) save cleanly with `Content-Disposition: attachment`.
 - Run `bunx wrangler deploy --dry-run` from `apps/web/` before any config change.
