@@ -2,6 +2,7 @@
 import { SITE_META, isRemoteMedia } from '@lore/shared';
 import Nav from '../components/Nav.astro';
 import Lightbox from '../components/Lightbox.astro';
+import { MEDIA_BASE_URL } from '../lib/media';
 import '../styles/global.css';
 
 interface Props {
@@ -16,8 +17,7 @@ const {
   seasonal = false,
 } = Astro.props;
 
-const mediaBase = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const modeLabel = isRemoteMedia(mediaBase) ? 'Cloudflare R2' : 'Local Archive';
+const modeLabel = isRemoteMedia(MEDIA_BASE_URL) ? 'Cloudflare R2' : 'Local Archive';
 ---
 
 <!doctype html>

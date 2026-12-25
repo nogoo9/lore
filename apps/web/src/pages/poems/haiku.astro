@@ -1,10 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-
-const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const resolve = (key: string) => mediaUrl(key, baseUrl);
+import { resolveMedia as resolve } from '../../lib/media';
 
 const poemsRaw = await getCollection('poems');
 const sortedAll = poemsRaw.sort((a, b) => a.data.order - b.data.order);
@@ -118,27 +115,6 @@ const haikuYearRange =
 </BaseLayout>
 
 <script>
-  const anthology = document.getElementById('poem-anthology');
-  const toggleBtn = document.getElementById('poems-theme-toggle');
-
-  if (anthology && toggleBtn) {
-    const applyTheme = (theme: 'dark' | 'parchment') => {
-      anthology.dataset.theme = theme;
-      const isParchment = theme === 'parchment';
-      toggleBtn.textContent = isParchment ? 'Obsidian' : 'Parchment';
-      toggleBtn.setAttribute('aria-pressed', String(isParchment));
-      try {
-        localStorage.setItem('lore-reader-theme', theme);
-      } catch {}
-    };
-
-    try {
-      const saved = localStorage.getItem('lore-reader-theme');
-      if (saved === 'parchment' || saved === 'dark') applyTheme(saved);
-    } catch {}
-
-    toggleBtn.addEventListener('click', () => {
-      applyTheme(anthology.dataset.theme === 'dark' ? 'parchment' : 'dark');
-    });
-  }
+  import { initReaderTheme } from '../../lib/reader-theme';
+  initReaderTheme('poem-anthology', 'poems-theme-toggle');
 </script>

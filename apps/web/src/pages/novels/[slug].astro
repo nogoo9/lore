@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resolveMedia as resolve } from '../../lib/media';
+import { lookupTitle } from '../../lib/lore';
 
 export async function getStaticPaths() {
   const novels = await getCollection('novels');
@@ -13,12 +14,10 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const resolve = (key: string) => mediaUrl(key, baseUrl);
 const { data } = entry;
 const [allChars, allLore] = await Promise.all([getCollection('characters'), getCollection('lore')]);
-const charName = (slug: string) => allChars.find((c) => c.id === slug)?.data.name ?? slug.replaceAll('-', ' ');
-const loreTitle = (slug: string) => allLore.find((l) => l.id === slug)?.data.title ?? slug.replaceAll('-', ' ');
+const charName = (slug: string) => lookupTitle(allChars, slug);
+const loreTitle = (slug: string) => lookupTitle(allLore, slug);
 const readerItems = [
   ...data.pages.map((p) => ({ ...p, isBonus: false })),
   ...data.bonusArt.map((p) => ({ ...p, isBonus: true })),
@@ -219,6 +218,8 @@ const firstBonusIndex = data.pages.length;
 </BaseLayout>
 
 <script>
+  import { createFullscreenController } from '../../lib/fullscreen';
+
   type Mode = 'paged' | 'spread' | 'scroll' | 'gallery';
 
   const reader = document.getElementById('comic-reader');
@@ -262,11 +263,7 @@ const firstBonusIndex = data.pages.length;
 
     const spreadPair = (pageIdx: number): number[] => spreadGroups[findSpreadIdx(pageIdx)];
 
-    const isFullscreen = () =>
-      document.fullscreenElement === reader || reader.classList.contains('is-fullscreen');
-
-    const syncFsButton = () => {
-      const fs = isFullscreen();
+    const fsCtrl = createFullscreenController(reader, 'is-fullscreen', (fs) => {
       if (btnFs) {
         btnFs.setAttribute('aria-pressed', String(fs));
         btnFs.setAttribute('aria-label', fs ? 'Exit fullscreen' : 'Enter fullscreen');
@@ -275,24 +272,8 @@ const firstBonusIndex = data.pages.length;
         if (glyph) glyph.textContent = fs ? '✕' : '⛶';
         if (label) label.textContent = fs ? ' Exit Fullscreen' : ' Fullscreen';
       }
-    };
-
-    const toggleFullscreen = async () => {
-      if (isFullscreen()) {
-        if (document.fullscreenElement === reader) {
-          await document.exitFullscreen().catch(() => {});
-        }
-        reader.classList.remove('is-fullscreen');
-        syncFsButton();
-        return;
-      }
-      try {
-        await reader.requestFullscreen();
-      } catch {
-        reader.classList.add('is-fullscreen');
-      }
-      syncFsButton();
-    };
+    });
+    const isFullscreen = () => fsCtrl.isActive();
 
     const render = (scrollTop = false) => {
       const mode = getMode();
@@ -420,7 +401,7 @@ const firstBonusIndex = data.pages.length;
     };
 
     btnZoom?.addEventListener('click', zoomActivePage);
-    btnFs?.addEventListener('click', () => toggleFullscreen());
+    btnFs?.addEventListener('click', () => fsCtrl.toggle());
     btnJumpBonus?.addEventListener('click', () => {
       const targetIdx = Number(btnJumpBonus.dataset.jumpIndex);
       if (Number.isNaN(targetIdx)) return;
@@ -431,7 +412,6 @@ const firstBonusIndex = data.pages.length;
         frames[index]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
-    document.addEventListener('fullscreenchange', syncFsButton);
 
     select?.addEventListener('change', () => {
       const targetIdx = Number(select.value);
@@ -475,7 +455,7 @@ const firstBonusIndex = data.pages.length;
 
       if (e.key === 'f' || e.key === 'F') {
         e.preventDefault();
-        toggleFullscreen();
+        fsCtrl.toggle();
         return;
       }
       if (e.key === 'z' || e.key === 'Z') {
@@ -490,9 +470,7 @@ const firstBonusIndex = data.pages.length;
         pickMode(getMode() === 'gallery' ? lastReadingMode : 'gallery');
         return;
       }
-      if (e.key === 'Escape' && reader.classList.contains('is-fullscreen')) {
-        reader.classList.remove('is-fullscreen');
-        syncFsButton();
+      if (e.key === 'Escape' && fsCtrl.exitOverlay()) {
         return;
       }
       if (getMode() === 'scroll' || getMode() === 'gallery') return;

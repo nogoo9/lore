@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
-import { mediaUrl, estimateReadingMinutes } from '@lore/shared';
+import { estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const resolve = (key: string) => mediaUrl(key, baseUrl);
+import { resolveMedia as resolve } from '../lib/media';
+import { formatDuration, parseSeconds } from '../lib/films';
+import { toRoman } from '../lib/poems';
+import { lorePillClass } from '../lib/lore';
 
 const [novels, fiction, poems, characters, loreEntries, films] = await Promise.all([
   getCollection('novels'),
@@ -23,12 +24,6 @@ const haikuCount = allPoems.filter((p) => p.data.form === 'haiku').length;
 const sortedCharacters = characters.sort((a, b) => a.data.order - b.data.order);
 const sortedLore = loreEntries.sort((a, b) => a.data.order - b.data.order);
 const sortedFilms = films.sort((a, b) => a.data.order - b.data.order);
-
-const parseSeconds = (dur: string) => {
-  const [m = '0', s = '0'] = dur.split(':');
-  return Number(m) * 60 + Number(s);
-};
-const formatDur = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 
 const filmSeries: {
   name: string;
@@ -57,7 +52,7 @@ for (const grp of filmSeries) {
   const sec = sortedFilms
     .filter((f) => f.data.series === grp.name)
     .reduce((sum, f) => sum + parseSeconds(f.data.duration), 0);
-  grp.totalDuration = formatDur(sec);
+  grp.totalDuration = formatDuration(sec);
 }
 const filmResSummary = (seriesName: string) => {
   const aspects = [...new Set(sortedFilms.filter((f) => f.data.series === seriesName).map((f) => f.data.aspectRatio || '16 / 9'))];
@@ -72,9 +67,9 @@ const featuredSeries = filmSeries[0];
 const restSeries = filmSeries.slice(1);
 const nightViewPoem = sortedPoems.find((p) => p.id === 'night-view');
 const dreamNotAlone = sortedFiction.find((s) => s.id === 'dream-not-alone');
+const notAloneFilm = sortedFilms.find((f) => f.id === 'not-alone');
 const xmasFilm = sortedFilms.find((f) => f.id === 'a-flaw-xmas');
 const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n.data.bonusArt.length, 0);
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 ---
 
 <BaseLayout title="Lore" seasonal={true}>
@@ -100,11 +95,13 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
       </h1>
       <p class="hero-lead">
         Graphic novels, short fiction, illustrated verse, character sheets, world notes, and
-        animated shorts by eterna2, rooted in drawings and drafts from 2004 to 2006.
+        animated shorts by eterna2, rooted in drawings and drafts from 2002 to 2006.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/novels/desires-fool/">Read Desire’s Fool</a>
-        <a class="btn" href="/films/?film=not-alone">Watch Not Alone (0:41)</a>
+        {notAloneFilm && (
+          <a class="btn" href={`/films/?film=${notAloneFilm.id}`}>Watch Not Alone ({notAloneFilm.data.duration})</a>
+        )}
         <a class="btn" href="/poems/">Illustrated Poems</a>
       </div>
       <div class="hero-stats">
@@ -149,7 +146,9 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
             loading="eager"
           />
           <div class="cover-caption">
-            <span>Flagship Novel · 24p + 2</span>
+            <span>
+              Flagship Novel · {desiresFool.data.pages.length}p{desiresFool.data.bonusArt.length > 0 ? ` + ${desiresFool.data.bonusArt.length}` : ''}
+            </span>
             <strong>{desiresFool.data.title}</strong>
           </div>
         </a>
@@ -392,7 +391,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
               </div>
             )}
             <div class="poem-mini-copy">
-              <span class="poem-source">Plate {ROMAN[idx + 1] ?? idx + 2}</span>
+              <span class="poem-source">Plate {toRoman(idx + 2)}</span>
               <h3>{poem.data.title}</h3>
               <p class="poem-mini-excerpt">{excerpt}</p>
             </div>
@@ -459,7 +458,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
           )}
           <div class="card-body">
             <div class="card-meta">
-              <span class:list={['pill', entry.data.category === 'Place' ? 'pill-moss' : entry.data.category === 'Artifact' ? 'pill-gold' : entry.data.category === 'Realm' ? 'pill-crimson' : '']}>
+              <span class:list={['pill', lorePillClass(entry.data.category)]}>
                 {entry.data.category}
               </span>
               {entry.data.era && <span>{entry.data.era}</span>}
@@ -575,6 +574,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
         iframe.title = title;
         iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
         iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         iframe.className = 'xmas-embed';
         xmasStage.replaceChildren(iframe);
       } else if (localSrc) {

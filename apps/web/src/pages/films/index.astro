@@ -1,32 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
-import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FilterChips from '../../components/FilterChips.astro';
-
-const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const resolve = (key: string) => mediaUrl(key, baseUrl);
+import { resolveMedia as resolve } from '../../lib/media';
+import { formatDuration, parseAspect, parseSeconds } from '../../lib/films';
 const films = (await getCollection('films')).sort((a, b) => a.data.order - b.data.order);
-
-const parseSeconds = (dur: string) => {
-  const [m = '0', s = '0'] = dur.split(':');
-  return Number(m) * 60 + Number(s);
-};
-
-const formatDuration = (totalSec: number) => {
-  const m = Math.floor(totalSec / 60);
-  const s = totalSec % 60;
-  return `${m}:${String(s).padStart(2, '0')}`;
-};
-
-const parseAspect = (raw?: string) => {
-  const m = /^(\d+(?:\.\d+)?)\s*[/:x×]\s*(\d+(?:\.\d+)?)$/i.exec((raw ?? '').trim());
-  if (!m) return { css: '16 / 9', num: 16 / 9 };
-  const w = Number(m[1]);
-  const h = Number(m[2]);
-  if (!(w > 0) || !(h > 0)) return { css: '16 / 9', num: 16 / 9 };
-  return { css: `${w} / ${h}`, num: w / h };
-};
 
 const payload = films.map((f, idx) => {
   const aspect = parseAspect(f.data.aspectRatio);
@@ -232,7 +210,34 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
     </section>
   )}
 
-  <script is:inline define:vars={{ payload }}>
+  <script type="application/json" id="films-payload" is:inline set:html={JSON.stringify(payload).replaceAll('<', '\\u003c')} />
+
+  <script>
+    import { createFullscreenController } from '../../lib/fullscreen';
+
+    interface FilmItem {
+      id: string;
+      index: number;
+      sceneNumber: number;
+      title: string;
+      series: string;
+      duration: string;
+      resolution: string;
+      aspectRatio: string;
+      aspectNum: number;
+      sizeLabel: string;
+      youtubeId: string;
+      youtubeUrl: string;
+      summary: string;
+      videoUrl: string;
+      posterUrl: string;
+      companionNovelSlug: string;
+      companionNovelLabel: string;
+      companionPoemId: string;
+    }
+
+    const payloadEl = document.getElementById('films-payload');
+    const payload: FilmItem[] = payloadEl?.textContent ? JSON.parse(payloadEl.textContent) : [];
     const layoutEl = document.getElementById('screening-layout');
     const stageEl = document.getElementById('theater-stage');
     const mediaWrap = document.getElementById('theater-media');
@@ -240,19 +245,19 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
     const titleEl = document.getElementById('theater-title');
     const seriesEl = document.getElementById('theater-series');
     const specEl = document.getElementById('theater-spec');
-    const synopsisEl = document.getElementById('theater-synopsis');
+    const synopsisEl = document.getElementById('theater-synopsis') as HTMLDetailsElement | null;
     const summaryEl = document.getElementById('theater-summary');
     const linksWrap = document.getElementById('theater-links');
-    const prevBtn = document.getElementById('film-prev');
-    const nextBtn = document.getElementById('film-next');
-    const fsPrevBtn = document.getElementById('fs-prev');
-    const fsNextBtn = document.getElementById('fs-next');
+    const prevBtn = document.getElementById('film-prev') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('film-next') as HTMLButtonElement | null;
+    const fsPrevBtn = document.getElementById('fs-prev') as HTMLButtonElement | null;
+    const fsNextBtn = document.getElementById('fs-next') as HTMLButtonElement | null;
     const fsExitBtn = document.getElementById('fs-exit');
     const theaterBtn = document.getElementById('toggle-theater');
     const maxBtn = document.getElementById('toggle-maximize');
-    const itemBtns = Array.from(document.querySelectorAll('.playlist-item'));
-    const groupEls = Array.from(document.querySelectorAll('.playlist-group'));
-    const filterBtns = Array.from(document.querySelectorAll('[data-series-filter]'));
+    const itemBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.playlist-item'));
+    const groupEls = Array.from(document.querySelectorAll<HTMLElement>('.playlist-group'));
+    const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-series-filter]'));
 
     let currentIdx = 0;
     let activeSeries = 'all';
@@ -266,39 +271,22 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
         ? payload.map((_, i) => i)
         : payload.filter((x) => x.series === activeSeries).map((x) => x.index);
 
-    const isMaximized = () =>
-      !!stageEl && (document.fullscreenElement === stageEl || stageEl.classList.contains('is-maximized'));
+    const maxCtrl = stageEl
+      ? createFullscreenController(stageEl, 'is-maximized', (max) => {
+          if (maxBtn) {
+            maxBtn.setAttribute('aria-pressed', String(max));
+            maxBtn.setAttribute('aria-label', max ? 'Exit maximized view' : 'Maximize player');
+            const glyph = maxBtn.querySelector('.max-glyph');
+            const label = maxBtn.querySelector('.max-label');
+            if (glyph) glyph.textContent = max ? '✕' : '⤢';
+            if (label) label.textContent = max ? ' Exit' : ' Maximize';
+          }
+          document.documentElement.classList.toggle('is-film-maximized', max);
+        })
+      : null;
 
-    const syncMaximizeUi = () => {
-      const max = isMaximized();
-      if (maxBtn) {
-        maxBtn.setAttribute('aria-pressed', String(max));
-        maxBtn.setAttribute('aria-label', max ? 'Exit maximized view' : 'Maximize player');
-        const glyph = maxBtn.querySelector('.max-glyph');
-        const label = maxBtn.querySelector('.max-label');
-        if (glyph) glyph.textContent = max ? '✕' : '⤢';
-        if (label) label.textContent = max ? ' Exit' : ' Maximize';
-      }
-      document.documentElement.classList.toggle('is-film-maximized', max);
-    };
-
-    const toggleMaximize = async () => {
-      if (!stageEl) return;
-      if (isMaximized()) {
-        if (document.fullscreenElement === stageEl) {
-          await document.exitFullscreen().catch(() => {});
-        }
-        stageEl.classList.remove('is-maximized');
-        syncMaximizeUi();
-        return;
-      }
-      try {
-        await stageEl.requestFullscreen();
-      } catch {
-        stageEl.classList.add('is-maximized');
-      }
-      syncMaximizeUi();
-    };
+    const isMaximized = () => !!maxCtrl?.isActive();
+    const toggleMaximize = () => maxCtrl?.toggle();
 
     const toggleTheater = () => {
       if (!layoutEl || !theaterBtn) return;
@@ -307,7 +295,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       theaterBtn.textContent = on ? '◫ Split' : '▭ Theater';
     };
 
-    const syncNavButtons = (pos, length) => {
+    const syncNavButtons = (pos: number, length: number) => {
       const disablePrev = pos <= 0;
       const disableNext = pos < 0 || pos >= length - 1;
       if (prevBtn) prevBtn.disabled = disablePrev;
@@ -324,7 +312,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       }
     };
 
-    const mountYouTubeIframe = (item) => {
+    const mountYouTubeIframe = (item: FilmItem) => {
       if (!mediaWrap || !item.youtubeId) return;
       mediaWrap.innerHTML = '';
       const iframe = document.createElement('iframe');
@@ -337,7 +325,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       mediaWrap.appendChild(iframe);
     };
 
-    const mountPlayer = (item, autoplay) => {
+    const mountPlayer = (item: FilmItem, autoplay: boolean) => {
       if (!mediaWrap) return;
       mediaWrap.style.setProperty('--film-aspect', item.aspectRatio || '16 / 9');
       mediaWrap.style.setProperty('--film-aspect-num', String(item.aspectNum || 16 / 9));
@@ -380,7 +368,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       if (autoplay) video.play().catch(() => {});
     };
 
-    const renderLinks = (item) => {
+    const renderLinks = (item: FilmItem) => {
       if (!linksWrap) return;
       linksWrap.innerHTML = '';
       if (item.youtubeId) {
@@ -408,7 +396,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       }
     };
 
-    const selectFilm = (idx, autoplay = false, syncUrl = true, scrollIfHidden = false) => {
+    const selectFilm = (idx: number, autoplay = false, syncUrl = true, scrollIfHidden = false) => {
       const item = payload[idx];
       if (!item || !mediaWrap) return;
       currentIdx = idx;
@@ -440,7 +428,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       }
     };
 
-    const stepFilm = (dir) => {
+    const stepFilm = (dir: number) => {
       const list = visibleIndices();
       const pos = list.indexOf(currentIdx);
       const nextPos = pos + dir;
@@ -453,7 +441,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       if (payload[0]) mountYouTubeIframe(payload[0]);
     });
 
-    const applyFilter = (series, autoplay = false) => {
+    const applyFilter = (series: string, autoplay = false) => {
       activeSeries = series;
       filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.seriesFilter === series)));
       groupEls.forEach((g) => {
@@ -486,10 +474,9 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
     fsExitBtn?.addEventListener('click', () => toggleMaximize());
     theaterBtn?.addEventListener('click', toggleTheater);
     maxBtn?.addEventListener('click', () => toggleMaximize());
-    document.addEventListener('fullscreenchange', syncMaximizeUi);
 
     document.addEventListener('keydown', (e) => {
-      const tag = e.target?.tagName;
+      const tag = (e.target as HTMLElement | null)?.tagName;
       if (document.querySelector('dialog[open]') || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
       if (e.key === 'f' || e.key === 'F') {
         e.preventDefault();
@@ -497,9 +484,8 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       } else if ((e.key === 't' || e.key === 'T') && window.matchMedia('(min-width: 981px)').matches) {
         e.preventDefault();
         toggleTheater();
-      } else if (e.key === 'Escape' && stageEl?.classList.contains('is-maximized')) {
-        stageEl.classList.remove('is-maximized');
-        syncMaximizeUi();
+      } else if (e.key === 'Escape') {
+        maxCtrl?.exitOverlay();
       } else if (e.key === 'ArrowLeft') {
         stepFilm(-1);
       } else if (e.key === 'ArrowRight') {

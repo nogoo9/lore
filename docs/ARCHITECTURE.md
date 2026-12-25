@@ -1,6 +1,6 @@
 # Architecture — Lore
 
-**Lore** is a zero-bloat static Astro 5 portfolio archiving `eterna2`’s dark-fantasy universe across six interconnected collections—graphic novels, prose fiction, poems, character designs, world lore, and short films—with instant offline rendering and seamless Cloudflare R2 switching.
+**Lore** is a zero-bloat static Astro 7 portfolio archiving `eterna2`’s dark-fantasy universe across six interconnected collections—graphic novels, prose fiction, poems, character designs, world lore, and short films—with instant offline rendering and seamless Cloudflare R2 switching.
 
 ## 1. Content Taxonomy (`apps/web/src/content/`)
 
@@ -10,10 +10,10 @@ All content is validated at build time with Zod schemas in `apps/web/src/content
 | :--- | :--- | :--- |
 | `novels/` | `/novels/`, `/novels/[slug]/` | Full comic readers (Paged / Scroll modes, scrubber, keyboard nav, `<dialog>` lightbox, bonus art, EPUB 3 download). |
 | `fiction/` | `/fiction/`, `/fiction/[slug]/` | Long-form prose reading room (chapter TOC, Dark / Parchment toggle persisted in `localStorage`, font sizing). |
-| `poems/` | `/poems/` | Museum broadside display for closing refrains, epitaphs, and panel-inscribed verse with companion plate zoom. |
+| `poems/` | `/poems/`, `/poems/[slug]/`, `/poems/haiku/` | Hub-and-spoke anthology with era-filtered plate grid/index, individual reading rooms (bilingual CJK support), and standalone Haiku chapbook. |
 | `characters/` | `/characters/`, `/characters/[slug]/` | Dramatis Personae cards (art-only portrait crops) and full dossiers (complete plate, bindings, currency, cues, archival studies). |
 | `lore/` | `/world/`, `/world/[slug]/` | Worldbuilding codex linking places, concepts, artifacts, and realms across characters and novels. |
-| `films/` | `/films/` | Lazy `youtube-nocookie.com` screening room for 7 short films & musicals on `TechnicallyArt` (`@TechnicallyArt-eterna2`), grouped/filtered by series with R2 posters and offline MP4 fallback. |
+| `films/` | `/films/` | Lazy `youtube-nocookie.com` screening room for 9 short films & musicals on `TechnicallyArt` (`@TechnicallyArt-eterna2`), grouped/filtered by series with R2 posters and offline MP4 fallback. |
 
 ## 2. Offline-First & Cloudflare R2 Asset Pipeline
 
@@ -34,7 +34,7 @@ Heavy binaries are **never committed to Git** (`.gitignore` excludes `sources/`,
 ## 3. Design System & Stack
 
 - **Monorepo:** `proto` pins `bun = "1.4.5"` and `moon = "2.6.10"` (`.prototools`, `.moon/workspace.yml`).
-- **Frontend:** Astro 5 (`output: 'static'`, `build.format: 'directory'`), strict TypeScript, zero React/Tailwind/CMS overhead.
+- **Frontend:** Astro 7 (`output: 'static'`, `build.format: 'directory'`), strict TypeScript, zero React/Tailwind/CMS overhead.
 - **Visual Direction:** Informed by *Prima Persona* (calm editorial rhythm), *Maren* (serif display hierarchy), and *Prisma/Black* (deep gallery canvas so artwork dominates). Uses offline-safe system serif/sans/mono stacks and pigments sampled directly from the artwork (`#09080a` obsidian, `#d4a259` lantern gold, `#b54549` crimson, `#7a9b73` moss).
 - **Interactive Islands:** Lightweight vanilla JS only—native `<dialog>` lightbox, Paged/Scroll comic reader, Dark/Parchment prose toggle, HTML5 video playlist switcher, and mobile nav drawer.
 

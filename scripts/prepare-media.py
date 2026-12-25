@@ -309,26 +309,6 @@ PROFILE_AVATAR_SUFFIX = {
     "princess-xia": "-v2",
 }
 
-# Front-view portrait crops extracted from widescreen turnaround sheets (padded onto 4:5 parchment canvas)
-TURNAROUND_CARD_CROPS = {
-    "faerie-piper-card": (
-        CONCEPT_ROOT / "faerie-piper" / "2026-12-23_echoes_faerie-piper_turnaround-v1b-pauldron.jpg",
-        (0.012, 0.11, 0.185, 0.93),
-    ),
-    "dark-knight-card": (
-        CONCEPT_ROOT / "dark-knight" / "2026-12-23_dark-knight_turnaround-v2-clean-title.jpg",
-        (0.008, 0.12, 0.206, 0.93),
-    ),
-    "megan-card": (
-        CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_megan-priestess_turnaround.jpg",
-        (0.025, 0.16, 0.190, 0.93),
-    ),
-    "lance-card": (
-        CONCEPT_ROOT / "thelandria" / "2026-12-23_thelandria_lance-cleric_turnaround.jpg",
-        (0.020, 0.15, 0.190, 0.93),
-    ),
-}
-
 # Normalized portrait crop boxes on Dramatis Personae (t02_p02.jpeg, 1512x2688)
 # (left, top, right, bottom)
 CHAR_CROPS = {
@@ -563,26 +543,6 @@ def main() -> None:
                     save_webp(canvas, OUT_ROOT / "characters" / f"{slug}-avatar-card{suffix}.webp", max_w=720, quality=86)
                 else:
                     save_webp(rgb, OUT_ROOT / "characters" / f"{slug}-avatar-card{suffix}.webp", max_w=720, quality=86)
-
-    # Front-view card crops for standalone turnaround dossiers (centered on 4:5 parchment matching sheet edge)
-    for out_name, (src_path, box) in TURNAROUND_CARD_CROPS.items():
-        if src_path.is_file():
-            with Image.open(src_path) as im:
-                rgb = im.convert("RGB")
-                w, h = rgb.size
-                l, t, r, b = box
-                crop = rgb.crop((round(l * w), round(t * h), round(r * w), round(b * h)))
-                cw, ch = crop.size
-                canvas_w = max(cw, round(ch * 4 / 5))
-                canvas = Image.new("RGB", (canvas_w, ch))
-                pad_l = (canvas_w - cw) // 2
-                pad_r = canvas_w - cw - pad_l
-                if pad_l > 0:
-                    canvas.paste(crop.crop((0, 0, 1, ch)).resize((pad_l, ch), Image.Resampling.NEAREST), (0, 0))
-                canvas.paste(crop, (pad_l, 0))
-                if pad_r > 0:
-                    canvas.paste(crop.crop((cw - 1, 0, cw, ch)).resize((pad_r, ch), Image.Resampling.NEAREST), (pad_l + cw, 0))
-                save_webp(canvas, OUT_ROOT / "characters" / f"{out_name}.webp", max_w=640, quality=86)
 
     # 4b. World Codex standalone 4:3 key-art scenes
     for slug, fn in WORLD_CODEX_SCENES.items():
