@@ -5,6 +5,8 @@ archetype: "Companion Realm"
 firstSeen: "2002 Illustrated Poems"
 portrait: "characters/e2bi-avatar.webp"
 cardPortrait: "characters/e2bi-avatar-card.webp"
+fullArt: "characters/concept/e2bi-and-novel-together.webp"
+fullArtLabel: "E2bi & Novel — Dynamic Together at the Bubbly Spring"
 conceptArt:
   - src: "characters/concept/e2bi-turnaround.webp"
     label: "Turnaround — The Lonely Imp"
@@ -24,6 +26,7 @@ summary: "A barefoot imp boy from eterna2’s 2002 illustrated poems who wanders
 
 - **Artifacts:** A red-striped **wooden spinning top** he winds and launches hoping it stays upright, a **swirl lollipop**, and a **patched blanket** carried across cold ground.
 - **Home Ground:** Abandoned corners of the faerie woods near the **Bubbly Spring** after its water turned cold, drifting between winter stumps and empty playgrounds.
+- **Illustrated Poems:** Featured sitting under a mossy boulder in rain ([*Couple of words and maybe more...*](/poems/couple-of-words/)), wiping tears in moonlight ([*I wanna Cry*](/poems/i-wanna-cry/)), and looking up beside Novel as clouds break into a rainbow ([*Of my Soul*](/poems/of-my-soul/)).
 
 ### Dynamic Together
 

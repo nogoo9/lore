@@ -4,9 +4,9 @@ sourceWork: "Standalone Verse · 25 Jan"
 year: 2005
 originYear: 2005
 epigraph: "a huge pot / a flawed one / leaking salty tears"
-artwork: "poems/couple-of-words-plate.webp"
-artworkThumb: "poems/couple-of-words-plate-thumb.webp"
-artworkAlt: "A cracked ancient earthenware vessel weeping clear silver water down mossy cobblestones beneath a heavy dark boulder under overcast slate rain"
+artwork: "poems/couple-of-words-plate-v2.webp"
+artworkThumb: "poems/couple-of-words-plate-thumb-v2.webp"
+artworkAlt: "E2bi huddled barefoot beneath a massive mossy boulder in slate rain with his SAD tunic and patched blanket across his lap, his red-striped spinning top lying on its side beside a cracked clay pot leaking rainwater"
 featured: false
 order: 36
 ---

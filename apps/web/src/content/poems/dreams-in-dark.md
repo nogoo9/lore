@@ -4,9 +4,9 @@ sourceWork: "Standalone Verse · 28 Apr"
 year: 2004
 originYear: 2004
 epigraph: "On distant plains, upon golden waves"
-artwork: "poems/dreams-in-dark-plate.webp"
-artworkThumb: "poems/dreams-in-dark-plate-thumb.webp"
-artworkAlt: "A blindfolded wanderer in a pale linen wrap stepping onto an endless expanse of glowing golden grain under a moonless starless obsidian sky"
+artwork: "poems/dreams-in-dark-plate-v2.webp"
+artworkThumb: "poems/dreams-in-dark-plate-thumb-v2.webp"
+artworkAlt: "Novel walking with eyes closed and a slight smile across glowing golden waves of wild grain under a moonless starless sky, holding her brass pocket watch and crowned plush familiar"
 featured: false
 order: 55
 ---
