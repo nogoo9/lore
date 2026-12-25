@@ -6,7 +6,7 @@ originYear: 2007
 epigraph: "Yes, I am free this Thursday night!"
 artwork: "poems/thursday-night-plate.webp"
 artworkThumb: "poems/thursday-night-plate-thumb.webp"
-artworkAlt: "An empty rain-streaked streetlamp bench and warm cafe window glowing into wet twilight asphalt on a quiet evening"
+artworkAlt: "An empty rain-streaked streetlamp bench and warm cafe window glowing into wet twilight asphalt on a calm evening"
 featured: false
 order: 20
 ---

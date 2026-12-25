@@ -14,4 +14,4 @@ featured: true
 
 In *I Am Not Alone*, a ruined city sits in silence beneath a red-ringed eclipse. Broken stone arches lead out to a ridge above the walls. Where *Desire’s Fool* ends on iron rigging, this story ends in release: cool morning wind, remembered sunrise colors, and the voices in Anorien’s head finally going still.
 
-Rain-soaked ruins return in ***Night View*** under a pale crescent moon, where Paz Eterna and his white weasel pass a weathered headstone and a broken saddle along the flooded path.
+Rain-soaked ruins return in ***Night View*** under a pale crescent moon, where Paz Eterna and his white weasel pass a mossy headstone and a broken saddle along the flooded path.

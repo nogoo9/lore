@@ -6,7 +6,7 @@ originYear: 2008
 epigraph: "Even art is not enough / Even poetry is not enough"
 artwork: "poems/love-and-fate-plate.webp"
 artworkThumb: "poems/love-and-fate-plate-thumb.webp"
-artworkAlt: "A weeping willow shedding autumn leaves over a still river beside a small stone arch bridge where a lone robed figure gazes up at crows and a luminous Milky Way sky"
+artworkAlt: "A weeping willow shedding autumn leaves over a still river beside a small stone arch bridge where a lone robed figure gazes up at crows and a bright Milky Way sky"
 featured: false
 order: 13
 ---

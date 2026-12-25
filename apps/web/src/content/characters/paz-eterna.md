@@ -13,7 +13,7 @@ conceptArt:
     caption: "Front, three-quarter, side, and back views with bone scythe, blood tears, skeletal left arm, talismans, and white weasel."
   - src: "characters/concept/paz-eterna-turnaround-v2-ponytail.webp"
     label: "Turnaround — Ink & Watercolor (Ponytail)"
-    caption: "Swept ponytail variant in tattered crimson robes with skeletal limb details."
+    caption: "Swept ponytail variant in torn crimson robes with skeletal limb details."
   - src: "characters/concept/paz-eterna-turnaround-v3-hooded.webp"
     label: "Turnaround Alt — Hooded"
     caption: "Hooded crimson-cloak variant with his white weasel companion."
@@ -34,5 +34,5 @@ First named in eterna2’s **August 25, 2003** poem [***Paz Eterna***](/poems/pa
 - In ***Desire’s Fool***, he walks out of the wings after the winches stop. Silver threads curl toward his fingers as if measuring him, yet he stays **Unbound**, watching the sleeping puppets while someone claps in the dark.
 - In ***I Am Not Alone***, he is the cold-handed stranger scented faintly of lavender who walks blind Anorien out of darkness to see one last sunrise.
 - In ***Bittersweet***, he stands beside a root-wrapped gravestone with wax-sealed letters, consoled by the Elder Sentinel as the years turn over into memory.
-- In ***Night View***, he crosses rain-soaked ruins alone under a pale moon with glowing crimson eyes, breaking puddles past a weathered headstone and a broken saddle.
+- In ***Night View***, he crosses rain-soaked ruins alone under a pale moon with glowing crimson eyes, breaking puddles past a mossy headstone and a broken saddle.
 - In the illustrated poems, he kneels beside a shattered druidic gateway in bloodstained woods to scatter the ashes of the Elder Sentinel ([*Was*](/poems/was/)), flies across a sharp diagonal divide between dusk and dawn ([*Sun Chaser*](/poems/sun-chaser/)), stands before silent veiled rows in a mist-filled necropolis ([*Not Tonight*](/poems/not-tonight/)), waits beside a misty pond beneath weeping willows ([*Eternity*](/poems/eternity/)), and beckons from beyond a dark feathered archway ([*Hinderland*](/poems/hinderland/)).

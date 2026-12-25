@@ -6,7 +6,7 @@ originYear: 2003
 epigraph: "His name is called the dream he seeks"
 artwork: "poems/paz-eterna-plate.webp"
 artworkThumb: "poems/paz-eterna-plate-thumb.webp"
-artworkAlt: "Paz Eterna standing in tattered bone-trimmed crimson robes with his silver-streaked braid, skeletal left arm resting on his bone scythe, and single white weasel companion on his shoulder amid silver twilight fog, gazing toward a distant golden spark"
+artworkAlt: "Paz Eterna standing in torn bone-trimmed crimson robes with his silver-streaked braid, skeletal left arm resting on his bone scythe, and single white weasel companion on his shoulder amid silver twilight fog, gazing toward a distant golden spark"
 featured: false
 order: 66
 ---

@@ -5,7 +5,7 @@ era: "Dawn of the World"
 summary: "A stone-and-timber stage built to indulge mortal ambition, now a trap the woods call The House of Applause."
 image: "lore/the-ancient-theater.webp"
 imageThumb: "lore/the-ancient-theater-thumb.webp"
-imageAlt: "Ruined stone-and-timber Ancient Theater framed by gnarled trees in a misty hollow, tattered crimson curtains parted over an amber stage flame"
+imageAlt: "Ruined stone-and-timber Ancient Theater framed by gnarled trees in a misty hollow, frayed crimson curtains parted over an amber stage flame"
 relatedCharacters: ["desires-puppeteer", "anorien", "forest-weaver", "paz-eterna"]
 relatedNovels: ["desires-fool"]
 order: 1
