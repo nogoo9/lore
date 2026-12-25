@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatPoemYear, hasCjk, parseStanzas, toRoman } from '../../lib/poems';
+import { resolveMedia as resolve } from '../../lib/media';
+import { lookupTitle } from '../../lib/lore';
 
 export async function getStaticPaths() {
   const poemsRaw = await getCollection('poems');
@@ -24,16 +25,12 @@ export async function getStaticPaths() {
 }
 
 const { entry, plateNum, index, total, prev, next } = Astro.props;
-const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const resolve = (key: string) => mediaUrl(key, baseUrl);
-
 const [novels, films] = await Promise.all([
   getCollection('novels'),
   getCollection('films'),
 ]);
 
-const novelTitle = (slug: string) =>
-  novels.find((n) => n.id === slug)?.data.title ?? slug;
+const novelTitle = (slug: string) => lookupTitle(novels, slug);
 
 const companionFilms = films
   .filter((f) => f.data.companionPoemId === entry.id)
@@ -189,27 +186,6 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
 </BaseLayout>
 
 <script>
-  const anthology = document.getElementById('poem-anthology');
-  const toggleBtn = document.getElementById('poems-theme-toggle');
-
-  if (anthology && toggleBtn) {
-    const applyTheme = (theme: 'dark' | 'parchment') => {
-      anthology.dataset.theme = theme;
-      const isParchment = theme === 'parchment';
-      toggleBtn.textContent = isParchment ? 'Obsidian' : 'Parchment';
-      toggleBtn.setAttribute('aria-pressed', String(isParchment));
-      try {
-        localStorage.setItem('lore-reader-theme', theme);
-      } catch {}
-    };
-
-    try {
-      const saved = localStorage.getItem('lore-reader-theme');
-      if (saved === 'parchment' || saved === 'dark') applyTheme(saved);
-    } catch {}
-
-    toggleBtn.addEventListener('click', () => {
-      applyTheme(anthology.dataset.theme === 'dark' ? 'parchment' : 'dark');
-    });
-  }
+  import { initReaderTheme } from '../../lib/reader-theme';
+  initReaderTheme('poem-anthology', 'poems-theme-toggle');
 </script>

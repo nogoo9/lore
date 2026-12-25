@@ -15,7 +15,6 @@
   --text: #f2ece1;
   --text-soft: #cdc5b8;
   --muted: #9c9387;
-  --dim: #736a60;
 
   /* Pigments sampled from Desire's Fool & Not Alone */
   --gold: #d4a259;
@@ -125,15 +124,6 @@ main {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 2rem 1.5rem 5rem;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 
 /* ---------- Navigation ---------- */
@@ -1252,32 +1242,6 @@ a:hover .sheen-cover::after {
 
 /* ---------- Poem Broadsides ---------- */
 
-.poem-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.35rem;
-}
-
-.poem-card {
-  background:
-    linear-gradient(180deg, rgba(212, 162, 89, 0.045), transparent 40%),
-    var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.6rem 1.5rem 1.4rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.15rem;
-}
-
-.poem-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.22rem;
-  margin: 0 0 0.2rem;
-  color: var(--text);
-}
-
 .poem-source {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
@@ -1295,48 +1259,6 @@ a:hover .sheen-cover::after {
   white-space: pre-line;
   border-left: 2px solid var(--gold);
   padding-left: 1rem;
-}
-
-.poem-toc-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: 0.9rem 0 1.4rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.poem-toc-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.poem-toc-link {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  padding: 0.32rem 0.72rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg-elev);
-  font-size: 0.8rem;
-  color: var(--text-soft);
-  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
-}
-
-.poem-toc-link:hover {
-  border-color: var(--gold);
-  color: var(--text);
-  background: var(--surface-hover);
-}
-
-.poem-toc-num {
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: var(--gold);
 }
 
 .poem-controls {
@@ -1922,25 +1844,6 @@ a:hover .sheen-cover::after {
   background: #e6dcc9;
 }
 
-.poem-divider {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin: 0 auto;
-  max-width: 520px;
-  color: var(--anthology-accent);
-  font-size: 0.7rem;
-  opacity: 0.72;
-}
-
-.poem-divider::before,
-.poem-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--anthology-rule), transparent);
-}
-
 .poem-spread {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -1948,14 +1851,6 @@ a:hover .sheen-cover::after {
   align-items: start;
   padding: clamp(2.5rem, 5vw, 4.75rem) 0;
   scroll-margin-top: 88px;
-}
-
-.poem-spread--flip {
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-}
-
-.poem-spread--flip .poem-plate {
-  order: -1;
 }
 
 .poem-spread--short {
@@ -2125,11 +2020,6 @@ a:hover .sheen-cover::after {
   font-size: 0.76rem;
   letter-spacing: 0.04em;
   color: var(--anthology-muted);
-}
-
-.poem-toc-link--section {
-  border-color: rgba(212, 175, 114, 0.42);
-  color: var(--text);
 }
 
 .haiku-section {
@@ -2385,7 +2275,6 @@ a:hover .sheen-cover::after {
 
 .reader-stage {
   --stage-h: clamp(460px, calc(100dvh - 210px), 740px);
-  --stage-fade: var(--bg);
   --page-w: min(76vw, calc((var(--stage-h) - 54px) * 0.72), 620px);
   display: flex;
   flex-direction: column;
@@ -2686,21 +2575,6 @@ a:hover .sheen-cover::after {
   }
 }
 
-.caption-zoom {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--gold);
-  font-size: inherit;
-  cursor: zoom-in;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.caption-zoom:hover {
-  color: var(--text);
-}
-
 .comic-img-wrap {
   position: relative;
   display: inline-flex;
@@ -2915,7 +2789,6 @@ a:hover .sheen-cover::after {
 .comic-reader:fullscreen .reader-stage,
 .comic-reader.is-fullscreen .reader-stage {
   --stage-h: calc(100dvh - 118px);
-  --stage-fade: #050506;
   flex: 1;
   justify-content: center;
 }
@@ -3516,27 +3389,6 @@ html.is-film-maximized {
   transform: rotate(90deg);
 }
 
-.screening-single {
-  max-width: 960px;
-  margin: 0 auto;
-}
-
-.film-feature-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: stretch;
-}
-
-.film-feature-card .card-cover {
-  height: 100%;
-  min-height: 240px;
-}
-
-.film-feature-card .card-body {
-  padding: 1.5rem 1.75rem;
-  justify-content: center;
-}
-
 .theater-meta h2 {
   font-family: var(--font-serif);
   font-size: 1.4rem;
@@ -3716,36 +3568,6 @@ html.is-film-maximized {
   background: rgba(9, 8, 10, 0.08);
 }
 
-/* ---------- Codex / Lore ---------- */
-
-.codex-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.35rem 1.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.codex-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-2px);
-}
-
-.codex-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  margin: 0;
-}
-
-.codex-card p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-soft);
-}
-
 /* ---------- Lightbox Dialog (actual size capped to container width; vertical scroll) ---------- */
 
 dialog.lightbox {
@@ -3896,13 +3718,11 @@ dialog.lightbox::backdrop {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .grid-3,
-  .poem-grid {
+  .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .screening-layout,
-  .film-feature-card,
   .fiction-grid,
   .reading-layout,
   .detail-grid,
@@ -3911,8 +3731,7 @@ dialog.lightbox::backdrop {
   .card.fiction-feature-card,
   .xmas-feature,
   .poem-feature-home,
-  .poem-spread,
-  .poem-spread--flip {
+  .poem-spread {
     grid-template-columns: 1fr;
   }
 
@@ -3935,8 +3754,7 @@ dialog.lightbox::backdrop {
     gap: 1rem 1.25rem;
   }
 
-  .poem-spread,
-  .poem-spread--flip {
+  .poem-spread {
     gap: 1.75rem;
     padding: 2.25rem 0;
   }
@@ -3946,11 +3764,6 @@ dialog.lightbox::backdrop {
     position: static;
     width: min(100%, 480px);
     margin: 0 auto;
-  }
-
-  .poem-toc-bar {
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .screening-layout {
@@ -4065,8 +3878,7 @@ dialog.lightbox::backdrop {
 
   .grid-2,
   .grid-3,
-  .grid-4,
-  .poem-grid {
+  .grid-4 {
     grid-template-columns: 1fr;
   }
 

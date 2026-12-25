@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { estimateReadingMinutes, isRemoteMedia, mediaUrl } from '@lore/shared';
+import { estimateReadingMinutes, isRemoteMedia } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MEDIA_BASE_URL, resolveMedia as resolve } from '../../lib/media';
 
 export async function getStaticPaths() {
   const stories = await getCollection('fiction');
@@ -13,10 +14,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
-const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const resolve = (key: string) => mediaUrl(key, baseUrl);
 const rawHtml = entry.rendered?.html ?? '';
-const renderedHtml = isRemoteMedia(baseUrl)
+const renderedHtml = isRemoteMedia(MEDIA_BASE_URL)
   ? rawHtml.replace(/(src|srcset|data-lightbox-src)="\/media\/([^"]+)"/g, (_, attr: string, key: string) => `${attr}="${resolve(key)}"`)
   : rawHtml;
 const readMinutes = estimateReadingMinutes(entry.body ?? '');
@@ -54,7 +53,7 @@ const h2s = headings.filter((h) => h.depth === 2);
           ))}
         </ul>
         <div class="prose-controls">
-          <button type="button" class="btn btn-sm" id="theme-toggle">Parchment</button>
+          <button type="button" class="btn btn-sm" id="theme-toggle" aria-pressed="false">Parchment</button>
           <button type="button" class="btn btn-sm" id="font-dec" aria-label="Decrease font size">A−</button>
           <button type="button" class="btn btn-sm" id="font-inc" aria-label="Increase font size">A+</button>
         </div>
@@ -68,7 +67,7 @@ const h2s = headings.filter((h) => h.depth === 2);
       <div class="reading-topbar" role="region" aria-label="Reading options">
         <span class="reading-topbar__label">Reading Options</span>
         <div class="prose-controls prose-controls--inline">
-          <button type="button" class="btn btn-sm" id="theme-toggle">Parchment</button>
+          <button type="button" class="btn btn-sm" id="theme-toggle" aria-pressed="false">Parchment</button>
           <button type="button" class="btn btn-sm" id="font-dec" aria-label="Decrease font size">A−</button>
           <button type="button" class="btn btn-sm" id="font-inc" aria-label="Increase font size">A+</button>
         </div>
@@ -112,27 +111,16 @@ const h2s = headings.filter((h) => h.depth === 2);
 </BaseLayout>
 
 <script>
-  const shell = document.getElementById('prose-shell');
+  import { initReaderTheme } from '../../lib/reader-theme';
+
+  initReaderTheme('prose-shell', 'theme-toggle');
+
   const body = document.getElementById('prose-body');
-  const themeBtn = document.getElementById('theme-toggle');
   const incBtn = document.getElementById('font-inc');
   const decBtn = document.getElementById('font-dec');
 
-  if (shell && body && themeBtn) {
+  if (body) {
     let size = 1.08;
-    const applyTheme = (t: 'dark' | 'parchment') => {
-      shell.dataset.theme = t;
-      themeBtn.textContent = t === 'dark' ? 'Parchment' : 'Obsidian';
-      try { localStorage.setItem('lore-reader-theme', t); } catch {}
-    };
-    try {
-      const saved = localStorage.getItem('lore-reader-theme');
-      if (saved === 'parchment' || saved === 'dark') applyTheme(saved);
-    } catch {}
-
-    themeBtn.addEventListener('click', () => {
-      applyTheme(shell.dataset.theme === 'dark' ? 'parchment' : 'dark');
-    });
     incBtn?.addEventListener('click', () => {
       size = Math.min(1.45, +(size + 0.08).toFixed(2));
       body.style.setProperty('--reader-size', `${size}rem`);

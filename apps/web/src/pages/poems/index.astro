@@ -1,12 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FilterChips from '../../components/FilterChips.astro';
 import { formatPoemYear, poemEra, toRoman } from '../../lib/poems';
-
-const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const resolve = (key: string) => mediaUrl(key, baseUrl);
+import { resolveMedia as resolve } from '../../lib/media';
 const PAGE_SIZE = 24;
 
 const [poemsRaw, films] = await Promise.all([

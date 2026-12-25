@@ -1,7 +1,7 @@
 ---
 name: cloudflare-lore-deploy
 description: >-
-  Reference playbook for deploying the Lore static Astro 5 portfolio to
+  Reference playbook for deploying the Lore static Astro 7 portfolio to
   Cloudflare Workers Static Assets (lore.nogoo9.xyz) with Cloudflare R2 media
   hosting (media.nogoo9.xyz), Wrangler configuration, GitHub Workers Builds
   CI/CD, R2 sync, and EPUB 3 validation. Use when deploying, updating, or
@@ -15,17 +15,17 @@ description: >-
 Deploys **Lore** (`https://github.com/nogoo9/lore.git`) as a split architecture on Cloudflare:
 
 - **Site shell → `https://lore.nogoo9.xyz` (Cloudflare Workers Static Assets)**
-  - Serves `apps/web/dist/` excluding `media/` (`~339 KB`, 29 static HTML pages + CSS/JS/SVG).
-  - Pure static Astro 5 (`output: 'static'`), so no `@astrojs/cloudflare` SSR adapter is needed.
+  - Serves `apps/web/dist/` excluding `media/` (`~1.1 MB`, 124 static HTML pages + CSS/JS/SVG).
+  - Pure static Astro 7 (`output: 'static'`), so no `@astrojs/cloudflare` SSR adapter is needed.
   - Configured via `apps/web/wrangler.jsonc` and auto-deployed from GitHub via **Workers Builds**.
 - **Heavy media archive → `https://media.nogoo9.xyz` (Cloudflare R2 bucket `lore-media`, Standard)**
-  - Hosts all `144` non-video files (`183.74 MB`) from `apps/web/public/media/` (`media-manifest.json`).
+  - Hosts all `407` non-video files (`240.18 MB`) from `apps/web/public/media/` (`media-manifest.json`).
   - Required because Workers Static Assets caps individual files at **`25 MiB`**, and two EPUBs exceed it:
     - `epubs/Desires-Fool_eterna2.epub` (`102.44 MB`)
     - `epubs/Not-Alone_eterna2.epub` (`51.70 MB`)
-  - Fits inside R2 Standard free tier (`10 GB`/mo storage → ~1.8% used, `1M` Class A, `10M` Class B, `$0` egress).
+  - Fits inside R2 Standard free tier (`10 GB`/mo storage → ~2.4% used, `1M` Class A, `10M` Class B, `$0` egress).
 - **Short films & musicals → YouTube (`youtube-nocookie.com` lazy embed)**
-  - Offloads all `7` MP4 films (`98.07 MB`) to YouTube for free HD streaming, mobile playback, and captions.
+  - Offloads all `9` MP4 films (`115.96 MB`) to YouTube for free HD streaming, mobile playback, and captions.
   - Poster thumbnails (`films/*-poster.webp`) stay on R2 so `/films/` loads instantly with zero upfront YouTube cookies or script bloat.
   - Each film in `apps/web/src/content/films/<slug>.md` takes `youtubeId: "<VIDEO_ID>"` (falls back to local `videoKey` MP4 when `youtubeId` is unset for offline previews).
 
@@ -35,7 +35,7 @@ Reference these installed skills rather than duplicating generic platform docs:
 
 - `wrangler` — Wrangler CLI commands, config validation, secrets, and `wrangler deploy --dry-run`.
 - `frameworks-on-cloudflare` — Workers Static Assets routing rules for static Astro sites.
-- `astro` — Astro 5 build/check commands and content collections.
+- `astro` — Astro 7 build/check commands and content collections.
 
 ## Environment Snapshot (verified 2026-12-24)
 

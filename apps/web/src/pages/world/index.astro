@@ -1,11 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FilterChips from '../../components/FilterChips.astro';
-
-const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const resolve = (key: string) => mediaUrl(key, baseUrl);
+import { resolveMedia as resolve } from '../../lib/media';
+import { lorePillClass } from '../../lib/lore';
 const entries = (await getCollection('lore')).sort((a, b) => a.data.order - b.data.order);
 
 const categoryOrder = ['Place', 'Realm', 'Artifact', 'Concept'] as const;
@@ -55,7 +53,7 @@ const categoryItems = categoryOrder
         )}
         <div class="card-body">
           <div class="card-meta">
-            <span class:list={['pill', entry.data.category === 'Place' ? 'pill-moss' : entry.data.category === 'Artifact' ? 'pill-gold' : entry.data.category === 'Realm' ? 'pill-crimson' : '']}>
+            <span class:list={['pill', lorePillClass(entry.data.category)]}>
               {entry.data.category}
             </span>
             {entry.data.era && <span>{entry.data.era}</span>}

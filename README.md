@@ -33,8 +33,8 @@
 ```mermaid
 flowchart LR
   M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
-  P -->|"144 non-video files (183.74 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
-  M -->|"7 MP4 films (98.07 MB)"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
+  P -->|"407 non-video files (240.18 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
+  M -->|"9 MP4 films (115.96 MB)"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
   C["apps/web/src/ (Astro 7 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
   R2 -.->|"Images, posters, EPUB 3"| W
   YT -.->|"Lazy youtube-nocookie embeds"| W
@@ -85,7 +85,7 @@ moon run web:dev
 `scripts/upload-media.ts` reads `apps/web/public/media/media-manifest.json`, skips `.mp4`/`.webm` files by default (hosted on YouTube), sets `Cache-Control: public, max-age=86400`, and adds `Content-Disposition: attachment` on `.epub` downloads (because browsers ignore cross-origin `<a download>`):
 
 ```bash
-# Preview upload (144 objects, zero writes)
+# Preview upload (407 objects, zero writes)
 bun run upload:media -- --sync-dir apps/web/public/media --bucket lore-media --dry-run
 
 # Sync to R2
@@ -126,7 +126,7 @@ lore/
 │   ├── public/.assetsignore   # Excludes media/ from Workers Static Assets bundle
 │   └── src/
 │       ├── content/           # Typed collections (novels, fiction, poems, characters, lore, films)
-│       ├── components/        # Nav & Lightbox
+│       ├── components/        # Nav, Lightbox & FilterChips
 │       ├── layouts/           # BaseLayout
 │       ├── pages/             # Static routes (incl. /poems/[slug]/ and /poems/haiku/)
 │       └── styles/            # Design tokens & responsive CSS

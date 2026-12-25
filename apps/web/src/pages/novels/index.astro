@@ -1,10 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-
-const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const resolve = (key: string) => mediaUrl(key, baseUrl);
+import { resolveMedia as resolve } from '../../lib/media';
 const novels = (await getCollection('novels')).sort((a, b) => a.data.order - b.data.order);
 ---
 

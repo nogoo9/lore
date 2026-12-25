@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { mediaUrl } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resolveMedia as resolve } from '../../lib/media';
+import { lookupTitle } from '../../lib/lore';
 
 export async function getStaticPaths() {
   const entries = await getCollection('lore');
@@ -13,12 +14,10 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const resolve = (key: string) => mediaUrl(key, baseUrl);
 const { data } = entry;
 const [allNovels, allChars] = await Promise.all([getCollection('novels'), getCollection('characters')]);
-const novelTitle = (slug: string) => allNovels.find((n) => n.id === slug)?.data.title ?? slug.replaceAll('-', ' ');
-const charName = (slug: string) => allChars.find((c) => c.id === slug)?.data.name ?? slug.replaceAll('-', ' ');
+const novelTitle = (slug: string) => lookupTitle(allNovels, slug);
+const charName = (slug: string) => lookupTitle(allChars, slug);
 ---
 
 <BaseLayout title={data.title} description={data.summary}>

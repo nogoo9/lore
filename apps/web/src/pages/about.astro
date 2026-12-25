@@ -1,9 +1,11 @@
 ---
-import { mediaUrl } from '@lore/shared';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { resolveMedia as resolve } from '../lib/media';
 
-const baseUrl = import.meta.env.PUBLIC_MEDIA_BASE_URL ?? '';
-const resolve = (key: string) => mediaUrl(key, baseUrl);
+const epubNovels = (await getCollection('novels'))
+  .filter((n) => n.data.epubKey)
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout title="About & Archive" description="About eterna2, the 2004 and 2006 hand-drawn sketches behind Lore, EPUB 3 editions, and sharing terms.">
@@ -13,7 +15,7 @@ const resolve = (key: string) => mediaUrl(key, baseUrl);
     <p>
       <strong>Lore</strong> gathers eterna2’s graphic novels, short fiction, poems, character
       sheets, world notes, and short films in one place. Many of the characters and stories trace
-      back to pencil drawings and early writing from 2003 to 2006.
+      back to pencil drawings and early writing from 2002 to 2006.
     </p>
   </section>
 
@@ -94,15 +96,15 @@ const resolve = (key: string) => mediaUrl(key, baseUrl);
     </div>
 
     <div class="cross-links" style="margin-top: 1.5rem;">
-      <a class="btn btn-primary btn-sm" href={resolve('epubs/Desires-Fool_eterna2.epub')} download>
-        Download Desire’s Fool (EPUB 3)
-      </a>
-      <a class="btn btn-sm" href={resolve('epubs/Not-Alone_eterna2.epub')} download>
-        Download Not Alone (EPUB 3)
-      </a>
-      <a class="btn btn-sm" href={resolve('epubs/Bittersweet_eterna2.epub')} download>
-        Download Bittersweet (EPUB 3)
-      </a>
+      {epubNovels.map((novel, idx) => (
+        <a
+          class:list={['btn btn-sm', idx === 0 && 'btn-primary']}
+          href={resolve(novel.data.epubKey!)}
+          download
+        >
+          Download {novel.data.title} (EPUB 3)
+        </a>
+      ))}
       <a class="btn btn-sm" href="https://www.youtube.com/channel/UCqRfWyUUi3erIbMPmhg7_0g" target="_blank" rel="noopener noreferrer">
         YouTube · TechnicallyArt ↗
       </a>

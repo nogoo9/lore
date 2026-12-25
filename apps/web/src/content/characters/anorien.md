@@ -26,7 +26,7 @@ currency: "One more hour of light"
 cue: "\"Just one more act—then we save them all.\""
 accent: "gold"
 appearances: ["desires-fool", "not-alone", "bittersweet", "never-forgotten-always", "flaw-in-the-heart"]
-loreSlugs: ["first-spark-and-lantern-watch", "the-ancient-theater", "city-beyond-the-eclipse", "the-flawed-utopia"]
+loreSlugs: ["first-spark-and-lantern-watch", "the-ancient-theater", "city-beyond-the-eclipse", "the-flawed-utopia", "architecture-of-hunger", "the-timberline-and-root-rigging"]
 order: 2
 featured: true
 summary: "An ancient elf carrying a living candle and imp familiar, traced from eterna2’s August 2004 drawing across Desire’s Fool, I Am Not Alone, Bittersweet, Never Forgotten Always, and A Flaw."

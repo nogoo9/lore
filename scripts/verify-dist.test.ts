@@ -1,20 +1,50 @@
 import { describe, expect, test } from 'bun:test';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const rootDir = join(import.meta.dir, '..');
-const filmsDir = join(rootDir, 'apps', 'web', 'src', 'content', 'films');
+const contentDir = join(rootDir, 'apps', 'web', 'src', 'content');
+const filmsDir = join(contentDir, 'films');
 const distDir = join(rootDir, 'apps', 'web', 'dist');
 const headersPath = join(rootDir, 'apps', 'web', 'public', '_headers');
+const mediaManifestPath = join(rootDir, 'apps', 'web', 'public', 'media', 'media-manifest.json');
 
 function walkFiles(dir: string): string[] {
-  const out: string[] = [];
-  for (const entry of readdirSync(dir)) {
-    const full = join(dir, entry);
-    if (statSync(full).isDirectory()) out.push(...walkFiles(full));
-    else out.push(full);
+  return readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name));
+}
+
+function readFrontmatter(filePath: string): string {
+  const text = readFileSync(filePath, 'utf8');
+  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  return match?.[1] ?? '';
+}
+
+// Slug-only frontmatter helpers (kebab-case IDs and integer orders; no embedded quotes or commas).
+function parseYamlString(fm: string, key: string): string | undefined {
+  const match = new RegExp(`^${key}:\\s*["']?([^"'\\r\\n]+)["']?\\s*$`, 'm').exec(fm);
+  return match?.[1];
+}
+
+function parseYamlList(fm: string, key: string): string[] {
+  const inline = new RegExp(`^${key}:\\s*\\[(.*?)\\]`, 'ms').exec(fm);
+  if (inline?.[1] !== undefined) {
+    return inline[1]
+      .split(',')
+      .map((item) => item.trim().replace(/^["']|["']$/g, ''))
+      .filter(Boolean);
   }
-  return out;
+  const block = new RegExp(`^${key}:\\s*\\r?\\n((?:\\s*-\\s+.*\\r?\\n?)+)`, 'm').exec(fm);
+  if (block?.[1]) {
+    return block[1]
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line.startsWith('-'))
+      .map((line) => line.replace(/^-\s+/, '').trim().replace(/^["']|["']$/g, ''))
+      .filter(Boolean);
+  }
+  return [];
 }
 
 describe('security headers config', () => {
@@ -36,7 +66,7 @@ describe('film metadata integrity', () => {
   const filmFiles = readdirSync(filmsDir).filter((f) => f.endsWith('.md'));
 
   test('has YouTube ID and URL in sync for every film', () => {
-    expect(filmFiles.length).toBeGreaterThanOrEqual(7);
+    expect(filmFiles.length).toBeGreaterThanOrEqual(9);
     for (const file of filmFiles) {
       const content = readFileSync(join(filmsDir, file), 'utf8');
       const idMatch = /^youtubeId:\s*"([^"]+)"/m.exec(content);
@@ -50,6 +80,99 @@ describe('film metadata integrity', () => {
       if (aspectMatch) {
         expect(aspectMatch[1]).toMatch(/^\d+(?:\.\d+)?\s*[/:x×]\s*\d+(?:\.\d+)?$/i);
       }
+    }
+  });
+});
+
+describe('content integrity', () => {
+  const collectionNames = ['novels', 'fiction', 'poems', 'characters', 'lore', 'films'] as const;
+  const loaded = Object.fromEntries(
+    collectionNames.map((name) => {
+      const dir = join(contentDir, name);
+      const entries = new Map<string, string>();
+      for (const file of readdirSync(dir).filter((f) => /\.mdx?$/.test(f))) {
+        entries.set(file.replace(/\.mdx?$/, ''), readFrontmatter(join(dir, file)));
+      }
+      return [name, entries];
+    }),
+  ) as Record<(typeof collectionNames)[number], Map<string, string>>;
+
+  test('has unique order values within every collection', () => {
+    for (const name of collectionNames) {
+      const seen = new Map<number, string>();
+      for (const [slug, fm] of loaded[name]) {
+        const orderStr = parseYamlString(fm, 'order');
+        if (orderStr === undefined) continue;
+        const order = Number(orderStr);
+        expect(seen.has(order), `${name}/${slug} duplicates order ${order} (${seen.get(order)})`).toBe(false);
+        seen.set(order, slug);
+      }
+    }
+  });
+
+  test('keeps novel, character, and lore cross-links valid and symmetric', () => {
+    for (const [nid, fm] of loaded.novels) {
+      const compFiction = parseYamlString(fm, 'companionFictionSlug');
+      if (compFiction) expect(loaded.fiction.has(compFiction), `novels/${nid} -> missing fiction/${compFiction}`).toBe(true);
+      for (const cid of parseYamlList(fm, 'characterSlugs')) {
+        expect(loaded.characters.has(cid), `novels/${nid} -> missing characters/${cid}`).toBe(true);
+        expect(parseYamlList(loaded.characters.get(cid)!, 'appearances'), `characters/${cid}.appearances omits ${nid}`).toContain(nid);
+      }
+      for (const lid of parseYamlList(fm, 'loreSlugs')) {
+        expect(loaded.lore.has(lid), `novels/${nid} -> missing lore/${lid}`).toBe(true);
+        expect(parseYamlList(loaded.lore.get(lid)!, 'relatedNovels'), `lore/${lid}.relatedNovels omits ${nid}`).toContain(nid);
+      }
+    }
+
+    for (const [cid, fm] of loaded.characters) {
+      for (const nid of parseYamlList(fm, 'appearances')) {
+        expect(loaded.novels.has(nid), `characters/${cid} -> missing novels/${nid}`).toBe(true);
+        expect(parseYamlList(loaded.novels.get(nid)!, 'characterSlugs'), `novels/${nid}.characterSlugs omits ${cid}`).toContain(cid);
+      }
+      for (const lid of parseYamlList(fm, 'loreSlugs')) {
+        expect(loaded.lore.has(lid), `characters/${cid} -> missing lore/${lid}`).toBe(true);
+        expect(parseYamlList(loaded.lore.get(lid)!, 'relatedCharacters'), `lore/${lid}.relatedCharacters omits ${cid}`).toContain(cid);
+      }
+    }
+
+    for (const [lid, fm] of loaded.lore) {
+      for (const nid of parseYamlList(fm, 'relatedNovels')) {
+        expect(loaded.novels.has(nid), `lore/${lid} -> missing novels/${nid}`).toBe(true);
+        expect(parseYamlList(loaded.novels.get(nid)!, 'loreSlugs'), `novels/${nid}.loreSlugs omits ${lid}`).toContain(lid);
+      }
+      for (const cid of parseYamlList(fm, 'relatedCharacters')) {
+        expect(loaded.characters.has(cid), `lore/${lid} -> missing characters/${cid}`).toBe(true);
+        expect(parseYamlList(loaded.characters.get(cid)!, 'loreSlugs'), `characters/${cid}.loreSlugs omits ${lid}`).toContain(lid);
+      }
+    }
+
+    for (const [fid, fm] of loaded.films) {
+      const cn = parseYamlString(fm, 'companionNovelSlug');
+      const cp = parseYamlString(fm, 'companionPoemId');
+      if (cn) expect(loaded.novels.has(cn), `films/${fid} -> missing novels/${cn}`).toBe(true);
+      if (cp) expect(loaded.poems.has(cp), `films/${fid} -> missing poems/${cp}`).toBe(true);
+    }
+
+    for (const [fid, fm] of loaded.fiction) {
+      const cn = parseYamlString(fm, 'companionNovelSlug');
+      if (cn) expect(loaded.novels.has(cn), `fiction/${fid} -> missing novels/${cn}`).toBe(true);
+    }
+
+    for (const [pid, fm] of loaded.poems) {
+      const cn = parseYamlString(fm, 'companionNovelSlug');
+      if (cn) expect(loaded.novels.has(cn), `poems/${pid} -> missing novels/${cn}`).toBe(true);
+    }
+  });
+
+  test.skipIf(!existsSync(mediaManifestPath))('local media-manifest.json covers every referenced src/ key', () => {
+    const manifest = JSON.parse(readFileSync(mediaManifestPath, 'utf8')) as { assets: Array<{ key: string }> };
+    const manifestKeys = new Set(manifest.assets.map((a) => a.key));
+    const srcFiles = walkFiles(join(rootDir, 'apps', 'web', 'src')).filter((f) => /\.(md|mdx|astro|ts)$/.test(f));
+    const keyRe = /["']((?:novels|fiction|poems|characters|lore|films|epubs)\/[^"'?#]+\.(?:webp|jpg|jpeg|png|epub|mp4|webm|svg))(?:\?[^"']*)?["']/g;
+    const srcText = srcFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
+    for (const match of srcText.matchAll(keyRe)) {
+      const key = match[1]!;
+      expect(manifestKeys.has(key), `media-manifest.json missing referenced key: ${key}`).toBe(true);
     }
   });
 });
@@ -71,7 +194,7 @@ describe('production R2 bundle verification', () => {
     expect(assetsIgnore).toContain('media/');
 
     const textFiles = walkFiles(distDir).filter((f) => /\.(html|css|js)$/.test(f));
-    expect(textFiles.filter((f) => f.endsWith('.html')).length).toBeGreaterThanOrEqual(29);
+    expect(textFiles.filter((f) => f.endsWith('.html')).length).toBeGreaterThanOrEqual(120);
 
     const localMediaLeakRe = /="(?:\/)?media\/|data-lightbox-src="\/media\/|srcset="\/media\//;
     const urlAttrRe = /(?:src|href|data-lightbox-src)="([^"]+)"/g;

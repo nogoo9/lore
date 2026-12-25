@@ -7,7 +7,7 @@
  * Sync prepared media folder (from scripts/prepare-media.py), skipping videos hosted on YouTube:
  *   R2_BUCKET=lore-media bun run upload:media -- --sync-dir apps/web/public/media [--include-videos] [--dry-run]
  */
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, extname, join, relative } from 'node:path';
 
 const MIME_TYPES: Record<string, string> = {
@@ -42,15 +42,11 @@ if (!bucket) {
   process.exit(1);
 }
 
+// Requires Bun / Node 20.12+ for Dirent.parentPath; intentionally skips symlinks.
 function walkFiles(dir: string): string[] {
-  const out: string[] = [];
-  for (const entry of readdirSync(dir)) {
-    const full = join(dir, entry);
-    const st = statSync(full);
-    if (st.isDirectory()) out.push(...walkFiles(full));
-    else if (st.isFile()) out.push(full);
-  }
-  return out;
+  return readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name));
 }
 
 async function uploadOne(localFile: string, r2Key: string): Promise<void> {

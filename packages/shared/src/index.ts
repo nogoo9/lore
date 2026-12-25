@@ -1,5 +1,3 @@
-export type MediaKind = 'novel' | 'fiction' | 'poem' | 'character' | 'lore' | 'film';
-
 export interface SiteMeta {
   title: string;
   author: string;
