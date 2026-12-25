@@ -1,0 +1,284 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resolveMedia as resolve } from '../../lib/media';
+
+const labBase = resolve('lab');
+const posterUrl = resolve('lab/poster.webp');
+---
+
+<BaseLayout
+  title="3D Lab"
+  description="Experimental isometric tactical diorama featuring E2bi and Novel sprites from eterna2's 2002 illustrated poems."
+>
+  <section class="page-hero">
+    <p class="eyebrow">Experimental · Isometric Sprite Study</p>
+    <h1>3D Lab</h1>
+    <p>
+      An interactive Three.js diorama testing pixel-art character sprites for <strong>E2bi</strong> and <strong>Novel</strong> on a rotating tile board. Press launch to load WebGL and the sprite sheets.
+    </p>
+  </section>
+
+  <section class="band" style="padding-top: 0;">
+    <div class="lab-shell" id="lab-root" data-lab-base={labBase} tabindex="0" aria-label="Isometric 3D diorama viewport">
+      <div class="lab-stage" id="lab-stage">
+        <img
+          src={posterUrl}
+          alt="Preview frame of E2bi and Novel standing on a stepped mossy stone diorama"
+          class="lab-poster"
+          id="lab-poster"
+          width="1280"
+          height="720"
+          decoding="async"
+        />
+        <div class="lab-launch-overlay" id="lab-launch-overlay">
+          <button type="button" class="btn btn-primary" id="lab-launch-btn">
+            Launch 3D Lab
+          </button>
+          <span class="lab-size-note">Loads ~430 KB of pixel sprites</span>
+        </div>
+        <div class="lab-error" id="lab-error" hidden></div>
+      </div>
+
+      <div class="lab-status" id="lab-status">
+        Click <strong>Launch 3D Lab</strong> to inspect E2bi and Novel in 3D.
+      </div>
+
+      <div class="lab-controls" id="lab-controls" aria-label="Diorama controls" hidden>
+        <div class="lab-control-group" role="group" aria-label="Camera and unit">
+          <button type="button" class="btn btn-sm" id="lab-rot-l" title="Rotate left (Q)">↺ Q</button>
+          <button type="button" class="btn btn-sm" id="lab-rot-r" title="Rotate right (E)">E ↻</button>
+          <button type="button" class="btn btn-sm" id="lab-switch" title="Switch unit (Tab)">Switch Unit</button>
+        </div>
+
+        <div class="lab-control-group" role="group" aria-label="Skills">
+          <button type="button" class="btn btn-sm btn-primary" id="lab-skill-basic">Blanket Snap</button>
+          <button type="button" class="btn btn-sm" id="lab-skill-sig">Top Toss</button>
+          <button type="button" class="btn btn-sm" id="lab-skill-spec">Tear Squall</button>
+        </div>
+
+        <div class="lab-control-group" role="group" aria-label="Render mode">
+          <button type="button" class="btn btn-sm" data-lab-mode="raw" aria-pressed="true">1 Raw</button>
+          <button type="button" class="btn btn-sm" data-lab-mode="pixelated" aria-pressed="false">2 Pixel 3x</button>
+          <button type="button" class="btn btn-sm" data-lab-mode="soft" aria-pressed="false">3 Soft</button>
+          <button type="button" class="btn btn-sm" data-lab-mode="scale2x" aria-pressed="false">4 Scale2x</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-panel lab-notes">
+      <p style="margin: 0;">
+        <strong>Controls:</strong> click a tile (or use <code>WASD</code> / Arrow keys) to hop,
+        click a character or press <code>Tab</code> to switch, <code>Q</code>/<code>E</code> to
+        rotate 90°, <code>Z</code>/<code>Space</code>, <code>X</code>, and <code>C</code> for
+        character skills, and <code>1</code>–<code>4</code> (or <code>P</code>) for render modes.
+        The loop pauses automatically when the tab is hidden or scrolled off-screen.
+      </p>
+      <div class="cross-links" style="margin-top: 1rem;">
+        <a class="btn btn-sm" href="/characters/e2bi/">Character Dossier: E2bi</a>
+        <a class="btn btn-sm" href="/characters/novel/">Character Dossier: Novel</a>
+        <a class="btn btn-sm" href="/world/forgotten-playground-and-bubbly-spring/">World Codex: Forgotten Playground</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lab-shell {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    overflow: hidden;
+  }
+
+  .lab-shell:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .lab-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 70svh;
+    background: radial-gradient(circle at 50% 42%, #1d2232 0%, #09080a 78%);
+    overflow: hidden;
+  }
+
+  .lab-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .lab-stage :global(.lab-canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: pointer;
+  }
+
+  .lab-launch-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 1.5rem;
+    gap: 0.55rem;
+    background: linear-gradient(to top, rgba(9, 8, 10, 0.72) 0%, rgba(9, 8, 10, 0.14) 48%, rgba(9, 8, 10, 0.08) 100%);
+  }
+
+  .lab-size-note {
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    background: rgba(9, 8, 10, 0.72);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+
+  .lab-error {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    text-align: center;
+    background: rgba(9, 8, 10, 0.92);
+    color: #f3b5a4;
+  }
+
+  .lab-error[hidden] {
+    display: none;
+  }
+
+  .lab-status {
+    padding: 0.65rem 1rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    background: var(--surface);
+  }
+
+  .lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+    padding: 0.85rem 1rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg-elev);
+  }
+
+  .lab-controls[hidden] {
+    display: none;
+  }
+
+  .lab-control-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .lab-controls button[aria-pressed='true'] {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+    color: var(--text);
+  }
+
+  .lab-notes {
+    margin-top: 1.25rem;
+  }
+
+  @media (max-width: 640px) {
+    .lab-stage {
+      aspect-ratio: 4 / 3;
+    }
+
+    .lab-status {
+      font-size: 0.72rem;
+    }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('lab-root');
+  const stage = document.getElementById('lab-stage');
+  const poster = document.getElementById('lab-poster');
+  const overlay = document.getElementById('lab-launch-overlay');
+  const launchBtn = document.getElementById('lab-launch-btn');
+  const statusEl = document.getElementById('lab-status');
+  const errorEl = document.getElementById('lab-error');
+  const controlsEl = document.getElementById('lab-controls');
+  const basicBtn = document.getElementById('lab-skill-basic');
+  const sigBtn = document.getElementById('lab-skill-sig');
+  const specBtn = document.getElementById('lab-skill-spec');
+
+  if (root && stage && launchBtn && statusEl && errorEl && controlsEl) {
+    const baseUrl = root.dataset.labBase ?? '/media/lab';
+    let launched = false;
+
+    const syncSkillLabels = (unitId: number) => {
+      if (!basicBtn || !sigBtn || !specBtn) return;
+      if (unitId === 0) {
+        basicBtn.textContent = 'Blanket Snap';
+        sigBtn.textContent = 'Top Toss';
+        specBtn.textContent = 'Tear Squall';
+      } else {
+        basicBtn.textContent = 'Plush Swat';
+        sigBtn.textContent = 'Watch Chime';
+        specBtn.textContent = 'Plush Toss';
+      }
+    };
+
+    const syncModeButtons = (mode: string) => {
+      controlsEl.querySelectorAll<HTMLButtonElement>('[data-lab-mode]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.labMode === mode));
+      });
+    };
+
+    launchBtn.addEventListener('click', async () => {
+      if (launched) return;
+      launched = true;
+      launchBtn.setAttribute('disabled', 'true');
+      launchBtn.textContent = 'Loading…';
+
+      try {
+        const { mountLabDiorama } = await import('../../scripts/lab-diorama');
+        const ctrl = mountLabDiorama({
+          mount: root,
+          canvasHost: stage,
+          statusEl,
+          errorEl,
+          baseUrl,
+          onSelectUnit: syncSkillLabels,
+          onModeChange: syncModeButtons,
+        });
+
+        poster?.remove();
+        overlay?.remove();
+        controlsEl.hidden = false;
+        root.focus({ preventScroll: true });
+
+        document.getElementById('lab-rot-l')?.addEventListener('click', () => ctrl.rotate(-1));
+        document.getElementById('lab-rot-r')?.addEventListener('click', () => ctrl.rotate(1));
+        document.getElementById('lab-switch')?.addEventListener('click', () => ctrl.selectNext());
+        basicBtn?.addEventListener('click', () => ctrl.triggerSkill('basic'));
+        sigBtn?.addEventListener('click', () => ctrl.triggerSkill('sig'));
+        specBtn?.addEventListener('click', () => ctrl.triggerSkill('spec'));
+        controlsEl.querySelectorAll<HTMLButtonElement>('[data-lab-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mode = btn.dataset.labMode as 'raw' | 'pixelated' | 'soft' | 'scale2x' | undefined;
+            if (mode) ctrl.setMode(mode);
+          });
+        });
+      } catch {
+        overlay?.remove();
+      }
+    });
+  }
+</script>
