@@ -4,9 +4,9 @@ sourceWork: "Standalone Verse · 27 Dec"
 year: 2006
 originYear: 2006
 epigraph: "Misty, salty, / Bitter and sweet."
-artwork: "poems/i-wanna-cry-plate.webp"
-artworkThumb: "poems/i-wanna-cry-plate-thumb.webp"
-artworkAlt: "Close chiaroscuro portrait of a pale rain-soaked hooded figure weeping salt tears in slate moonlight as pale ribbon-like memories and ash embers drift upward"
+artwork: "poems/i-wanna-cry-plate-v2.webp"
+artworkThumb: "poems/i-wanna-cry-plate-thumb-v2.webp"
+artworkAlt: "Close portrait of E2bi standing in blue-slate moonlight and mist-rain, touching his tear-streaked cheek with one hand and gripping his dark patched blanket over his brown cloak and SAD tunic with the other"
 featured: false
 order: 28
 ---

@@ -189,6 +189,7 @@ CONCEPT_SHEETS = {
     "princess-xia-key-art": CONCEPT_ROOT / "princess-xia" / "2026-12-25_princess-xia_summer-phoenix-key-art.jpg",
     "e2bi-turnaround": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi_turnaround-sheet.jpg",
     "novel-turnaround": CONCEPT_ROOT / "novel" / "2026-12-25_novel_turnaround-sheet.jpg",
+    "e2bi-and-novel-together": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi-and-novel_dynamic-together.jpg",
 }
 
 # World Codex standalone 4:3 key-art scenes -> lore/<slug>.webp (+ -thumb.webp)
@@ -236,7 +237,7 @@ POEM_PLATES = {
     "valentine": "2026-12-25_poem-plate_29_valentine.jpg",
     "haku": "2026-12-25_poem-plate_30_haku.jpg",
     "eternity": "2026-12-25_poem-plate_31_eternity.jpg",
-    "i-wanna-cry": "2026-12-25_poem-plate_32_i-wanna-cry.jpg",
+    "i-wanna-cry": "2026-12-25_poem-plate_28_i-wanna-cry_e2bi-v2.jpg",
     "remembered-pain": "2026-12-25_poem-plate_33_remembered-pain.jpg",
     "where": "2026-12-25_poem-plate_34_where.jpg",
     "rhymes-thread": "2026-12-25_poem-plate_35_rhymes-thread.jpg",
@@ -244,12 +245,12 @@ POEM_PLATES = {
     "truly": "2026-12-25_poem-plate_37_truly.jpg",
     "sad-things-in-life-ii": "2026-12-25_poem-plate_38_sad-things-in-life-ii.jpg",
     "sad-things-in-life-i": "2026-12-25_poem-plate_39_sad-things-in-life-i.jpg",
-    "couple-of-words": "2026-12-25_poem-plate_40_couple-of-words.jpg",
+    "couple-of-words": "2026-12-25_poem-plate_36_couple-of-words_e2bi-v2.jpg",
     "hanging-on": "2026-12-25_poem-plate_41_hanging-on.jpg",
     "the-price-for-a-forlorn-love": "2026-12-25_poem-plate_42_the-price-for-a-forlorn-love.jpg",
     "lacedons-revenge": "2026-12-25_poem-plate_43_lacedons-revenge.jpg",
     "lucidity": "2026-12-25_poem-plate_44_lucidity.jpg",
-    "of-my-soul": "2026-12-25_poem-plate_45_of-my-soul.jpg",
+    "of-my-soul": "2026-12-25_poem-plate_41_of-my-soul_duo-v2.jpg",
     "soaring": "2026-12-25_poem-plate_46_soaring.jpg",
     "why-do-i-do-art": "2026-12-25_poem-plate_47_why-do-i-do-art.jpg",
     "lost-within-and-without": "2026-12-25_poem-plate_48_lost-within-and-without.jpg",
@@ -263,7 +264,7 @@ POEM_PLATES = {
     "still-as-river": "2026-12-25_poem-plate_56_still-as-river.jpg",
     "hinderland": "2026-12-25_poem-plate_57_hinderland.jpg",
     "gone-home-red": "2026-12-25_poem-plate_58_gone-home-red.jpg",
-    "dreams-in-dark": "2026-12-25_poem-plate_59_dreams-in-dark.jpg",
+    "dreams-in-dark": "2026-12-25_poem-plate_55_dreams-in-dark_novel-v2.jpg",
     "fairies-o-grave": "2026-12-25_poem-plate_60_fairies-o-grave.jpg",
     "whispering-tears": "2026-12-25_poem-plate_61_whispering-tears.jpg",
     "silent-night": "2026-12-25_poem-plate_62_silent-night.jpg",
@@ -592,7 +593,13 @@ def main() -> None:
         )
 
     # 4c. Poems standalone 3:4 full-bleed plates
-    poem_plate_suffix = {"as-you-sow": "-v2"}
+    poem_plate_suffix = {
+        "as-you-sow": "-v2",
+        "couple-of-words": "-v2",
+        "i-wanna-cry": "-v2",
+        "dreams-in-dark": "-v2",
+        "of-my-soul": "-v2",
+    }
     for slug, fn in POEM_PLATES.items():
         suffix = poem_plate_suffix.get(slug, "")
         export_pair(
