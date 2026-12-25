@@ -533,6 +533,27 @@ def main() -> None:
         with Image.open(src_img) as im:
             save_webp(im, OUT_ROOT / "fiction" / "whispering-hand" / out_name, max_w=max_w, quality=86)
 
+    # 3g. Small Little Lake short story cover (trimmed full-bleed 3:4) & inline plates
+    sll_ss = AI_ART / "2026-12-26_Small-Little-Lake" / "short-story"
+    sll_cover = sll_ss / "2026-12-26_small-little-lake_cover_3x4.jpg"
+    if not sll_cover.is_file():
+        raise FileNotFoundError(f"Missing Small Little Lake cover: {sll_cover}")
+    with Image.open(sll_cover) as im:
+        cropped = im.crop((47, 47, 817, 1074))
+        save_webp(cropped, OUT_ROOT / "fiction" / "small-little-lake-cover.webp", max_w=1280, quality=84)
+        save_webp(cropped, OUT_ROOT / "fiction" / "small-little-lake-cover-thumb.webp", max_w=640, quality=78)
+    sll_inserts = [
+        ("2026-12-26_small-little-lake_01_moon-and-waterfall_16x9.jpg", "01-moon-and-waterfall.webp", 1280),
+        ("2026-12-26_small-little-lake_02_girl-painting-by-the-shore_4x3.jpg", "02-girl-painting-by-the-shore.webp", 1280),
+        ("2026-12-26_small-little-lake_03_dead-flowers-and-still-water_16x9.jpg", "03-dead-flowers-and-still-water.webp", 1280),
+    ]
+    for src_name, out_name, max_w in sll_inserts:
+        src_img = sll_ss / src_name
+        if not src_img.is_file():
+            raise FileNotFoundError(f"Missing Small Little Lake plate: {src_img}")
+        with Image.open(src_img) as im:
+            save_webp(im, OUT_ROOT / "fiction" / "small-little-lake" / out_name, max_w=max_w, quality=84)
+
     # 4. Character portraits from Dramatis Personae (t02_p02.jpeg)
     dp_src = DF_SB / "2026-12-23_desires-fool_t02_p02.jpeg"
     with Image.open(dp_src) as im:
