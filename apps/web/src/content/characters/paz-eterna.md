@@ -2,7 +2,7 @@
 name: "Paz Eterna"
 epithet: "The Necromancer’s Cue"
 archetype: "Harbinger"
-firstSeen: "Original Pencil Study (2006)"
+firstSeen: "\"Paz Eterna\" Poem (25 Aug 2003)"
 portrait: "characters/paz-eterna.webp"
 cardPortrait: "characters/paz-eterna-card.webp"
 fullArt: "characters/paz-eterna-2006-pencil.webp"
@@ -26,10 +26,10 @@ appearances: ["desires-fool", "not-alone", "bittersweet", "night-view"]
 loreSlugs: ["the-ancient-theater", "city-beyond-the-eclipse", "the-timberline-and-root-rigging"]
 order: 4
 featured: true
-summary: "A tall necromancer in tattered crimson robes carrying a bone scythe, drawn from eterna2’s December 2006 pencil illustration."
+summary: "A tall necromancer in crimson robes carrying a bone scythe, first described in eterna2’s August 2003 poem and drawn in December 2006."
 ---
 
-First drawn in eterna2’s symmetrical pencil illustration on **December 27, 2006**, **Paz Eterna** is a recurring figure across the archive: silver-streaked hair, thin lines of blood from both eyes, exposed bone limbs, torn crimson robes, and a white weasel on his shoulder.
+First named in eterna2’s **August 25, 2003** poem [***Paz Eterna***](/poems/paz-eterna/) (standing alone on a misty plane, silver-haired and crimson-eyed, seeking a peaceful heart) and drawn in his symmetrical pencil illustration on **December 27, 2006**, **Paz Eterna** is a recurring figure across the archive: silver-streaked hair, thin lines of blood from both eyes, exposed bone limbs, torn crimson robes, and a white weasel on his shoulder.
 
 - In ***Desire’s Fool***, he walks out of the wings after the winches stop. Silver threads curl toward his fingers as if measuring him, yet he stays **Unbound**, watching the sleeping puppets while someone claps in the dark.
 - In ***I Am Not Alone***, he is the cold-handed stranger scented faintly of lavender who walks blind Anorien out of darkness to see one last sunrise.
