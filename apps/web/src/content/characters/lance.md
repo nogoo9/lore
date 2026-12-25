@@ -23,3 +23,5 @@ summary: "A black-haired cleric of Thelandria wearing a purple mantle, golden su
 **Lance** serves as the **Cleric** of **Thelandria**, dressed in embroidered ivory vestments, a clasp-pinned violet mantle, heavy leather gauntlets and boots, and a golden sun medallion.
 
 Armed with a flanged steel mace in the key art and carrying a leather satchel and chained cross on his belt, he travels alongside **Megan — The Priestess** and her wolf companion.
+
+- In the illustrated poem [*Valentine*](/poems/valentine/), he waits nervously beneath a mossy courtyard lantern with a crimson-ribboned letter and a rosebud tucked behind his back.

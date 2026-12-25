@@ -8,7 +8,7 @@ artwork: "poems/silent-autumn-love-plate.webp"
 artworkThumb: "poems/silent-autumn-love-plate-thumb.webp"
 artworkAlt: "A masked young man in velvet gloves watching from misty autumn trees while Anorien discovers a porcelain mask, velvet gloves, and blank ribboned scroll among fallen maple leaves"
 featured: false
-order: 17
+order: 27
 ---
 
 Swift is the birth of silent autumn love
