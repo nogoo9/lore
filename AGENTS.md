@@ -10,7 +10,7 @@ Canonical instructions for **Antigravity** and **Claude Code** agents working in
 - **Poems & Inscriptions** (`poems/` — 87 illustrated poems + 23 haiku across `/poems/`, `/poems/[slug]/`, and `/poems/haiku/`)
 - **Character Designs** (`characters/` — 12 Dramatis Personae dossiers & turnaround studies)
 - **World Lore Codex** (`lore/` — 9 cross-linked places, concepts, artifacts, realms)
-- **Short Films** (`films/` — 10 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
+- **Short Films** (`films/` — 11 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
 - **3D Lab** (`/lab/` — click-to-load Three.js isometric diorama of E2bi and Novel using R2 sprites under `lab/`)
 
 See `INTENT.md` for product direction and non-goals, and `docs/ARCHITECTURE.md` for asset pipeline decisions.

@@ -755,6 +755,17 @@ def main() -> None:
         shutil.copy2(monday_mp4, dst_monday)
     extract_poster(dst_monday, OUT_ROOT / "films" / "monday-blood-moon-ambush-poster.webp", seek_sec=0.3)
 
+    # 5i. Demon Hunter — New Year 2027 Special (0:25 9:16 vertical short film)
+    ny_mp4 = MONDAY_VID / "2026-12-26_monday-anorien_new-year-2027_short-film.mp4"
+    if not ny_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {ny_mp4}")
+    dst_ny = OUT_ROOT / "films" / "demon-hunter-new-year-2027.mp4"
+    dst_ny.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_ny.exists() or dst_ny.stat().st_size != ny_mp4.stat().st_size:
+        shutil.copy2(ny_mp4, dst_ny)
+    extract_poster(dst_ny, OUT_ROOT / "films" / "demon-hunter-new-year-2027-fireworks-v2.webp", seek_sec=14.0)
+    extract_poster(dst_ny, OUT_ROOT / "films" / "demon-hunter-new-year-2027-kopi-v2.webp", seek_sec=5.0)
+
     # 6. EPUB 3 downloadable editions
     epubs = [
         (DF_SB / "Desires-Fool_eterna2.epub", OUT_ROOT / "epubs" / "Desires-Fool_eterna2.epub"),

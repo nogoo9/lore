@@ -13,7 +13,7 @@ All content is validated at build time with Zod schemas in `apps/web/src/content
 | `poems/` | `/poems/`, `/poems/[slug]/`, `/poems/haiku/` | Hub-and-spoke anthology with era-filtered plate grid/index, individual reading rooms (bilingual CJK support), and standalone Haiku chapbook. |
 | `characters/` | `/characters/`, `/characters/[slug]/` | Dramatis Personae cards (art-only portrait crops) and full dossiers (complete plate, bindings, currency, cues, archival studies). |
 | `lore/` | `/world/`, `/world/[slug]/` | Worldbuilding codex linking places, concepts, artifacts, and realms across characters and novels. |
-| `films/` | `/films/` | Lazy `youtube-nocookie.com` screening room for 10 short films & musicals on `TechnicallyArt` (`@TechnicallyArt-eterna2`), grouped/filtered by series with R2 posters and offline MP4 fallback. |
+| `films/` | `/films/` | Lazy `youtube-nocookie.com` screening room for 11 short films & musicals on `TechnicallyArt` (`@TechnicallyArt-eterna2`), grouped/filtered by series with R2 posters and offline MP4 fallback. |
 
 ## 2. Offline-First & Cloudflare R2 Asset Pipeline
 
