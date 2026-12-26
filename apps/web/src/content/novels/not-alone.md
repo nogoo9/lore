@@ -3,6 +3,7 @@ title: "I Am Not Alone"
 subtitle: "Chapter 1 — A Graphic Novel Adaptation"
 status: "Complete"
 year: 2026
+releaseDate: "2026-12-23"
 originYear: 2004
 summary: "In darkness beneath an eclipse, a sightless elf takes a cold-handed stranger’s hand and walks with him toward one last sunrise."
 cover: "novels/not-alone/page-01.webp"

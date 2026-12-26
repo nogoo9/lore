@@ -32,6 +32,7 @@ currency: "Clear air and a sunny seat"
 cue: "A kibble bag slung beside a twig wand."
 accent: "moss"
 loreSlugs: []
+appearances: ["nightmare-in-nyctophobia"]
 order: 12
 featured: false
 summary: "A deadpan witch who wears black flannel, has actual night blindness, and travels with two stitched cat dolls: Kopi on her hat brim and Horlicks, who grows past six meters tall."
@@ -45,7 +46,7 @@ She loses all discipline around cats. If one looks mildly put out, she drops her
 
 Paz Eterna is the sole exception to her flat expression. She keeps speeches out of it. Instead she holds a sunny spot out of the breeze, brings extra lanterns once evening drops, and tells Kopi to behave when Paz Eterna stops by. On dark marsh crossings where her night sight fails her, she rides Horlicks above the mud rather than picking her way across on foot.
 
-She appears with both familiars in the vertical short film [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush) and grafts Paz Eterna's ivory right arm in the short story [***The Whispering Hand***](/fiction/the-whispering-hand/).
+She stars in the graphic novel [***Nightmare in Nyctophobia***](/novels/nightmare-in-nyctophobia/), appears with both familiars in the vertical short film [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush), and grafts Paz Eterna's ivory right arm in the short story [***The Whispering Hand***](/fiction/the-whispering-hand/).
 
 ### Kopi & Horlicks
 

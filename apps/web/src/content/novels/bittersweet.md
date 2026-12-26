@@ -3,6 +3,7 @@ title: "Bittersweet"
 subtitle: "A Love Passé · Based on the Poem by eterna2"
 status: "Complete"
 year: 2026
+releaseDate: "2026-12-23"
 summary: "In a sunlit forest, Paz Eterna, Anorien, and the three Tree Sprites gather over wax-sealed letters, counting years and mourning a love overgrown by roots."
 cover: "novels/bittersweet/page-01.webp"
 coverThumb: "novels/bittersweet/thumb-01.webp"
@@ -12,7 +13,7 @@ characterSlugs: ["paz-eterna", "anorien", "forest-weaver"]
 loreSlugs: ["the-timberline-and-root-rigging"]
 tags: ["complete", "poem", "musical", "forest", "letters"]
 featured: true
-order: 3
+order: 7
 pages:
   - { src: "novels/bittersweet/page-01.webp", thumb: "novels/bittersweet/thumb-01.webp", label: "Cover", caption: "BITTERSWEET — A Love Passé, based on the poem by eterna2." }
   - { src: "novels/bittersweet/page-02.webp", thumb: "novels/bittersweet/thumb-02.webp", label: "Page 2", caption: "Ten and twenty… …muse and letters." }
