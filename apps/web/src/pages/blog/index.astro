@@ -1,0 +1,138 @@
+---
+import { getCollection } from 'astro:content';
+import { estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resolveMedia as resolve } from '../../lib/media';
+
+const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order);
+const epubNovels = (await getCollection('novels'))
+  .filter((n) => n.data.epubKey)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Blog & About" description="About eterna2, making-of notes and drafts from the Lore archive, EPUB 3 editions, and sharing terms.">
+  <section class="page-hero about-hero">
+    <div class="about-hero__copy">
+      <p class="eyebrow">08 · Blog &amp; About · eterna2</p>
+      <h1>Blog</h1>
+      <p>
+        By day, <strong>eterna2</strong> builds software and tinkers with AI systems in Singapore,
+        trying to make complicated things feel simple and natural. After hours, the job shifts to
+        dry humor, surviving the humidity, feeding six cats who clearly run household ops, and
+        tending a virtual cemetery for weekend side projects.
+      </p>
+      <p style="margin-top: 0.75rem;">
+        <strong>Lore</strong> is where the creative spillover lives: 2002 to 2006 sketches, poems,
+        tabletop characters, graphic novels, short films, and at least two doll cats who keep
+        sneaking into every frame. Below are studio notes on how the pieces came together, rough
+        drafts included.
+      </p>
+      <div class="cross-links" style="margin-top: 1.15rem;">
+        <a class="btn btn-sm" href="https://github.com/eterna2" target="_blank" rel="noopener noreferrer">
+          GitHub · @eterna2 ↗
+        </a>
+        <a class="btn btn-sm" href="https://www.linkedin.com/in/eterna2" target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+        <a class="btn btn-sm" href="https://www.youtube.com/channel/UCqRfWyUUi3erIbMPmhg7_0g" target="_blank" rel="noopener noreferrer">
+          YouTube · TechnicallyArt ↗
+        </a>
+      </div>
+    </div>
+    <figure
+      class="about-hero__portrait"
+      data-lightbox-src={resolve('about/eterna2-island.webp')}
+      data-lightbox-title="eterna2 · 99% AI, 1% panic."
+      data-lightbox-caption="Chibi island portrait of eterna2 with iced kopi, six cats, side-project tombstones, an AI UFO, and the Singapore skyline behind."
+    >
+      <img
+        src={resolve('about/eterna2-island.webp')}
+        alt="Chibi illustration of eterna2 wearing a pink 99% AI, 1% panic shirt and holding iced kopi on a tropical island with six cats, side-project tombstones, a hovering AI UFO, and the Singapore skyline"
+        width="960"
+        height="960"
+        decoding="async"
+      />
+      <figcaption>99% AI, 1% panic.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band" style="padding-top: 0;">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">01</span>
+        <h2>Studio Notes</h2>
+      </div>
+    </div>
+    <div class="blog-grid">
+      {posts.map((post) => (
+        <a class="card blog-card" href={`/blog/${post.id}/`}>
+          <div class="card-cover" style={`aspect-ratio: ${post.data.coverAspect};`}>
+            <img
+              src={resolve(post.data.coverThumb ?? post.data.cover)}
+              alt={post.data.title}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>{post.data.date}</span>
+              <span>{estimateReadingMinutes(post.body ?? '')} min read</span>
+            </div>
+            <h3 class="card-title">{post.data.title}</h3>
+            <p class="card-subtitle">{post.data.subtitle}</p>
+            <p class="card-summary">{post.data.summary}</p>
+            {post.data.tags.length > 0 && (
+              <div class="blog-tags">
+                {post.data.tags.map((tag) => (
+                  <span class="pill">{tag}</span>
+                ))}
+              </div>
+            )}
+            <div class="card-foot">
+              <span>Read note →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">02</span>
+        <h2>EPUB 3 Downloads &amp; Sharing Terms</h2>
+      </div>
+    </div>
+    <div class="info-panel" style="display: flex; flex-direction: column; gap: 0.75rem;">
+      <p style="margin: 0;">
+        All original artwork, graphic novels, prose, poems, character designs, world lore, EPUBs,
+        and short films on this site are by <strong>eterna2</strong> and shared under{' '}
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer" style="color: var(--gold);">
+          CC BY-NC-ND 4.0
+        </a>. You may share unmodified copies with credit and a link back to <code>lore.nogoo9.xyz</code>.
+        Commercial use, print rights, and derivatives remain reserved.
+      </p>
+      <p style="margin: 0;">
+        Short films are published on the <strong>TechnicallyArt</strong> YouTube channel and only
+        load when you press play.
+      </p>
+    </div>
+
+    <div class="cross-links" style="margin-top: 1.5rem;">
+      {epubNovels.map((novel, idx) => (
+        <a
+          class:list={['btn btn-sm', idx === 0 && 'btn-primary']}
+          href={resolve(novel.data.epubKey!)}
+          download
+        >
+          Download {novel.data.title} (EPUB 3)
+        </a>
+      ))}
+      <a class="btn btn-sm" href="https://github.com/nogoo9/lore" target="_blank" rel="noopener noreferrer">
+        Source &amp; License on GitHub ↗
+      </a>
+    </div>
+  </section>
+</BaseLayout>

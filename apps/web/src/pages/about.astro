@@ -1,116 +1,16 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { resolveMedia as resolve } from '../lib/media';
-
-const epubNovels = (await getCollection('novels'))
-  .filter((n) => n.data.epubKey)
-  .sort((a, b) => a.data.order - b.data.order);
+// Static redirect so older /about/ bookmarks and links land on /blog/.
 ---
 
-<BaseLayout title="About & Archive" description="About eterna2, the 2004 and 2006 hand-drawn sketches behind Lore, EPUB 3 editions, and sharing terms.">
-  <section class="page-hero">
-    <p class="eyebrow">Archive Notes · eterna2</p>
-    <h1>About Lore</h1>
-    <p>
-      <strong>Lore</strong> gathers eterna2’s graphic novels, short fiction, poems, character
-      sheets, world notes, and short films in one place. Many of the characters and stories trace
-      back to pencil drawings and early writing from 2002 to 2006.
-    </p>
-  </section>
-
-  <section class="band" style="padding-top: 0;">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">ROOTS</span>
-        <h2>Original Hand-Drawn Anchors (2004 &amp; 2006)</h2>
-      </div>
-    </div>
-    <div class="grid-2">
-      <figure
-        class="card"
-        style="margin: 0; cursor: zoom-in;"
-        data-lightbox-src={resolve('novels/not-alone/bonus-02.webp')}
-        data-lightbox-caption="Anorien — Original Concept Artwork (15 August 2004, eterna2)"
-      >
-        <div class="card-cover portrait">
-          <img
-            src={resolve('novels/not-alone/bonus-thumb-02.webp')}
-            alt="Original 2004 Anorien artwork by eterna2"
-            loading="lazy"
-          />
-        </div>
-        <figcaption class="card-body">
-          <div class="card-meta"><span>Signed 15 Aug 2004</span><span>Original Art</span></div>
-          <h3 class="card-title">Anorien — Original Study</h3>
-          <p class="card-summary">
-            The candle-hat, spiral emblem, stitched mouse, and imps that grew into both <em>I Am Not Alone</em> and <em>Desire’s Fool</em>.
-          </p>
-        </figcaption>
-      </figure>
-
-      <figure
-        class="card"
-        style="margin: 0; cursor: zoom-in;"
-        data-lightbox-src={resolve('characters/paz-eterna-2006-pencil.webp')}
-        data-lightbox-caption="Paz Eterna — Original Pencil Illustration (27 December 2006, eterna2)"
-      >
-        <div class="card-cover wide">
-          <img
-            src={resolve('characters/paz-eterna-2006-pencil.webp')}
-            alt="Original 2006 pencil illustration of Paz Eterna by eterna2"
-            loading="lazy"
-          />
-        </div>
-        <figcaption class="card-body">
-          <div class="card-meta"><span>Signed 27 Dec 2006</span><span>Pencil Study</span></div>
-          <h3 class="card-title">Paz Eterna — The Necromancer</h3>
-          <p class="card-summary">
-            Symmetrical pencil study from eterna2’s archive, linking older tabletop characters directly into the graphic novels.
-          </p>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">EDITIONS</span>
-        <h2>EPUB 3 Downloads &amp; Sharing Terms</h2>
-      </div>
-    </div>
-    <div class="info-panel" style="display: flex; flex-direction: column; gap: 0.75rem;">
-      <p style="margin: 0;">
-        All original artwork, graphic novels, prose, poems, character designs, world lore, EPUBs,
-        and short films on this site are by <strong>eterna2</strong> and shared under{' '}
-        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer" style="color: var(--gold);">
-          CC BY-NC-ND 4.0
-        </a>. You may share unmodified copies with credit and a link back to <code>lore.nogoo9.xyz</code>.
-        Commercial use, print rights, and derivatives remain reserved.
-      </p>
-      <p style="margin: 0;">
-        Short films are published on the <strong>TechnicallyArt</strong> YouTube channel and only
-        load when you press play.
-      </p>
-    </div>
-
-    <div class="cross-links" style="margin-top: 1.5rem;">
-      {epubNovels.map((novel, idx) => (
-        <a
-          class:list={['btn btn-sm', idx === 0 && 'btn-primary']}
-          href={resolve(novel.data.epubKey!)}
-          download
-        >
-          Download {novel.data.title} (EPUB 3)
-        </a>
-      ))}
-      <a class="btn btn-sm" href="https://www.youtube.com/channel/UCqRfWyUUi3erIbMPmhg7_0g" target="_blank" rel="noopener noreferrer">
-        YouTube · TechnicallyArt ↗
-      </a>
-      <a class="btn btn-sm" href="https://github.com/nogoo9/lore" target="_blank" rel="noopener noreferrer">
-        Source &amp; License on GitHub ↗
-      </a>
-    </div>
-  </section>
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Moved to Blog — Lore</title>
+    <meta http-equiv="refresh" content="0;url=/blog/" />
+    <link rel="canonical" href="/blog/" />
+  </head>
+  <body>
+    <p>This page has moved to <a href="/blog/">Blog &amp; About</a>.</p>
+  </body>
+</html>

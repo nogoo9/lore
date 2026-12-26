@@ -1,22 +1,35 @@
 ---
 import { SITE_META } from '@lore/shared';
 
+type NavLink = { href: string; label: string };
+type NavItem = NavLink | { label: string; children: NavLink[] };
+
 const pathname = Astro.url.pathname;
-const links = [
-  { href: '/novels/', label: 'Novels' },
-  { href: '/fiction/', label: 'Fiction' },
-  { href: '/poems/', label: 'Poems' },
-  { href: '/characters/', label: 'Characters' },
-  { href: '/world/', label: 'World' },
+const items: NavItem[] = [
+  {
+    label: 'Read',
+    children: [
+      { href: '/novels/', label: 'Novels' },
+      { href: '/fiction/', label: 'Fiction' },
+      { href: '/poems/', label: 'Poems' },
+    ],
+  },
+  {
+    label: 'World',
+    children: [
+      { href: '/characters/', label: 'Characters' },
+      { href: '/world/', label: 'World Codex' },
+      { href: '/lab/', label: '3D Lab' },
+    ],
+  },
   { href: '/films/', label: 'Films' },
   { href: '/gallery/', label: 'Gallery' },
-  { href: '/lab/', label: '3D Lab' },
-  { href: '/about/', label: 'About' },
+  { href: '/blog/', label: 'Blog' },
 ];
 const isActive = (href: string) => pathname === href || pathname.startsWith(href);
 ---
 
-<header class="site-header">
+<header class="site-header" id="site-header">
   <nav class="nav-inner" aria-label="Primary">
     <a class="brand" href="/">
       <span class="brand-mark">{SITE_META.title}</span>
@@ -32,22 +45,98 @@ const isActive = (href: string) => pathname === href || pathname.startsWith(href
       Menu
     </button>
     <div class="nav-links" id="primary-nav-links">
-      {links.map((link) => (
-        <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
-          {link.label}
-        </a>
-      ))}
+      {items.map((item) =>
+        'children' in item ? (
+          <details class="nav-group">
+            <summary
+              class="nav-group__trigger"
+              data-active={item.children.some((c) => isActive(c.href)) ? 'true' : undefined}
+            >
+              <span>{item.label}</span>
+              <span class="nav-group__chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="nav-group__panel">
+              {item.children.map((child) => (
+                <a href={child.href} aria-current={isActive(child.href) ? 'page' : undefined}>
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          </details>
+        ) : (
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ),
+      )}
     </div>
   </nav>
 </header>
 
 <script>
+  const header = document.getElementById('site-header');
   const toggle = document.getElementById('nav-toggle');
   const menu = document.getElementById('primary-nav-links');
+  const groups = [...document.querySelectorAll<HTMLDetailsElement>('.nav-group')];
+  const mobileMq = window.matchMedia('(max-width: 720px)');
+
+  const syncGroups = () => {
+    for (const g of groups) {
+      g.open = mobileMq.matches;
+    }
+  };
+
+  const closeDrawer = (returnFocus = false) => {
+    if (!toggle || !menu) return;
+    menu.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    if (returnFocus) toggle.focus();
+  };
+
+  const closeGroups = (except?: HTMLDetailsElement) => {
+    if (mobileMq.matches) return;
+    for (const g of groups) {
+      if (g !== except) g.open = false;
+    }
+  };
+
+  syncGroups();
+  mobileMq.addEventListener('change', () => {
+    syncGroups();
+    if (!mobileMq.matches) closeDrawer();
+  });
+
   if (toggle && menu) {
     toggle.addEventListener('click', () => {
       const open = menu.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(open));
+      if (open) syncGroups();
     });
   }
+
+  for (const g of groups) {
+    g.addEventListener('toggle', () => {
+      if (g.open) closeGroups(g);
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (header && !header.contains(event.target as Node)) {
+      closeGroups();
+      closeDrawer();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (mobileMq.matches && menu?.classList.contains('is-open')) {
+      closeDrawer(true);
+      return;
+    }
+    const openGroup = groups.find((g) => g.open);
+    if (openGroup && !mobileMq.matches) {
+      openGroup.open = false;
+      openGroup.querySelector('summary')?.focus();
+    }
+  });
 </script>

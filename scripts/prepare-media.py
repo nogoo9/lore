@@ -845,6 +845,28 @@ def main() -> None:
             if not dst_jpg.exists() or dst_jpg.stat().st_size != src_jpg.stat().st_size:
                 shutil.copy2(src_jpg, dst_jpg)
 
+    # 6c. Blog making-of process plates (blog/curfew-on-cobblestone-street/)
+    blog_proc = MONDAY_CURFEW / "process"
+    blog_out = OUT_ROOT / "blog" / "curfew-on-cobblestone-street"
+    blog_plates = [
+        ("2026-12-27_curfew_process_01_stage1-concept.jpg", "stage1-concept.webp", 1280, 82),
+        ("2026-12-27_curfew_process_02_stage2a-ink-layout.png", "stage2a-ink-layout.webp", 1280, 82),
+        ("2026-12-27_curfew_process_03_stage3-burton-70-30.png", "stage3-burton-70-30.webp", 1280, 82),
+        ("2026-12-27_horlicks_watercolor-paintbrush-vignette-2k.png", "horlicks-paintbrush.webp", 960, 84),
+    ]
+    for src_name, dst_name, max_w, q in blog_plates:
+        src_img = blog_proc / src_name
+        if src_img.is_file():
+            blog_out.mkdir(parents=True, exist_ok=True)
+            with Image.open(src_img) as im:
+                save_webp(im, blog_out / dst_name, max_w=max_w, quality=q)
+
+    # 6d. About page creator avatar (about/eterna2-island.webp)
+    about_src = CONCEPT_ROOT / "eterna2" / "2026-12-27_eterna2_about-island-avatar.jpg"
+    if about_src.is_file():
+        with Image.open(about_src) as im:
+            save_webp(im, OUT_ROOT / "about" / "eterna2-island.webp", max_w=960, quality=86)
+
     # 7. Write R2 upload manifest
     manifest_entries = []
     total_bytes = 0

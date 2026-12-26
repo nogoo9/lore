@@ -12,6 +12,7 @@ Canonical instructions for **Antigravity** and **Claude Code** agents working in
 - **World Lore Codex** (`lore/` — 9 cross-linked places, concepts, artifacts, realms)
 - **Short Films** (`films/` — 13 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
 - **Gallery** (`/gallery/` — 8 curated artwork rooms with 4K desktop wallpaper downloads)
+- **Blog** (`/blog/` — making-of notes and process logs)
 - **3D Lab** (`/lab/` — click-to-load Three.js isometric diorama of E2bi and Novel using R2 sprites under `lab/`)
 
 See `INTENT.md` for product direction and non-goals, and `docs/ARCHITECTURE.md` for asset pipeline decisions.
@@ -55,6 +56,6 @@ Do not use `npm` or `yarn` for installs or lockfiles. Use `bun` only.
   - `egm` (Elephant-Goldfish Model) for design specs, multi-lens reviews, and drift checks
 - **Respect `INTENT.md`** before proposing new features, frameworks, or CMS layers.
 - **Never commit heavy raw media** (`.psd`, `.blend`, `.fbx`, `.mov`, uncompressed `.gltf`). Follow `.agents/rules/media-and-3d.md`.
-- **Avoid AI-writing anti-patterns in all copy.** Before finalizing any text, blurb, bio, caption, or story edit, read and cross-reference `.agents/rules/content-and-voice.md` (no em-dash overuse, binary contrast formulas, stock LLM adjectives, calm-adverb stacking, rule-of-three padding, SaaS phrasing, prompt-changelog leaks, museum-placard distancing, or stale facts/local paths; third-person bios; creator-focused `/about/`).
+- **Avoid AI-writing anti-patterns in all copy.** Before finalizing any text, blurb, bio, caption, or story edit, read and cross-reference `.agents/rules/content-and-voice.md` (no em-dash overuse, binary contrast formulas, stock LLM adjectives, calm-adverb stacking, rule-of-three padding, SaaS phrasing, prompt-changelog leaks, museum-placard distancing, or stale facts/local paths; third-person bios; creator-focused `/blog/`).
 - **Keep Characters & World Codex synced on new content.** Whenever adding a graphic novel, poem, fiction piece, short film, or concept sheet, follow Section 2 of `.agents/rules/content-and-voice.md` to update affected `characters/*.md`, `lore/*.md`, symmetrical `loreSlugs`/`appearances`, `characters/index.astro` profile-sheet bands, and cohesive profile avatars (fresh R2 keys).
 - **Always run verification** (`moon run :check` and `moon run :build`) before claiming work is done.
