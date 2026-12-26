@@ -513,7 +513,7 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
       fwdOffset: 0.4,
       facing: 0,
       shadowScale: 2.35,
-      hasIdle: false,
+      hasIdle: true,
     },
   ];
 

@@ -25,7 +25,7 @@
 | **Characters** | `/characters/` | 12 | Dramatis Personae cards, turnaround studies, and dossiers. |
 | **World Lore** | `/world/` | 9 | Cross-linked places, concepts, artifacts, and realms. |
 | **Short Films** | `/films/` | 11 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
-| **3D Lab** | `/lab/` | 1 | Click-to-load Three.js isometric diorama of E2bi and Novel with 4 render modes (`Raw`, `Pixel 3x`, `Soft`, `Scale2x`), stationary idle loops, and 6 skills. |
+| **3D Lab** | `/lab/` | 1 | Click-to-load Three.js isometric diorama of E2bi, Novel, and Monday & Horlicks with 4 render modes (`Raw`, `Pixel 3x`, `Soft`, `Scale2x`), stationary idle loops, and 9 skills. |
 
 ---
 
@@ -34,7 +34,7 @@
 ```mermaid
 flowchart LR
   M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
-  P -->|"498 non-video files (247.78 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
+  P -->|"506 non-video files (248.51 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
   M -->|"10 MP4 films (126.96 MB)"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
   C["apps/web/src/ (Astro 7 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
   R2 -.->|"Images, posters, EPUB 3"| W
