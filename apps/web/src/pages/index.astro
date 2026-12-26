@@ -69,22 +69,43 @@ const nightViewPoem = sortedPoems.find((p) => p.id === 'night-view');
 const dreamNotAlone = sortedFiction.find((s) => s.id === 'dream-not-alone');
 const notAloneFilm = sortedFilms.find((f) => f.id === 'not-alone');
 const newYearFilm = sortedFilms.find((f) => f.id === 'demon-hunter-new-year-2027');
-const newYearPosters = [
-  {
-    id: 'fireworks',
-    label: 'Fireworks',
-    src: resolve('films/demon-hunter-new-year-2027-fireworks-v2.webp'),
-    alt: 'Gold, cyan, and magenta fireworks bursting above a night ridge around glowing Happy New Year 2027 lettering with white doves in flight',
-    pos: 'center center',
+const newYearFilmAlt = sortedFilms.find((f) => f.id === 'starlight-dragon-froud-new-year-2027');
+const newYearSongs = [
+  newYearFilm && {
+    id: newYearFilm.id,
+    shortLabel: 'Demon Hunter',
+    title: newYearFilm.data.title,
+    series: newYearFilm.data.series,
+    duration: newYearFilm.data.duration,
+    summary: newYearFilm.data.summary,
+    youtubeId: newYearFilm.data.youtubeId ?? '',
+    videoSrc: !newYearFilm.data.youtubeId && newYearFilm.data.videoKey ? resolve(newYearFilm.data.videoKey) : '',
+    novelSlug: newYearFilm.data.companionNovelSlug ?? '',
+    novelLabel: newYearFilm.data.companionNovelLabel || 'Graphic Novel',
+    poster: {
+      src: resolve('films/demon-hunter-new-year-2027-fireworks-v2.webp'),
+      alt: 'Gold, cyan, and magenta fireworks bursting above a night ridge around glowing Happy New Year 2027 lettering with white doves in flight',
+      pos: 'center center',
+    },
   },
-  {
-    id: 'kopi',
-    label: 'Kopi Laser',
-    src: resolve('films/demon-hunter-new-year-2027-kopi-v2.webp'),
-    alt: 'Tuxedo cat doll Kopi leaping through a moonlit forest firing twin violet-magenta laser beams from his eyes at shadow beasts',
-    pos: 'center center',
+  newYearFilmAlt && {
+    id: newYearFilmAlt.id,
+    shortLabel: 'Starlight & Dragon',
+    title: newYearFilmAlt.data.title,
+    series: newYearFilmAlt.data.series,
+    duration: newYearFilmAlt.data.duration,
+    summary: newYearFilmAlt.data.summary,
+    youtubeId: newYearFilmAlt.data.youtubeId ?? '',
+    videoSrc: !newYearFilmAlt.data.youtubeId && newYearFilmAlt.data.videoKey ? resolve(newYearFilmAlt.data.videoKey) : '',
+    novelSlug: newYearFilmAlt.data.companionNovelSlug ?? '',
+    novelLabel: newYearFilmAlt.data.companionNovelLabel || 'Graphic Novel',
+    poster: {
+      src: resolve(newYearFilmAlt.data.posterKey),
+      alt: 'Golden fireworks bursting behind an antlered alien dragon, Monday in crimson plaid, Anorien on the e2 rock, and sewn-mouth Horlicks beneath a ringed gas giant',
+      pos: 'center center',
+    },
   },
-];
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
 const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n.data.bonusArt.length, 0);
 ---
 
@@ -202,55 +223,55 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
   </div>
 
   <!-- Seasonal New Year 2027 Screening Feature -->
-  {newYearFilm && (
+  {newYearSongs.length > 0 && (
     <section class="xmas-feature xmas-feature--vertical" aria-label="New Year 2027 special screening">
       <div
         class="xmas-feature-stage xmas-feature-stage--vertical"
         id="xmas-stage"
-        data-youtube-id={newYearFilm.data.youtubeId ?? ''}
-        data-video-src={!newYearFilm.data.youtubeId && newYearFilm.data.videoKey ? resolve(newYearFilm.data.videoKey) : ''}
-        data-title={newYearFilm.data.title}
+        data-youtube-id={newYearSongs[0].youtubeId}
+        data-video-src={newYearSongs[0].videoSrc}
+        data-title={newYearSongs[0].title}
       >
-        <button type="button" class="xmas-play-btn" id="xmas-play-btn" aria-label={`Play ${newYearFilm.data.title}`}>
+        <button type="button" class="xmas-play-btn" id="xmas-play-btn" aria-label={`Play ${newYearSongs[0].title}`}>
           <img
             id="xmas-poster-img"
-            src={newYearPosters[0].src}
-            alt={newYearPosters[0].alt}
+            src={newYearSongs[0].poster.src}
+            alt={newYearSongs[0].poster.alt}
             loading="eager"
             decoding="async"
-            style={`object-position: ${newYearPosters[0].pos};`}
+            style={`object-position: ${newYearSongs[0].poster.pos};`}
           />
           <span class="play-overlay"><span class="play-icon">▶</span></span>
-          <span class="card-badge-bottom">{newYearFilm.data.duration} · 9:16</span>
+          <span class="card-badge-bottom" id="ny-badge">{newYearSongs[0].duration} · 9:16</span>
         </button>
       </div>
       <div class="xmas-feature-copy">
         <div class="card-meta" style="justify-content: flex-start; gap: 0.6rem;">
           <span class="xmas-pill"><span aria-hidden="true">✦</span> New Year 2027 Special</span>
-          <span>{newYearFilm.data.series} · {newYearFilm.data.duration} · 9:16 Short</span>
+          <span id="ny-meta">{newYearSongs[0].series} · {newYearSongs[0].duration} · 9:16 Short</span>
         </div>
-        <h2>{newYearFilm.data.title}</h2>
-        <p>{newYearFilm.data.summary}</p>
-        <div class="mode-toggle" id="ny-poster-toggle" role="group" aria-label="Preview poster frame" style="align-self: flex-start;">
-          {newYearPosters.map((p, i) => (
-            <button
-              type="button"
-              data-poster-src={p.src}
-              data-poster-alt={p.alt}
-              data-poster-pos={p.pos}
-              aria-pressed={i === 0 ? 'true' : 'false'}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
+        <h2 id="ny-title">{newYearSongs[0].title}</h2>
+        <p id="ny-summary">{newYearSongs[0].summary}</p>
+        {newYearSongs.length > 1 && (
+          <div class="mode-toggle" id="ny-film-toggle" role="group" aria-label="Switch New Year 2027 song" style="align-self: flex-start;">
+            {newYearSongs.map((song, i) => (
+              <button
+                type="button"
+                data-song-idx={String(i)}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {song.shortLabel}
+              </button>
+            ))}
+          </div>
+        )}
         <div class="xmas-feature-actions">
-          <a class="btn btn-primary btn-sm" href={`/films/?film=${newYearFilm.id}`}>
+          <a class="btn btn-primary btn-sm" id="ny-screening-link" href={`/films/?film=${newYearSongs[0].id}`}>
             Open in Screening Room →
           </a>
-          {newYearFilm.data.companionNovelSlug && (
-            <a class="btn btn-sm" href={`/novels/${newYearFilm.data.companionNovelSlug}/`}>
-              Read {newYearFilm.data.companionNovelLabel || 'Graphic Novel'} →
+          {newYearSongs[0].novelSlug && (
+            <a class="btn btn-sm" id="ny-novel-link" href={`/novels/${newYearSongs[0].novelSlug}/`}>
+              Read {newYearSongs[0].novelLabel} →
             </a>
           )}
           <a class="btn btn-sm" href="/characters/monday/">
@@ -261,6 +282,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
           </a>
         </div>
       </div>
+      <script type="application/json" id="ny-songs-payload" is:inline set:html={JSON.stringify(newYearSongs).replaceAll('<', '\\u003c')} />
     </section>
   )}
 
@@ -351,8 +373,14 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     </div>
     <div class="grid-2">
       {sortedFiction.map((story) => (
-        <a class="card fiction-feature-card" href={`/fiction/${story.id}/`}>
-          <div class="card-cover fiction-feature-cover sheen-cover">
+        <a
+          class:list={[
+            'card',
+            story.data.coverAspect === '16 / 9' ? 'fiction-wide-card' : 'fiction-feature-card',
+          ]}
+          href={`/fiction/${story.id}/`}
+        >
+          <div class:list={['card-cover', 'sheen-cover', story.data.coverAspect !== '16 / 9' && 'fiction-feature-cover']}>
             <img
               src={resolve(story.data.coverThumb ?? story.data.cover)}
               alt={`${story.data.title} illustration`}
@@ -598,29 +626,36 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     });
   }
 
-  const xmasPlayBtn = document.getElementById('xmas-play-btn');
-  const xmasStage = document.getElementById('xmas-stage');
-  const nyPosterImg = document.getElementById('xmas-poster-img') as HTMLImageElement | null;
-  const nyPosterToggle = document.getElementById('ny-poster-toggle');
-  const nyPosterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#ny-poster-toggle button'));
-
-  if (nyPosterImg && nyPosterBtns.length > 0) {
-    for (const btn of nyPosterBtns) {
-      btn.addEventListener('click', () => {
-        const src = btn.dataset.posterSrc;
-        if (!src) return;
-        nyPosterImg.src = src;
-        nyPosterImg.alt = btn.dataset.posterAlt ?? '';
-        nyPosterImg.style.objectPosition = btn.dataset.posterPos ?? 'center center';
-        for (const other of nyPosterBtns) {
-          other.setAttribute('aria-pressed', String(other === btn));
-        }
-      });
-    }
+  interface NySong {
+    id: string;
+    shortLabel: string;
+    title: string;
+    series: string;
+    duration: string;
+    summary: string;
+    youtubeId: string;
+    videoSrc: string;
+    novelSlug: string;
+    novelLabel: string;
+    poster: { src: string; alt: string; pos: string };
   }
 
-  if (xmasPlayBtn && xmasStage) {
-    xmasPlayBtn.addEventListener('click', () => {
+  const nyPayloadEl = document.getElementById('ny-songs-payload');
+  const nySongs: NySong[] = nyPayloadEl?.textContent ? JSON.parse(nyPayloadEl.textContent) : [];
+  const xmasStage = document.getElementById('xmas-stage');
+  const nyTitleEl = document.getElementById('ny-title');
+  const nySummaryEl = document.getElementById('ny-summary');
+  const nyMetaEl = document.getElementById('ny-meta');
+  const nyScreenLink = document.getElementById('ny-screening-link') as HTMLAnchorElement | null;
+  const nyNovelLink = document.getElementById('ny-novel-link') as HTMLAnchorElement | null;
+  const nyFilmBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#ny-film-toggle button'));
+
+  let activeSongIdx = 0;
+
+  const bindPlayButton = () => {
+    const playBtn = document.getElementById('xmas-play-btn');
+    if (!playBtn || !xmasStage) return;
+    playBtn.addEventListener('click', () => {
       const ytId = xmasStage.dataset.youtubeId;
       const localSrc = xmasStage.dataset.videoSrc;
       const title = xmasStage.dataset.title || 'New Year 2027 Special';
@@ -633,7 +668,6 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         iframe.className = 'xmas-embed';
         xmasStage.replaceChildren(iframe);
-        if (nyPosterToggle) nyPosterToggle.hidden = true;
       } else if (localSrc) {
         const video = document.createElement('video');
         video.src = localSrc;
@@ -642,8 +676,68 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
         video.playsInline = true;
         video.className = 'xmas-embed';
         xmasStage.replaceChildren(video);
-        if (nyPosterToggle) nyPosterToggle.hidden = true;
       }
     });
+  };
+
+  const applySong = (idx: number) => {
+    const song = nySongs[idx];
+    if (!song || !xmasStage) return;
+    activeSongIdx = idx;
+    xmasStage.dataset.youtubeId = song.youtubeId;
+    xmasStage.dataset.videoSrc = song.videoSrc;
+    xmasStage.dataset.title = song.title;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'xmas-play-btn';
+    btn.id = 'xmas-play-btn';
+    btn.setAttribute('aria-label', `Play ${song.title}`);
+
+    const img = document.createElement('img');
+    img.id = 'xmas-poster-img';
+    img.src = song.poster.src;
+    img.alt = song.poster.alt;
+    img.loading = 'eager';
+    img.decoding = 'async';
+    img.style.objectPosition = song.poster.pos;
+
+    const overlay = document.createElement('span');
+    overlay.className = 'play-overlay';
+    overlay.innerHTML = '<span class="play-icon">▶</span>';
+
+    const badge = document.createElement('span');
+    badge.className = 'card-badge-bottom';
+    badge.id = 'ny-badge';
+    badge.textContent = `${song.duration} · 9:16`;
+
+    btn.append(img, overlay, badge);
+    xmasStage.replaceChildren(btn);
+    bindPlayButton();
+
+    if (nyTitleEl) nyTitleEl.textContent = song.title;
+    if (nySummaryEl) nySummaryEl.textContent = song.summary;
+    if (nyMetaEl) nyMetaEl.textContent = `${song.series} · ${song.duration} · 9:16 Short`;
+    if (nyScreenLink) nyScreenLink.href = `/films/?film=${song.id}`;
+    if (nyNovelLink && song.novelSlug) {
+      nyNovelLink.href = `/novels/${song.novelSlug}/`;
+      nyNovelLink.textContent = `Read ${song.novelLabel} →`;
+    }
+    for (const b of nyFilmBtns) {
+      b.setAttribute('aria-pressed', String(Number(b.dataset.songIdx) === idx));
+    }
+  };
+
+  for (const btn of nyFilmBtns) {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.songIdx);
+      if (!Number.isNaN(idx) && idx !== activeSongIdx) applySong(idx);
+    });
+  }
+
+  if (nySongs.length > 1) {
+    applySong(Math.floor(Math.random() * nySongs.length));
+  } else {
+    bindPlayButton();
   }
 </script>

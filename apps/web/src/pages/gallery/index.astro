@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { GALLERY_ROOMS, roomPlates } from '../../data/gallery';
+import { resolveMedia as resolve } from '../../lib/media';
+
+const poemPlatesCount = (await getCollection('poems')).filter((p) => p.data.form !== 'haiku').length;
+const allPlates = GALLERY_ROOMS.flatMap((r) => roomPlates(r));
+const totalUniquePlates = new Set(allPlates.map((p) => p.src)).size;
+const downloadsCount = new Set(allPlates.map((p) => p.downloadKey).filter(Boolean)).size;
+
+const groupPillClass = (group: string) => {
+  if (group === 'Resources') return 'pill-gold';
+  if (group === 'Style') return 'pill-crimson';
+  if (group === 'Theme') return 'pill-moss';
+  return '';
+};
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Curated artwork rooms by eterna2: 4K desktop wallpapers, 9:16 mobile lock screens, watercolor and ink collections, model sheets, and original 2004–2006 drawings."
+>
+  <section class="page-hero">
+    <p class="eyebrow">07 · Curated Rooms · {GALLERY_ROOMS.length} Rooms · {totalUniquePlates} Plates</p>
+    <h1>Gallery</h1>
+    <p>
+      Explore artworks grouped by format, style, theme, and reference sheet, including{' '}
+      {downloadsCount} downloadable 4K desktop wallpapers. Open any room to browse plates fullscreen
+      with arrow-key navigation.
+    </p>
+  </section>
+
+  <div class="grid-4">
+    {GALLERY_ROOMS.map((room) => (
+      <a class="card gallery-room-card" href={`/gallery/${room.slug}/`}>
+        <div class="card-cover wide sheen-cover">
+          <img
+            src={resolve(room.cover)}
+            alt={room.coverAlt}
+            loading="eager"
+            decoding="async"
+            style={room.coverPosition ? `object-position: ${room.coverPosition};` : undefined}
+          />
+          <span class="card-badge-bottom">{roomPlates(room).length} {roomPlates(room).length === 1 ? 'plate' : 'plates'}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class:list={['pill', groupPillClass(room.group)]}>{room.group}</span>
+            <span>{room.format}</span>
+          </div>
+          <h2 class="card-title">{room.title}</h2>
+          <p class="card-summary">{room.summary}</p>
+          <div class="card-foot">
+            <span>Enter room →</span>
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <section class="band" style="margin-top: 2.75rem;">
+    <div class="gallery-companion-strip">
+      <div class="gallery-companion-copy">
+        <span class="section-num">ANTHOLOGY</span>
+        <h2>Poem Plates ({poemPlatesCount}) &amp; Haiku Scroll</h2>
+        <p>
+          Every poem in the anthology ships with its own full-bleed 3:4 plate and reading room.
+          Browse them by era in the Poems gallery.
+        </p>
+      </div>
+      <a class="btn btn-primary btn-sm" href="/poems/">Open Poem Plates →</a>
+    </div>
+  </section>
+</BaseLayout>

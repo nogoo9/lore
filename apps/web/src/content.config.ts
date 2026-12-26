@@ -9,6 +9,21 @@ const pageSchema = z.object({
   caption: z.string().optional(),
 });
 
+const conceptArtVariantSchema = z.object({
+  src: z.string(),
+  label: z.string(),
+  caption: z.string().optional(),
+  aspect: z.string().optional(),
+});
+
+const conceptArtSchema = pageSchema.extend({
+  kind: z.enum(['turnaround', 'artwork', 'wallpaper']).optional(),
+  aspect: z.string().optional(),
+  variants: z.array(conceptArtVariantSchema).optional(),
+  variantLayout: z.enum(['compare', 'series']).optional(),
+  storyHref: z.string().optional(),
+});
+
 const novels = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/novels' }),
   schema: z.object({
@@ -97,7 +112,7 @@ const characters = defineCollection({
     cardPortrait: z.string().optional(),
     fullArt: z.string().optional(),
     fullArtLabel: z.string().optional(),
-    conceptArt: z.array(pageSchema).default([]),
+    conceptArt: z.array(conceptArtSchema).default([]),
     familiar: z.string().optional(),
     binding: z.string().optional(),
     currency: z.string().optional(),

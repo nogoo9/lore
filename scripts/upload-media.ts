@@ -70,7 +70,7 @@ async function uploadOne(localFile: string, r2Key: string): Promise<void> {
   ];
 
   // Browsers ignore the HTML `download` attribute across origins (lore.nogoo9.xyz -> media.nogoo9.xyz).
-  if (ext === '.epub') {
+  if (ext === '.epub' || (cleanKey.startsWith('gallery/wallpapers/') && ext === '.jpg')) {
     cmd.push('--content-disposition', `attachment; filename="${basename(cleanKey)}"`);
   }
 
