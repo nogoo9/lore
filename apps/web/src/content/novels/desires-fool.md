@@ -3,6 +3,7 @@ title: "Desire’s Fool"
 subtitle: "A Dark Fantasy Graphic Novella"
 status: "Complete"
 year: 2026
+releaseDate: "2026-12-23"
 summary: "Lantern-Watch scout Anorien and the Forest Weaver follow silver wires into the Ancient Theater, where the chained Puppeteer offers each what she wants most."
 cover: "novels/desires-fool/page-01.webp"
 coverThumb: "novels/desires-fool/thumb-01.webp"

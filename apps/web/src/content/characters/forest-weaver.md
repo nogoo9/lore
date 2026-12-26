@@ -37,7 +37,7 @@ binding: "Silver root-wires"
 currency: "One more season of sap"
 cue: "\"Just one more season…\""
 accent: "moss"
-appearances: ["desires-fool", "bittersweet", "natures-daughters"]
+appearances: ["desires-fool", "bittersweet", "natures-daughters", "nightmare-in-nyctophobia"]
 loreSlugs: ["the-timberline-and-root-rigging", "architecture-of-hunger", "the-ancient-theater"]
 order: 3
 featured: true
@@ -55,4 +55,5 @@ Across the woodland stories, the trio appears together:
 - In ***Desire’s Fool***, the Forest Weaver tends the northern timberline and discovers silver wires braided straight into the roots beneath *The House of Applause*.
 - In ***Bittersweet***, all three sprites gather beside Paz Eterna and Anorien among overgrown stone arches and gravestones.
 - In ***Nature’s Daughters***, they keep vigil over the mossy earthen mound of the slumbering Mother as fireflies spin through the dark and the younger sprites shed fading silver tears.
+- In ***Nightmare in Nyctophobia***, imprisoned Forest Weavers are freed from the Coven of the Blood Hound's cages by Monday, Kopi, Horlicks, and Anorien.
 - In the illustrated poems, **The Elder Sentinel** appears in the scorched aftermath beyond the shattered druidic gateway ([*Was*](/poems/was/)), the young **Forest Weaver** stands beneath rose-pink peppercorn branches in spring mist ([*Her Pepper Tree*](/poems/her-pepper-tree/)), both rise from split ancient bark ([*Woodling Borne*](/poems/woodling-borne/)), and the trio keeps vigil over a mossy mound in the 2004 precursor to *Nature’s Daughter* ([*Fairies’O Grave*](/poems/fairies-o-grave/)).

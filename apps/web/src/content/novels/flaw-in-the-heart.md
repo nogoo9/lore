@@ -3,6 +3,7 @@ title: "A Flaw"
 subtitle: "All It Takes Is Only a Crack · Based on “A Crack, A Seam” by eterna2"
 status: "Complete"
 year: 2026
+releaseDate: "2026-12-24"
 originYear: 2005
 summary: "Across an unchanging desert plain, Echoes, Anorien, and the Dark Knight find a freezing crack that splits their world open into a weeping void."
 cover: "novels/flaw-in-the-heart/page-01.webp?v=2"
@@ -11,7 +12,7 @@ characterSlugs: ["anorien", "dark-knight", "faerie-piper"]
 loreSlugs: ["the-flawed-utopia"]
 tags: ["complete", "poem", "desert", "gothic-beholder", "short-film"]
 featured: true
-order: 7
+order: 4
 pages:
   - { src: "novels/flaw-in-the-heart/page-01.webp?v=2", thumb: "novels/flaw-in-the-heart/thumb-01.webp?v=2", label: "Cover", caption: "A FLAW — All It Takes Is Only a Crack · Based on the poem by eterna2." }
   - { src: "novels/flaw-in-the-heart/page-02.webp?v=2", thumb: "novels/flaw-in-the-heart/thumb-02.webp?v=2", label: "Character Profiles", caption: "The Travelers of the Gaze — Echoes (The Faerie Piper), Anorien (The Faerie), and The Dark Knight." }

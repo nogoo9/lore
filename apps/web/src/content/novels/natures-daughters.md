@@ -3,6 +3,7 @@ title: "Nature’s Daughters"
 subtitle: "Book One: The Veil of the Slumbering Mother · Based on “Nature’s daughter” by eterna2"
 status: "Complete"
 year: 2026
+releaseDate: "2026-12-24"
 summary: "The three Tree Sprites gather around a mossy mound lit by fireflies, watching over the slumbering Mother as fairies weep silver tears."
 cover: "novels/natures-daughters/page-01.webp"
 coverThumb: "novels/natures-daughters/thumb-01.webp"
@@ -10,7 +11,7 @@ characterSlugs: ["forest-weaver"]
 loreSlugs: ["the-timberline-and-root-rigging"]
 tags: ["complete", "poem", "tree-sprites", "forest", "mourning"]
 featured: true
-order: 6
+order: 8
 pages:
   - { src: "novels/natures-daughters/page-01.webp", thumb: "novels/natures-daughters/thumb-01.webp", label: "Cover", caption: "NATURE’S DAUGHTERS — Book One: The Veil of the Slumbering Mother · By eterna2." }
   - { src: "novels/natures-daughters/page-02.webp", thumb: "novels/natures-daughters/thumb-02.webp", label: "Page 1", caption: "Fireflies seeking thee upon thy ancient grave." }

@@ -35,6 +35,7 @@ const firstBonusIndex = data.pages.length;
     <p class="eyebrow">
       <a href="/novels/" style="color: var(--gold);">Graphic Novels</a>
       <span> · {data.status}</span>
+      <span> · {data.originYear ? `${data.originYear} / ${data.year}` : data.year}</span>
     </p>
     <h1>{data.title}</h1>
     <p>{data.subtitle} — {data.summary}</p>

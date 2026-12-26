@@ -56,6 +56,7 @@ NFA_GN = AI_ART / "2026-12-23_Never-Forgotten-Always" / "graphic-novel"
 NFA_VID = AI_ART / "2026-12-23_Never-Forgotten-Always" / "videos"
 NV_GN = AI_ART / "2026-12-23_Night-View" / "graphic-novel"
 ND_GN = AI_ART / "2026-12-24_Natures-Daughters" / "graphic-novel"
+NN_GN = AI_ART / "2026-12-26_Nightmare-In-Nyctophobia" / "graphic-novel"
 FLAW_DIR = AI_ART / "2026-12-23_Flaw-In-The-Heart-And-Echoes"
 FLAW_GN = FLAW_DIR / "graphic-novel"
 FLAW_VID = FLAW_DIR / "videos"
@@ -158,6 +159,23 @@ ND_PAGES = [
     "2026-12-24_natures-daughters_p03.jpg",
     "2026-12-24_natures-daughters_p04.jpg",
     "2026-12-24_natures-daughters_p05-end.jpg",
+]
+
+NN_PAGES = [
+    "2026-12-26_nightmare-in-nyctophobia_p01-cover.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p02-character-profiles.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p03-page-01-infiltration.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p04-page-02-unexpected-ally.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p05-page-03-the-alarm.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p06-page-04-the-escape.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p07-page-05-horlicks-rage-v2.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p08-page-06-purple-inferno.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p09-page-07-the-sky-splits.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p10-page-08-the-wish.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p11-page-09-the-collapse.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p12-page-10-the-awakening-v3.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p13-page-11-shocking-revelation.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p14-page-12-lingering-doubt.jpeg",
 ]
 
 # Character concept art & turnaround sheets -> characters/concept/<name>.webp
@@ -470,6 +488,21 @@ def main() -> None:
             OUT_ROOT / "novels" / "natures-daughters" / f"page-{i:02d}.webp",
             OUT_ROOT / "novels" / "natures-daughters" / f"thumb-{i:02d}.webp",
         )
+
+    # 3c-2. Nightmare in Nyctophobia (14 pages: cover + cast sheet + 12 comic pages)
+    nn_suffix = {7: "-v2", 12: "-v3"}
+    for i, fn in enumerate(NN_PAGES, start=1):
+        sfx = nn_suffix.get(i, "")
+        export_pair(
+            NN_GN / fn,
+            OUT_ROOT / "novels" / "nightmare-in-nyctophobia" / f"page-{i:02d}{sfx}.webp",
+            OUT_ROOT / "novels" / "nightmare-in-nyctophobia" / f"thumb-{i:02d}{sfx}.webp",
+        )
+    export_pair(
+        NN_GN / "2026-12-26_nightmare-in-nyctophobia_bonus-01-witchcraft-magazine.jpg",
+        OUT_ROOT / "novels" / "nightmare-in-nyctophobia" / "bonus-01.webp",
+        OUT_ROOT / "novels" / "nightmare-in-nyctophobia" / "bonus-thumb-01.webp",
+    )
 
     # 3d. Short story dedicated cover art & inline illustrations
     na_ss = AI_ART / "2026-12-23_Not-Alone" / "short-story"
