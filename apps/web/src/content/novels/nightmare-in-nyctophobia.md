@@ -8,7 +8,7 @@ summary: "At 02:44 AM in Chimera Woods, Monday infiltrates a Coven of the Blood 
 cover: "novels/nightmare-in-nyctophobia/page-01.webp"
 coverThumb: "novels/nightmare-in-nyctophobia/thumb-01.webp"
 characterSlugs: ["monday", "anorien", "forest-weaver"]
-loreSlugs: []
+loreSlugs: ["chimera-woods"]
 tags: ["complete", "monday", "anorien", "forest-weaver", "chimera-woods", "night-blindness"]
 featured: true
 order: 5

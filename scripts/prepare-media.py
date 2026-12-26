@@ -220,6 +220,7 @@ CONCEPT_SHEETS = {
 
 # World Codex standalone 4:3 key-art scenes -> lore/<slug>.webp (+ -thumb.webp)
 WORLD_CODEX_SCENES = {
+    "chimera-woods": "2026-12-26_world-codex_chimera-woods.jpg",
     "the-ancient-theater": "2026-12-24_world-codex_the-ancient-theater.jpg",
     "architecture-of-hunger": "2026-12-24_world-codex_architecture-of-hunger.jpg",
     "first-spark-and-lantern-watch": "2026-12-24_world-codex_first-spark-and-lantern-watch.jpg",

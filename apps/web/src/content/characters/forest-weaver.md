@@ -38,7 +38,7 @@ currency: "One more season of sap"
 cue: "\"Just one more season…\""
 accent: "moss"
 appearances: ["desires-fool", "bittersweet", "natures-daughters", "nightmare-in-nyctophobia"]
-loreSlugs: ["the-timberline-and-root-rigging", "architecture-of-hunger", "the-ancient-theater"]
+loreSlugs: ["the-timberline-and-root-rigging", "architecture-of-hunger", "the-ancient-theater", "chimera-woods"]
 order: 3
 featured: true
 summary: "The middle (teen) of three distinct Tree Sprites (Adult, Teen, and Child), made of moss, bark, and gnarled antlers across Desire’s Fool, Bittersweet, and Nature’s Daughters."

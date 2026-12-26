@@ -3200,6 +3200,229 @@ a:hover .sheen-cover::after {
   align-items: start;
 }
 
+/* ---------- World Codex Integrated Folio ---------- */
+
+.codex-folio {
+  position: relative;
+  container-type: inline-size;
+  max-width: 920px;
+  margin: 0.25rem auto 0;
+  overflow: hidden;
+  border: 1px solid rgba(212, 162, 89, 0.18);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58);
+}
+
+.codex-art-layer {
+  position: absolute;
+  inset: 0 0 auto 0;
+  aspect-ratio: 4 / 3;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.codex-art-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.codex-folio:has(.codex-art-hit:hover) .codex-art-layer img,
+.codex-folio:has(.codex-zoom-pill:hover) .codex-art-layer img {
+  transform: scale(1.018);
+}
+
+.codex-art-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 92% 72% at 50% 34%, transparent 38%, rgba(17, 16, 20, 0.52) 100%),
+    linear-gradient(
+      180deg,
+      rgba(17, 16, 20, 0.32) 0%,
+      rgba(17, 16, 20, 0.04) 20%,
+      rgba(17, 16, 20, 0.12) 42%,
+      rgba(17, 16, 20, 0.68) 66%,
+      rgba(17, 16, 20, 0.93) 86%,
+      var(--bg-elev) 100%
+    );
+}
+
+.codex-folio-bar {
+  position: absolute;
+  inset: 1rem 1.15rem auto 1.15rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.codex-back-pill,
+.codex-zoom-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 236, 225, 0.2);
+  background: rgba(9, 8, 10, 0.66);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-soft);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.codex-back-pill:hover,
+.codex-zoom-pill:hover {
+  color: var(--text);
+  border-color: var(--gold);
+  background: rgba(9, 8, 10, 0.84);
+}
+
+.codex-art-hit {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: clamp(11rem, 36cqw, 26rem);
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.codex-folio-head {
+  position: relative;
+  z-index: 3;
+  max-width: calc(680px + 2 * clamp(1.35rem, 5vw, 4rem));
+  margin: 0 auto;
+  padding: clamp(12.5rem, 40cqw, 26.5rem) clamp(1.35rem, 5vw, 4rem) 0;
+  text-shadow: 0 2px 20px rgba(9, 8, 10, 0.95);
+}
+
+.codex-folio--plain .codex-folio-bar {
+  position: relative;
+  inset: auto;
+  padding: 1.5rem clamp(1.35rem, 5vw, 4rem) 0;
+}
+
+.codex-folio--plain .codex-folio-head {
+  padding-top: 1.75rem;
+  text-shadow: none;
+}
+
+.codex-folio-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.codex-folio-meta .pill {
+  background: rgba(9, 8, 10, 0.64);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  text-shadow: none;
+}
+
+.codex-folio-meta .pill-moss {
+  border-color: rgba(122, 155, 115, 0.62);
+}
+
+.codex-folio-meta .pill-gold {
+  border-color: rgba(212, 162, 89, 0.6);
+}
+
+.codex-folio-meta .pill-crimson {
+  border-color: rgba(181, 69, 73, 0.65);
+}
+
+.codex-era {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-shadow: 0 1px 10px rgba(9, 8, 10, 0.95);
+}
+
+.codex-folio-head h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.05rem, 4.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+
+.codex-summary {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--text-soft);
+  font-size: 1.03rem;
+  line-height: 1.62;
+}
+
+.codex-folio-body {
+  position: relative;
+  z-index: 3;
+  padding: 1.5rem clamp(1.35rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+}
+
+.codex-rule {
+  width: 100%;
+  max-width: 680px;
+  height: 1px;
+  margin: 0 auto 1.65rem;
+  background: linear-gradient(90deg, rgba(212, 162, 89, 0.62), rgba(212, 162, 89, 0.12) 55%, transparent);
+}
+
+.codex-folio-body .prose-body {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.codex-folio-body .prose-body a {
+  color: var(--gold);
+  border-bottom: 1px solid rgba(212, 162, 89, 0.35);
+  transition: border-color 0.18s ease;
+}
+
+.codex-folio-body .prose-body a:hover {
+  border-bottom-color: var(--gold);
+}
+
+.codex-folio-body .prose-body ul {
+  margin: 0 0 1.25em;
+  padding-left: 1.35rem;
+}
+
+.codex-folio-body .prose-body li {
+  margin-bottom: 0.55em;
+}
+
+.codex-folio-foot {
+  max-width: 680px;
+  margin: 2rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(77, 69, 63, 0.48);
+}
+
+.codex-folio-foot .cross-links {
+  margin-top: 0;
+}
+
 .meta-table {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -3884,6 +4107,14 @@ dialog.lightbox::backdrop {
 
   .story-plate--portrait {
     width: min(100%, 420px);
+  }
+
+  .codex-folio-bar {
+    inset: 0.75rem 0.75rem auto 0.75rem;
+  }
+
+  .codex-folio-head {
+    padding-top: clamp(9.5rem, 48cqw, 16rem);
   }
 
   .nav-toggle {
