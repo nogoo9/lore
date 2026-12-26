@@ -34,7 +34,7 @@
 ```mermaid
 flowchart LR
   M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
-  P -->|"494 non-video files (247.51 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
+  P -->|"498 non-video files (247.82 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
   M -->|"10 MP4 films (126.96 MB)"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
   C["apps/web/src/ (Astro 7 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
   R2 -.->|"Images, posters, EPUB 3"| W

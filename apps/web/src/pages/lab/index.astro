@@ -3,18 +3,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { resolveMedia as resolve } from '../../lib/media';
 
 const labBase = resolve('lab');
-const posterUrl = resolve('lab/poster.webp');
+const posterUrl = resolve('lab/poster-v3.webp');
 ---
 
 <BaseLayout
   title="3D Lab"
-  description="Experimental isometric tactical diorama featuring E2bi and Novel sprites from eterna2's 2002 illustrated poems."
+  description="Experimental isometric tactical diorama featuring E2bi, Novel, and Monday riding Colossal Horlicks (2x2 footprint) on a rotating tile board."
 >
   <section class="page-hero">
     <p class="eyebrow">Experimental · Isometric Sprite Study</p>
     <h1>3D Lab</h1>
     <p>
-      An interactive Three.js diorama testing pixel-art character sprites for <strong>E2bi</strong> and <strong>Novel</strong> on a rotating tile board. Press launch to load WebGL and the sprite sheets.
+      An interactive Three.js diorama testing pixel-art character sprites for <strong>E2bi</strong>,
+      <strong>Novel</strong>, and <strong>Monday riding Colossal Horlicks</strong> (occupying a <strong>2×2</strong> / 4-square footprint)
+      on a rotating 7×7 tile board. Press launch to load WebGL and the sprite sheets.
     </p>
   </section>
 
@@ -23,7 +25,7 @@ const posterUrl = resolve('lab/poster.webp');
       <div class="lab-stage" id="lab-stage">
         <img
           src={posterUrl}
-          alt="Preview frame of E2bi and Novel standing on a stepped mossy stone diorama"
+          alt="Preview frame of E2bi, Novel, and Monday riding Colossal Horlicks on a stepped 7x7 mossy stone diorama"
           class="lab-poster"
           id="lab-poster"
           width="1280"
@@ -34,13 +36,13 @@ const posterUrl = resolve('lab/poster.webp');
           <button type="button" class="btn btn-primary" id="lab-launch-btn">
             Launch 3D Lab
           </button>
-          <span class="lab-size-note">Loads ~430 KB of pixel sprites</span>
+          <span class="lab-size-note" id="lab-size-note">Loads ~750 KB of pixel sprites</span>
         </div>
         <div class="lab-error" id="lab-error" hidden></div>
       </div>
 
       <div class="lab-status" id="lab-status">
-        Click <strong>Launch 3D Lab</strong> to inspect E2bi and Novel in 3D.
+        Click <strong>Launch 3D Lab</strong> to inspect E2bi, Novel, and Monday riding Colossal Horlicks (2×2) in 3D.
       </div>
 
       <div class="lab-controls" id="lab-controls" aria-label="Diorama controls" hidden>
@@ -76,6 +78,7 @@ const posterUrl = resolve('lab/poster.webp');
       <div class="cross-links" style="margin-top: 1rem;">
         <a class="btn btn-sm" href="/characters/e2bi/">Character Dossier: E2bi</a>
         <a class="btn btn-sm" href="/characters/novel/">Character Dossier: Novel</a>
+        <a class="btn btn-sm" href="/characters/monday/">Character Dossier: Monday</a>
         <a class="btn btn-sm" href="/world/forgotten-playground-and-bubbly-spring/">World Codex: Forgotten Playground</a>
       </div>
     </div>
@@ -228,10 +231,14 @@ const posterUrl = resolve('lab/poster.webp');
         basicBtn.textContent = 'Blanket Snap';
         sigBtn.textContent = 'Top Toss';
         specBtn.textContent = 'Tear Squall';
-      } else {
+      } else if (unitId === 1) {
         basicBtn.textContent = 'Plush Swat';
         sigBtn.textContent = 'Watch Chime';
         specBtn.textContent = 'Plush Toss';
+      } else {
+        basicBtn.textContent = 'Paw Slam';
+        sigBtn.textContent = 'Twig Hex';
+        specBtn.textContent = 'Kopi Barrage';
       }
     };
 

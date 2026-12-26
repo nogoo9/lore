@@ -39,6 +39,9 @@ interface UnitState {
   name: string;
   gx: number;
   gz: number;
+  footprint: number;
+  canvasPx: number;
+  fwdOffset: number;
   facing: number; // 0=SE, 1=NE, 2=NW, 3=SW
   shadowScale: number;
   mesh: THREE.Mesh;
@@ -66,7 +69,7 @@ interface Particle {
 }
 
 interface Projectile {
-  kind: 'top' | 'plush';
+  kind: 'top' | 'plush' | 'hex';
   mesh: THREE.Mesh;
   from: THREE.Vector3;
   to: THREE.Vector3;
@@ -85,26 +88,25 @@ interface ClockRing {
   baseScale: number;
 }
 
-const GRID = 5;
+const GRID = 7;
 const TILE_W = 1.0;
 const STEP_H = 0.34;
 const HALF = (GRID - 1) * 0.5;
-const CANVAS_PX = 192;
 const BOTTOM_PAD_PX = 8;
 const PX_PER_TILE = 118.5;
-const SPRITE_H = CANVAS_PX / PX_PER_TILE;
-const FOOT_OFFSET = SPRITE_H * (0.5 - BOTTOM_PAD_PX / CANVAS_PX);
 const PIXEL_SCALE = 3;
 const CAM_ELEV = THREE.MathUtils.degToRad(28);
-const CAM_DIST = 14;
+const CAM_DIST = 18;
 const DIRS = ['se', 'ne', 'nw', 'sw'] as const;
 const DIR_LABELS = ['SE', 'NE', 'NW', 'SW'] as const;
 const HEIGHTS = [
-  [1, 1, 2, 2, 3],
-  [1, 1, 2, 2, 2],
-  [0, 1, 1, 2, 2],
-  [0, 0, 1, 1, 1],
-  [0, 0, 0, 1, 1],
+  [2, 2, 2, 2, 3, 3, 3],
+  [1, 1, 1, 1, 2, 2, 2],
+  [1, 1, 1, 1, 1, 2, 2],
+  [1, 1, 1, 1, 1, 1, 1],
+  [0, 1, 1, 1, 1, 1, 1],
+  [0, 0, 1, 1, 1, 1, 0],
+  [0, 0, 0, 0, 1, 0, 0],
 ];
 
 const MODE_LABELS: Record<PostMode, string> = {
@@ -250,8 +252,8 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
   canvasHost.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-4, 4, 3, -3, 0.1, 60);
-  const frustum = 5.5;
+  const camera = new THREE.OrthographicCamera(-5, 5, 3.7, -3.7, 0.1, 80);
+  const frustum = 7.4;
   let postMode: PostMode = 'raw';
 
   const applyRendererSize = () => {
@@ -283,7 +285,7 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
   sun.position.set(6, 11, 5);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
-  Object.assign(sun.shadow.camera, { near: 1, far: 30, left: -5, right: 5, top: 5, bottom: -5 });
+  Object.assign(sun.shadow.camera, { near: 1, far: 36, left: -7, right: 7, top: 7, bottom: -7 });
   scene.add(sun);
 
   const mossTop = makePixelTex((ctx) => {
@@ -380,18 +382,51 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
   }
   const tileAt = (gx: number, gz: number): TileData => tiles[gz * GRID + gx]!;
 
-  const hoverCursor = new THREE.Mesh(
-    new THREE.PlaneGeometry(TILE_W * 0.92, TILE_W * 0.92),
-    new THREE.MeshBasicMaterial({ color: 0xe6be68, transparent: true, opacity: 0.34, depthWrite: false }),
-  );
+  const makeFootprintTex = (fill: string, stroke: string, cells: number): THREE.CanvasTexture => {
+    const c = document.createElement('canvas');
+    c.width = 64;
+    c.height = 64;
+    const ctx = c.getContext('2d');
+    if (ctx) {
+      ctx.fillStyle = fill;
+      ctx.fillRect(2, 2, 60, 60);
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, 60, 60);
+      if (cells > 1) {
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = 0.65;
+        for (let i = 1; i < cells; i++) {
+          const p = (i / cells) * 64;
+          ctx.beginPath();
+          ctx.moveTo(p, 4);
+          ctx.lineTo(p, 60);
+          ctx.moveTo(4, p);
+          ctx.lineTo(60, p);
+          ctx.stroke();
+        }
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  };
+
+  const hoverTex1 = makeFootprintTex('rgba(230,190,104,0.28)', 'rgba(244,209,122,0.92)', 1);
+  const hoverTex2 = makeFootprintTex('rgba(230,190,104,0.26)', 'rgba(244,209,122,0.95)', 2);
+  const selectTex1 = makeFootprintTex('rgba(140,209,245,0.22)', 'rgba(140,209,245,0.88)', 1);
+  const selectTex2 = makeFootprintTex('rgba(192,132,252,0.22)', 'rgba(216,180,254,0.92)', 2);
+
+  const hoverMat = new THREE.MeshBasicMaterial({ map: hoverTex1, transparent: true, depthWrite: false });
+  const hoverCursor = new THREE.Mesh(new THREE.PlaneGeometry(TILE_W * 0.96, TILE_W * 0.96), hoverMat);
   hoverCursor.rotation.x = -Math.PI / 2;
   hoverCursor.visible = false;
   scene.add(hoverCursor);
 
-  const selectRing = new THREE.Mesh(
-    new THREE.PlaneGeometry(TILE_W * 0.88, TILE_W * 0.88),
-    new THREE.MeshBasicMaterial({ color: 0x8cd1f5, transparent: true, opacity: 0.28, depthWrite: false }),
-  );
+  const selectMat = new THREE.MeshBasicMaterial({ map: selectTex1, transparent: true, depthWrite: false });
+  const selectRing = new THREE.Mesh(new THREE.PlaneGeometry(TILE_W * 0.96, TILE_W * 0.96), selectMat);
   selectRing.rotation.x = -Math.PI / 2;
   scene.add(selectRing);
 
@@ -418,37 +453,98 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
     return tex;
   };
 
-  const spriteGeo = new THREE.PlaneGeometry(SPRITE_H, SPRITE_H);
-  spriteGeo.translate(0, FOOT_OFFSET, 0);
-  const shadowGeo = new THREE.PlaneGeometry(0.72, 0.5);
+  const shadowGeo = new THREE.PlaneGeometry(0.76, 0.56);
+
+  const footprintCenter = (gx: number, gz: number, footprint: number): { wx: number; wz: number; topY: number } => {
+    let maxY = -Infinity;
+    for (let dz = 0; dz < footprint; dz++) {
+      for (let dx = 0; dx < footprint; dx++) {
+        const t = tileAt(gx + dx, gz + dz);
+        if (t.topY > maxY) maxY = t.topY;
+      }
+    }
+    const offset = (footprint - 1) * 0.5;
+    return {
+      wx: (gx + offset - HALF) * TILE_W,
+      wz: (gz + offset - HALF) * TILE_W,
+      topY: maxY,
+    };
+  };
+
+  const unitOccupies = (u: UnitState, tx: number, tz: number): boolean =>
+    tx >= u.gx && tx < u.gx + u.footprint && tz >= u.gz && tz < u.gz + u.footprint;
+
+  const unitDistance = (a: UnitState, b: UnitState): number => {
+    let best = Infinity;
+    for (let az = 0; az < a.footprint; az++) {
+      for (let ax = 0; ax < a.footprint; ax++) {
+        for (let bz = 0; bz < b.footprint; bz++) {
+          for (let bx = 0; bx < b.footprint; bx++) {
+            const d = Math.hypot(a.gx + ax - (b.gx + bx), a.gz + az - (b.gz + bz));
+            if (d < best) best = d;
+          }
+        }
+      }
+    }
+    return best;
+  };
+
+  const canPlaceUnit = (u: UnitState, nx: number, nz: number): boolean => {
+    if (nx < 0 || nz < 0 || nx + u.footprint > GRID || nz + u.footprint > GRID) return false;
+    for (let dz = 0; dz < u.footprint; dz++) {
+      for (let dx = 0; dx < u.footprint; dx++) {
+        if (units.some((o) => o.id !== u.id && unitOccupies(o, nx + dx, nz + dz))) return false;
+      }
+    }
+    return true;
+  };
 
   const roster = [
-    { id: 0, name: 'E2bi', folder: 'e2bi', gx: 1, gz: 2, facing: 3, shadowScale: 0.82 },
-    { id: 1, name: 'Novel', folder: 'novel', gx: 3, gz: 2, facing: 0, shadowScale: 1.0 },
+    { id: 0, name: 'E2bi', folder: 'e2bi', gx: 1, gz: 4, footprint: 1, canvasPx: 192, fwdOffset: 0, facing: 0, shadowScale: 0.82, hasIdle: true },
+    { id: 1, name: 'Novel', folder: 'novel', gx: 5, gz: 4, footprint: 1, canvasPx: 192, fwdOffset: 0, facing: 3, shadowScale: 1.0, hasIdle: true },
+    {
+      id: 2,
+      name: 'Monday & Horlicks',
+      folder: 'monday-horlicks-v2',
+      gx: 2,
+      gz: 1,
+      footprint: 2,
+      canvasPx: 320,
+      fwdOffset: 0.4,
+      facing: 0,
+      shadowScale: 2.35,
+      hasIdle: false,
+    },
   ];
 
   const units: UnitState[] = roster.map((r) => {
+    const unitH = r.canvasPx / PX_PER_TILE;
+    const footOffset = unitH * (0.5 - BOTTOM_PAD_PX / r.canvasPx);
+    const geo = new THREE.PlaneGeometry(unitH, unitH);
+    geo.translate(0, footOffset, 0);
     const staticTex = DIRS.map((d, i) => loadTex(`${r.folder}/0${i}_iso_${d}.png`));
-    const stillTex: Array<THREE.Texture[] | null> = [
-      [0, 1, 2, 3].map((f) => loadTex(`${r.folder}/still_se_${f}.png`)),
-      null,
-      null,
-      [0, 1, 2, 3].map((f) => loadTex(`${r.folder}/still_sw_${f}.png`)),
-    ];
+    const stillTex: Array<THREE.Texture[] | null> = r.hasIdle
+      ? [
+          [0, 1, 2, 3].map((f) => loadTex(`${r.folder}/still_se_${f}.png`)),
+          null,
+          null,
+          [0, 1, 2, 3].map((f) => loadTex(`${r.folder}/still_sw_${f}.png`)),
+        ]
+      : [null, null, null, null];
     const mat = new THREE.MeshBasicMaterial({
       map: staticTex[r.facing]!,
       alphaTest: 0.5,
       side: THREE.DoubleSide,
     });
-    const mesh = new THREE.Mesh(spriteGeo, mat);
+    const mesh = new THREE.Mesh(geo, mat);
     const shadow = new THREE.Mesh(
       shadowGeo,
       new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }),
     );
     shadow.rotation.x = -Math.PI / 2;
-    const t0 = tileAt(r.gx, r.gz);
-    mesh.position.set(t0.wx, t0.topY, t0.wz);
-    shadow.position.set(t0.wx, t0.topY + 0.012, t0.wz);
+    const c0 = footprintCenter(r.gx, r.gz, r.footprint);
+    mesh.position.set(c0.wx, c0.topY, c0.wz);
+    shadow.position.set(c0.wx, c0.topY + 0.012, c0.wz);
     scene.add(mesh, shadow);
     return {
       ...r,
@@ -475,6 +571,7 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
   const sparkMat = new THREE.MeshBasicMaterial({ color: 0xffe073, transparent: true, opacity: 0.92 });
   const clothMat = new THREE.MeshBasicMaterial({ color: 0xd1dceb, transparent: true, opacity: 0.86 });
   const tearMat = new THREE.MeshBasicMaterial({ color: 0x73bdff, transparent: true, opacity: 0.88 });
+  const hexMat = new THREE.MeshBasicMaterial({ color: 0xc074ff, transparent: true, opacity: 0.92 });
   const topMat = new THREE.MeshBasicMaterial({ map: loadTex('fx_spinning_top.png'), alphaTest: 0.5, side: THREE.DoubleSide });
   const plushMat = new THREE.MeshBasicMaterial({ map: loadTex('fx_plush.png'), alphaTest: 0.5, side: THREE.DoubleSide });
   const clockTex = loadTex('fx_clock_ring.png');
@@ -483,6 +580,14 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
   const clockMat = new THREE.MeshBasicMaterial({
     map: clockTex,
     color: 0xffeb94,
+    transparent: true,
+    opacity: 0.92,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const hexRingMat = new THREE.MeshBasicMaterial({
+    map: clockTex,
+    color: 0xd58aff,
     transparent: true,
     opacity: 0.92,
     depthWrite: false,
@@ -562,12 +667,12 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
     }
   };
 
-  const spawnClockRings = (center: THREE.Vector3) => {
+  const spawnClockRings = (center: THREE.Vector3, mat: THREE.MeshBasicMaterial = clockMat) => {
     [
       { h: 0.12, spin: 2.2, scale: 0.85, delay: 0 },
       { h: 0.85, spin: -3.1, scale: 0.68, delay: -0.08 },
     ].forEach((spec) => {
-      const mesh = new THREE.Mesh(ringGeo, clockMat);
+      const mesh = new THREE.Mesh(ringGeo, mat);
       mesh.rotation.x = -Math.PI / 2;
       mesh.position.set(center.x, center.y + spec.h, center.z);
       mesh.scale.setScalar(spec.scale * 0.3);
@@ -580,6 +685,24 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
         baseScale: spec.scale,
       });
     });
+  };
+
+  const spawnKopiRain = (center: THREE.Vector3) => {
+    const r = lcg(2027);
+    for (let i = 0; i < 22; i++) {
+      const mesh = new THREE.Mesh(puffGeo, i % 3 === 0 ? sparkMat : hexMat);
+      mesh.position.set(center.x + (r() - 0.5) * 1.65, center.y + 1.9 + r() * 1.2, center.z + (r() - 0.5) * 1.65);
+      mesh.scale.set(0.62, 1.3, 0.62);
+      scene.add(mesh);
+      particles.push({
+        mesh,
+        vel: new THREE.Vector3((r() - 0.5) * 0.4, -3.9 - r() * 1.1, (r() - 0.5) * 0.4),
+        gravity: 2.2,
+        age: 0,
+        maxAge: 0.72,
+        startScale: 0.85,
+      });
+    }
   };
 
   const facingDir = (facing: number): THREE.Vector3 => {
@@ -633,14 +756,19 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
   };
 
   const hopUnit = (u: UnitState, nx: number, nz: number) => {
-    if (nx < 0 || nx >= GRID || nz < 0 || nz >= GRID) return;
     if (nx === u.gx && nz === u.gz) return;
-    if (units.some((o) => o.gx === nx && o.gz === nz)) return;
+    if (!canPlaceUnit(u, nx, nz)) return;
     if (u.hop || u.action) return;
     const dx = nx - u.gx;
     const dz = nz - u.gz;
     u.facing = Math.abs(dx) >= Math.abs(dz) ? (dx > 0 ? 1 : 3) : dz > 0 ? 0 : 2;
-    u.hop = { from: tileAt(u.gx, u.gz), to: tileAt(nx, nz), t: 0 };
+    const fromC = footprintCenter(u.gx, u.gz, u.footprint);
+    const toC = footprintCenter(nx, nz, u.footprint);
+    u.hop = {
+      from: { ...tileAt(u.gx, u.gz), wx: fromC.wx, wz: fromC.wz, topY: fromC.topY },
+      to: { ...tileAt(nx, nz), wx: toC.wx, wz: toC.wz, topY: toC.topY },
+      t: 0,
+    };
     u.gx = nx;
     u.gz = nz;
     u.squashT = 0.45;
@@ -651,20 +779,35 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
     if (u) hopUnit(u, u.gx + dx, u.gz + dz);
   };
 
+  const nearestOther = (caster: UnitState): UnitState | null => {
+    let best: UnitState | null = null;
+    let bestDist = Infinity;
+    for (const o of units) {
+      if (o.id === caster.id) continue;
+      const d = unitDistance(caster, o);
+      if (d < bestDist) {
+        bestDist = d;
+        best = o;
+      }
+    }
+    return best;
+  };
+
   const triggerSkill = (slot: 'basic' | 'sig' | 'spec') => {
     const caster = units[selectedId];
     if (!caster || caster.hop || caster.action) return;
-    const other = units.find((u) => u.id !== caster.id) ?? null;
-    const cTile = tileAt(caster.gx, caster.gz);
-    const cpos = new THREE.Vector3(cTile.wx, cTile.topY, cTile.wz);
-    const tpos = other
-      ? new THREE.Vector3(tileAt(other.gx, other.gz).wx, tileAt(other.gx, other.gz).topY, tileAt(other.gx, other.gz).wz)
+    const other = nearestOther(caster);
+    const cCenter = footprintCenter(caster.gx, caster.gz, caster.footprint);
+    const cpos = new THREE.Vector3(cCenter.wx, cCenter.topY, cCenter.wz);
+    const oCenter = other ? footprintCenter(other.gx, other.gz, other.footprint) : null;
+    const tpos = oCenter
+      ? new THREE.Vector3(oCenter.wx, oCenter.topY, oCenter.wz)
       : cpos.clone().add(facingDir(caster.facing).multiplyScalar(2));
     const diff = new THREE.Vector3(tpos.x - cpos.x, 0, tpos.z - cpos.z);
     const dir = diff.length() > 0.1 ? diff.normalize() : facingDir(caster.facing);
 
     if (slot === 'basic') {
-      toastName = caster.id === 0 ? 'Blanket Snap' : 'Plush Swat';
+      toastName = caster.id === 0 ? 'Blanket Snap' : caster.id === 1 ? 'Plush Swat' : 'Paw Slam';
       toastT = 1.6;
       caster.action = { kind: 'melee', t: 0, dir, struck: false };
     } else if (slot === 'sig') {
@@ -686,7 +829,7 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
           hitDone: false,
           lastPuffTick: -1,
         });
-      } else {
+      } else if (caster.id === 1) {
         toastName = 'Pocket Watch Chime';
         toastT = 1.8;
         spawnClockRings(tpos);
@@ -696,6 +839,26 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
           other.squashT = 0.6;
         }
         caster.action = { kind: 'crouch', t: 0, dir, struck: true };
+      } else {
+        toastName = 'Twig Hex';
+        toastT = 1.8;
+        const orb = new THREE.Mesh(puffGeo, hexMat);
+        const start = new THREE.Vector3(cpos.x, cpos.y + 1.65, cpos.z);
+        orb.position.copy(start);
+        orb.scale.setScalar(2.4);
+        scene.add(orb);
+        projectiles.push({
+          kind: 'hex',
+          mesh: orb,
+          from: start,
+          to: new THREE.Vector3(tpos.x, tpos.y + 0.75, tpos.z),
+          targetId: other?.id ?? null,
+          t: 0,
+          dur: 0.78,
+          hitDone: false,
+          lastPuffTick: -1,
+        });
+        caster.squashT = 0.45;
       }
     } else if (caster.id === 0) {
       toastName = 'Tear Squall';
@@ -707,7 +870,7 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
         other.squashT = 0.55;
       }
       caster.action = { kind: 'crouch', t: 0, dir, struck: true };
-    } else {
+    } else if (caster.id === 1) {
       toastName = 'Plush Toss';
       toastT = 1.8;
       const mesh = new THREE.Mesh(fxGeo, plushMat);
@@ -726,6 +889,18 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
         lastPuffTick: -1,
       });
       caster.squashT = 0.5;
+    } else {
+      toastName = 'Kopi Barrage';
+      toastT = 1.9;
+      spawnKopiRain(tpos);
+      spawnClockRings(tpos, hexRingMat);
+      if (other) {
+        other.hurtT = 1;
+        other.statusT = 1.8;
+        other.statusColor.setRGB(1.22, 0.78, 1.48);
+        other.squashT = 0.8;
+      }
+      caster.action = { kind: 'crouch', t: 0, dir, struck: true };
     }
     updateStatus(elapsedTime);
   };
@@ -735,7 +910,11 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
     const sIdx = ((u.facing - camStep) % 4 + 4) % 4;
     const anim = u.stillTex[sIdx] ? `Idle ${idleFrameIndex(elapsed, u.id) + 1}/4` : 'Breath';
     const toast = toastT > 0 && toastName ? ` · [${toastName}]` : '';
-    const nextStatus = `${u.name} (${u.gx}, ${u.gz}) · Facing ${DIR_LABELS[u.facing]} · Cam ${(camStep * 90 + 360) % 360}° · iso_${DIRS[sIdx]} (${anim}) · ${MODE_LABELS[postMode]}${toast}`;
+    const coord =
+      u.footprint > 1
+        ? `${u.gx}..${u.gx + u.footprint - 1}, ${u.gz}..${u.gz + u.footprint - 1} · ${u.footprint}×${u.footprint}`
+        : `${u.gx}, ${u.gz}`;
+    const nextStatus = `${u.name} (${coord}) · Facing ${DIR_LABELS[u.facing]} · Cam ${(camStep * 90 + 360) % 360}° · iso_${DIRS[sIdx]} (${anim}) · ${MODE_LABELS[postMode]}${toast}`;
     if (nextStatus !== lastStatus) {
       lastStatus = nextStatus;
       statusEl.textContent = nextStatus;
@@ -758,9 +937,15 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
 
   const onPointerMove = (ev: PointerEvent) => {
     const hit = pickTile(ev);
-    if (hit) {
-      hoverCursor.position.set(hit.wx, hit.topY + 0.011, hit.wz);
-      hoverCursor.visible = true;
+    const sel = units[selectedId];
+    if (hit && sel) {
+      const ax = Math.max(0, Math.min(GRID - sel.footprint, hit.gx));
+      const az = Math.max(0, Math.min(GRID - sel.footprint, hit.gz));
+      const fc = footprintCenter(ax, az, sel.footprint);
+      hoverMat.map = sel.footprint > 1 ? hoverTex2 : hoverTex1;
+      hoverCursor.scale.set(sel.footprint, sel.footprint, 1);
+      hoverCursor.position.set(fc.wx, fc.topY + 0.011, fc.wz);
+      hoverCursor.visible = canPlaceUnit(sel, ax, az) || (ax === sel.gx && az === sel.gz);
     } else {
       hoverCursor.visible = false;
     }
@@ -768,7 +953,7 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
   const onClick = (ev: MouseEvent) => {
     const hit = pickTile(ev);
     if (!hit) return;
-    const clickedUnit = units.find((u) => u.gx === hit.gx && u.gz === hit.gz);
+    const clickedUnit = units.find((u) => unitOccupies(u, hit.gx, hit.gz));
     if (clickedUnit) {
       selectedId = clickedUnit.id;
       cfg.onSelectUnit?.(selectedId);
@@ -776,7 +961,11 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
       return;
     }
     const sel = units[selectedId];
-    if (sel) hopUnit(sel, hit.gx, hit.gz);
+    if (sel) {
+      const tx = Math.max(0, Math.min(GRID - sel.footprint, hit.gx));
+      const tz = Math.max(0, Math.min(GRID - sel.footprint, hit.gz));
+      hopUnit(sel, tx, tz);
+    }
   };
 
   const onKeyDown = (ev: KeyboardEvent) => {
@@ -857,7 +1046,7 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
         const sIdx = ((u.facing - camStep) % 4 + 4) % 4;
         const stillFrames = u.stillTex[sIdx];
         const usingStill = stillFrames !== null;
-        const home = tileAt(u.gx, u.gz);
+        const home = footprintCenter(u.gx, u.gz, u.footprint);
         const base = new THREE.Vector3(home.wx, home.topY, home.wz);
         let arc = 0;
         const lunge = new THREE.Vector3();
@@ -911,16 +1100,16 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
             u.mesh.position.copy(base).add(lunge);
             if (!u.action.struck && p >= 0.45) {
               u.action.struck = true;
-              const impact = base.clone().addScaledVector(u.action.dir, 0.58).add(new THREE.Vector3(0, 0.72, 0));
-              spawnBurst(impact, 7, u.id === 0 ? clothMat : sparkMat, 2.2, 1.8, 0.32, 0.9);
-              const target = units.find(
-                (o) => o.id !== u.id && Math.hypot(o.gx - u.gx, o.gz - u.gz) <= 2.6,
-              );
+              const reach = u.footprint > 1 ? 1.1 : 0.58;
+              const impact = base.clone().addScaledVector(u.action.dir, reach).add(new THREE.Vector3(0, u.footprint > 1 ? 0.5 : 0.72, 0));
+              spawnBurst(impact, u.footprint > 1 ? 12 : 7, u.id === 0 ? clothMat : u.id === 2 ? hexMat : sparkMat, u.footprint > 1 ? 2.8 : 2.2, 1.8, 0.36, u.footprint > 1 ? 1.25 : 0.9);
+              if (u.footprint > 1) spawnClockRings(base.clone().addScaledVector(u.action.dir, 0.8), hexRingMat);
+              const target = units.find((o) => o.id !== u.id && unitDistance(o, u) <= 2.8);
               if (target) {
                 target.hurtT = 1;
                 target.squashT = 0.8;
-                const ot = tileAt(target.gx, target.gz);
-                spawnBurst(new THREE.Vector3(ot.wx, ot.topY + 0.75, ot.wz), 8, sparkMat, 2.2, 1.8, 0.32, 0.9);
+                const oc = footprintCenter(target.gx, target.gz, target.footprint);
+                spawnBurst(new THREE.Vector3(oc.wx, oc.topY + 0.75, oc.wz), 8, sparkMat, 2.2, 1.8, 0.32, 0.9);
                 hitStop = 0.055;
               }
             }
@@ -974,6 +1163,10 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
         }
 
         const yaw = Math.atan2(camera.position.x - u.mesh.position.x, camera.position.z - u.mesh.position.z);
+        if (u.fwdOffset > 0) {
+          u.mesh.position.x += Math.sin(yaw) * u.fwdOffset;
+          u.mesh.position.z += Math.cos(yaw) * u.fwdOffset;
+        }
         u.mesh.rotation.set(0, yaw, tilt, 'YXZ');
         u.mesh.scale.set(sx, sy, 1);
 
@@ -998,6 +1191,8 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
         const sScale = (1 - arc * 0.45) * u.shadowScale * sx;
         u.shadow.scale.set(sScale, sScale, 1);
         if (u.id === selectedId) {
+          selectMat.map = u.footprint > 1 ? selectTex2 : selectTex1;
+          selectRing.scale.set(u.footprint, u.footprint, 1);
           selectRing.position.set(base.x, base.y + 0.008, base.z);
         }
       }
@@ -1056,6 +1251,29 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
             if (tickN !== pr.lastPuffTick) {
               pr.lastPuffTick = tickN;
               spawnBurst(pos, 1, puffMat, 0.45, 0.35, 0.24, 0.45);
+            }
+          }
+        } else if (pr.kind === 'hex') {
+          pos.lerpVectors(pr.from, pr.to, pr.t);
+          pos.y += Math.sin(pr.t * Math.PI) * 0.6;
+          spin = pr.t * 10;
+          sc = 2.0 + Math.sin(pr.t * Math.PI) * 0.9;
+          const tickN = Math.floor(pr.t * 12);
+          if (tickN !== pr.lastPuffTick) {
+            pr.lastPuffTick = tickN;
+            spawnBurst(pos, 1, hexMat, 0.4, 0.25, 0.24, 0.6);
+          }
+          if (!pr.hitDone && pr.t >= 0.92) {
+            pr.hitDone = true;
+            spawnBurst(pr.to, 12, hexMat, 2.5, 2.0, 0.38, 1.0);
+            spawnClockRings(new THREE.Vector3(pr.to.x, pr.to.y - 0.65, pr.to.z), hexRingMat);
+            const t = units.find((u) => u.id === pr.targetId);
+            if (t) {
+              t.hurtT = 1;
+              t.statusT = 1.8;
+              t.statusColor.setRGB(1.25, 0.72, 1.5);
+              t.squashT = 0.8;
+              hitStop = 0.055;
             }
           }
         } else if (pr.t < 0.5) {
@@ -1151,8 +1369,8 @@ export function mountLabDiorama(cfg: LabConfig): LabController {
           obj.geometry.dispose();
         }
       });
-      for (const tex of [mossTop, stoneTop, cliffSide, shadowTex, clockTex]) tex.dispose();
-      for (const mat of [sideMat, stoneMat, mossMat, puffMat, sparkMat, clothMat, tearMat, topMat, plushMat, clockMat]) {
+      for (const tex of [mossTop, stoneTop, cliffSide, shadowTex, clockTex, hoverTex1, hoverTex2, selectTex1, selectTex2]) tex.dispose();
+      for (const mat of [sideMat, stoneMat, mossMat, puffMat, sparkMat, clothMat, tearMat, hexMat, topMat, plushMat, clockMat, hexRingMat]) {
         mat.dispose();
       }
       for (const u of units) {
