@@ -735,6 +735,27 @@ main {
   margin-top: 0.4rem;
 }
 
+.xmas-feature--vertical {
+  grid-template-columns: minmax(220px, 310px) minmax(0, 1fr);
+  gap: 2.25rem;
+  border-color: rgba(212, 162, 89, 0.36);
+  background:
+    radial-gradient(ellipse 55% 85% at 14% 50%, rgba(168, 85, 247, 0.12), transparent 65%),
+    radial-gradient(ellipse 55% 80% at 90% 18%, rgba(212, 162, 89, 0.13), transparent 70%),
+    var(--surface);
+}
+
+.xmas-feature-stage--vertical {
+  aspect-ratio: 9 / 16;
+  width: 100%;
+  max-width: 310px;
+  justify-self: center;
+}
+
+.xmas-feature-stage--vertical .xmas-play-btn img {
+  object-position: center 22%;
+}
+
 /* ---------- Front Page Artwork Sheen & Balanced Showcases ---------- */
 
 .sheen-cover {

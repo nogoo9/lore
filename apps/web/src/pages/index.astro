@@ -68,7 +68,23 @@ const restSeries = filmSeries.slice(1);
 const nightViewPoem = sortedPoems.find((p) => p.id === 'night-view');
 const dreamNotAlone = sortedFiction.find((s) => s.id === 'dream-not-alone');
 const notAloneFilm = sortedFilms.find((f) => f.id === 'not-alone');
-const xmasFilm = sortedFilms.find((f) => f.id === 'a-flaw-xmas');
+const newYearFilm = sortedFilms.find((f) => f.id === 'demon-hunter-new-year-2027');
+const newYearPosters = [
+  {
+    id: 'fireworks',
+    label: 'Fireworks',
+    src: resolve('films/demon-hunter-new-year-2027-fireworks-v2.webp'),
+    alt: 'Gold, cyan, and magenta fireworks bursting above a night ridge around glowing Happy New Year 2027 lettering with white doves in flight',
+    pos: 'center center',
+  },
+  {
+    id: 'kopi',
+    label: 'Kopi Laser',
+    src: resolve('films/demon-hunter-new-year-2027-kopi-v2.webp'),
+    alt: 'Tuxedo cat doll Kopi leaping through a moonlit forest firing twin violet-magenta laser beams from his eyes at shadow beasts',
+    pos: 'center center',
+  },
+];
 const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n.data.bonusArt.length, 0);
 ---
 
@@ -83,7 +99,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
       <div class="hero-eyebrow-row">
         <p class="eyebrow">Dark Fantasy Archive · eterna2</p>
         <span class="xmas-pill">
-          <span aria-hidden="true">❄</span> Merry Christmas
+          <span aria-hidden="true">✦</span> Happy New Year 2027
         </span>
         <button type="button" class="xmas-toggle" id="snow-toggle" aria-pressed="true">
           Snow On
@@ -185,43 +201,64 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     <span class="xmas-garland-line"></span>
   </div>
 
-  <!-- Seasonal Xmas Screening Feature -->
-  {xmasFilm && (
-    <section class="xmas-feature" aria-label="Christmas special screening">
+  <!-- Seasonal New Year 2027 Screening Feature -->
+  {newYearFilm && (
+    <section class="xmas-feature xmas-feature--vertical" aria-label="New Year 2027 special screening">
       <div
-        class="xmas-feature-stage"
+        class="xmas-feature-stage xmas-feature-stage--vertical"
         id="xmas-stage"
-        data-youtube-id={xmasFilm.data.youtubeId ?? ''}
-        data-video-src={!xmasFilm.data.youtubeId && xmasFilm.data.videoKey ? resolve(xmasFilm.data.videoKey) : ''}
-        data-title={xmasFilm.data.title}
+        data-youtube-id={newYearFilm.data.youtubeId ?? ''}
+        data-video-src={!newYearFilm.data.youtubeId && newYearFilm.data.videoKey ? resolve(newYearFilm.data.videoKey) : ''}
+        data-title={newYearFilm.data.title}
       >
-        <button type="button" class="xmas-play-btn" id="xmas-play-btn" aria-label={`Play ${xmasFilm.data.title}`}>
+        <button type="button" class="xmas-play-btn" id="xmas-play-btn" aria-label={`Play ${newYearFilm.data.title}`}>
           <img
-            src={resolve(xmasFilm.data.posterKey)}
-            alt="Echoes, Anorien, and The Dark Knight standing before a glowing Christmas tree erupting from the canyon eye in A Flaw"
+            id="xmas-poster-img"
+            src={newYearPosters[0].src}
+            alt={newYearPosters[0].alt}
             loading="eager"
             decoding="async"
+            style={`object-position: ${newYearPosters[0].pos};`}
           />
           <span class="play-overlay"><span class="play-icon">▶</span></span>
-          <span class="card-badge-bottom">{xmasFilm.data.duration} · 16:9</span>
+          <span class="card-badge-bottom">{newYearFilm.data.duration} · 9:16</span>
         </button>
       </div>
       <div class="xmas-feature-copy">
         <div class="card-meta" style="justify-content: flex-start; gap: 0.6rem;">
-          <span class="xmas-pill"><span aria-hidden="true">❄</span> Holiday Special</span>
-          <span>{xmasFilm.data.series} · {xmasFilm.data.duration}</span>
+          <span class="xmas-pill"><span aria-hidden="true">✦</span> New Year 2027 Special</span>
+          <span>{newYearFilm.data.series} · {newYearFilm.data.duration} · 9:16 Short</span>
         </div>
-        <h2>{xmasFilm.data.title}</h2>
-        <p>{xmasFilm.data.summary}</p>
+        <h2>{newYearFilm.data.title}</h2>
+        <p>{newYearFilm.data.summary}</p>
+        <div class="mode-toggle" id="ny-poster-toggle" role="group" aria-label="Preview poster frame" style="align-self: flex-start;">
+          {newYearPosters.map((p, i) => (
+            <button
+              type="button"
+              data-poster-src={p.src}
+              data-poster-alt={p.alt}
+              data-poster-pos={p.pos}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
         <div class="xmas-feature-actions">
-          <a class="btn btn-primary btn-sm" href={`/films/?film=${xmasFilm.id}`}>
+          <a class="btn btn-primary btn-sm" href={`/films/?film=${newYearFilm.id}`}>
             Open in Screening Room →
           </a>
-          {xmasFilm.data.companionNovelSlug && (
-            <a class="btn btn-sm" href={`/novels/${xmasFilm.data.companionNovelSlug}/`}>
-              Read A Flaw →
+          {newYearFilm.data.companionNovelSlug && (
+            <a class="btn btn-sm" href={`/novels/${newYearFilm.data.companionNovelSlug}/`}>
+              Read {newYearFilm.data.companionNovelLabel || 'Graphic Novel'} →
             </a>
           )}
+          <a class="btn btn-sm" href="/characters/monday/">
+            Monday →
+          </a>
+          <a class="btn btn-sm" href="/characters/anorien/">
+            Anorien →
+          </a>
         </div>
       </div>
     </section>
@@ -563,11 +600,30 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
 
   const xmasPlayBtn = document.getElementById('xmas-play-btn');
   const xmasStage = document.getElementById('xmas-stage');
+  const nyPosterImg = document.getElementById('xmas-poster-img') as HTMLImageElement | null;
+  const nyPosterToggle = document.getElementById('ny-poster-toggle');
+  const nyPosterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#ny-poster-toggle button'));
+
+  if (nyPosterImg && nyPosterBtns.length > 0) {
+    for (const btn of nyPosterBtns) {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.posterSrc;
+        if (!src) return;
+        nyPosterImg.src = src;
+        nyPosterImg.alt = btn.dataset.posterAlt ?? '';
+        nyPosterImg.style.objectPosition = btn.dataset.posterPos ?? 'center center';
+        for (const other of nyPosterBtns) {
+          other.setAttribute('aria-pressed', String(other === btn));
+        }
+      });
+    }
+  }
+
   if (xmasPlayBtn && xmasStage) {
     xmasPlayBtn.addEventListener('click', () => {
       const ytId = xmasStage.dataset.youtubeId;
       const localSrc = xmasStage.dataset.videoSrc;
-      const title = xmasStage.dataset.title || 'Merry Christmas Special';
+      const title = xmasStage.dataset.title || 'New Year 2027 Special';
       if (ytId) {
         const iframe = document.createElement('iframe');
         iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
@@ -577,6 +633,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         iframe.className = 'xmas-embed';
         xmasStage.replaceChildren(iframe);
+        if (nyPosterToggle) nyPosterToggle.hidden = true;
       } else if (localSrc) {
         const video = document.createElement('video');
         video.src = localSrc;
@@ -585,6 +642,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
         video.playsInline = true;
         video.className = 'xmas-embed';
         xmasStage.replaceChildren(video);
+        if (nyPosterToggle) nyPosterToggle.hidden = true;
       }
     });
   }
