@@ -166,4 +166,23 @@ const films = defineCollection({
   }),
 });
 
-export const collections = { novels, fiction, poems, characters, lore, films };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    date: z.string(),
+    summary: z.string(),
+    cover: z.string(),
+    coverThumb: z.string().optional(),
+    coverAspect: z.string().default('16 / 9'),
+    tags: z.array(z.string()).default([]),
+    relatedStoryHref: z.string().optional(),
+    relatedFilmHref: z.string().optional(),
+    relatedGalleryHref: z.string().optional(),
+    featured: z.boolean().default(false),
+    order: z.number().int().default(0),
+  }),
+});
+
+export const collections = { novels, fiction, poems, characters, lore, films, blog };

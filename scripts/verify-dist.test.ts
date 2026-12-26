@@ -85,7 +85,7 @@ describe('film metadata integrity', () => {
 });
 
 describe('content integrity', () => {
-  const collectionNames = ['novels', 'fiction', 'poems', 'characters', 'lore', 'films'] as const;
+  const collectionNames = ['novels', 'fiction', 'poems', 'characters', 'lore', 'films', 'blog'] as const;
   const loaded = Object.fromEntries(
     collectionNames.map((name) => {
       const dir = join(contentDir, name);
@@ -168,7 +168,7 @@ describe('content integrity', () => {
     const manifest = JSON.parse(readFileSync(mediaManifestPath, 'utf8')) as { assets: Array<{ key: string }> };
     const manifestKeys = new Set(manifest.assets.map((a) => a.key));
     const srcFiles = walkFiles(join(rootDir, 'apps', 'web', 'src')).filter((f) => /\.(md|mdx|astro|ts)$/.test(f));
-    const keyRe = /["']((?:novels|fiction|poems|characters|lore|films|epubs|gallery)\/[^"'?#]+\.(?:webp|jpg|jpeg|png|epub|mp4|webm|svg))(?:\?[^"']*)?["']/g;
+    const keyRe = /["']((?:novels|fiction|poems|characters|lore|films|epubs|gallery|blog)\/[^"'?#]+\.(?:webp|jpg|jpeg|png|epub|mp4|webm|svg))(?:\?[^"']*)?["']/g;
     const srcText = srcFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
     for (const match of srcText.matchAll(keyRe)) {
       const key = match[1]!;

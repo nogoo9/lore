@@ -26,6 +26,7 @@
 | **World Lore** | `/world/` | 9 | Cross-linked places, concepts, artifacts, and realms. |
 | **Short Films** | `/films/` | 13 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
 | **Gallery** | `/gallery/` | 8 rooms | Curated rooms for 4K desktop wallpapers, 9:16 mobile lock screens, watercolor & ink sets, model sheets, and 2004–2006 originals. |
+| **Blog** | `/blog/` | 1 | Making-of notes, process strips, and early drafts with Dark/Parchment reading modes. |
 | **3D Lab** | `/lab/` | 1 | Click-to-load Three.js isometric diorama of E2bi, Novel, and Monday & Horlicks with 4 render modes (`Raw`, `Pixel 3x`, `Soft`, `Scale2x`), stationary idle loops, and 9 skills. |
 
 ---
@@ -35,7 +36,7 @@
 ```mermaid
 flowchart LR
   M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
-  P -->|"528 non-video files (264.36 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
+  P -->|"533 non-video files (265.24 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
   M -->|"13 MP4 films (167.42 MB)"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
   C["apps/web/src/ (Astro 7 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
   R2 -.->|"Images, posters, EPUB 3"| W
