@@ -11,9 +11,13 @@ conceptArt:
   - src: "characters/concept/thelandria-megan-turnaround.webp"
     label: "Turnaround — Megan, The Priestess"
     caption: "Front, three-quarter, side, and back views with wolf companion, yin-yang pendant, and green waist sash."
+    kind: "turnaround"
+    aspect: "16 / 9"
   - src: "characters/concept/thelandria-megan-and-lance.webp"
     label: "Thelandria — Megan & Lance"
     caption: "Key illustration of Megan and Lance with her collared wolf companion in the rolling hills below the castle."
+    kind: "artwork"
+    aspect: "3 / 4"
 familiar: "Wolf Companion"
 accent: "moss"
 order: 7

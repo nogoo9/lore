@@ -11,9 +11,13 @@ conceptArt:
   - src: "characters/concept/thelandria-lance-turnaround.webp"
     label: "Turnaround — Lance, The Cleric"
     caption: "Front, three-quarter, side, and back views with purple cleric mantle, gold medallion, belt pouches, gauntlets, and boots."
+    kind: "turnaround"
+    aspect: "16 / 9"
   - src: "characters/concept/thelandria-megan-and-lance.webp"
     label: "Thelandria — Megan & Lance"
     caption: "Key illustration showing Lance wearing his flanged mace beside Megan and her wolf companion."
+    kind: "artwork"
+    aspect: "3 / 4"
 accent: "gold"
 order: 8
 featured: false

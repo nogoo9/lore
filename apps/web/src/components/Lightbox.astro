@@ -6,13 +6,45 @@
   <div class="lightbox-inner">
     <div class="lightbox-bar">
       <span id="lightbox-caption">Artwork</span>
-      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">
-        Close (Esc)
+      <div class="lightbox-actions">
+        <button
+          type="button"
+          class="lightbox-btn"
+          id="lightbox-zoom"
+          aria-pressed="false"
+          hidden
+        >
+          Actual size (1:1)
+        </button>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">
+          Close (Esc)
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <button
+        type="button"
+        class="lightbox-arrow lightbox-arrow--prev"
+        id="lightbox-prev"
+        aria-label="Previous plate in series"
+        hidden
+      >
+        ‹
+      </button>
+      <div class="lightbox-img-wrap" id="lightbox-img-wrap">
+        <img id="lightbox-img" alt="" />
+      </div>
+      <button
+        type="button"
+        class="lightbox-arrow lightbox-arrow--next"
+        id="lightbox-next"
+        aria-label="Next plate in series"
+        hidden
+      >
+        ›
       </button>
     </div>
-    <div class="lightbox-img-wrap" id="lightbox-img-wrap">
-      <img id="lightbox-img" alt="" />
-    </div>
+    <p class="lightbox-caption-bar" id="lightbox-desc" hidden></p>
   </div>
 </dialog>
 
@@ -21,16 +53,126 @@
   const wrapEl = document.getElementById('lightbox-img-wrap');
   const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
   const captionEl = document.getElementById('lightbox-caption');
+  const descEl = document.getElementById('lightbox-desc');
+  const zoomBtn = document.getElementById('lightbox-zoom') as HTMLButtonElement | null;
+  const prevBtn = document.getElementById('lightbox-prev') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('lightbox-next') as HTMLButtonElement | null;
   const closeBtn = document.getElementById('lightbox-close');
 
   if (dialog && imgEl && captionEl && closeBtn) {
-    const openLightbox = (src: string, caption: string) => {
-      imgEl.src = src;
-      imgEl.alt = caption;
-      captionEl.textContent = caption;
-      if (wrapEl) wrapEl.scrollTop = 0;
-      if (!dialog.open) dialog.showModal();
+    let isActual = false;
+    let seriesItems: Array<{ src: string; title: string; desc: string }> = [];
+    let seriesIdx = 0;
+    let seriesCard: HTMLElement | null = null;
+
+    const parseText = (el: HTMLElement) => {
+      const explicitTitle = el.dataset.lightboxTitle;
+      const explicitDesc = el.dataset.lightboxDesc;
+      if (explicitTitle !== undefined) {
+        return { title: explicitTitle, desc: explicitDesc ?? '' };
+      }
+      const raw = el.dataset.lightboxCaption ?? 'Artwork';
+      const sep = raw.lastIndexOf(' — ');
+      if (sep > 0) {
+        const left = raw.slice(0, sep).trim();
+        const right = raw.slice(sep + 3).trim();
+        if (right.length >= 36 || raw.length > 68) {
+          return { title: left, desc: right };
+        }
+      }
+      return { title: raw, desc: '' };
     };
+
+    const updateNavUi = () => {
+      const showNav = seriesItems.length > 1;
+      if (prevBtn) prevBtn.hidden = !showNav;
+      if (nextBtn) nextBtn.hidden = !showNav;
+    };
+
+    const updateZoomUi = () => {
+      dialog.classList.toggle('is-actual', isActual);
+      if (!zoomBtn) return;
+      zoomBtn.setAttribute('aria-pressed', String(isActual));
+      const nw = imgEl.naturalWidth;
+      const nh = imgEl.naturalHeight;
+      if (nw > 0 && nh > 0) {
+        zoomBtn.hidden = false;
+        zoomBtn.textContent = isActual ? `Fit to screen` : `Actual size (${nw}×${nh})`;
+      } else {
+        zoomBtn.hidden = true;
+      }
+    };
+
+    const setZoom = (next: boolean) => {
+      isActual = next;
+      updateZoomUi();
+      if (wrapEl) {
+        wrapEl.scrollTop = 0;
+        wrapEl.scrollLeft = 0;
+      }
+    };
+
+    const syncChromeHeight = () => {
+      const barH = dialog.querySelector<HTMLElement>('.lightbox-bar')?.offsetHeight ?? 48;
+      const descH = descEl && !descEl.hidden ? descEl.offsetHeight : 0;
+      dialog.style.setProperty('--lb-chrome', `${barH + descH + 34}px`);
+    };
+
+    const showItem = (src: string, title: string, desc: string) => {
+      isActual = false;
+      updateZoomUi();
+      imgEl.src = src;
+      imgEl.alt = desc ? `${title} — ${desc}` : title;
+      captionEl.textContent = title;
+      const hasDesc = Boolean(desc);
+      dialog.classList.toggle('has-desc', hasDesc);
+      if (descEl) {
+        descEl.textContent = desc;
+        descEl.hidden = !hasDesc;
+      }
+      syncChromeHeight();
+      if (wrapEl) {
+        wrapEl.scrollTop = 0;
+        wrapEl.scrollLeft = 0;
+      }
+    };
+
+    const openLightbox = (src: string, title: string, desc: string) => {
+      showItem(src, title, desc);
+      updateNavUi();
+      if (!dialog.open) dialog.showModal();
+      requestAnimationFrame(syncChromeHeight);
+    };
+
+    const stepSeries = (delta: number) => {
+      if (seriesItems.length < 2) return;
+      seriesIdx = (seriesIdx + delta + seriesItems.length) % seriesItems.length;
+      const item = seriesItems[seriesIdx];
+      showItem(item.src, item.title, item.desc);
+      seriesCard?.dispatchEvent(new CustomEvent('series:goto', { detail: seriesIdx }));
+    };
+
+    imgEl.addEventListener('load', () => {
+      updateZoomUi();
+      requestAnimationFrame(syncChromeHeight);
+    });
+    imgEl.addEventListener('click', () => {
+      if (imgEl.naturalWidth > 0) setZoom(!isActual);
+    });
+    zoomBtn?.addEventListener('click', () => setZoom(!isActual));
+    prevBtn?.addEventListener('click', () => stepSeries(-1));
+    nextBtn?.addEventListener('click', () => stepSeries(1));
+
+    document.addEventListener('keydown', (event) => {
+      if (!dialog.open || seriesItems.length < 2) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepSeries(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepSeries(1);
+      }
+    });
 
     document.addEventListener('click', (event) => {
       const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-lightbox-src]');
@@ -38,7 +180,38 @@
       const src = target.dataset.lightboxSrc;
       if (!src) return;
       event.preventDefault();
-      openLightbox(src, target.dataset.lightboxCaption ?? 'Artwork');
+
+      const card = target.closest<HTMLElement>('[data-series-card]');
+      const galleryGrid = !card ? target.closest<HTMLElement>('[data-gallery-grid]') : null;
+      if (card) {
+        const slides = Array.from(card.querySelectorAll<HTMLElement>('[data-series-slide][data-lightbox-src]'));
+        seriesItems = slides.map((s) => {
+          const parsed = parseText(s);
+          return { src: s.dataset.lightboxSrc ?? '', title: parsed.title, desc: parsed.desc };
+        });
+        const found = slides.indexOf(target);
+        seriesIdx = found >= 0 ? found : 0;
+        seriesCard = card;
+        const active = seriesItems[seriesIdx];
+        openLightbox(active.src, active.title, active.desc);
+      } else if (galleryGrid) {
+        const items = Array.from(galleryGrid.querySelectorAll<HTMLElement>('[data-gallery-item][data-lightbox-src]'));
+        seriesItems = items.map((s) => {
+          const parsed = parseText(s);
+          return { src: s.dataset.lightboxSrc ?? '', title: parsed.title, desc: parsed.desc };
+        });
+        const found = items.indexOf(target);
+        seriesIdx = found >= 0 ? found : 0;
+        seriesCard = null;
+        const active = seriesItems[seriesIdx];
+        openLightbox(active.src, active.title, active.desc);
+      } else {
+        seriesItems = [];
+        seriesIdx = 0;
+        seriesCard = null;
+        const parsed = parseText(target);
+        openLightbox(src, parsed.title, parsed.desc);
+      }
     });
 
     closeBtn.addEventListener('click', () => dialog.close());
@@ -46,6 +219,21 @@
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      isActual = false;
+      seriesItems = [];
+      seriesIdx = 0;
+      seriesCard = null;
+      updateNavUi();
+      dialog.classList.remove('is-actual', 'has-desc');
+      if (descEl) {
+        descEl.textContent = '';
+        descEl.hidden = true;
+      }
+      if (zoomBtn) {
+        zoomBtn.hidden = true;
+        zoomBtn.setAttribute('aria-pressed', 'false');
+      }
       imgEl.removeAttribute('src');
       imgEl.alt = '';
     });

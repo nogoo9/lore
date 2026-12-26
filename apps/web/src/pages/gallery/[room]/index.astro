@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { GALLERY_ROOMS, roomPlates, type GalleryRoom } from '../../../data/gallery';
+import { resolveMedia as resolve } from '../../../lib/media';
+
+export function getStaticPaths() {
+  return GALLERY_ROOMS.map((room) => ({
+    params: { room: room.slug },
+    props: { room },
+  }));
+}
+
+interface Props {
+  room: GalleryRoom;
+}
+
+const { room } = Astro.props;
+const totalPlates = roomPlates(room).length;
+let runningIdx = 0;
+
+const gridClassFor = (cols?: 2 | 3 | 4) => {
+  const n = cols ?? room.gridCols;
+  return n === 4 ? 'grid-4' : n === 2 ? 'grid-2' : 'grid-3';
+};
+---
+
+<BaseLayout title={`${room.title} — Gallery`} description={room.summary}>
+  <section class="page-hero">
+    <p class="eyebrow">
+      <a href="/gallery/" style="color: var(--gold);">Gallery</a>
+      <span> · {room.group} · {totalPlates} Plates · {room.sections.length} {room.sections.length === 1 ? 'Section' : 'Sections'}</span>
+    </p>
+    <h1>{room.title}</h1>
+    <p>{room.summary}</p>
+    <div class="cross-links">
+      <a class="btn btn-sm" href="/gallery/">← All Gallery Rooms</a>
+      {room.sections.length > 1 &&
+        room.sections.map((section) => (
+          <a class="gallery-jump-pill" href={`#${section.id}`}>
+            {section.title} <span>({section.plates.length})</span>
+          </a>
+        ))}
+    </div>
+  </section>
+
+  <div data-gallery-grid>
+    {room.sections.map((section) => {
+      const sectionAspect = section.aspect ?? room.coverAspect;
+      return (
+        <section class="band gallery-section" id={section.id}>
+          <div class="section-head">
+            <div class="section-head-left">
+              <span class="section-num">{section.num}</span>
+              <div>
+                <h2>{section.title}</h2>
+                {section.subtitle && <p class="gallery-section-sub">{section.subtitle}</p>}
+              </div>
+            </div>
+            <span class="gallery-section-count">
+              {section.plates.length} {section.plates.length === 1 ? 'plate' : 'plates'}
+            </span>
+          </div>
+
+          <div class:list={[gridClassFor(section.cols), 'gallery-plate-grid', section.plates.length === 1 && 'gallery-plate-grid--single']}>
+            {section.plates.map((plate) => {
+              const idx = runningIdx++;
+              const plateAspect = plate.aspect ?? sectionAspect;
+              return (
+                <article class="card gallery-plate-card">
+                  <div
+                    class="card-cover sheen-cover gallery-plate-cover"
+                    style={`aspect-ratio: ${plateAspect};`}
+                    data-gallery-item
+                    data-lightbox-src={resolve(plate.src)}
+                    data-lightbox-title={`${plate.title} · ${idx + 1} / ${totalPlates}`}
+                    data-lightbox-desc={plate.caption}
+                    data-lightbox-caption={plate.title}
+                  >
+                    <img
+                      src={resolve(plate.src)}
+                      alt={plate.title}
+                      loading={idx < 6 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      style={plate.objectPosition ? `object-position: ${plate.objectPosition};` : undefined}
+                    />
+                    {plate.downloadKey && <span class="card-badge-corner pill pill-gold">4K</span>}
+                  </div>
+                  <div class="card-body">
+                    {plate.meta && (
+                      <div class="card-meta">
+                        <span>{plate.meta}</span>
+                        {plate.sourceHref && plate.sourceLabel && (
+                          <a class="gallery-source-link" href={plate.sourceHref}>{plate.sourceLabel} →</a>
+                        )}
+                      </div>
+                    )}
+                    <h3 class="card-title">{plate.title}</h3>
+                    <p class="card-summary">{plate.caption}</p>
+                    <div class="card-foot gallery-plate-foot">
+                      <button
+                        type="button"
+                        class="btn btn-sm"
+                        data-gallery-open={String(idx)}
+                      >
+                        View
+                      </button>
+                      {plate.downloadKey && (
+                        <a
+                          class="btn btn-primary btn-sm"
+                          href={resolve(plate.downloadKey)}
+                          download
+                        >
+                          {plate.downloadLabel ?? 'Download 4K'}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+
+  <script>
+    const grid = document.querySelector<HTMLElement>('[data-gallery-grid]');
+    if (grid) {
+      const items = Array.from(grid.querySelectorAll<HTMLElement>('[data-gallery-item]'));
+      for (const btn of grid.querySelectorAll<HTMLButtonElement>('[data-gallery-open]')) {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.galleryOpen);
+          items[idx]?.click();
+        });
+      }
+    }
+  </script>
+</BaseLayout>

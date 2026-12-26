@@ -11,6 +11,8 @@ conceptArt:
   - src: "characters/concept/dark-knight-turnaround.webp"
     label: "Turnaround — The Dark Knight"
     caption: "Front, three-quarter, side, and back views with blood sword, skull armor, gauntlets, and horned shield."
+    kind: "turnaround"
+    aspect: "16 / 9"
 binding: "Unbound"
 cue: "\"This isn't an abyss. This is a wound.\""
 accent: "crimson"

@@ -8,7 +8,8 @@ const aspectRatio = (expr: string) => {
   const [w, h] = expr.split('/').map(Number);
   return w > 0 && h > 0 ? +(w / h).toFixed(4) : 1.3333;
 };
-const fictionCols = stories.map((s) => `minmax(0, ${aspectRatio(s.data.coverAspect)}fr)`).join(' ');
+const portraitStories = stories.filter((s) => s.data.coverAspect !== '16 / 9');
+const fictionCols = portraitStories.map((s) => `minmax(0, ${aspectRatio(s.data.coverAspect)}fr)`).join(' ');
 ---
 
 <BaseLayout title="Novella & Short Fiction" description="Dark-fantasy prose fiction by eterna2 with dark and parchment reading modes.">
@@ -22,7 +23,7 @@ const fictionCols = stories.map((s) => `minmax(0, ${aspectRatio(s.data.coverAspe
 
   <div class="fiction-grid" style={`--fiction-cols: ${fictionCols};`}>
     {stories.map((story) => (
-      <a class="card" href={`/fiction/${story.id}/`}>
+      <a class:list={['card', story.data.coverAspect === '16 / 9' && 'fiction-wide-card']} href={`/fiction/${story.id}/`}>
         <div class="card-cover" style={`aspect-ratio: ${story.data.coverAspect};`}>
           <img
             src={resolve(story.data.coverThumb ?? story.data.cover)}

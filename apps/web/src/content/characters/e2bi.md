@@ -11,6 +11,8 @@ conceptArt:
   - src: "characters/concept/e2bi-turnaround.webp"
     label: "Turnaround — The Lonely Imp"
     caption: "Front, three-quarter, side, and back views with the wooden spinning top, swirl lollipop, patched blanket, and bare feet."
+    kind: "turnaround"
+    aspect: "16 / 9"
 familiar: "Wooden Spinning Top & Swirl Lollipop"
 binding: "Unbound"
 currency: "A friend who stays"

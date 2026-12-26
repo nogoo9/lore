@@ -14,7 +14,7 @@ featured: true
 order: 5
 pages:
   - { src: "novels/nightmare-in-nyctophobia/page-01.webp", thumb: "novels/nightmare-in-nyctophobia/thumb-01.webp", label: "Cover", caption: "Nightmare in Nyctophobia — Episode 1: The Cages of Chimera Woods." }
-  - { src: "novels/nightmare-in-nyctophobia/page-02.webp", thumb: "novels/nightmare-in-nyctophobia/thumb-02.webp", label: "Character Profiles", caption: "Cast reference for Monday, Horlicks, Kopi, and Anorien." }
+  - { src: "novels/nightmare-in-nyctophobia/page-02-v4.webp", thumb: "novels/nightmare-in-nyctophobia/thumb-02-v4.webp", label: "Character Profiles", caption: "Cast reference for Monday, Horlicks, Kopi, and Anorien." }
   - { src: "novels/nightmare-in-nyctophobia/page-03.webp", thumb: "novels/nightmare-in-nyctophobia/thumb-03.webp", label: "Page 1 · The Infiltration", caption: "Chimera Woods, 02:44 AM. Operation Kibble begins outside the coven compound." }
   - { src: "novels/nightmare-in-nyctophobia/page-04.webp", thumb: "novels/nightmare-in-nyctophobia/thumb-04.webp", label: "Page 2 · The Unexpected Ally", caption: "Monday meets Anorien beside the cages holding the Forest Weavers." }
   - { src: "novels/nightmare-in-nyctophobia/page-05.webp", thumb: "novels/nightmare-in-nyctophobia/thumb-05.webp", label: "Page 3 · The Alarm", caption: "Horlicks tears down the barricade while Kopi answers the guards." }

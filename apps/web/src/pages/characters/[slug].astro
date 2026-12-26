@@ -18,6 +18,35 @@ const { data } = entry;
 const [allNovels, allLore] = await Promise.all([getCollection('novels'), getCollection('lore')]);
 const novelTitle = (slug: string) => lookupTitle(allNovels, slug);
 const loreTitle = (slug: string) => lookupTitle(allLore, slug);
+
+const parseOrient = (aspect?: string) => {
+  if (!aspect) return 'landscape';
+  const [wStr, hStr] = aspect.split('/');
+  const w = Number(wStr);
+  const h = Number(hStr);
+  if (!w || !h) return 'landscape';
+  return h > w ? 'portrait' : 'landscape';
+};
+const turnarounds = data.conceptArt.filter((s) => (s.kind ?? 'turnaround') === 'turnaround');
+const artworks = data.conceptArt.filter((s) => s.kind === 'artwork');
+const wallpapers = data.conceptArt.filter((s) => s.kind === 'wallpaper');
+const sections = [
+  { num: 'TURNAROUNDS', heading: 'Turnaround Concepts', items: turnarounds, cols: 2, isWallpapers: false },
+  {
+    num: 'ARTWORKS',
+    heading: 'Artworks & Profiles',
+    items: artworks,
+    cols: artworks.length >= 3 ? 3 : 2,
+    isWallpapers: false,
+  },
+  {
+    num: 'WALLPAPERS',
+    heading: 'Wallpapers & Key Scenes',
+    items: wallpapers,
+    cols: wallpapers.length >= 3 ? 3 : 2,
+    isWallpapers: true,
+  },
+].filter((sec) => sec.items.length > 0);
 ---
 
 <BaseLayout title={data.name} description={data.summary}>
@@ -117,36 +146,303 @@ const loreTitle = (slug: string) => lookupTitle(allLore, slug);
     </div>
   </div>
 
-  {data.conceptArt.length > 0 && (
+  {sections.map((section) => (
     <section class="band" style="margin-top: 3rem;">
       <div class="section-head">
         <div class="section-head-left">
-          <span class="section-num">SHEETS</span>
-          <h2>Concept Art &amp; Turnarounds</h2>
+          <span class="section-num">{section.num}</span>
+          <h2>{section.heading}</h2>
         </div>
       </div>
-      <div class="grid-2">
-        {data.conceptArt.map((sheet) => (
-          <article class="card">
-            <div
-              class="card-cover concept-sheet"
-              data-lightbox-src={resolve(sheet.src)}
-              data-lightbox-caption={sheet.caption ? `${sheet.label} — ${sheet.caption}` : sheet.label}
-            >
-              <img
-                src={resolve(sheet.src)}
-                alt={sheet.label}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div class="card-body">
-              <h3 class="card-title">{sheet.label}</h3>
-              {sheet.caption && <p class="card-summary">{sheet.caption}</p>}
-            </div>
-          </article>
-        ))}
+      <div class:list={[
+        'concept-grid',
+        section.cols === 3 ? 'concept-grid--3' : 'concept-grid--2',
+        section.isWallpapers && 'concept-grid--wallpapers',
+        section.items.length === 1 && 'concept-grid--single',
+      ]}>
+        {section.items.map((sheet) => {
+          const orient = parseOrient(sheet.aspect);
+          const hasVariants = sheet.variants && sheet.variants.length > 1;
+          if (hasVariants && sheet.variantLayout === 'series') {
+            const variants = sheet.variants!;
+            return (
+              <article
+                class:list={['card', 'concept-plate--series', orient === 'portrait' ? 'is-portrait' : 'is-landscape']}
+                data-series-card
+                data-series-title={sheet.label}
+                tabindex="0"
+                aria-label={`${sheet.label}, ${variants.length}-plate series. Use left and right arrow keys to slide.`}
+              >
+                <div
+                  class="series-viewport"
+                  style={sheet.aspect ? `aspect-ratio: ${sheet.aspect};` : undefined}
+                >
+                  <div class="series-track" data-series-track>
+                    {variants.map((variant, idx) => (
+                      <div
+                        class="series-slide concept-sheet"
+                        data-series-slide={idx}
+                        data-series-label={variant.label}
+                        data-series-caption={variant.caption ?? sheet.caption ?? ''}
+                        data-lightbox-src={resolve(variant.src)}
+                        data-lightbox-title={`${sheet.label} · ${idx + 1} / ${variants.length}: ${variant.label}`}
+                        data-lightbox-desc={variant.caption ?? sheet.caption ?? ''}
+                        data-lightbox-caption={`${sheet.label} (${idx + 1}/${variants.length}: ${variant.label})`}
+                      >
+                        <img
+                          src={resolve(variant.src)}
+                          alt={`${sheet.label} — Plate ${idx + 1}: ${variant.label}`}
+                          loading={idx === 0 ? 'lazy' : 'eager'}
+                          decoding="async"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <span class="series-badge" data-series-badge aria-live="polite">
+                    Series · 1 / {variants.length}
+                  </span>
+                  <button
+                    type="button"
+                    class="series-arrow series-arrow--prev"
+                    data-series-prev
+                    aria-label={`Previous plate in ${sheet.label}`}
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    class="series-arrow series-arrow--next"
+                    data-series-next
+                    aria-label={`Next plate in ${sheet.label}`}
+                  >
+                    ›
+                  </button>
+                </div>
+                <div class="card-body">
+                  <div class="series-title-row">
+                    <h3 class="card-title">{sheet.label}</h3>
+                    <span class="series-plate-name" data-series-plate-name>
+                      {variants[0].label}
+                    </span>
+                  </div>
+                  {sheet.caption && (
+                    <p class="card-summary" data-series-caption-el>{variants[0].caption ?? sheet.caption}</p>
+                  )}
+                  <div class="series-footer">
+                    <div class="series-dots" role="tablist" aria-label={`Select plate in ${sheet.label}`}>
+                      {variants.map((variant, idx) => (
+                        <button
+                          type="button"
+                          role="tab"
+                          class="series-dot"
+                          data-series-dot={String(idx)}
+                          aria-selected={idx === 0 ? 'true' : 'false'}
+                          aria-label={`Plate ${idx + 1}: ${variant.label}`}
+                          title={`Plate ${idx + 1}: ${variant.label}`}
+                        />
+                      ))}
+                    </div>
+                    {sheet.storyHref && (
+                      <a class="series-story-link" href={sheet.storyHref}>Read story →</a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          }
+          if (hasVariants) {
+            const variants = sheet.variants!;
+            return (
+              <article
+                class:list={[
+                  'card',
+                  'concept-plate--multi',
+                  variants.length === 2 && 'concept-plate--diptych',
+                  'is-triptych',
+                ]}
+                data-variant-plate
+                data-default-caption={sheet.caption ?? ''}
+              >
+                <div
+                  class="variant-triptych"
+                  style={`--variant-count: ${variants.length};`}
+                >
+                  {variants.map((variant, idx) => (
+                    <figure class="variant-panel" data-variant-panel={idx}>
+                      <div
+                        class="card-cover concept-sheet"
+                        style={variant.aspect ? `aspect-ratio: ${variant.aspect};` : (sheet.aspect ? `aspect-ratio: ${sheet.aspect};` : undefined)}
+                        data-lightbox-src={resolve(variant.src)}
+                        data-lightbox-caption={variant.caption ? `${sheet.label} (${variant.label}) — ${variant.caption}` : `${sheet.label} (${variant.label})`}
+                      >
+                        <img
+                          src={resolve(variant.src)}
+                          alt={`${sheet.label} — ${variant.label}`}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <figcaption class="variant-panel-label">{variant.label}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+                <div class="card-body">
+                  <div class="variant-head">
+                    <h3 class="card-title">{sheet.label}</h3>
+                    <div class="variant-tabs" role="group" aria-label={`View edition for ${sheet.label}`}>
+                      <button
+                        type="button"
+                        class="variant-btn"
+                        data-variant-select="all"
+                        aria-pressed="true"
+                      >
+                        All {variants.length}
+                      </button>
+                      {variants.map((variant, idx) => (
+                        <button
+                          type="button"
+                          class="variant-btn"
+                          data-variant-select={String(idx)}
+                          data-variant-caption={variant.caption ?? sheet.caption ?? ''}
+                          aria-pressed="false"
+                        >
+                          {variant.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {sheet.caption && (
+                    <p class="card-summary" data-variant-caption-el>{sheet.caption}</p>
+                  )}
+                </div>
+              </article>
+            );
+          }
+          return (
+            <article class:list={['card', orient === 'portrait' ? 'is-portrait' : 'is-landscape']}>
+              <div
+                class="card-cover concept-sheet"
+                style={sheet.aspect ? `aspect-ratio: ${sheet.aspect};` : undefined}
+                data-lightbox-src={resolve(sheet.src)}
+                data-lightbox-caption={sheet.caption ? `${sheet.label} — ${sheet.caption}` : sheet.label}
+              >
+                <img
+                  src={resolve(sheet.src)}
+                  alt={sheet.label}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">{sheet.label}</h3>
+                {sheet.caption && <p class="card-summary">{sheet.caption}</p>}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
-  )}
+  ))}
+
+  <script>
+    for (const plate of document.querySelectorAll<HTMLElement>('[data-variant-plate]')) {
+      const buttons = plate.querySelectorAll<HTMLButtonElement>('[data-variant-select]');
+      const panels = plate.querySelectorAll<HTMLElement>('[data-variant-panel]');
+      const captionEl = plate.querySelector<HTMLElement>('[data-variant-caption-el]');
+      const defaultCaption = plate.dataset.defaultCaption ?? '';
+
+      for (const btn of buttons) {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.variantSelect ?? 'all';
+          const isAll = mode === 'all';
+          plate.classList.toggle('is-triptych', isAll);
+          plate.classList.toggle('is-single-variant', !isAll);
+          for (const b of buttons) b.setAttribute('aria-pressed', String(b === btn));
+          for (const p of panels) {
+            p.hidden = !isAll && p.dataset.variantPanel !== mode;
+          }
+          if (captionEl) {
+            captionEl.textContent = isAll ? defaultCaption : (btn.dataset.variantCaption ?? defaultCaption);
+          }
+        });
+      }
+    }
+
+    for (const card of document.querySelectorAll<HTMLElement>('[data-series-card]')) {
+      const track = card.querySelector<HTMLElement>('[data-series-track]');
+      const slides = Array.from(card.querySelectorAll<HTMLElement>('[data-series-slide]'));
+      const dots = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-series-dot]'));
+      const badge = card.querySelector<HTMLElement>('[data-series-badge]');
+      const plateName = card.querySelector<HTMLElement>('[data-series-plate-name]');
+      const captionEl = card.querySelector<HTMLElement>('[data-series-caption-el]');
+      const prevBtn = card.querySelector<HTMLButtonElement>('[data-series-prev]');
+      const nextBtn = card.querySelector<HTMLButtonElement>('[data-series-next]');
+      if (!track || slides.length < 2) continue;
+
+      let idx = 0;
+      const goTo = (nextIdx: number) => {
+        idx = (nextIdx + slides.length) % slides.length;
+        track.style.transform = `translate3d(-${idx * 100}%, 0, 0)`;
+        if (badge) badge.textContent = `Series · ${idx + 1} / ${slides.length}`;
+        const active = slides[idx];
+        if (plateName) plateName.textContent = active.dataset.seriesLabel ?? '';
+        if (captionEl) captionEl.textContent = active.dataset.seriesCaption ?? '';
+        dots.forEach((dot, i) => dot.setAttribute('aria-selected', String(i === idx)));
+      };
+
+      prevBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goTo(idx - 1);
+      });
+      nextBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goTo(idx + 1);
+      });
+      dots.forEach((dot) => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const target = Number(dot.dataset.seriesDot);
+          if (!Number.isNaN(target)) goTo(target);
+        });
+      });
+      card.addEventListener('series:goto', (e) => {
+        const target = Number((e as CustomEvent<number>).detail);
+        if (!Number.isNaN(target)) goTo(target);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goTo(idx - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goTo(idx + 1);
+        }
+      });
+
+      let startX: number | null = null;
+      let justSwiped = false;
+      const viewport = card.querySelector<HTMLElement>('.series-viewport');
+      viewport?.addEventListener('pointerdown', (e) => {
+        if ((e.target as HTMLElement).closest('button')) return;
+        startX = e.clientX;
+      });
+      viewport?.addEventListener('pointerup', (e) => {
+        if (startX === null) return;
+        const dx = e.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 42) {
+          justSwiped = true;
+          goTo(dx < 0 ? idx + 1 : idx - 1);
+          window.setTimeout(() => { justSwiped = false; }, 120);
+        }
+      });
+      viewport?.addEventListener('click', (e) => {
+        if (justSwiped) {
+          e.stopPropagation();
+          e.preventDefault();
+          justSwiped = false;
+        }
+      }, true);
+    }
+  </script>
 </BaseLayout>

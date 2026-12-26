@@ -62,6 +62,8 @@ FLAW_GN = FLAW_DIR / "graphic-novel"
 FLAW_VID = FLAW_DIR / "videos"
 MONDAY_DIR = CONCEPT_ROOT / "monday"
 MONDAY_VID = MONDAY_DIR / "videos"
+MONDAY_WALLPAPERS = MONDAY_DIR / "wallpapers"
+MONDAY_CURFEW = MONDAY_DIR / "curfew"
 
 # Exact latest pages matching the compiled EPUB 3s
 DF_PAGES = [
@@ -163,7 +165,7 @@ ND_PAGES = [
 
 NN_PAGES = [
     "2026-12-26_nightmare-in-nyctophobia_p01-cover.jpeg",
-    "2026-12-26_nightmare-in-nyctophobia_p02-character-profiles.jpeg",
+    "2026-12-26_nightmare-in-nyctophobia_p02-character-profiles-v4.jpeg",
     "2026-12-26_nightmare-in-nyctophobia_p03-page-01-infiltration.jpeg",
     "2026-12-26_nightmare-in-nyctophobia_p04-page-02-unexpected-ally.jpeg",
     "2026-12-26_nightmare-in-nyctophobia_p05-page-03-the-alarm.jpeg",
@@ -196,7 +198,7 @@ CONCEPT_SHEETS = {
     "tree-sprite-03-sapling-sprite-bark": CONCEPT_ROOT / "tree-sprites" / "2026-12-23_tree-sprite_03_the-sapling-sprite_child-woodland-sprite.jpg",
     "faerie-piper-v1": CONCEPT_ROOT / "faerie-piper" / "2026-12-23_echoes_faerie-piper_turnaround-v1b-pauldron.jpg",
     "faerie-piper-v2-wrapped": CONCEPT_ROOT / "faerie-piper" / "2026-12-23_echoes_faerie-piper_turnaround-v2-wrapped.jpg",
-    "anorien-turnaround-v1-spiral": CONCEPT_ROOT / "anorien" / "2026-12-23_anorien_turnaround-v1-spiral-halter.jpg",
+    "anorien-turnaround-v1-spiral-2k": CONCEPT_ROOT / "anorien" / "2026-12-26_anorien_turnaround-v1-spiral-halter_2k.jpg",
     "anorien-turnaround-v2-corset": CONCEPT_ROOT / "anorien" / "2026-12-23_anorien_turnaround-v2-striped-corset.jpg",
     "dark-knight-turnaround": CONCEPT_ROOT / "dark-knight" / "2026-12-23_dark-knight_turnaround-v2-clean-title.jpg",
     "paz-eterna-turnaround-v1-3d": CONCEPT_ROOT / "paz-eterna" / "2026-12-23_paz-eterna_turnaround-v1-3d-braid.jpg",
@@ -210,12 +212,21 @@ CONCEPT_SHEETS = {
     "e2bi-turnaround": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi_turnaround-sheet.jpg",
     "novel-turnaround": CONCEPT_ROOT / "novel" / "2026-12-25_novel_turnaround-sheet.jpg",
     "e2bi-and-novel-together": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi-and-novel_dynamic-together.jpg",
-    "monday-turnaround-v3": MONDAY_DIR / "2026-12-26_monday_turnaround-sheet-v3.jpg",
+    "monday-turnaround-v4-2k": MONDAY_DIR / "2026-12-27_monday_turnaround-sheet-v4-2k.png",
+    "monday-turnaround-lookdev-pale-2k": MONDAY_DIR / "2026-12-26_monday_turnaround-lookdev-pale-2k.jpg",
     "monday-alt-red-plaid-v3": MONDAY_DIR / "2026-12-26_monday_alt-costume-red-plaid_turnaround-v3.jpg",
+    "monday-alt-red-plaid-lookdev-pale-2k": MONDAY_DIR / "2026-12-26_monday_alt-costume-red-plaid_lookdev-pale-2k.jpg",
     "monday-alt-red-plaid-key-art-v2": MONDAY_DIR / "2026-12-26_monday_alt-costume-red-plaid_key-art-v2.jpg",
     "monday-riding-horlicks-v2": MONDAY_DIR / "2026-12-26_monday_riding-colossal-horlicks_turnaround-v2.jpg",
+    "monday-riding-horlicks-lookdev-pale-2k-v2": MONDAY_DIR / "2026-12-26_monday_riding-colossal-horlicks_lookdev-pale-2k.jpg",
     "monday-ambush-key-art": MONDAY_DIR / "2026-12-26_monday_ambush-blood-moon_key-art.jpg",
     "monday-and-paz-eterna": MONDAY_DIR / "2026-12-26_monday-and-paz-eterna_rainy-ruins.jpg",
+    "monday-and-anorien-starlight-dragon-v2": MONDAY_DIR / "2026-12-27_monday-and-anorien_starlight-dragon_key-art-v2.png",
+    "monday-and-anorien-starlight-dragon-manga": MONDAY_DIR / "2026-12-26_monday-and-anorien_starlight-dragon_manga-ink-2k.jpg",
+    "monday-and-anorien-starlight-dragon-froud": MONDAY_DIR / "2026-12-26_monday-and-anorien_starlight-dragon_brian-froud-2k.jpg",
+    "monday-wallpaper-deadpan-high-tea-2k": MONDAY_WALLPAPERS / "2026-12-27_monday_deadpan-high-tea_watercolor-2k.png",
+    "monday-wallpaper-late-for-curfew-2k": MONDAY_WALLPAPERS / "2026-12-27_monday_late-for-curfew_watercolor-2k.png",
+    "monday-wallpaper-no-fishing-after-midnight-2k": MONDAY_WALLPAPERS / "2026-12-27_monday_no-fishing-after-midnight_watercolor-2k.png",
 }
 
 # World Codex standalone 4:3 key-art scenes -> lore/<slug>.webp (+ -thumb.webp)
@@ -492,7 +503,7 @@ def main() -> None:
         )
 
     # 3c-2. Nightmare in Nyctophobia (14 pages: cover + cast sheet + 12 comic pages)
-    nn_suffix = {7: "-v2", 12: "-v3"}
+    nn_suffix = {2: "-v4", 7: "-v2", 12: "-v3"}
     for i, fn in enumerate(NN_PAGES, start=1):
         sfx = nn_suffix.get(i, "")
         export_pair(
@@ -589,6 +600,28 @@ def main() -> None:
         with Image.open(src_img) as im:
             save_webp(im, OUT_ROOT / "fiction" / "small-little-lake" / out_name, max_w=max_w, quality=84)
 
+    # 3h. Curfew on Cobblestone Street short story cover & continuation plates (Scene 1 reuses wallpaper-late-for-curfew-2k)
+    curfew_cover = MONDAY_WALLPAPERS / "2026-12-27_monday_late-for-curfew_watercolor-2k.png"
+    export_pair(
+        curfew_cover,
+        OUT_ROOT / "fiction" / "curfew-on-cobblestone-street-cover.webp",
+        OUT_ROOT / "fiction" / "curfew-on-cobblestone-street-cover-thumb.webp",
+        full_w=1280,
+        thumb_w=640,
+    )
+    curfew_inserts = [
+        ("2026-12-27_curfew_02_pocket-watch.jpeg", "02-pocket-watch.webp", 1920),
+        ("2026-12-27_curfew_03_alley-ambush.jpeg", "03-alley-ambush.webp", 1920),
+        ("2026-12-27_curfew_04_study-confrontation.jpeg", "04-study-confrontation.webp", 1920),
+        ("2026-12-27_curfew_05_harbor-dawn.jpeg", "05-harbor-dawn.webp", 1920),
+    ]
+    for src_name, out_name, max_w in curfew_inserts:
+        src_img = MONDAY_CURFEW / src_name
+        if not src_img.is_file():
+            raise FileNotFoundError(f"Missing Curfew plate: {src_img}")
+        with Image.open(src_img) as im:
+            save_webp(im, OUT_ROOT / "fiction" / "curfew-on-cobblestone-street" / out_name, max_w=max_w, quality=86)
+
     # 4. Character portraits from Dramatis Personae (t02_p02.jpeg)
     dp_src = DF_SB / "2026-12-23_desires-fool_t02_p02.jpeg"
     with Image.open(dp_src) as im:
@@ -607,11 +640,12 @@ def main() -> None:
         with Image.open(ETERNA2_PENCIL) as im:
             save_webp(im, OUT_ROOT / "characters" / "paz-eterna-2006-pencil.webp", max_w=1312, quality=86)
 
-    # Character concept art & turnaround sheets
+    # Character concept art & turnaround sheets (preserve 2K detail on *-2k sheets)
     for out_name, src_path in CONCEPT_SHEETS.items():
         if src_path.is_file():
             with Image.open(src_path) as im:
-                save_webp(im, OUT_ROOT / "characters" / "concept" / f"{out_name}.webp", max_w=1280, quality=88)
+                max_w = 2048 if out_name.endswith("-2k") else 1280
+                save_webp(im, OUT_ROOT / "characters" / "concept" / f"{out_name}.webp", max_w=max_w, quality=88)
 
     # Standalone Dramatis Personae-style profile avatars (full 3:4 portrait + 4:5 edge-padded card)
     for slug, src_path in PROFILE_AVATARS.items():
@@ -767,6 +801,26 @@ def main() -> None:
     extract_poster(dst_ny, OUT_ROOT / "films" / "demon-hunter-new-year-2027-fireworks-v2.webp", seek_sec=14.0)
     extract_poster(dst_ny, OUT_ROOT / "films" / "demon-hunter-new-year-2027-kopi-v2.webp", seek_sec=5.0)
 
+    # 5j. Starlight & Dragon Flame — New Year 2027 Song (0:35 9:16 vertical short film)
+    ny2_mp4 = MONDAY_VID / "2026-12-27_monday-anorien_froud-new-year-2027_short-film.mp4"
+    if not ny2_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {ny2_mp4}")
+    dst_ny2 = OUT_ROOT / "films" / "starlight-dragon-froud-new-year-2027.mp4"
+    dst_ny2.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_ny2.exists() or dst_ny2.stat().st_size != ny2_mp4.stat().st_size:
+        shutil.copy2(ny2_mp4, dst_ny2)
+    extract_poster(dst_ny2, OUT_ROOT / "films" / "starlight-dragon-froud-new-year-2027-poster-v2.webp", seek_sec=11.2)
+
+    # 5k. Curfew on Cobblestone Street (0:21 16:9 animated short film)
+    curfew_mp4 = MONDAY_VID / "2026-12-27_monday_curfew-on-cobblestone-street_short-film.mp4"
+    if not curfew_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {curfew_mp4}")
+    dst_curfew = OUT_ROOT / "films" / "curfew-on-cobblestone-street.mp4"
+    dst_curfew.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_curfew.exists() or dst_curfew.stat().st_size != curfew_mp4.stat().st_size:
+        shutil.copy2(curfew_mp4, dst_curfew)
+    extract_poster(dst_curfew, OUT_ROOT / "films" / "curfew-on-cobblestone-street-poster.webp", seek_sec=5.5)
+
     # 6. EPUB 3 downloadable editions
     epubs = [
         (DF_SB / "Desires-Fool_eterna2.epub", OUT_ROOT / "epubs" / "Desires-Fool_eterna2.epub"),
@@ -778,6 +832,18 @@ def main() -> None:
             dst_epub.parent.mkdir(parents=True, exist_ok=True)
             if not dst_epub.exists() or dst_epub.stat().st_size != src_epub.stat().st_size:
                 shutil.copy2(src_epub, dst_epub)
+
+    # 6b. Downloadable 4K wallpaper JPEG masters (gallery/wallpapers/)
+    wallpaper_4k = [
+        (MONDAY_WALLPAPERS / "2026-12-27_monday_deadpan-high-tea_watercolor-4k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-deadpan-high-tea-4k.jpg"),
+        (MONDAY_WALLPAPERS / "2026-12-27_monday_late-for-curfew_watercolor-4k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-late-for-curfew-4k.jpg"),
+        (MONDAY_WALLPAPERS / "2026-12-27_monday_no-fishing-after-midnight_watercolor-4k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-no-fishing-after-midnight-4k.jpg"),
+    ]
+    for src_jpg, dst_jpg in wallpaper_4k:
+        if src_jpg.is_file():
+            dst_jpg.parent.mkdir(parents=True, exist_ok=True)
+            if not dst_jpg.exists() or dst_jpg.stat().st_size != src_jpg.stat().st_size:
+                shutil.copy2(src_jpg, dst_jpg)
 
     # 7. Write R2 upload manifest
     manifest_entries = []
