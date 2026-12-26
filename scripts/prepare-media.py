@@ -210,8 +210,8 @@ CONCEPT_SHEETS = {
     "e2bi-turnaround": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi_turnaround-sheet.jpg",
     "novel-turnaround": CONCEPT_ROOT / "novel" / "2026-12-25_novel_turnaround-sheet.jpg",
     "e2bi-and-novel-together": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi-and-novel_dynamic-together.jpg",
-    "monday-turnaround-v2": MONDAY_DIR / "2026-12-26_monday_turnaround-sheet-v2.jpg",
-    "monday-alt-red-plaid-v2": MONDAY_DIR / "2026-12-26_monday_alt-costume-red-plaid_turnaround-v2.jpg",
+    "monday-turnaround-v3": MONDAY_DIR / "2026-12-26_monday_turnaround-sheet-v3.jpg",
+    "monday-alt-red-plaid-v3": MONDAY_DIR / "2026-12-26_monday_alt-costume-red-plaid_turnaround-v3.jpg",
     "monday-alt-red-plaid-key-art-v2": MONDAY_DIR / "2026-12-26_monday_alt-costume-red-plaid_key-art-v2.jpg",
     "monday-riding-horlicks-v2": MONDAY_DIR / "2026-12-26_monday_riding-colossal-horlicks_turnaround-v2.jpg",
     "monday-ambush-key-art": MONDAY_DIR / "2026-12-26_monday_ambush-blood-moon_key-art.jpg",
@@ -331,11 +331,11 @@ PROFILE_AVATARS = {
     "princess-xia": CONCEPT_ROOT / "princess-xia" / "2026-12-25_princess-xia_profile-avatar.jpg",
     "e2bi": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi_profile-avatar.jpg",
     "novel": CONCEPT_ROOT / "novel" / "2026-12-25_novel_profile-avatar.jpg",
-    "monday": MONDAY_DIR / "2026-12-26_monday_profile-avatar-v2.jpg",
+    "monday": MONDAY_DIR / "2026-12-26_monday_profile-avatar-v3.jpg",
 }
 PROFILE_AVATAR_SUFFIX = {
     "princess-xia": "-v2",
-    "monday": "-v2",
+    "monday": "-v3",
 }
 
 # Normalized portrait crop boxes on Dramatis Personae (t02_p02.jpeg, 1512x2688)
