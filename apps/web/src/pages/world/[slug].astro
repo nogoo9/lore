@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { resolveMedia as resolve } from '../../lib/media';
-import { lookupTitle } from '../../lib/lore';
+import { lookupTitle, lorePillClass } from '../../lib/lore';
 
 export async function getStaticPaths() {
   const entries = await getCollection('lore');
@@ -21,47 +21,76 @@ const charName = (slug: string) => lookupTitle(allChars, slug);
 ---
 
 <BaseLayout title={data.title} description={data.summary}>
-  <section class="page-hero">
-    <p class="eyebrow">
-      <a href="/world/" style="color: var(--gold);">World Codex</a>
-      <span> · {data.category}{data.era ? ` · ${data.era}` : ''}</span>
-    </p>
-    <h1>{data.title}</h1>
-    <p>{data.summary}</p>
-  </section>
+  {data.image && (
+    <div class="novel-backdrop" aria-hidden="true">
+      <img src={resolve(data.image)} alt="" decoding="async" />
+    </div>
+  )}
 
-  <div class={data.image ? 'detail-grid' : ''}>
+  <article class:list={['codex-folio', !data.image && 'codex-folio--plain']}>
     {data.image && (
-      <figure
-        style="margin: 0; border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; cursor: zoom-in; background: var(--surface);"
-        data-lightbox-src={resolve(data.image)}
-        data-lightbox-caption={`${data.title} — ${data.imageAlt}`}
-      >
-        <img src={resolve(data.image)} alt={data.imageAlt || data.title} style="width: 100%; height: auto;" />
-        <figcaption class="reader-caption" style="padding: 0.65rem 1rem;">
-          Click plate to enlarge
-        </figcaption>
-      </figure>
+      <div class="codex-art-layer" aria-hidden="true">
+        <img src={resolve(data.image)} alt="" decoding="async" />
+        <div class="codex-art-scrim"></div>
+      </div>
     )}
 
-    <div>
-      <div class="prose-shell" style="padding: 2rem;">
-        <div class="prose-body" style="max-width: 62ch;">
-          <Content />
-        </div>
-      </div>
-      <div class="cross-links">
-        {data.relatedNovels.map((slug) => (
-          <a class="btn btn-primary btn-sm" href={`/novels/${slug}/`}>
-            Novel · {novelTitle(slug)} →
-          </a>
-        ))}
-        {data.relatedCharacters.map((slug) => (
-          <a class="btn btn-sm" href={`/characters/${slug}/`}>
-            Character · {charName(slug)}
-          </a>
-        ))}
-      </div>
+    <div class="codex-folio-bar">
+      <a class="codex-back-pill" href="/world/">← World Codex</a>
+      {data.image && (
+        <button
+          type="button"
+          class="codex-zoom-pill"
+          aria-label={`View full artwork for ${data.title}`}
+          data-lightbox-src={resolve(data.image)}
+          data-lightbox-caption={`${data.title} — ${data.imageAlt}`}
+        >
+          ⊕ Full plate
+        </button>
+      )}
     </div>
-  </div>
+
+    {data.image && (
+      <button
+        type="button"
+        class="codex-art-hit"
+        aria-label={`Inspect full plate: ${data.imageAlt || data.title}`}
+        data-lightbox-src={resolve(data.image)}
+        data-lightbox-caption={`${data.title} — ${data.imageAlt}`}
+      />
+    )}
+
+    <header class="codex-folio-head">
+      <div class="codex-folio-meta">
+        <span class:list={['pill', lorePillClass(data.category)]}>{data.category}</span>
+        {data.era && <span class="codex-era">{data.era}</span>}
+      </div>
+      <h1>{data.title}</h1>
+      <p class="codex-summary">{data.summary}</p>
+    </header>
+
+    <div class="codex-folio-body">
+      <div class="codex-rule" aria-hidden="true"></div>
+      <div class="prose-body">
+        <Content />
+      </div>
+
+      {(data.relatedNovels.length > 0 || data.relatedCharacters.length > 0) && (
+        <footer class="codex-folio-foot">
+          <div class="cross-links">
+            {data.relatedNovels.map((slug) => (
+              <a class="btn btn-primary btn-sm" href={`/novels/${slug}/`}>
+                Novel · {novelTitle(slug)} →
+              </a>
+            ))}
+            {data.relatedCharacters.map((slug) => (
+              <a class="btn btn-sm" href={`/characters/${slug}/`}>
+                Character · {charName(slug)}
+              </a>
+            ))}
+          </div>
+        </footer>
+      )}
+    </div>
+  </article>
 </BaseLayout>

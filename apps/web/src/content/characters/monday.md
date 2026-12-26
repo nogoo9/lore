@@ -31,7 +31,7 @@ binding: "Unbound"
 currency: "Clear air and a sunny seat"
 cue: "A kibble bag slung beside a twig wand."
 accent: "moss"
-loreSlugs: []
+loreSlugs: ["chimera-woods"]
 appearances: ["nightmare-in-nyctophobia"]
 order: 12
 featured: false
