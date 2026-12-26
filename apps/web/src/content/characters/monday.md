@@ -14,9 +14,9 @@ conceptArt:
   - src: "characters/concept/monday-alt-red-plaid.webp"
     label: "Alternate Costume — Crimson Plaid"
     caption: "Red plaid tied shirt, pleated tartan skirt, patterned lace stockings, and crimson hatband; Horlicks wears a lavender knit sweater with a harness and small backpack."
-  - src: "characters/concept/monday-alt-red-plaid-key-art.webp"
+  - src: "characters/concept/monday-alt-red-plaid-key-art-v2.webp"
     label: "Crimson Plaid — Breaking the Cages"
-    caption: "Firing a flame blast from her twig wand in torn red plaid, Kopi on her brim and Horlicks in his lavender sweater on her shoulder, outside a burning tent camp with broken cages and hooded captors."
+    caption: "Monday fires gold-and-violet flame from her twig wand in torn red plaid, with Kopi perched on her brim. Under the full moon behind her, colossal Horlicks rises in his stretched lavender sweater with mismatched amber and violet button eyes above a burning tent camp, an iron cage, and hooded raiders."
   - src: "characters/concept/monday-riding-horlicks.webp"
     label: "Riding Colossal Horlicks"
     caption: "Scale study of Horlicks in his six-meter form with leather saddle, harness, and stretched green sweater."
@@ -49,6 +49,6 @@ She appears with both familiars in the vertical short film [***Monday — Blood 
 
 ### Kopi & Horlicks
 
-**Kopi** is a stitched tuxedo cat doll with four-hole button eyes and long claws, perched on Monday's hat brim next to the brass **M** badge. Whenever nearby chatter gets too loud, Kopi settles it from above by dropping a dead beetle or a bit of wire onto the speaker's head.
+**Kopi** is a stitched tuxedo cat doll with four-hole button eyes and long claws, perched on Monday's hat brim next to the brass **M** badge. Whenever nearby chatter gets too loud, Kopi settles it from above by dropping a dead beetle or a bit of wire onto the speaker's head. During the crimson-plaid camp raid, Kopi's button eyes glow yellow.
 
-**Horlicks** is a stitched ginger tabby wearing a patched green knit sweater, normally clipped to her back or riding inside her satchel. A tap from Monday's charm-strung twig wand scales him past six meters tall, sweater included. With the leather saddle and harness buckled on, he acts as her mount across flooded ground and bad light. In the crimson-plaid variant, he wears a lavender knit sweater with a harness and small backpack.
+**Horlicks** is a stitched ginger tabby wearing a patched green knit sweater, normally clipped to her back or riding inside her satchel. A tap from Monday's charm-strung twig wand scales him past six meters tall, sweater included. With the leather saddle and harness buckled on, he acts as her mount across flooded ground and bad light. In the crimson-plaid variant, he wears a lavender knit sweater with a harness and small backpack; when scaled up during the camp raid, the sweater stretches across him and his button eyes glow amber and violet.
