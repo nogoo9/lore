@@ -9,6 +9,8 @@ artworkThumb: "poems/true-and-truth-plate-thumb.webp"
 artworkAlt: "A glowing braided golden silk cord bridging two mossy stone ledges across a misty indigo mountain chasm at dawn, with an open glass lantern, silver feather quill, and cracked wax seal resting on the nearer ledge"
 featured: false
 order: 78
+themes: ["reflection-hope"]
+style: "lyric"
 ---
 
 True and through

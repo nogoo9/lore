@@ -9,6 +9,8 @@ artworkThumb: "poems/couple-of-words-plate-thumb-v2.webp"
 artworkAlt: "E2bi huddled barefoot beneath a massive mossy boulder in slate rain with his SAD tunic and patched blanket across his lap, his red-striped spinning top lying on its side beside a cracked clay pot leaking rainwater"
 featured: false
 order: 36
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 I know not

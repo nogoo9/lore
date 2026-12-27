@@ -9,6 +9,8 @@ artworkThumb: "poems/november-plate-thumb.webp"
 artworkAlt: "A solitary figure in a winter coat standing on a rain-slick cobblestone bridge beneath starry night clouds as rain turns to drifting snow, with a faint ghostly rainbow and an unlit striped birthday candle beside a single crimson maple leaf on the parapet"
 featured: false
 order: 60
+themes: ["nature-seasons", "heartbreak-longing"]
+style: "lyric"
 ---
 
 Descending raindrops, a shimmering cloak

@@ -10,6 +10,8 @@ artworkAlt: "Megan and Lance standing beneath climbing crimson roses at twilight
 acrostic: true
 featured: false
 order: 77
+themes: ["love-devotion", "heartbreak-longing"]
+style: "acrostic"
 ---
 
 Love in sorrow is bitter with sweetness

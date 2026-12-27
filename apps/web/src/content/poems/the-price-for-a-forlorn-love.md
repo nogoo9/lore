@@ -9,6 +9,8 @@ artworkThumb: "poems/the-price-for-a-forlorn-love-plate-thumb.webp"
 artworkAlt: "A single snapped crimson-and-silver thread parting above an antique brass balance scale holding a cracked red glass heart and a brass key"
 featured: false
 order: 38
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 The price of love, the prize for love

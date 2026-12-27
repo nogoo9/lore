@@ -9,6 +9,8 @@ artworkThumb: "poems/whispering-tears-plate-thumb.webp"
 artworkAlt: "Pale misty rain pearls falling onto a woven twig crown resting atop a moss-covered stone beneath thick evening fog"
 featured: false
 order: 57
+themes: ["heartbreak-longing", "nature-seasons"]
+style: "lyric"
 ---
 
 Voices from the mist

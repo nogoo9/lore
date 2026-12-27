@@ -9,6 +9,8 @@ artworkAlt: "The three Tree Sprites keeping vigil around a mossy grave mound hol
 companionNovelSlug: "natures-daughters"
 featured: true
 order: 7
+themes: ["death-grief", "myth-fantasy"]
+style: "refrain"
 ---
 
 Fireflies seeking thee upon thy ancient grave

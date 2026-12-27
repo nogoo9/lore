@@ -9,6 +9,8 @@ artworkThumb: "poems/the-knights-of-camelot-plate-thumb.webp"
 artworkAlt: "The Dark Knight standing beside a massive round stone table ringed with notched broadswords inside a mist-filled ruined gothic hall"
 featured: false
 order: 45
+themes: ["myth-fantasy", "love-devotion"]
+style: "lyric"
 ---
 
 The table of a hundred swords

@@ -9,6 +9,8 @@ artworkThumb: "poems/one-shot-i-plate-thumb.webp"
 artworkAlt: "A tearful masked actor kneeling on a green meadow beside a winding river beneath a blue sky, a cracked porcelain theater mask lying in the grass"
 featured: false
 order: 69
+themes: ["heartbreak-longing", "nature-seasons"]
+style: "sonnet"
 ---
 
 One was dancing under the sky so blue

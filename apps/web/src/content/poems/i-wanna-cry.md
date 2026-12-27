@@ -9,6 +9,8 @@ artworkThumb: "poems/i-wanna-cry-plate-thumb-v2.webp"
 artworkAlt: "Close portrait of E2bi standing in blue-slate moonlight and mist-rain, touching his tear-streaked cheek with one hand and gripping his dark patched blanket over his brown cloak and SAD tunic with the other"
 featured: false
 order: 28
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 The tears

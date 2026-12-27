@@ -9,6 +9,8 @@ artworkThumb: "poems/parting-song-plate-thumb.webp"
 artworkAlt: "An open antique brass lantern resting tilted in deep snow beneath frost-laden pines at twilight, warm golden light ribbons rising into the cold air beside a fading trail of footprints and scattered crimson petals"
 featured: false
 order: 71
+themes: ["death-grief"]
+style: "narrative"
 ---
 
 Mortal agony, the pain that rages

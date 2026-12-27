@@ -9,6 +9,8 @@ artworkThumb: "poems/a-dozen-of-red-roses-plate-thumb.webp"
 artworkAlt: "Twelve crimson roses inside a tall antique glass cloche glowing faintly with drifting golden firefly motes on a dark wooden table"
 featured: false
 order: 24
+themes: ["love-devotion", "light-playful"]
+style: "lyric"
 ---
 
 A dozen of red roses

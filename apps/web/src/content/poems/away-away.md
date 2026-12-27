@@ -9,6 +9,8 @@ artworkThumb: "poems/away-away-plate-thumb.webp"
 artworkAlt: "A distant cloaked silhouette disappearing down a wind-swept moorland ridge as autumn leaves and pale mist sweep across the overcast horizon"
 featured: false
 order: 49
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 Among the

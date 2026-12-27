@@ -9,6 +9,8 @@ artworkThumb: "poems/her-pepper-tree-plate-thumb.webp"
 artworkAlt: "A young bark-skinned tree sprite half-hidden beneath the feathery drooping branches and rose-pink peppercorn clusters of a sunlit pepper tree in spring morning mist"
 featured: false
 order: 14
+themes: ["nature-seasons", "love-devotion"]
+style: "lyric"
 ---
 
 Morning comes,

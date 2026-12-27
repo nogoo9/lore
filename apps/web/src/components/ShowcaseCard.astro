@@ -1,0 +1,73 @@
+---
+interface Props {
+  href: string;
+  imgSrc: string;
+  imgAlt: string;
+  aspect?: string;
+  imgPosition?: string;
+  loading?: 'eager' | 'lazy';
+  badge?: string;
+  metaLeft?: string;
+  metaLeftClass?: string;
+  metaRight?: string;
+  title: string;
+  headingTag?: 'h2' | 'h3';
+  summary: string;
+  cta?: string;
+  className?: string;
+  dataAttrs?: Record<string, string>;
+}
+
+const {
+  href,
+  imgSrc,
+  imgAlt,
+  aspect,
+  imgPosition,
+  loading = 'eager',
+  badge,
+  metaLeft,
+  metaLeftClass,
+  metaRight,
+  title,
+  headingTag = 'h2',
+  summary,
+  cta,
+  className,
+  dataAttrs = {},
+} = Astro.props;
+
+const useWide = !aspect || aspect === 'wide';
+const Heading = headingTag;
+---
+
+<a class:list={['card', className]} href={href} {...dataAttrs}>
+  <div
+    class:list={['card-cover', { wide: useWide }, 'sheen-cover']}
+    style={!useWide ? `aspect-ratio: ${aspect};` : undefined}
+  >
+    <img
+      src={imgSrc}
+      alt={imgAlt}
+      loading={loading}
+      decoding="async"
+      style={imgPosition ? `object-position: ${imgPosition};` : undefined}
+    />
+    {badge && <span class="card-badge-bottom">{badge}</span>}
+  </div>
+  <div class="card-body">
+    {(metaLeft || metaRight) && (
+      <div class="card-meta">
+        {metaLeft && <span class={metaLeftClass}>{metaLeft}</span>}
+        {metaRight && <span>{metaRight}</span>}
+      </div>
+    )}
+    <Heading class="card-title">{title}</Heading>
+    <p class="card-summary">{summary}</p>
+    {cta && (
+      <div class="card-foot">
+        <span>{cta}</span>
+      </div>
+    )}
+  </div>
+</a>

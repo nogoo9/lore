@@ -10,6 +10,8 @@ artworkAlt: "Paz Eterna resting beneath an ancient twilight tree as blank glowin
 companionNovelSlug: "bittersweet"
 featured: true
 order: 4
+themes: ["heartbreak-longing", "love-devotion"]
+style: "refrain"
 ---
 
 Ten and twenty

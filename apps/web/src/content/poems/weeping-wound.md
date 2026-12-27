@@ -9,6 +9,8 @@ artworkThumb: "poems/weeping-wound-plate-thumb.webp"
 artworkAlt: "Spring water welling through a cracked carved stone basin and seeping across antique ivory lace draped over its rim, overlooking a misty twilight plain with a winding silver river and a distant bent old man"
 featured: false
 order: 64
+themes: ["heartbreak-longing", "nature-seasons"]
+style: "lyric"
 ---
 
 Rivers flowing across the plains

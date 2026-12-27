@@ -9,6 +9,8 @@ artworkThumb: "poems/i-heard-ii-plate-thumb.webp"
 artworkAlt: "An open garden gate in clearing morning mist with a distant silhouette walking freely into pale sunlight while dry leaves drift across wet stone"
 featured: false
 order: 18
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 I heard not a single word

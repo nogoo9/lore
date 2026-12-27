@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatPoemYear, hasCjk, parseStanzas, toRoman } from '../../lib/poems';
+import { formatPoemYear, hasCjk, parseStanzas, poemStyleLabel, poemThemeLabel, toRoman } from '../../lib/poems';
 import { resolveMedia as resolve } from '../../lib/media';
 import { lookupTitle } from '../../lib/lore';
 
@@ -132,6 +132,20 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
             ))}
           </div>
         )}
+
+        <div class="poem-tags" aria-label="Poem tags">
+          <a class="poem-tag-pill poem-tag-pill--year" href={`/poems/?year=${entry.data.year}`}>
+            {entry.data.year}
+          </a>
+          <a class="poem-tag-pill poem-tag-pill--style" href={`/poems/?style=${entry.data.style}`}>
+            {poemStyleLabel(entry.data.style)}
+          </a>
+          {entry.data.themes.map((theme) => (
+            <a class="poem-tag-pill" href={`/poems/?theme=${theme}`}>
+              {poemThemeLabel(theme)}
+            </a>
+          ))}
+        </div>
       </div>
 
       {entry.data.artwork && (

@@ -9,6 +9,8 @@ artworkAlt: "Paz Eterna watching blind Anorien turn her face into golden sunrise
 companionNovelSlug: "not-alone"
 featured: true
 order: 3
+themes: ["death-grief", "love-devotion"]
+style: "refrain"
 ---
 
 I was not alone.

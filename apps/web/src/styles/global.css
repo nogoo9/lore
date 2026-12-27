@@ -1308,6 +1308,11 @@ a:hover .sheen-cover::after {
   transform: translateY(-2px);
 }
 
+.card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
 .card-cover {
   position: relative;
   background: #0d0c10;
@@ -1757,6 +1762,7 @@ a:hover .sheen-cover::after {
   padding: 0.75rem 0 1.25rem;
   margin-bottom: 1.75rem;
   border-bottom: 1px solid var(--border);
+  scroll-margin-top: 72px;
 }
 
 .anthology-bar-top {
@@ -1804,6 +1810,168 @@ a:hover .sheen-cover::after {
 }
 
 .anthology-tab.is-active span {
+  color: var(--gold);
+}
+
+.anthology-bar-controls {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.poem-style-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.poem-filter-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.poem-style-select {
+  appearance: none;
+  padding: 0.34rem 1.85rem 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%239b958b' stroke-width='1.4'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E")
+    no-repeat right 0.68rem center;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.poem-style-select:hover,
+.poem-style-select:focus-visible {
+  border-color: var(--gold);
+  color: var(--text);
+  outline: none;
+}
+
+.anthology-filters-drawer {
+  margin: 0;
+}
+
+.anthology-filters-summary {
+  display: none;
+  list-style: none;
+}
+
+.anthology-filters-summary::-webkit-details-marker {
+  display: none;
+}
+
+.anthology-filter-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.anthology-filter-row {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.anthology-filters--secondary .filter-chip {
+  padding: 0.28rem 0.68rem;
+  font-size: 0.75rem;
+}
+
+.poem-active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.poem-active-filters[hidden],
+.poem-active-year-chip[hidden],
+.poem-empty-state[hidden],
+.poem-year-jump[hidden] {
+  display: none;
+}
+
+.poem-active-year-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 162, 89, 0.5);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.poem-active-clear-one {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.92rem;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+.poem-reset-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  padding: 0.15rem 0.1rem;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.poem-reset-btn:hover {
+  color: var(--gold);
+}
+
+.poem-empty-state {
+  margin: 2.5rem 0 3.25rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.poem-year-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.poem-year-jump {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.poem-year-jump:hover {
+  color: var(--gold);
+}
+
+.poem-index-row-tag--style {
+  border-color: rgba(212, 162, 89, 0.38);
   color: var(--gold);
 }
 
@@ -1893,6 +2061,36 @@ a:hover .sheen-cover::after {
 
 .card[hidden] {
   display: none;
+}
+
+.poem-theme-shelf {
+  margin-bottom: 2.5rem;
+}
+
+.poem-theme-shelf[hidden],
+#poem-all-plates-head[hidden] {
+  display: none;
+}
+
+.poem-theme-shelf .section-head,
+#poem-all-plates-head {
+  margin-bottom: 1.15rem;
+}
+
+.poem-theme-grid .card-body {
+  padding: 0.9rem 1rem 1rem;
+  gap: 0.35rem;
+}
+
+.poem-theme-grid .card-summary {
+  font-size: 0.84rem;
+  line-height: 1.48;
+}
+
+.poem-theme-grid .card-foot {
+  padding-top: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--gold);
 }
 
 .poem-index-grid {
@@ -2292,6 +2490,11 @@ a:hover .sheen-cover::after {
   .poem-pager-center {
     display: none;
   }
+
+  .anthology-filter-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
 }
 
 .poem-anthology {
@@ -2450,6 +2653,47 @@ a:hover .sheen-cover::after {
   flex-wrap: wrap;
   gap: 0.55rem;
   margin-top: 2rem;
+}
+
+.poem-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--anthology-rule);
+}
+
+.poem-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--anthology-rule);
+  color: var(--anthology-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.poem-tag-pill--year {
+  font-family: var(--font-mono);
+}
+
+.poem-tag-pill--style {
+  color: var(--anthology-accent);
+  border-color: rgba(212, 162, 89, 0.36);
+}
+
+.poem-anthology[data-theme='parchment'] .poem-tag-pill--style {
+  border-color: rgba(139, 90, 34, 0.42);
+}
+
+.poem-tag-pill:hover,
+.poem-tag-pill:focus-visible {
+  border-color: var(--anthology-accent);
+  color: var(--anthology-accent);
 }
 
 .poem-plate {
@@ -4770,6 +5014,13 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
     display: none;
   }
 
+  .anthology-filter-rows .filter-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    margin: 0;
+    padding: 0;
+  }
+
   .films-hero {
     padding: 0.85rem 0 0.75rem;
     margin-bottom: 0.75rem;
@@ -4910,6 +5161,31 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
     grid-auto-rows: auto;
   }
 
+  .poem-theme-shelf {
+    margin-bottom: 1.75rem;
+  }
+
+  .poem-theme-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(216px, 66vw);
+    gap: 0.85rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.75rem;
+    margin: 0 -0.75rem;
+    padding: 0.1rem 0.75rem 0.65rem;
+    scrollbar-width: none;
+  }
+
+  .poem-theme-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .poem-theme-grid > .card {
+    scroll-snap-align: start;
+  }
+
   .story-plate--portrait {
     width: min(100%, 420px);
   }
@@ -5013,6 +5289,89 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
   .filter-bar {
     margin: 0 -0.75rem;
     padding: 0 0.75rem 0.15rem;
+  }
+
+  .anthology-nav-bar {
+    gap: 0.7rem;
+    padding: 0.55rem 0 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .anthology-filters-drawer {
+    border-top: 1px solid var(--border);
+    padding-top: 0.15rem;
+  }
+
+  .anthology-filters-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 40px;
+    padding: 0.35rem 0;
+    cursor: pointer;
+    color: var(--text-soft);
+  }
+
+  .anthology-filters-summary__label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .anthology-filters-summary__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .anthology-filters-summary__meta .is-active {
+    color: var(--gold);
+  }
+
+  .anthology-filters-summary__chevron {
+    transition: transform 0.16s ease;
+  }
+
+  .anthology-filters-drawer[open] .anthology-filters-summary__chevron {
+    transform: rotate(180deg);
+  }
+
+  .anthology-filters-drawer[open] .anthology-filter-rows {
+    padding: 0.35rem 0 0.25rem;
+    gap: 0.85rem;
+  }
+
+  .anthology-filter-rows .filter-bar {
+    margin: 0;
+    padding: 0;
+    gap: 0.45rem;
+  }
+
+  .anthology-filters .filter-chip,
+  .anthology-filters--secondary .filter-chip {
+    min-height: 36px;
+    padding: 0.42rem 0.78rem;
+    font-size: 0.78rem;
+  }
+
+  .poem-style-select {
+    min-height: 36px;
+  }
+
+  .poem-tags {
+    gap: 0.5rem;
+  }
+
+  .poem-tag-pill {
+    min-height: 36px;
+    padding: 0.4rem 0.78rem;
+    font-size: 0.76rem;
   }
 
   .reader-toolbar {

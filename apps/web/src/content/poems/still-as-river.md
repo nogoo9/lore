@@ -9,6 +9,8 @@ artworkThumb: "poems/still-as-river-plate-thumb.webp"
 artworkAlt: "A weeping stone angel statue beside a dark twilight battlefield where silver tears mingle into a slow crimson-tinted river winding into mist"
 featured: false
 order: 52
+themes: ["death-grief", "myth-fantasy"]
+style: "lyric"
 ---
 
 Silvery tears fallen

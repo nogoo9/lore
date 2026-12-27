@@ -9,6 +9,8 @@ artworkThumb: "poems/haku-plate-thumb.webp"
 artworkAlt: "A snow-dusted winter princess standing in a frosty courtyard as hundreds of warm glowing lanterns rise across a deep indigo midnight sky"
 featured: false
 order: 26
+themes: ["love-devotion", "nature-seasons"]
+style: "lyric"
 ---
 
 Like a thousand lights

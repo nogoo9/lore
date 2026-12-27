@@ -9,6 +9,8 @@ artworkThumb: "poems/madness-in-me-plate-thumb.webp"
 artworkAlt: "A hooded cloaked figure kneeling in a cracked black basalt cavern as molten crimson-amber fire rises from floor fissures to meet cool silver rain-mists and pale drifting steam from above"
 featured: false
 order: 62
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 Simmering anger boiling hot

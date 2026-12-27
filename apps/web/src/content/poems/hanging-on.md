@@ -9,6 +9,8 @@ artworkThumb: "poems/hanging-on-plate-thumb.webp"
 artworkAlt: "A towering dark slate wave curling behind a calm dawn shoreline scattered with driftwood and small floating memorial lanterns as storm clouds break above the horizon"
 featured: false
 order: 37
+themes: ["death-grief", "nature-seasons"]
+style: "lyric"
 ---
 
 A silence before

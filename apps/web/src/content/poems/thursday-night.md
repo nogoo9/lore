@@ -9,6 +9,8 @@ artworkThumb: "poems/thursday-night-plate-thumb.webp"
 artworkAlt: "An empty rain-streaked streetlamp bench and warm cafe window glowing into wet twilight asphalt on a calm evening"
 featured: false
 order: 20
+themes: ["light-playful", "reflection-hope"]
+style: "lyric"
 ---
 
 Nevermind, nothing's rite

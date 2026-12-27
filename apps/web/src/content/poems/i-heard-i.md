@@ -9,6 +9,8 @@ artworkThumb: "poems/i-heard-i-plate-thumb.webp"
 artworkAlt: "A lone figure in a dark coat walking down a wet muddy street at rainy dawn past a fresh shoe print reflecting pale streetlamp light"
 featured: false
 order: 17
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 A step, a drop, drips, drips.

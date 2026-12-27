@@ -9,6 +9,8 @@ artworkThumb: "poems/paz-eterna-plate-thumb.webp"
 artworkAlt: "Paz Eterna standing in torn bone-trimmed crimson robes with his silver-streaked braid, skeletal left arm resting on his bone scythe, and single white weasel companion on his shoulder amid silver twilight fog, gazing toward a distant golden spark"
 featured: false
 order: 66
+themes: ["myth-fantasy", "heartbreak-longing"]
+style: "lyric"
 ---
 
 Misty plane, alone he stood

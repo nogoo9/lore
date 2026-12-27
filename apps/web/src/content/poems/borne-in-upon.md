@@ -9,6 +9,8 @@ artworkThumb: "poems/borne-in-upon-plate-thumb.webp"
 artworkAlt: "Pale snow-blanketed woodland graves under dusk wind as tiny translucent white feyrie wisps drift above rich crimson-stained soil"
 featured: false
 order: 50
+themes: ["death-grief", "myth-fantasy"]
+style: "lyric"
 ---
 
 Winters of the night

@@ -9,6 +9,8 @@ artworkThumb: "poems/old-mans-song-plate-thumb.webp"
 artworkAlt: "An elderly silver-haired man in a worn coat sitting alone on a stone garden bench beneath a sparse weeping willow with a wooden lute across his knees beside a vacant moss-dusted iron chair, mist drifting toward a distant amber-lit cottage"
 featured: false
 order: 79
+themes: ["heartbreak-longing", "death-grief"]
+style: "narrative"
 ---
 
 Silver crown atop my balding head

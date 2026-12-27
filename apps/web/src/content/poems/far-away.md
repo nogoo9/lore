@@ -9,6 +9,8 @@ artworkThumb: "poems/far-away-plate-thumb.webp"
 artworkAlt: "A cloaked figure standing on a rocky cliff parapet above misty sea clouds at midnight, raising empty cupped palms toward a single distant sapphire-and-silver jewel-star sending a slender beam of starlight straight down"
 featured: false
 order: 73
+themes: ["heartbreak-longing", "love-devotion"]
+style: "lyric"
 ---
 
 Jewel of the skies

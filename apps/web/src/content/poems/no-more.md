@@ -9,6 +9,8 @@ artworkThumb: "poems/no-more-plate-thumb.webp"
 artworkAlt: "A pale moth flying straight toward a tall flickering candle flame in darkness as delicate ash flakes drift upward from its wingtips"
 featured: false
 order: 19
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 Like moth to flame

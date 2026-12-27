@@ -9,6 +9,8 @@ artworkThumb: "poems/sad-things-in-life-ii-plate-thumb.webp"
 artworkAlt: "A cloaked figure seen from behind on a windy dusk cliff opening both palms as pale ash, blank page scraps, and a tarnished silver key blow away over dark river water"
 featured: false
 order: 34
+themes: ["heartbreak-longing", "death-grief"]
+style: "lyric"
 ---
 
 I knew of love, I knew of hate

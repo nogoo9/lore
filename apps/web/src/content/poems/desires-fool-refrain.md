@@ -9,6 +9,8 @@ artworkAlt: "Paz Eterna standing in the ruined Ancient Theater before a tilted s
 companionNovelSlug: "desires-fool"
 featured: true
 order: 1
+themes: ["myth-fantasy", "reflection-hope"]
+style: "refrain"
 ---
 
 All of them, fools in life and in death,

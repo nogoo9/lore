@@ -9,6 +9,8 @@ artworkThumb: "poems/sad-plate-thumb.webp"
 artworkAlt: "A young man sitting alone on a worn sofa inside a dim rain-streaked garret lit by a small brass lamp, patting a plump sleepy striped orange cat loafing across his lap while misty dusk rooftops appear outside"
 featured: false
 order: 75
+themes: ["light-playful", "heartbreak-longing"]
+style: "lyric"
 ---
 
 I am sad

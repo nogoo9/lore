@@ -9,6 +9,8 @@ artworkThumb: "poems/rhymes-thread-plate-thumb.webp"
 artworkAlt: "A neighbor's tabby cat asleep on a rainy blue-dusk window ledge outside the pane while a lead heart hangs on a red ink thread above a desk and empty inkwell inside"
 featured: false
 order: 31
+themes: ["reflection-hope", "light-playful"]
+style: "lyric"
 ---
 
 Rhymes thread

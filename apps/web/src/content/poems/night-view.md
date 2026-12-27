@@ -10,6 +10,8 @@ artworkAlt: "Paz Eterna and his single white weasel crossing midnight rain besid
 companionNovelSlug: "night-view"
 featured: true
 order: 6
+themes: ["heartbreak-longing", "nature-seasons"]
+style: "refrain"
 ---
 
 Stepping softly

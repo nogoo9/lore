@@ -7,7 +7,7 @@ Canonical instructions for **Antigravity** and **Claude Code** agents working in
 **Lore** is a static-first dark-fantasy portfolio monorepo by **eterna2** showcasing:
 - **Graphic Novels** (`novels/` — 8 titles, comic reader + bonus art + 3 EPUB 3 downloads)
 - **Novella & Short Fiction** (`fiction/` — 5 works, Dark/Parchment reading room)
-- **Poems & Inscriptions** (`poems/` — 87 illustrated poems + 23 haiku across `/poems/`, `/poems/[slug]/`, and `/poems/haiku/`)
+- **Poems & Inscriptions** (`poems/` — 163 illustrated poems + 23 haiku across `/poems/`, `/poems/[slug]/`, and `/poems/haiku/`)
 - **Character Designs** (`characters/` — 12 Dramatis Personae dossiers & turnaround studies)
 - **World Lore Codex** (`lore/` — 9 cross-linked places, concepts, artifacts, realms)
 - **Short Films** (`films/` — 13 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)

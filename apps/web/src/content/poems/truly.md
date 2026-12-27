@@ -9,6 +9,8 @@ artworkThumb: "poems/truly-plate-thumb.webp"
 artworkAlt: "A single warm glowing paper lantern hovering above a dark reflective forest pool as a slender pale hand reaches from mist beneath pale twilight stars"
 featured: false
 order: 33
+themes: ["love-devotion", "reflection-hope"]
+style: "lyric"
 ---
 
 I dream

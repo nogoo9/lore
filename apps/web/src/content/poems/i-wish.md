@@ -9,6 +9,8 @@ artworkThumb: "poems/i-wish-plate-thumb.webp"
 artworkAlt: "A tied bouquet of muted golden-yellow roses resting on the mossy rim of a twilight reflection pool while a pale hand hovers over the dark water, where the roses reflect as glowing sapphire-blue blossoms amidst starlight"
 featured: false
 order: 72
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 I wish
