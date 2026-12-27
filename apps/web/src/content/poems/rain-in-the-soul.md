@@ -9,6 +9,8 @@ artworkThumb: "poems/rain-in-the-soul-plate-thumb.webp"
 artworkAlt: "A still highland mirror-lake reflecting dark slate-indigo storm clouds and slanting curtains of distant silver rain, framed by sage reeds and an empty wooden rowboat tied to a mossy post"
 featured: false
 order: 63
+themes: ["nature-seasons", "heartbreak-longing"]
+style: "lyric"
 ---
 
 Dark clouds yonder

@@ -9,6 +9,8 @@ artworkThumb: "poems/riddle-101-plate-thumb.webp"
 artworkAlt: "A vaulted stone gothic sanctuary where a glowing ruby-amber sphere radiates concentric echo rings above a cracked hollow marble bust pierced by a shaft of cold moonlight"
 featured: false
 order: 86
+themes: ["light-playful", "reflection-hope"]
+style: "lyric"
 ---
 
 Echoes within the chambers

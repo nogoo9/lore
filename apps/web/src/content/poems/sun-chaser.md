@@ -9,6 +9,8 @@ artworkThumb: "poems/sun-chaser-terminator-plate-thumb.webp"
 artworkAlt: "A sharp diagonal wall of night and blazing dawn splitting cracked desert badlands far below as a small flying Paz Eterna soars rightward out of indigo dusk shadows toward the sun, his bone scythe trailing behind"
 featured: false
 order: 10
+themes: ["nature-seasons", "myth-fantasy"]
+style: "narrative"
 ---
 
 Beads of sweat, fell like drops of rain, on sun scorched lands, so parched, so cracked.

@@ -9,6 +9,8 @@ artworkThumb: "poems/raining-valentine-plate-thumb.webp"
 artworkAlt: "A young couple paused close together beneath a dark umbrella on a misty rain-slicked cobblestone park walkway lit by warm amber wrought-iron streetlamps turning falling rain into golden teardrops, the young man holding a single red rose"
 featured: false
 order: 76
+themes: ["love-devotion", "nature-seasons"]
+style: "lyric"
 ---
 
 It was raining this Valentine

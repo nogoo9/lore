@@ -9,6 +9,8 @@ artworkThumb: "poems/lacedons-revenge-plate-thumb.webp"
 artworkAlt: "Pale spectral hands reaching upward through dark indigo sea currents and rising silver bubbles toward a drifting crimson ribbon near the sunlit surface"
 featured: false
 order: 39
+themes: ["heartbreak-longing", "myth-fantasy"]
+style: "narrative"
 ---
 
 I reached out

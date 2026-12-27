@@ -9,6 +9,8 @@ artworkThumb: "poems/thursday-night-iii-plate-thumb.webp"
 artworkAlt: "A russet fox curled on a mossy stone lookout rail atop a misty tropical hill at night overlooking distant glowing city lights through rainforest canopy"
 featured: false
 order: 22
+themes: ["light-playful", "love-devotion"]
+style: "lyric"
 ---
 
 This lusty thursday

@@ -9,6 +9,8 @@ artworkThumb: "poems/dreams-in-dark-plate-thumb-v2.webp"
 artworkAlt: "Novel walking with eyes closed and a slight smile across glowing golden waves of wild grain under a moonless starless sky, holding her brass pocket watch and crowned plush familiar"
 featured: false
 order: 55
+themes: ["reflection-hope", "nature-seasons"]
+style: "lyric"
 ---
 
 Moonless night, starless skies,

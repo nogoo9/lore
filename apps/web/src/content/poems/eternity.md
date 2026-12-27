@@ -9,6 +9,8 @@ artworkThumb: "poems/eternity-plate-thumb.webp"
 artworkAlt: "Paz Eterna standing beside a mirror-flat misty pond beneath tall weeping willows with his bone scythe planted and his white weasel curled on his shoulder"
 featured: false
 order: 27
+themes: ["heartbreak-longing", "nature-seasons"]
+style: "lyric"
 ---
 
 Whispering whispers

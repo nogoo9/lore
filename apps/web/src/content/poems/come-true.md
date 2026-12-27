@@ -9,6 +9,8 @@ artworkThumb: "poems/come-true-plate-thumb.webp"
 artworkAlt: "Sightless ancient elf Anorien standing before a ruined stone sundial under twilight stars, holding open palms as gold dust motes and silver droplets fade upward"
 featured: false
 order: 32
+themes: ["reflection-hope", "love-devotion"]
+style: "lyric"
 ---
 
 If joy could close a thousand wounds

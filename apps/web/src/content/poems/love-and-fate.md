@@ -9,6 +9,8 @@ artworkThumb: "poems/love-and-fate-plate-thumb.webp"
 artworkAlt: "A weeping willow shedding autumn leaves over a still river beside a small stone arch bridge where a lone robed figure gazes up at crows and a bright Milky Way sky"
 featured: false
 order: 13
+themes: ["heartbreak-longing", "nature-seasons"]
+style: "bilingual"
 ---
 
 垂柳落叶河上飘，

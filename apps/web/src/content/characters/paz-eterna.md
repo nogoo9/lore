@@ -2,7 +2,7 @@
 name: "Paz Eterna"
 epithet: "The Necromancer’s Cue"
 archetype: "Harbinger"
-firstSeen: "\"Paz Eterna\" Poem (25 Aug 2003)"
+firstSeen: "\"Eterna's Song\" Poem (19 Nov 2000)"
 portrait: "characters/paz-eterna.webp"
 cardPortrait: "characters/paz-eterna-card.webp"
 fullArt: "characters/paz-eterna-2006-pencil.webp"
@@ -35,7 +35,7 @@ featured: true
 summary: "A tall necromancer in crimson robes carrying a bone scythe, first described in eterna2’s August 2003 poem and drawn in December 2006."
 ---
 
-First named in eterna2’s **August 25, 2003** poem [***Paz Eterna***](/poems/paz-eterna/) (standing alone on a misty plane, silver-haired and crimson-eyed, seeking a peaceful heart) and drawn in his symmetrical pencil illustration on **December 27, 2006**, **Paz Eterna** is a recurring figure across the archive: silver-streaked hair, thin lines of blood from both eyes, exposed bone limbs, torn crimson robes, and a white weasel on his shoulder.
+First introduced as *"the Peace Eternal"* in eterna2’s **November 19, 2000** poem [***Eterna's Song***](/poems/eternas-song/) (echoing his earlier April 4, 2000 quatrain [***Eternal Peace***](/poems/eternal-peace/)), named directly in **May 31, 2002**’s [***The day we Broke Up***](/poems/the-day-we-broke-up/) (*“Paz Eterna I’m called, Eternal Peace is what it meant”*), described in the **August 25, 2003** poem [***Paz Eterna***](/poems/paz-eterna/), and drawn in his symmetrical pencil illustration on **December 27, 2006**, **Paz Eterna** is a recurring figure across the archive: silver-streaked hair, thin lines of blood from both eyes, exposed bone limbs, torn crimson robes, and a white weasel on his shoulder.
 
 - In ***Desire’s Fool***, he walks out of the wings after the winches stop. Silver threads curl toward his fingers as if measuring him, yet he stays **Unbound**, watching the sleeping puppets while someone claps in the dark.
 - In ***I Am Not Alone***, he is the cold-handed stranger scented faintly of lavender who walks blind Anorien out of darkness to see one last sunrise.

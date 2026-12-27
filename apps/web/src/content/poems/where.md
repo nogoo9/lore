@@ -9,6 +9,8 @@ artworkThumb: "poems/where-plate-thumb.webp"
 artworkAlt: "Echoes the Faerie Piper standing alone among wind-bent golden plains beside a dark silver stream winding toward a distant misty island under dusk clouds"
 featured: false
 order: 30
+themes: ["heartbreak-longing", "nature-seasons"]
+style: "lyric"
 ---
 
 Alone among the golden plains

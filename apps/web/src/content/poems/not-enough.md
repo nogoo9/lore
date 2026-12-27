@@ -9,6 +9,8 @@ artworkThumb: "poems/not-enough-plate-thumb.webp"
 artworkAlt: "An empty stone doorway opening into cold twilight mist with a solitary worn wooden chair and scattered blank letters across damp flagstones"
 featured: false
 order: 48
+themes: ["heartbreak-longing", "death-grief"]
+style: "lyric"
 ---
 
 Words are not enough

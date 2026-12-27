@@ -9,6 +9,8 @@ artworkThumb: "poems/lost-within-and-without-plate-thumb.webp"
 artworkAlt: "A blindfolded pale figure wrapped in sheer dark velvet veils standing beneath a muted veiled sun breaking faintly through thick slate storm clouds"
 featured: false
 order: 44
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 Hurtful emotions

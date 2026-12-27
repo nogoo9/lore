@@ -9,6 +9,8 @@ artworkThumb: "poems/valentine-plate-thumb.webp"
 artworkAlt: "Lance standing nervously in warm lamplight beside an arched courtyard holding a small tied ribboned envelope behind his back beneath drifting evening mist"
 featured: false
 order: 25
+themes: ["love-devotion", "light-playful"]
+style: "lyric"
 ---
 
 From left to right, and right to left

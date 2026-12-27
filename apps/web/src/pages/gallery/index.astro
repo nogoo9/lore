@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShowcaseCard from '../../components/ShowcaseCard.astro';
 import { GALLERY_ROOMS, roomPlates } from '../../data/gallery';
 import { resolveMedia as resolve } from '../../lib/media';
 
@@ -32,31 +33,26 @@ const groupPillClass = (group: string) => {
   </section>
 
   <div class="grid-4">
-    {GALLERY_ROOMS.map((room) => (
-      <a class="card gallery-room-card" href={`/gallery/${room.slug}/`}>
-        <div class="card-cover wide sheen-cover">
-          <img
-            src={resolve(room.cover)}
-            alt={room.coverAlt}
-            loading="eager"
-            decoding="async"
-            style={room.coverPosition ? `object-position: ${room.coverPosition};` : undefined}
-          />
-          <span class="card-badge-bottom">{roomPlates(room).length} {roomPlates(room).length === 1 ? 'plate' : 'plates'}</span>
-        </div>
-        <div class="card-body">
-          <div class="card-meta">
-            <span class:list={['pill', groupPillClass(room.group)]}>{room.group}</span>
-            <span>{room.format}</span>
-          </div>
-          <h2 class="card-title">{room.title}</h2>
-          <p class="card-summary">{room.summary}</p>
-          <div class="card-foot">
-            <span>Enter room →</span>
-          </div>
-        </div>
-      </a>
-    ))}
+    {GALLERY_ROOMS.map((room) => {
+      const plateCount = roomPlates(room).length;
+      return (
+        <ShowcaseCard
+          href={`/gallery/${room.slug}/`}
+          imgSrc={resolve(room.cover)}
+          imgAlt={room.coverAlt}
+          imgPosition={room.coverPosition}
+          badge={`${plateCount} ${plateCount === 1 ? 'plate' : 'plates'}`}
+          metaLeft={room.group}
+          metaLeftClass={['pill', groupPillClass(room.group)].filter(Boolean).join(' ')}
+          metaRight={room.format}
+          title={room.title}
+          headingTag="h2"
+          summary={room.summary}
+          cta="Enter room →"
+          className="gallery-room-card"
+        />
+      );
+    })}
   </div>
 
   <section class="band" style="margin-top: 2.75rem;">

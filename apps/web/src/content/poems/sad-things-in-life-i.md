@@ -9,6 +9,8 @@ artworkThumb: "poems/sad-things-in-life-i-plate-thumb.webp"
 artworkAlt: "A dim abandoned sculptor's studio table with a cracked marble mask, broken charcoal sticks, torn blank canvas, and a dying candle stub in drifting dust"
 featured: false
 order: 35
+themes: ["death-grief", "reflection-hope"]
+style: "lyric"
 ---
 
 A dream is dead

@@ -9,6 +9,8 @@ artworkThumb: "poems/soaring-plate-thumb.webp"
 artworkAlt: "A silhouetted rider atop a pale spectral winged steed piercing straight upward through dark storm clouds into bright twilight sky"
 featured: false
 order: 42
+themes: ["reflection-hope", "myth-fantasy"]
+style: "lyric"
 ---
 
 Piercingly across the veil of clouds

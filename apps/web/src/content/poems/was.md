@@ -9,6 +9,8 @@ artworkThumb: "poems/was-battlefield-plate-thumb.webp"
 artworkAlt: "Paz Eterna kneeling in bloodstained woods beside a scorched ember-flecked crater, his scythe, and white weasel, scattering pale ashes as the Elder Tree Sprite stands in drifting mist beneath a shattered rune-carved druidic archway"
 featured: false
 order: 8
+themes: ["death-grief", "heartbreak-longing"]
+style: "lyric"
 ---
 
 I sensed

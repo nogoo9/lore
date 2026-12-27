@@ -9,6 +9,8 @@ artworkThumb: "poems/silent-night-plate-thumb.webp"
 artworkAlt: "A moonless starless sky over twisted dead pines and misty wind-swept moorland where a faint pale banshee silhouette dissolves into dark gale streaks"
 featured: false
 order: 58
+themes: ["death-grief", "myth-fantasy"]
+style: "lyric"
 ---
 
 Darken soul enshrouds

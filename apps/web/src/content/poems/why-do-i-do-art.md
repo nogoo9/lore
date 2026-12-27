@@ -9,6 +9,8 @@ artworkThumb: "poems/why-do-i-do-art-plate-thumb.webp"
 artworkAlt: "A paint-stained hand holding a worn bristled brush above faded cream paper where dark ink washes bloom like falling teardrops beside an open ink bottle"
 featured: false
 order: 43
+themes: ["reflection-hope", "heartbreak-longing"]
+style: "lyric"
 ---
 
 Can you not see, I have no tears in my eyes?

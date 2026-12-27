@@ -9,6 +9,8 @@ artworkThumb: "poems/of-my-soul-plate-thumb-v2.webp"
 artworkAlt: "E2bi sitting on a mossy stump looking up in surprise with his patched blanket and spinning top while Novel stands beside him smiling and pointing up at a watercolor rainbow arcing across parting storm clouds over pine woods"
 featured: false
 order: 41
+themes: ["nature-seasons", "reflection-hope"]
+style: "lyric"
 ---
 
 Glistening

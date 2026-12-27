@@ -9,6 +9,8 @@ artworkThumb: "poems/blood-in-snow-plate-thumb.webp"
 artworkAlt: "Thorny winter rose stems and crimson droplets resting on white snow beside dark rippling water and antique iron shears under a still indigo night sky"
 featured: false
 order: 9
+themes: ["heartbreak-longing", "nature-seasons"]
+style: "lyric"
 ---
 
 Like blood in snow

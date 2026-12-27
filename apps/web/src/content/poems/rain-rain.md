@@ -9,6 +9,8 @@ artworkThumb: "poems/rain-rain-plate-thumb.webp"
 artworkAlt: "A hooded traveler in a dark charcoal cloak walking across rolling golden wheat plains under heavy slate-indigo rain clouds at dusk, holding up a glinting brass heart-shaped keyhole pendant"
 featured: false
 order: 80
+themes: ["nature-seasons", "heartbreak-longing"]
+style: "lyric"
 ---
 
 Roaming through the golden plains

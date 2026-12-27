@@ -9,6 +9,8 @@ artworkThumb: "poems/words-plate-thumb.webp"
 artworkAlt: "Anorien standing still in twilight indigo mist with one hand pressed to her heart as translucent ivory silk ribbons, gleaming silver needles, a slender blade, and a drifting crimson thread swirl around her"
 featured: false
 order: 11
+themes: ["heartbreak-longing", "reflection-hope"]
+style: "lyric"
 ---
 
 softer than silk

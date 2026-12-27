@@ -9,6 +9,8 @@ artworkThumb: "poems/woodling-borne-plate-thumb.webp"
 artworkAlt: "The Elder Sentinel and Forest Weaver rising fiercely from split ancient bark and dark soil as sap glows crimson from scarred trunks in a stormy forest"
 featured: false
 order: 51
+themes: ["myth-fantasy", "nature-seasons"]
+style: "lyric"
 ---
 
 Sapping cuts upon weeping barks

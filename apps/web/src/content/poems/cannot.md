@@ -9,6 +9,8 @@ artworkThumb: "poems/cannot-plate-thumb.webp"
 artworkAlt: "Anorien seated alone at a wooden table beside an untouched bowl and dying candle in deep twilight, pale sightless eyes lowered"
 featured: false
 order: 23
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 Cannot see, cannot know,

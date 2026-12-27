@@ -9,6 +9,8 @@ artworkThumb: "poems/moth-plate-thumb.webp"
 artworkAlt: "A sweeping vortex of dark luna moths spiraling upward from shadow toward a blazing wrought-iron sky-brazier against a midnight-indigo sky, the nearest moth dissolving at its wingtips into golden sparks and silver ash"
 featured: false
 order: 65
+themes: ["heartbreak-longing", "death-grief"]
+style: "lyric"
 ---
 
 I know, I knew, but still I flew

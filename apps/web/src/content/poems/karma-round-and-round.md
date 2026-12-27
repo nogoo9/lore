@@ -9,6 +9,8 @@ artworkThumb: "poems/karma-round-and-round-plate-thumb.webp"
 artworkAlt: "A symmetrical stone-and-brass celestial wheel standing in a mountain pool, blooming with pale gold lotuses and living ivy on its sunlit left arc and bare branches with ravens under a crescent moon on its right, reflected in ripples below"
 featured: false
 order: 70
+themes: ["reflection-hope", "death-grief"]
+style: "lyric"
 ---
 
 Life goes round and round

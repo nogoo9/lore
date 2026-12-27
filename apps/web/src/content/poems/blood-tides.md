@@ -9,6 +9,8 @@ artworkThumb: "poems/blood-tides-plate-thumb.webp"
 artworkAlt: "A drowned cypress swamp engulfed by curling crimson mist as dark red-tinted floodwater rises around gnarled black roots"
 featured: false
 order: 59
+themes: ["death-grief", "myth-fantasy"]
+style: "lyric"
 ---
 
 Red mist from the swamp

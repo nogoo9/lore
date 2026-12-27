@@ -9,6 +9,8 @@ artworkThumb: "poems/lucidity-plate-thumb.webp"
 artworkAlt: "A fractured antique porcelain mask floating above dark ink ripples as pale whisper threads spiral inward through drifting slate shadow"
 featured: false
 order: 40
+themes: ["reflection-hope", "heartbreak-longing"]
+style: "lyric"
 ---
 
 An echo

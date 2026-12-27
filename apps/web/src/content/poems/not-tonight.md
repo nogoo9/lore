@@ -9,6 +9,8 @@ artworkThumb: "poems/not-tonight-plate-thumb.webp"
 artworkAlt: "Paz Eterna standing in deep twilight mist before endless silent rows of veiled standing silhouettes beneath a pale moon, his white weasel crouched alert beside him"
 featured: false
 order: 12
+themes: ["death-grief", "myth-fantasy"]
+style: "lyric"
 ---
 
 Rows after rows, they stood before me ...

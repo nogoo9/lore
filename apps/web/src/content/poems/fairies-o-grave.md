@@ -9,6 +9,8 @@ artworkThumb: "poems/fairies-o-grave-plate-thumb.webp"
 artworkAlt: "The three Tree Sprites keeping vigil beside a mossy earthen burial mound as fireflies spin through mist and faint silver teardrops vanish in midair"
 featured: false
 order: 56
+themes: ["death-grief", "myth-fantasy"]
+style: "lyric"
 ---
 
 Fireflies seeking thee upon thy ancient grave

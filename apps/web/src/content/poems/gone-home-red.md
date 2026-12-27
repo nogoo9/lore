@@ -9,6 +9,8 @@ artworkThumb: "poems/gone-home-red-plate-thumb.webp"
 artworkAlt: "Solemn foggy ridge lined with planted chipped blades and fluttering crimson cloaks under a dull ash sky after battle"
 featured: false
 order: 54
+themes: ["death-grief", "reflection-hope"]
+style: "narrative"
 ---
 
 Clashes of irons, screams of pain,

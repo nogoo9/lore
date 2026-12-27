@@ -10,6 +10,8 @@ artworkAlt: "Echoes, Anorien, and The Dark Knight kneeling beside a freezing fis
 companionNovelSlug: "flaw-in-the-heart"
 featured: true
 order: 2
+themes: ["myth-fantasy", "reflection-hope"]
+style: "refrain"
 ---
 
 An endless plain

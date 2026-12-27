@@ -9,6 +9,8 @@ artworkThumb: "poems/remembered-pain-plate-thumb.webp"
 artworkAlt: "A pale hand hovering above a silver sewing pin resting on a dried crimson petal and faded cloth band beside a cracked antique mirror threading crimson silk"
 featured: false
 order: 29
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 A whisper, a touch,

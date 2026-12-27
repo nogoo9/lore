@@ -9,6 +9,8 @@ artworkThumb: "poems/year-long-pain-plate-thumb.webp"
 artworkAlt: "A frost-etched gothic arched window at night showing a curving arc of silver lunar phases above bare hills, with an ornate brass-and-wood hourglass draining crimson sand into pale ash beside a wilted red rose on the stone sill"
 featured: false
 order: 67
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 A pain so deep

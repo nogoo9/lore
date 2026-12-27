@@ -21,7 +21,7 @@
 | :--- | :--- | :---: | :--- |
 | **Graphic Novels** | `/novels/` | 8 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, bonus art, and 3 W3C EPUBCheck 3.4 verified EPUB 3 downloads. |
 | **Fiction** | `/fiction/` | 5 | Illustrated *Desire’s Fool* novella, *Dream – Not Alone*, *The Whispering Hand*, *Small Little Lake*, and *Curfew on Cobblestone Street* with Dark/Parchment themes and spoiler-safe bonus panels. |
-| **Poems & Inscriptions** | `/poems/` | 87 (+ 23 haiku) | Hub-and-spoke anthology: era-filtered plate gallery (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK support, and standalone Haiku chapbook (`/poems/haiku/`). |
+| **Poems & Inscriptions** | `/poems/` | 163 (+ 23 haiku) | Hub-and-spoke anthology: era-filtered plate gallery (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK support, and standalone Haiku chapbook (`/poems/haiku/`). |
 | **Characters** | `/characters/` | 12 | Dramatis Personae cards, turnaround studies, and dossiers. |
 | **World Lore** | `/world/` | 9 | Cross-linked places, concepts, artifacts, and realms. |
 | **Short Films** | `/films/` | 13 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
@@ -36,7 +36,7 @@
 ```mermaid
 flowchart LR
   M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
-  P -->|"533 non-video files (265.24 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
+  P -->|"685 non-video files (294.35 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
   M -->|"13 MP4 films (167.42 MB)"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
   C["apps/web/src/ (Astro 7 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
   R2 -.->|"Images, posters, EPUB 3"| W

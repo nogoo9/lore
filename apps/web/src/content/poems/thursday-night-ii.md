@@ -9,6 +9,8 @@ artworkThumb: "poems/thursday-night-ii-plate-thumb.webp"
 artworkAlt: "Two blank vintage admission tickets held beneath the warm glowing bulbs of a rain-washed theater marquee at dusk"
 featured: false
 order: 21
+themes: ["light-playful", "love-devotion"]
+style: "lyric"
 ---
 
 Thursday galore!

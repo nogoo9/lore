@@ -94,6 +94,22 @@ const poems = defineCollection({
     artworkAlt: z.string().default(''),
     companionNovelSlug: z.string().optional(),
     form: z.enum(['poem', 'haiku']).default('poem'),
+    themes: z
+      .array(
+        z.enum([
+          'heartbreak-longing',
+          'love-devotion',
+          'death-grief',
+          'myth-fantasy',
+          'nature-seasons',
+          'reflection-hope',
+          'light-playful',
+        ]),
+      )
+      .default([]),
+    style: z
+      .enum(['lyric', 'narrative', 'sonnet', 'acrostic', 'tanka', 'bilingual', 'refrain'])
+      .default('lyric'),
     dateLabel: z.string().optional(),
     acrostic: z.boolean().default(false),
     order: z.number().int().default(0),

@@ -10,6 +10,8 @@ artworkAlt: "Anorien kneeling on a rainy twilight forest path hugging a giant st
 companionNovelSlug: "never-forgotten-always"
 featured: true
 order: 5
+themes: ["death-grief", "love-devotion"]
+style: "refrain"
 ---
 
 He padded toward me.

@@ -10,6 +10,8 @@ artworkAlt: "A braided hemp skipping rope with worn wooden handles resting among
 acrostic: true
 featured: false
 order: 85
+themes: ["love-devotion", "reflection-hope"]
+style: "acrostic"
 ---
 
 Simply

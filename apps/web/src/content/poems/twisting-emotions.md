@@ -9,6 +9,8 @@ artworkThumb: "poems/twisting-emotions-plate-thumb.webp"
 artworkAlt: "A dark wrought-iron corkscrew resting beside a shattered bottle spilling murky crimson-tinted ink that coils into dark spirals on wet stone"
 featured: false
 order: 46
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 Cork and screw

@@ -9,6 +9,8 @@ artworkThumb: "poems/no-war-plate-thumb.webp"
 artworkAlt: "At dusk on vast rolling desert dunes with faint smoke plumes on the horizon, a white dove holding an olive branch perches on an antique rifle planted muzzle-down beside a battered iron helmet, rusted oil barrel, and half-buried crimson shawl"
 featured: false
 order: 74
+themes: ["reflection-hope", "death-grief"]
+style: "lyric"
 ---
 
 Cries of peace to go unheard

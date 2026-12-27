@@ -9,6 +9,8 @@ artworkThumb: "poems/hope-will-only-kill-my-heart-plate-thumb.webp"
 artworkAlt: "On a worn timber table beside half-shut dark shutters overlooking a starry night sky, an iron brazier holds one lone glowing ember beside a crimson-wax-sealed compass chart, worn leather gloves, and an antique brass compass"
 featured: false
 order: 83
+themes: ["heartbreak-longing"]
+style: "lyric"
 ---
 
 Hope will only kill my heart

@@ -9,6 +9,8 @@ artworkThumb: "poems/velvet-rain-plate-thumb.webp"
 artworkAlt: "A barefoot young woman in a swirling dark burgundy velvet dress standing on wet midnight gothic cobblestones under a hazy moon, catching drifting golden sand rising through the rain beside wrought-iron streetlamps"
 featured: false
 order: 61
+themes: ["nature-seasons", "heartbreak-longing"]
+style: "lyric"
 ---
 
 Velvet rain

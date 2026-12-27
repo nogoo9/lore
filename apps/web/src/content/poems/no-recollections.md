@@ -9,6 +9,8 @@ artworkThumb: "poems/no-recollections-plate-thumb.webp"
 artworkAlt: "An abandoned fog-filled gallery lined with tall cracked gilded mirrors holding blank misty silhouettes, with crystal baubles and a fallen antique hand-mirror catching a beam of skylight across wet slate tiles"
 featured: false
 order: 84
+themes: ["heartbreak-longing", "death-grief"]
+style: "narrative"
 ---
 
 Shimmering reflections
