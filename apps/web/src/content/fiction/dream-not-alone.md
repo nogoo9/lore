@@ -1,6 +1,6 @@
 ---
 title: "Dream – Not Alone"
-subtitle: "Short Story · Adapted for Anorien"
+subtitle: "Paz Eterna & Anorien"
 kind: "Short Story"
 year: 2026
 originYear: 2003

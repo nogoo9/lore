@@ -1,6 +1,6 @@
 ---
 title: "Desire’s Fool"
-subtitle: "A Dark Fantasy Novella · Based on the concept art by eterna2"
+subtitle: "Desire’s Puppeteer, Anorien, Forest Weaver & Paz Eterna"
 kind: "Novella"
 year: 2026
 summary: "Prologue, Chapters I–V, and Epilogue (The Necromancer’s Cue), written alongside the Desire’s Fool graphic novel."
