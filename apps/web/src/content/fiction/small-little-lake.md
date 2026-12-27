@@ -1,6 +1,6 @@
 ---
 title: "Small Little Lake"
-subtitle: "Short Story · Fable (9 June 2002)"
+subtitle: "Standalone Fable"
 kind: "Short Story"
 year: 2026
 originYear: 2002

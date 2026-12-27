@@ -705,6 +705,27 @@ def main() -> None:
         with Image.open(src_img) as im:
             save_webp(im, OUT_ROOT / "fiction" / "curfew-on-cobblestone-street" / out_name, max_w=max_w, quality=86)
 
+    # 3i. Nothing of Life short story cover & inline plates (standalone 2005 story)
+    nol_ss = AI_ART / "2026-12-27_Nothing-Of-Life" / "short-story"
+    export_pair(
+        nol_ss / "2026-12-27_nothing-of-life_cover_3x4.jpg",
+        OUT_ROOT / "fiction" / "nothing-of-life-cover.webp",
+        OUT_ROOT / "fiction" / "nothing-of-life-cover-thumb.webp",
+        full_w=1280,
+        thumb_w=640,
+    )
+    nol_inserts = [
+        ("2026-12-27_nothing-of-life_01_cliff-and-frost_16x9.jpg", "01-cliff-and-frost.webp", 1920),
+        ("2026-12-27_nothing-of-life_02_the-waiting-figure_4x3.jpg", "02-the-waiting-figure.webp", 1600),
+        ("2026-12-27_nothing-of-life_03_warm-sun-and-release_16x9.jpg", "03-warm-sun-and-release.webp", 1920),
+    ]
+    for src_name, out_name, max_w in nol_inserts:
+        src_img = nol_ss / src_name
+        if not src_img.is_file():
+            raise FileNotFoundError(f"Missing Nothing of Life plate: {src_img}")
+        with Image.open(src_img) as im:
+            save_webp(im, OUT_ROOT / "fiction" / "nothing-of-life" / out_name, max_w=max_w, quality=86)
+
     # 4. Character portraits from Dramatis Personae (t02_p02.jpeg)
     dp_src = DF_SB / "2026-12-23_desires-fool_t02_p02.jpeg"
     with Image.open(dp_src) as im:

@@ -1,6 +1,6 @@
 ---
 title: "Curfew on Cobblestone Street"
-subtitle: "Short Story · Monday, Horlicks & Kopi"
+subtitle: "Monday, Horlicks & Kopi"
 kind: "Short Story"
 year: 2026
 summary: "Hired to recover a stolen brass relic after dark, Monday steps past the cathedral curfew gates with Kopi on her brim and six-meter Horlicks swinging a lantern overhead."
