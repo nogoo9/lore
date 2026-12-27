@@ -407,6 +407,13 @@ POEM_PLATES = {
     "time-to-leave": "2026-12-27_poem-plate_161_time-to-leave.jpg",
     "sandaras-tune": "2026-12-27_poem-plate_162_sandaras-tune.jpg",
     "sandaras-lament": "2026-12-27_poem-plate_163_sandaras-lament.jpg",
+    "a-fresh-new-day": "2026-12-27_poem-plate_164_a-fresh-new-day.jpg",
+    "confession": "2026-12-27_poem-plate_165_confession.jpg",
+    "sorrow-ends": "2026-12-27_poem-plate_166_sorrow-ends.jpg",
+    "i-miss-you": "2026-12-27_poem-plate_167_i-miss-you.jpg",
+    "choices": "2026-12-27_poem-plate_168_choices.jpg",
+    "star-light-star-bright": "2026-12-27_poem-plate_169_star-light-star-bright.jpg",
+    "crimson-tides": "2026-12-27_poem-plate_170_crimson-tides.jpg",
 }
 
 # Standalone Dramatis Personae-style profile avatars (3:4 masters -> uncropped dossier + 4:5 card)

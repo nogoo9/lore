@@ -125,6 +125,7 @@ export const poemEra = (year: number): { key: string; label: string } => {
   if (year >= 2008) return { key: '2008-2010', label: '2008–2010' };
   if (year === 2007) return { key: '2007', label: '2007' };
   if (year >= 2005) return { key: '2005-2006', label: '2005–2006' };
+  if (year <= 1999) return { key: '1996-1999', label: '1996–1999' };
   return { key: String(year), label: String(year) };
 };
 
