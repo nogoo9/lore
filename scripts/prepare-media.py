@@ -410,7 +410,7 @@ POEM_PLATES = {
     "a-fresh-new-day": "2026-12-27_poem-plate_164_a-fresh-new-day.jpg",
     "confession": "2026-12-27_poem-plate_165_confession.jpg",
     "sorrow-ends": "2026-12-27_poem-plate_166_sorrow-ends.jpg",
-    "i-miss-you": "2026-12-27_poem-plate_167_i-miss-you.jpg",
+    "i-miss-you": "2026-12-27_poem-plate_167_i-miss-you-v2.jpg",
     "choices": "2026-12-27_poem-plate_168_choices.jpg",
     "star-light-star-bright": "2026-12-27_poem-plate_169_star-light-star-bright.jpg",
     "crimson-tides": "2026-12-27_poem-plate_170_crimson-tides.jpg",
@@ -765,6 +765,7 @@ def main() -> None:
         "i-wanna-cry": "-v2",
         "dreams-in-dark": "-v2",
         "of-my-soul": "-v2",
+        "i-miss-you": "-v2",
     }
     for slug, fn in POEM_PLATES.items():
         suffix = poem_plate_suffix.get(slug, "")

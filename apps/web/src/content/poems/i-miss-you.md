@@ -3,13 +3,12 @@ title: "I Miss You"
 sourceWork: "Early Poems · 29 Nov"
 year: 1999
 originYear: 1999
-epigraph: "Unique is her - my love - I miss U!"
-artwork: "poems/i-miss-you-plate.webp"
-artworkThumb: "poems/i-miss-you-plate-thumb.webp"
-artworkAlt: "Novel with her messy dark bob, pointed ears, pocket watch, and crowned plush familiar looking back in twilight mist across a mossy clearing"
-acrostic: true
-themes: ["heartbreak-longing", "love-devotion"]
-style: "acrostic"
+epigraph: "I am the man of melancholy!"
+artwork: "poems/i-miss-you-plate-v2.webp"
+artworkThumb: "poems/i-miss-you-plate-thumb-v2.webp"
+artworkAlt: "An empty mossy woodland path winding through dark pines and oak trunks into silver-blue twilight fog"
+themes: ["heartbreak-longing"]
+style: "lyric"
 featured: false
 order: 203
 ---

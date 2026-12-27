@@ -2,7 +2,7 @@
 name: "Novel"
 epithet: "The Faerie Dreamer · Forgotten Playground"
 archetype: "Companion Realm"
-firstSeen: "\"I Miss You\" Acrostic (29 Nov 1999)"
+firstSeen: "2002 Illustrated Poems"
 portrait: "characters/novel-avatar.webp"
 cardPortrait: "characters/novel-avatar-card.webp"
 fullArt: "poems/as-you-sow-plate-v2.webp"
@@ -32,7 +32,7 @@ summary: "A faerie dreamer from eterna2’s 2002 illustrated poems who travels t
 **Novel** originates from **eterna2**’s **2002** illustrated poems alongside **E2bi**. She has a messy dark bob, pointed faerie ears, a beaded necklace, wrist wraps, an **`I'M NOVEL`** stitched tunic, cuffed denim shorts, and curly-toed leather jester boots with tiny bells.
 
 - **Artifacts:** A stitched, bodiless **plush familiar** made of a round head, pointed ears, a tiny gold crown, striped dangling arms, and bird-like feet, plus a brass **pocket watch** on a chain marking passing time while leaving her dreams open to shape.
-- **Role in the Archive:** An early November 1999 acrostic ([*I Miss You*](/poems/i-miss-you/)) spells **`I MISS U NOVEL`** down its left margin. Novel crosses the same cold woods and dark fields as E2bi, spotting glistening frost, pine-scented air, and sunbreaks through storm clouds. Her plates appear in [***As you sow so shall you reap***](/poems/as-you-sow/), walking glowing golden grain under a starless sky ([*Dreams in Dark*](/poems/dreams-in-dark/)), and pointing out a rainbow after rain beside E2bi ([*Of my Soul*](/poems/of-my-soul/)).
+- **Role in the Archive:** Novel crosses the same cold woods and dark fields as E2bi, spotting glistening frost, pine-scented air, and sunbreaks through storm clouds. Her plates appear in [***As you sow so shall you reap***](/poems/as-you-sow/), walking glowing golden grain under a starless sky ([*Dreams in Dark*](/poems/dreams-in-dark/)), and pointing out a rainbow after rain beside E2bi ([*Of my Soul*](/poems/of-my-soul/)).
 
 ### Dynamic Together
 
