@@ -214,6 +214,7 @@ CONCEPT_SHEETS = {
     "e2bi-and-novel-together": CONCEPT_ROOT / "e2bi" / "2026-12-25_e2bi-and-novel_dynamic-together.jpg",
     "monday-turnaround-v4-2k": MONDAY_DIR / "2026-12-27_monday_turnaround-sheet-v4-2k.png",
     "monday-turnaround-lookdev-pale-2k": MONDAY_DIR / "2026-12-26_monday_turnaround-lookdev-pale-2k.jpg",
+    "giant-horlicks-turnaround-2k": MONDAY_DIR / "2026-12-28_giant-horlicks_turnaround-sheet-2k.png",
     "monday-alt-red-plaid-v3": MONDAY_DIR / "2026-12-26_monday_alt-costume-red-plaid_turnaround-v3.jpg",
     "monday-alt-red-plaid-lookdev-pale-2k": MONDAY_DIR / "2026-12-26_monday_alt-costume-red-plaid_lookdev-pale-2k.jpg",
     "monday-alt-red-plaid-key-art-v2": MONDAY_DIR / "2026-12-26_monday_alt-costume-red-plaid_key-art-v2.jpg",
