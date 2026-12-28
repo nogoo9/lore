@@ -24,7 +24,7 @@
 | **Poems & Inscriptions** | `/poems/` | 170 (+ 23 haiku) | Hub-and-spoke anthology: era-filtered plate gallery (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK support, and standalone Haiku chapbook (`/poems/haiku/`). |
 | **Characters** | `/characters/` | 12 | Dramatis Personae cards, turnaround studies, and dossiers. |
 | **World Lore** | `/world/` | 9 | Cross-linked places, concepts, artifacts, and realms. |
-| **Short Films** | `/films/` | 13 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
+| **Short Films** | `/films/` | 14 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
 | **Gallery** | `/gallery/` | 8 rooms | Curated rooms for 4K desktop wallpapers, 9:16 mobile lock screens, watercolor & ink sets, model sheets, and 2004–2006 originals. |
 | **Blog** | `/blog/` | 1 | Making-of notes, process strips, and early drafts with Dark/Parchment reading modes. |
 | **3D Lab** | `/lab/` | 1 | Click-to-load Three.js isometric diorama of E2bi, Novel, and Monday & Horlicks with 4 render modes (`Raw`, `Pixel 3x`, `Soft`, `Scale2x`), stationary idle loops, and 9 skills. |
@@ -36,8 +36,8 @@
 ```mermaid
 flowchart LR
   M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
-  P -->|"705 non-video files (298.66 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
-  M -->|"13 MP4 films (167.42 MB)"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
+  P -->|"706 non-video files (298.51 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
+  M -->|"14 MP4 films (340.27 MB)"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
   C["apps/web/src/ (Astro 7 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
   R2 -.->|"Images, posters, EPUB 3"| W
   YT -.->|"Lazy youtube-nocookie embeds"| W
@@ -122,6 +122,7 @@ Deployment targets **Cloudflare Workers Static Assets** via [`apps/web/wrangler.
 | Demon Hunter — New Year 2027 Special | `JVPvjfzQI34` | https://youtube.com/shorts/JVPvjfzQI34 |
 | Starlight & Dragon Flame — New Year 2027 Song | `wdux9zl-Jdc` | https://youtube.com/shorts/wdux9zl-Jdc |
 | Curfew on Cobblestone Street | `UdMxbyl7_Xk` | https://youtu.be/UdMxbyl7_Xk |
+| Curfew on Cobblestone Street v2 | `fFWbBkWLRCw` | https://youtu.be/fFWbBkWLRCw |
 
 ---
 

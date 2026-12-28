@@ -927,6 +927,31 @@ def main() -> None:
         shutil.copy2(curfew_mp4, dst_curfew)
     extract_poster(dst_curfew, OUT_ROOT / "films" / "curfew-on-cobblestone-street-poster.webp", seek_sec=5.5)
 
+    # 5l. Curfew on Cobblestone Street — Noir Short Film (0:54 1080p 16:9 narrated cut)
+    curfew_noir_mp4 = MONDAY_DIR / "curfew2" / "render" / "curfew-on-cobblestone-street_master-1080p.mp4"
+    curfew_noir_thumb = MONDAY_DIR / "curfew2" / "2026-12-27_curfew2_04_alley-ambush.jpeg"
+    if not curfew_noir_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {curfew_noir_mp4}")
+    dst_curfew_noir = OUT_ROOT / "films" / "curfew-on-cobblestone-street-noir.mp4"
+    dst_curfew_noir.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_curfew_noir.exists() or dst_curfew_noir.stat().st_size != curfew_noir_mp4.stat().st_size:
+        shutil.copy2(curfew_noir_mp4, dst_curfew_noir)
+    if curfew_noir_thumb.is_file():
+        with Image.open(curfew_noir_thumb) as im:
+            rgb = im.convert("RGB")
+            w, h = rgb.size
+            tr = 16 / 9
+            if abs(w / h - tr) > 0.01:
+                if w / h > tr:
+                    nw = round(h * tr)
+                    rgb = rgb.crop(((w - nw) // 2, 0, (w + nw) // 2, h))
+                else:
+                    nh = round(w / tr)
+                    rgb = rgb.crop((0, (h - nh) // 2, w, (h + nh) // 2))
+            save_webp(rgb, OUT_ROOT / "films" / "curfew-on-cobblestone-street-noir-poster.webp", max_w=960, quality=82)
+    else:
+        extract_poster(dst_curfew_noir, OUT_ROOT / "films" / "curfew-on-cobblestone-street-noir-poster.webp", seek_sec=22.0)
+
     # 6. EPUB 3 downloadable editions
     epubs = [
         (DF_SB / "Desires-Fool_eterna2.epub", OUT_ROOT / "epubs" / "Desires-Fool_eterna2.epub"),
