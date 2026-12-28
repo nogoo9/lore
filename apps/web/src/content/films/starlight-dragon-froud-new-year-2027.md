@@ -13,6 +13,11 @@ posterKey: "films/starlight-dragon-froud-new-year-2027-poster-v2.webp"
 summary: "A vertical 9:16 New Year 2027 animated musical short from the Brian Froud and alien spacescape edition of Starlight & Dragon Flame. Anorien, her lichen-antlered candle wyrm, Monday, Kopi, and colossal sewn-mouth Horlicks stand beneath golden fireworks and a ringed gas giant, closing on a lantern-bearing button-eyed cat."
 companionNovelSlug: "nightmare-in-nyctophobia"
 companionNovelLabel: "Nightmare in Nyctophobia"
+galleryLinks:
+  - { label: "Mobile Wallpapers", href: "/gallery/mobile-wallpapers/#starlight-dragon" }
+  - { label: "Watercolor Edition", href: "/gallery/nocturnal-watercolor/#watercolor-cosmic" }
+  - { label: "Manga Ink Edition", href: "/gallery/manga-and-ink/#ink-starlight" }
+  - { label: "Monday Model Sheets", href: "/gallery/model-sheets/#monday-sheets" }
 featured: true
 order: 12
 ---

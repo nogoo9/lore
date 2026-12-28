@@ -119,6 +119,11 @@ const sections = [
             Lore · {loreTitle(slug)}
           </a>
         ))}
+        {data.production && (
+          <a class="btn btn-sm" href="#production-resources">
+            Film &amp; Voice Resources ↓
+          </a>
+        )}
       </div>
 
       {data.fullArt && (
@@ -343,6 +348,111 @@ const sections = [
       </div>
     </section>
   ))}
+
+  {data.production && (
+    <section class="band character-resources" id="production-resources" aria-label="Film and voice resources">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="section-num">PRODUCTION</span>
+          <div>
+            <h2>Film &amp; Voice Resources</h2>
+            <p class="gallery-section-sub">Reference settings for voice casting, pronunciation, and shot continuity in future films.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="resources-grid">
+        <div class="resources-card">
+          <h3>Voice Casting</h3>
+          <dl class="meta-table resources-meta">
+            {data.production.primaryVoice && (
+              <>
+                <dt>Locked Voice</dt>
+                <dd>
+                  <code class="resources-code">{data.production.primaryVoice}</code>
+                  {data.production.primaryVoiceNote && (
+                    <span class="resources-note">{data.production.primaryVoiceNote}</span>
+                  )}
+                </dd>
+              </>
+            )}
+            {data.production.ttsModel && (
+              <>
+                <dt>TTS Model</dt>
+                <dd>{data.production.ttsModel}</dd>
+              </>
+            )}
+            {data.production.videoModel && (
+              <>
+                <dt>Video Model</dt>
+                <dd>{data.production.videoModel}</dd>
+              </>
+            )}
+          </dl>
+
+          {data.production.altVoices.length > 0 && (
+            <>
+              <h4 class="resources-subhead">Other Tested Voices</h4>
+              <table class="resources-table">
+                <thead>
+                  <tr>
+                    <th>Voice ID</th>
+                    <th>Role / Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.production.altVoices.map((v) => (
+                    <tr>
+                      <td>
+                        <code class="resources-code">{v.id}</code>
+                        {v.label && <span class="resources-role">{v.label}</span>}
+                      </td>
+                      <td>{v.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+        </div>
+
+        {data.production.pronunciations.length > 0 && (
+          <div class="resources-card">
+            <h3>Pronunciation Guide</h3>
+            <table class="resources-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>TTS Spelling</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.production.pronunciations.map((item) => (
+                  <tr>
+                    <td><strong>{item.term}</strong></td>
+                    <td><code class="resources-code">{item.spelling}</code></td>
+                    <td>{item.note ?? ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {data.production.notes.length > 0 && (
+        <div class="info-panel resources-notes">
+          <h3>Delivery &amp; Continuity Notes</h3>
+          <ul>
+            {data.production.notes.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )}
 
   <script>
     for (const plate of document.querySelectorAll<HTMLElement>('[data-variant-plate]')) {

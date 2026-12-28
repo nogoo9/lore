@@ -952,6 +952,25 @@ def main() -> None:
     else:
         extract_poster(dst_curfew_noir, OUT_ROOT / "films" / "curfew-on-cobblestone-street-noir-poster.webp", seek_sec=22.0)
 
+    # 5m. Curfew on Cobblestone Street v2 — film concept stills & impact montage frames
+    # (S1, S3a, and S6 match SHA-256 of late-for-curfew, 02-pocket-watch, and 05-harbor-dawn; reused in gallery.ts)
+    curfew2_dir = MONDAY_DIR / "curfew2"
+    curfew2_stills = [
+        (curfew2_dir / "2026-12-27_curfew2_02_watchers-in-the-brick.jpeg", "02-watchers-in-the-brick.webp"),
+        (curfew2_dir / "2026-12-28_curfew2_03b_insert-watch-ecu.jpeg", "03b-watch-insert.webp"),
+        (curfew2_dir / "2026-12-27_curfew2_04_alley-ambush.jpeg", "04-alley-ambush.webp"),
+        (curfew2_dir / "2026-12-28_curfew2_04b_insert-horlicks-eyes-cu.jpeg", "04b-horlicks-eyes-insert.webp"),
+        (curfew2_dir / "2026-12-27_curfew2_05_back-room-den.jpeg", "05-back-room-den-v11.webp"),
+        (curfew2_dir / "2026-12-27_curfew2_07_archway-outro.jpeg", "07-archway-outro.webp"),
+        (curfew2_dir / "video" / "impact_frames" / "IF1_lantern-paw-sweep.jpg", "if1-lantern-paw-sweep.webp"),
+        (curfew2_dir / "video" / "impact_frames" / "IF2_wererat-tumble.jpg", "if2-wererat-tumble.webp"),
+        (curfew2_dir / "video" / "impact_frames" / "IF3_puddle-shockwave.jpg", "if3-puddle-shockwave.webp"),
+    ]
+    for src_img, out_name in curfew2_stills:
+        if src_img.is_file():
+            with Image.open(src_img) as im:
+                save_webp(im, OUT_ROOT / "gallery" / "curfew-v2" / out_name, max_w=1920, quality=86)
+
     # 6. EPUB 3 downloadable editions
     epubs = [
         (DF_SB / "Desires-Fool_eterna2.epub", OUT_ROOT / "epubs" / "Desires-Fool_eterna2.epub"),
@@ -997,6 +1016,21 @@ def main() -> None:
     if about_src.is_file():
         with Image.open(about_src) as im:
             save_webp(im, OUT_ROOT / "about" / "eterna2-island.webp", max_w=960, quality=86)
+
+    # 6e. Making-of v2 blog post S5 before/after plates (v5 reuses gallery/curfew-v2/05-back-room-den.webp)
+    s5_blog_out = OUT_ROOT / "blog" / "the-making-of-curfew-on-cobblestone-street"
+    s5_archive = MONDAY_DIR / "curfew2" / "archive"
+    s5_before_plates = [
+        (s5_archive / "2026-12-27_curfew2_05_back-room-den_v1.jpeg", "s5-v1-original.webp"),
+        (s5_archive / "2026-12-27_curfew2_05_back-room-den_v2.jpeg", "s5-v2-before-pillow.webp"),
+    ]
+    # Note: zoomed Before/After cutout cards (s5-cut-monday, s5-cut-ledger, s5-cut-crate) are generated
+    # by a dedicated split-crop step (kept intact in OUT_ROOT/blog/the-making-of-curfew-on-cobblestone-street/).
+    for src_img, dst_name in s5_before_plates:
+        if src_img.is_file():
+            s5_blog_out.mkdir(parents=True, exist_ok=True)
+            with Image.open(src_img) as im:
+                save_webp(im, s5_blog_out / dst_name, max_w=1280, quality=84)
 
     # 7. Write R2 upload manifest
     manifest_entries = []

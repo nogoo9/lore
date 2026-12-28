@@ -4,10 +4,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FilterChips from '../../components/FilterChips.astro';
 import { resolveMedia as resolve } from '../../lib/media';
 import { formatDuration, parseAspect, parseSeconds } from '../../lib/films';
-const films = (await getCollection('films')).sort((a, b) => a.data.order - b.data.order);
+const [filmEntries, fictionEntries] = await Promise.all([
+  getCollection('films'),
+  getCollection('fiction'),
+]);
+const films = filmEntries.sort((a, b) => a.data.order - b.data.order);
+const fictionById = new Map(fictionEntries.map((entry) => [entry.id, entry.data]));
 
 const payload = films.map((f, idx) => {
   const aspect = parseAspect(f.data.aspectRatio);
+  const compFiction = f.data.companionFictionSlug ? fictionById.get(f.data.companionFictionSlug) : undefined;
   return {
     id: f.id,
     index: idx,
@@ -26,7 +32,13 @@ const payload = films.map((f, idx) => {
     posterUrl: resolve(f.data.posterKey),
     companionNovelSlug: f.data.companionNovelSlug ?? '',
     companionNovelLabel: f.data.companionNovelLabel ?? '',
+    companionFictionSlug: f.data.companionFictionSlug ?? '',
+    companionFictionTitle: compFiction?.title ?? '',
+    companionFictionKind: compFiction?.kind ?? '',
     companionPoemId: f.data.companionPoemId ?? '',
+    scriptHref: f.data.scriptHref ?? '',
+    blogHref: f.data.blogHref ?? '',
+    galleryLinks: f.data.galleryLinks,
   };
 });
 
@@ -160,11 +172,43 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
                 Read {initial.companionNovelLabel || 'Graphic Novel'} →
               </a>
             )}
+            {initial.companionFictionSlug && (
+              <a
+                class:list={['btn', 'btn-sm', !initial.companionNovelSlug && 'btn-primary']}
+                id="link-fiction"
+                href={`/fiction/${initial.companionFictionSlug}/`}
+                title={`Read ${initial.companionFictionTitle || initial.companionFictionKind || 'Story'}`}
+              >
+                Read {initial.companionFictionKind || 'Story'} →
+              </a>
+            )}
             {initial.companionPoemId && (
               <a class="btn btn-sm" id="link-poem" href={`/poems/${initial.companionPoemId}/`}>
                 Read Poem →
               </a>
             )}
+            {initial.scriptHref && (
+              <a class="btn btn-sm" id="link-script" href={initial.scriptHref}>
+                Production Script →
+              </a>
+            )}
+            {initial.blogHref && (
+              <a class="btn btn-sm" id="link-blog" href={initial.blogHref}>
+                Making-Of →
+              </a>
+            )}
+          </div>
+        </div>
+        <div
+          class="theater-gallery-links"
+          id="theater-gallery-links"
+          hidden={initial.galleryLinks.length === 0}
+        >
+          <span class="theater-gallery-label">Gallery &amp; Art</span>
+          <div class="theater-gallery-pills" id="theater-gallery-pills">
+            {initial.galleryLinks.map((link) => (
+              <a class="gallery-jump-pill" href={link.href}>{link.label}</a>
+            ))}
           </div>
         </div>
       </div>
@@ -215,6 +259,11 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
   <script>
     import { createFullscreenController } from '../../lib/fullscreen';
 
+    interface GalleryLink {
+      label: string;
+      href: string;
+    }
+
     interface FilmItem {
       id: string;
       index: number;
@@ -233,7 +282,13 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       posterUrl: string;
       companionNovelSlug: string;
       companionNovelLabel: string;
+      companionFictionSlug: string;
+      companionFictionTitle: string;
+      companionFictionKind: string;
       companionPoemId: string;
+      scriptHref: string;
+      blogHref: string;
+      galleryLinks: GalleryLink[];
     }
 
     const payloadEl = document.getElementById('films-payload');
@@ -248,6 +303,8 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
     const synopsisEl = document.getElementById('theater-synopsis') as HTMLDetailsElement | null;
     const summaryEl = document.getElementById('theater-summary');
     const linksWrap = document.getElementById('theater-links');
+    const galleryWrap = document.getElementById('theater-gallery-links');
+    const galleryPillsWrap = document.getElementById('theater-gallery-pills');
     const prevBtn = document.getElementById('film-prev') as HTMLButtonElement | null;
     const nextBtn = document.getElementById('film-next') as HTMLButtonElement | null;
     const fsPrevBtn = document.getElementById('fs-prev') as HTMLButtonElement | null;
@@ -387,12 +444,46 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
         a.textContent = `Read ${item.companionNovelLabel || 'Graphic Novel'} →`;
         linksWrap.appendChild(a);
       }
+      if (item.companionFictionSlug) {
+        const a = document.createElement('a');
+        a.className = item.companionNovelSlug ? 'btn btn-sm' : 'btn btn-primary btn-sm';
+        a.href = `/fiction/${item.companionFictionSlug}/`;
+        a.title = `Read ${item.companionFictionTitle || item.companionFictionKind || 'Story'}`;
+        a.textContent = `Read ${item.companionFictionKind || 'Story'} →`;
+        linksWrap.appendChild(a);
+      }
       if (item.companionPoemId) {
         const a = document.createElement('a');
         a.className = 'btn btn-sm';
         a.href = `/poems/${item.companionPoemId}/`;
         a.textContent = 'Read Poem →';
         linksWrap.appendChild(a);
+      }
+      if (item.scriptHref) {
+        const a = document.createElement('a');
+        a.className = 'btn btn-sm';
+        a.href = item.scriptHref;
+        a.textContent = 'Production Script →';
+        linksWrap.appendChild(a);
+      }
+      if (item.blogHref) {
+        const a = document.createElement('a');
+        a.className = 'btn btn-sm';
+        a.href = item.blogHref;
+        a.textContent = 'Making-Of →';
+        linksWrap.appendChild(a);
+      }
+      if (galleryWrap && galleryPillsWrap) {
+        galleryPillsWrap.innerHTML = '';
+        const validLinks = (item.galleryLinks ?? []).filter((link) => link.href.startsWith('/'));
+        galleryWrap.hidden = validLinks.length === 0;
+        for (const link of validLinks) {
+          const a = document.createElement('a');
+          a.className = 'gallery-jump-pill';
+          a.href = link.href;
+          a.textContent = link.label;
+          galleryPillsWrap.appendChild(a);
+        }
       }
     };
 

@@ -15,6 +15,13 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
+const companionFilms = (await getCollection('films'))
+  .filter((f) => f.data.companionFictionSlug === entry.id)
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order);
+const shortFilmLabel = (title: string) => {
+  const prefix = `${entry.data.title} — `;
+  return title.startsWith(prefix) ? title.slice(prefix.length) : title;
+};
 const rawHtml = entry.rendered?.html ?? '';
 const renderedHtml = isRemoteMedia(MEDIA_BASE_URL)
   ? rawHtml.replace(/(src|srcset|data-lightbox-src)="\/media\/([^"]+)"/g, (_, attr: string, key: string) => `${attr}="${resolve(key)}"`)
@@ -36,13 +43,24 @@ const hasToc = toc.length > 0;
     </p>
     <h1>{entry.data.title}</h1>
     <p>{entry.data.subtitle}</p>
-    <div class="cross-links">
-      {entry.data.companionNovelSlug && (
-        <a class="btn btn-primary btn-sm" href={`/novels/${entry.data.companionNovelSlug}/`}>
-          View Companion Graphic Novel →
-        </a>
-      )}
-    </div>
+    {(entry.data.companionNovelSlug || companionFilms.length > 0) && (
+      <div class="cross-links">
+        {entry.data.companionNovelSlug && (
+          <a class="btn btn-primary btn-sm" href={`/novels/${entry.data.companionNovelSlug}/`}>
+            View Companion Graphic Novel →
+          </a>
+        )}
+        {companionFilms.map((film, idx) => (
+          <a
+            class:list={['btn', 'btn-sm', !entry.data.companionNovelSlug && idx === 0 && 'btn-primary']}
+            href={`/films/?film=${film.id}`}
+            title={`Watch ${film.data.title}`}
+          >
+            Watch {shortFilmLabel(film.data.title)} ({film.data.duration}) →
+          </a>
+        ))}
+      </div>
+    )}
   </section>
 
   <div class={hasToc ? 'reading-layout reading-layout--blog' : 'reading-layout reading-layout--centered'}>

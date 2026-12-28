@@ -130,6 +130,39 @@ appearances: ["nightmare-in-nyctophobia"]
 order: 12
 featured: false
 summary: "A deadpan witch who wears black flannel, has actual night blindness, and travels with two stitched cat dolls: Kopi on her hat brim and Horlicks, who grows past six meters tall."
+production:
+  ttsModel: "gemini-3.8-flash-tts (24 kHz source, resample to 48 kHz stereo)"
+  primaryVoice: "voice_4bwzuwi3repd"
+  primaryVoiceNote: "Custom prompted voice. Dry mid-20s delivery with a wry noir edge. Locked from Curfew on Cobblestone Street v2."
+  videoModel: "gemini-omni-1.2-flash (1080p, 16:9, 24 fps CFR)"
+  altVoices:
+    - id: "Aoede"
+      label: "Kopi SFX"
+      note: "Short kitten mew cue (high-pass 350 Hz, 0.45s or shorter)."
+    - id: "en-us-assistant-1"
+      label: "Prebuilt fallback"
+      note: "Low pitch, age 29. Best non-custom dry deadpan fit with natural pauses."
+    - id: "voice_z6azzb490b5g"
+      label: "Alternate prompted A"
+      note: "Early-20s flat monotone with clipped consonants."
+    - id: "voice_ncgeikyeugi1"
+      label: "Alternate prompted B"
+      note: "Low dry contralto, articulated deadpan pacing."
+  pronunciations:
+    - term: "Horlicks"
+      spelling: "Hor-licks"
+      note: "Hyphenated spelling locks the final s and stops 'Horrocks' or 'Horlick' drifts. 'Hor licks' with a space also works; avoid 'Hawr-licks' (misread as 'How are licks')."
+    - term: "Kopi"
+      spelling: "Koh-pee"
+      note: "Prevents 'copy' and 'copy's' misreads in narration and captions."
+  notes:
+    - "Replicated voice cloning requires a separate consent_audio recording, so custom prompted voices are the usable path for casting."
+    - "Pass short per-beat --style cues (for example 'dry, matter-of-fact' or 'low, taut, clear consonants') instead of one flat style across the whole script."
+    - "Generate lines split across a cut as one continuous TTS take without ellipses, then slice at the pause midpoint so pitch does not reset."
+    - "Avoid dense sibilant clusters on short beats; add a 5.5 to 8.5 kHz de-esser on lines with repeated s sounds, and verify every stem by ear or transcription."
+    - "In image-to-video prompts for Horlicks, name both anatomical and viewer side: anatomical right eye (viewer's left) is amber X-button, anatomical left eye (viewer's right) is violet X-button, notched right ear is viewer's left. Do not flip shots horizontally."
+    - "Keep Horlicks's mouth locked shut in giant mode with taut stitches and zero lip movement; avoid verbs like snarl, roar, jaw, or lips. State explicitly that exactly one Kopi sits on Monday's hat brim."
+    - "Mute native Omni audio except isolated, verified spot ambience or SFX stems."
 ---
 
 Monday wears charcoal plaid flannel because picking out clothes takes too long. An alternate crimson-plaid outfit swaps in a cropped tied shirt, pleated tartan skirt, patterned lace thigh-high stockings, and red hatband. She has actual night blindness and dislikes sitting in the dark. Give her open air, steady daylight, and nothing to think about, and she will stare at a wall for an hour without complaint. Asking her to brainstorm or unpack feelings gets a flat glare through round wire-rimmed glasses.

@@ -13,6 +13,9 @@ summary: "A rain-soaked animated adaptation of eterna2’s 2005 poem “A Hug.�
 companionNovelSlug: "never-forgotten-always"
 companionNovelLabel: "Never Forgotten, Always"
 companionPoemId: "a-hug"
+galleryLinks:
+  - { label: "Anorien Model Sheets", href: "/gallery/model-sheets/#main-cast-sheets" }
+  - { label: "2004 Original Study", href: "/gallery/archival-originals/#early-studies" }
 featured: true
 order: 7
 ---

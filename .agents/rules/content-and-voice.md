@@ -59,3 +59,20 @@ Whenever adding a **new graphic novel, poem, fiction piece, short film, or conce
    - Run `moon run :check`, R2 build (`PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz`), `REQUIRE_DIST=1 bun test`, and `bun run security`.
    - Visually inspect `/characters/`, any updated character dossier, and `/world/` in Chrome (`naturalWidth > 0`, unclipped medallions/borders, clean copy).
    - After merging, verify the updated pages live on `https://lore.nogoo9.xyz/`.
+
+## 3. Homepage Cover Ordering Rules
+
+Keep `apps/web/src/pages/index.astro` aligned with these rules whenever adding or updating works:
+
+1. **Hero triptych (first section):** Randomize all 3 portrait cards client-side on load by picking 1 graphic novel, 1 portrait short-fiction entry (`coverAspect !== '16 / 9'`), and 1 illustrated poem, then shuffling them across the left, center, and right slots. Keep valid SSR fallback cards (most recent per category) in the static HTML.
+2. **All remaining homepage sections (most recent first, matched to orientation with zero orphan cards):**
+   - **Graphic Novels, Fiction, Dramatis Personae, World Lore Codex, and Short Films (including series order):** sort by `order` descending (`b.data.order - a.data.order`). Always append new entries at the highest `order` number.
+   - **Poems & Inscriptions:** sort by `year` descending, then `order` ascending (`Number(b.data.year) - Number(a.data.year) || a.data.order - b.data.order`), because poems are stored newest-year first (`2026` → `1996`).
+   - **Orientation & balanced grid caps (no mixed crops, no orphan trailing row):**
+     - `01 Graphic Novels` (`3:4`/`2:3` portrait): `1` latest featured + `6` in `grid-3` (`2×3`).
+     - `02 Novella & Short Fiction`: full-width `16:9` cards first (`grid-column: 1 / -1`), then an even count of most-recent `3:4` portrait cards in `grid-2` (currently `4` = `2×2`).
+     - `03 Poems & Inscriptions` (`3:4` plates): `1` latest featured + `6` in `grid-3` (`2×3`).
+     - `04 Dramatis Personae` (`4:5` avatars): top `4` in `grid-4` (`1×4`).
+     - `05 World Lore Codex` (`16:9` plates): multiples of `3` in `grid-3` (currently all `9` = `3×3`).
+     - `06 Short Films & Musicals` (`16:9` posters): `1` latest featured series + `4` next most recent series in `grid-4` (`1×4`).
+     - Link each section header to its full archive with the total count when capped.

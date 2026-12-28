@@ -16,14 +16,16 @@ const [novels, fiction, poems, characters, loreEntries, films] = await Promise.a
   getCollection('films'),
 ]);
 
-const sortedNovels = novels.sort((a, b) => a.data.order - b.data.order);
-const sortedFiction = fiction.sort((a, b) => a.data.order - b.data.order);
-const allPoems = poems.sort((a, b) => a.data.order - b.data.order);
+const sortedNovels = [...novels].sort((a, b) => b.data.order - a.data.order);
+const sortedFiction = [...fiction].sort((a, b) => b.data.order - a.data.order);
+const allPoems = [...poems].sort(
+  (a, b) => (Number(b.data.year) || 0) - (Number(a.data.year) || 0) || a.data.order - b.data.order
+);
 const sortedPoems = allPoems.filter((p) => p.data.form !== 'haiku');
 const haikuCount = allPoems.filter((p) => p.data.form === 'haiku').length;
-const sortedCharacters = characters.sort((a, b) => a.data.order - b.data.order);
-const sortedLore = loreEntries.sort((a, b) => a.data.order - b.data.order);
-const sortedFilms = films.sort((a, b) => a.data.order - b.data.order);
+const sortedCharacters = [...characters].sort((a, b) => b.data.order - a.data.order);
+const sortedLore = [...loreEntries].sort((a, b) => b.data.order - a.data.order);
+const sortedFilms = [...films].sort((a, b) => b.data.order - a.data.order);
 
 const filmSeries: {
   name: string;
@@ -59,15 +61,49 @@ const filmResSummary = (seriesName: string) => {
   return aspects.length === 1 ? aspects[0].replace(/\s*\/\s*/g, ':') : 'Mixed';
 };
 
-const desiresFool = sortedNovels.find((n) => n.id === 'desires-fool');
-const restNovels = sortedNovels.filter((n) => n.id !== 'desires-fool');
+const featuredNovel = sortedNovels[0];
+const restNovels = sortedNovels.slice(1, 7);
+const wideHomeFiction = sortedFiction.filter((s) => s.data.coverAspect === '16 / 9');
+const portraitHomeFiction = sortedFiction.filter((s) => s.data.coverAspect !== '16 / 9').slice(0, 4);
+const homeFiction = [...wideHomeFiction, ...portraitHomeFiction];
 const featuredPoem = sortedPoems[0];
 const restPoems = sortedPoems.slice(1, 7);
 const featuredSeries = filmSeries[0];
-const restSeries = filmSeries.slice(1);
-const nightViewPoem = sortedPoems.find((p) => p.id === 'night-view');
-const dreamNotAlone = sortedFiction.find((s) => s.id === 'dream-not-alone');
+const restSeries = filmSeries.slice(1, 5);
 const notAloneFilm = sortedFilms.find((f) => f.id === 'not-alone');
+
+const heroTriptychPool = {
+  novels: sortedNovels.map((n) => ({
+    href: `/novels/${n.id}/`,
+    img: resolve(n.data.coverThumb ?? n.data.cover),
+    alt: `${n.data.title} graphic novel cover`,
+    kicker: `Graphic Novel · ${n.data.pages.length}p${n.data.bonusArt.length > 0 ? ` + ${n.data.bonusArt.length}` : ''}`,
+    title: n.data.title,
+  })),
+  fiction: sortedFiction
+    .filter((s) => s.data.coverAspect !== '16 / 9')
+    .map((s) => ({
+      href: `/fiction/${s.id}/`,
+      img: resolve(s.data.coverThumb ?? s.data.cover),
+      alt: `${s.data.title} illustration`,
+      kicker: s.data.kind,
+      title: s.data.title,
+    })),
+  poems: sortedPoems
+    .filter((p) => Boolean(p.data.artwork))
+    .map((p) => ({
+      href: `/poems/${p.id}/`,
+      img: resolve(p.data.artworkThumb ?? p.data.artwork!),
+      alt: p.data.artworkAlt || `${p.data.title} illustrated poem plate`,
+      kicker: 'Illustrated Poem',
+      title: p.data.title,
+    })),
+};
+const heroDefaultCards = [
+  heroTriptychPool.poems[0],
+  heroTriptychPool.novels[0],
+  heroTriptychPool.fiction[0],
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
 const newYearFilm = sortedFilms.find((f) => f.id === 'demon-hunter-new-year-2027');
 const newYearFilmAlt = sortedFilms.find((f) => f.id === 'starlight-dragon-froud-new-year-2027');
 const newYearSongs = [
@@ -161,48 +197,47 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
       </div>
     </div>
 
-    <div class="hero-triptych" aria-label="Featured works">
-      {nightViewPoem?.data.artwork && (
-        <a class="cover-frame triptych-left" href={`/poems/${nightViewPoem.id}/`}>
+    <div class="hero-triptych" id="hero-triptych" aria-label="Featured works">
+      {heroDefaultCards[0] && (
+        <a class="cover-frame triptych-left" data-triptych-slot="0" href={heroDefaultCards[0].href}>
           <img
-            src={resolve(nightViewPoem.data.artworkThumb ?? nightViewPoem.data.artwork)}
-            alt="Night View illustrated poem plate"
+            src={heroDefaultCards[0].img}
+            alt={heroDefaultCards[0].alt}
             loading="eager"
           />
           <div class="cover-caption">
-            <span>Illustrated Poem</span>
-            <strong>{nightViewPoem.data.title}</strong>
+            <span>{heroDefaultCards[0].kicker}</span>
+            <strong>{heroDefaultCards[0].title}</strong>
           </div>
         </a>
       )}
-      {desiresFool && (
-        <a class="cover-frame triptych-center" href="/novels/desires-fool/">
+      {heroDefaultCards[1] && (
+        <a class="cover-frame triptych-center" data-triptych-slot="1" href={heroDefaultCards[1].href}>
           <img
-            src={resolve(desiresFool.data.cover)}
-            alt="Desire’s Fool graphic novel cover"
+            src={heroDefaultCards[1].img}
+            alt={heroDefaultCards[1].alt}
             loading="eager"
           />
           <div class="cover-caption">
-            <span>
-              Flagship Novel · {desiresFool.data.pages.length}p{desiresFool.data.bonusArt.length > 0 ? ` + ${desiresFool.data.bonusArt.length}` : ''}
-            </span>
-            <strong>{desiresFool.data.title}</strong>
+            <span>{heroDefaultCards[1].kicker}</span>
+            <strong>{heroDefaultCards[1].title}</strong>
           </div>
         </a>
       )}
-      {dreamNotAlone && (
-        <a class="cover-frame triptych-right" href={`/fiction/${dreamNotAlone.id}/`}>
+      {heroDefaultCards[2] && (
+        <a class="cover-frame triptych-right" data-triptych-slot="2" href={heroDefaultCards[2].href}>
           <img
-            src={resolve(dreamNotAlone.data.coverThumb ?? dreamNotAlone.data.cover)}
-            alt="Dream – Not Alone short story cover"
+            src={heroDefaultCards[2].img}
+            alt={heroDefaultCards[2].alt}
             loading="eager"
           />
           <div class="cover-caption">
-            <span>Short Story</span>
-            <strong>{dreamNotAlone.data.title}</strong>
+            <span>{heroDefaultCards[2].kicker}</span>
+            <strong>{heroDefaultCards[2].title}</strong>
           </div>
         </a>
       )}
+      <script type="application/json" id="hero-triptych-pool" is:inline set:html={JSON.stringify(heroTriptychPool).replaceAll('<', '\\u003c')} />
     </div>
   </section>
 
@@ -293,36 +328,36 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
         <span class="section-num">01</span>
         <h2>Graphic Novels</h2>
       </div>
-      <a class="section-link" href="/novels/">View library →</a>
+      <a class="section-link" href="/novels/">View library ({sortedNovels.length}) →</a>
     </div>
 
-    {desiresFool && (
-      <a class="card feature-novel-card" href={`/novels/${desiresFool.id}/`}>
+    {featuredNovel && (
+      <a class="card feature-novel-card" href={`/novels/${featuredNovel.id}/`}>
         <div class="feature-novel-bg" aria-hidden="true">
           <img src={resolve('lore/the-ancient-theater.webp')} alt="" loading="lazy" decoding="async" />
         </div>
         <div class="card-cover portrait feature-novel-cover sheen-cover">
           <img
-            src={resolve(desiresFool.data.cover)}
-            alt={`${desiresFool.data.title} cover`}
+            src={resolve(featuredNovel.data.cover)}
+            alt={`${featuredNovel.data.title} cover`}
             loading="lazy"
             decoding="async"
           />
           <span class="card-badge-bottom">
-            {desiresFool.data.pages.length}p{desiresFool.data.bonusArt.length > 0 ? ` + ${desiresFool.data.bonusArt.length}` : ''}
+            {featuredNovel.data.pages.length}p{featuredNovel.data.bonusArt.length > 0 ? ` + ${featuredNovel.data.bonusArt.length}` : ''}
           </span>
         </div>
         <div class="card-body feature-novel-body">
           <div class="card-meta">
-            <span class="pill pill-gold">Featured · {desiresFool.data.status}</span>
-            <span>{desiresFool.data.year}</span>
+            <span class="pill pill-gold">Latest · {featuredNovel.data.status}</span>
+            <span>{featuredNovel.data.year}</span>
           </div>
-          <h3 class="feature-card-title">{desiresFool.data.title}</h3>
-          <p class="card-subtitle">{desiresFool.data.subtitle}</p>
-          <p class="card-summary">{desiresFool.data.summary}</p>
+          <h3 class="feature-card-title">{featuredNovel.data.title}</h3>
+          <p class="card-subtitle">{featuredNovel.data.subtitle}</p>
+          <p class="card-summary">{featuredNovel.data.summary}</p>
           <div class="card-foot">
             <span class="feature-cta">Read Graphic Novel →</span>
-            {desiresFool.data.epubKey && <span>EPUB 3 included</span>}
+            {featuredNovel.data.epubKey && <span>EPUB 3 included</span>}
           </div>
         </div>
       </a>
@@ -369,10 +404,10 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
         <span class="section-num">02</span>
         <h2>Novella &amp; Short Fiction</h2>
       </div>
-      <a class="section-link" href="/fiction/">Reading room →</a>
+      <a class="section-link" href="/fiction/">Reading room ({sortedFiction.length}) →</a>
     </div>
     <div class="grid-2">
-      {sortedFiction.map((story) => (
+      {homeFiction.map((story) => (
         <a
           class:list={[
             'card',
@@ -473,10 +508,10 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
         <span class="section-num">04</span>
         <h2>Dramatis Personae</h2>
       </div>
-      <a class="section-link" href="/characters/">All character sheets →</a>
+      <a class="section-link" href="/characters/">All character sheets ({sortedCharacters.length}) →</a>
     </div>
     <div class="grid-4">
-      {sortedCharacters.filter((c) => c.data.featured).map((char) => (
+      {sortedCharacters.slice(0, 4).map((char) => (
         <a class="card char-glow-card" href={`/characters/${char.id}/`}>
           <div class="card-cover character">
             <img
@@ -543,7 +578,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
         <span class="section-num">06</span>
         <h2>Short Films &amp; Musicals</h2>
       </div>
-      <a class="section-link" href="/films/">Open screening room ({sortedFilms.length}) →</a>
+      <a class="section-link" href="/films/">Open screening room ({sortedFilms.length} · {filmSeries.length} series) →</a>
     </div>
 
     {featuredSeries && (
@@ -603,6 +638,42 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
 </BaseLayout>
 
 <script>
+  interface HeroCard {
+    href: string;
+    img: string;
+    alt: string;
+    kicker: string;
+    title: string;
+  }
+  const triptychPoolEl = document.getElementById('hero-triptych-pool');
+  if (triptychPoolEl?.textContent) {
+    const pool = JSON.parse(triptychPoolEl.textContent) as {
+      novels: HeroCard[];
+      fiction: HeroCard[];
+      poems: HeroCard[];
+    };
+    const pick = (arr: HeroCard[]) => arr[Math.floor(Math.random() * arr.length)];
+    const chosen = [pick(pool.novels), pick(pool.fiction), pick(pool.poems)].filter(Boolean);
+    for (let i = chosen.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [chosen[i], chosen[j]] = [chosen[j], chosen[i]];
+    }
+    chosen.forEach((item, idx) => {
+      const slot = document.querySelector<HTMLAnchorElement>(`[data-triptych-slot="${idx}"]`);
+      if (!slot || !item) return;
+      slot.href = item.href;
+      const img = slot.querySelector('img');
+      if (img) {
+        img.src = item.img;
+        img.alt = item.alt;
+      }
+      const kicker = slot.querySelector('.cover-caption span');
+      const title = slot.querySelector('.cover-caption strong');
+      if (kicker) kicker.textContent = item.kicker;
+      if (title) title.textContent = item.title;
+    });
+  }
+
   const snowBtn = document.getElementById('snow-toggle');
   const snowLayer = document.getElementById('xmas-snow');
 

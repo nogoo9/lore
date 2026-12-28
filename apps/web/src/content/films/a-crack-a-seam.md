@@ -14,6 +14,10 @@ summary: "A vertical 9:16 short for “A Crack, A Seam.” On an endless desert 
 companionNovelSlug: "flaw-in-the-heart"
 companionNovelLabel: "A Flaw"
 companionPoemId: "a-flaw-in-the-heart"
+galleryLinks:
+  - { label: "Bonus Posters", href: "/gallery/posters-and-bookplates/#bonus-posters" }
+  - { label: "Flawed Utopia Art", href: "/gallery/worlds-and-realms/#other-realms" }
+  - { label: "Cast Model Sheets", href: "/gallery/model-sheets/#main-cast-sheets" }
 featured: true
 order: 8
 ---

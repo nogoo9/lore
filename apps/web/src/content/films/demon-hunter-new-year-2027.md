@@ -13,6 +13,11 @@ posterKey: "films/demon-hunter-new-year-2027-fireworks-v2.webp"
 summary: "A vertical 9:16 New Year 2027 musical short inspired by the Demon Hunter song. Monday and Anorien sing side-by-side beneath a swirling night sky as colossal Horlicks roars behind them and Kopi fires violet lasers into shadow beasts, ending on 2027 fireworks and doves."
 companionNovelSlug: "nightmare-in-nyctophobia"
 companionNovelLabel: "Nightmare in Nyctophobia"
+galleryLinks:
+  - { label: "Crimson Plaid Key Art", href: "/gallery/mobile-wallpapers/#monday-action" }
+  - { label: "Chimera Woods Art", href: "/gallery/worlds-and-realms/#woods-and-watch" }
+  - { label: "Nyctophobia Poster", href: "/gallery/posters-and-bookplates/#bonus-posters" }
+  - { label: "Monday Model Sheets", href: "/gallery/model-sheets/#monday-sheets" }
 featured: true
 order: 11
 ---

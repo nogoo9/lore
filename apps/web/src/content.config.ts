@@ -24,6 +24,32 @@ const conceptArtSchema = pageSchema.extend({
   storyHref: z.string().optional(),
 });
 
+const characterProductionSchema = z.object({
+  ttsModel: z.string().optional(),
+  primaryVoice: z.string().optional(),
+  primaryVoiceNote: z.string().optional(),
+  videoModel: z.string().optional(),
+  altVoices: z
+    .array(
+      z.object({
+        id: z.string(),
+        label: z.string().optional(),
+        note: z.string(),
+      }),
+    )
+    .default([]),
+  pronunciations: z
+    .array(
+      z.object({
+        term: z.string(),
+        spelling: z.string(),
+        note: z.string().optional(),
+      }),
+    )
+    .default([]),
+  notes: z.array(z.string()).default([]),
+});
+
 const novels = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/novels' }),
   schema: z.object({
@@ -139,6 +165,7 @@ const characters = defineCollection({
     order: z.number().int().default(0),
     featured: z.boolean().default(false),
     summary: z.string(),
+    production: characterProductionSchema.optional(),
   }),
 });
 
@@ -176,7 +203,18 @@ const films = defineCollection({
     summary: z.string(),
     companionNovelSlug: z.string().optional(),
     companionNovelLabel: z.string().optional(),
+    companionFictionSlug: z.string().optional(),
     companionPoemId: z.string().optional(),
+    scriptHref: z.string().optional(),
+    blogHref: z.string().optional(),
+    galleryLinks: z
+      .array(
+        z.object({
+          label: z.string(),
+          href: z.string(),
+        }),
+      )
+      .default([]),
     order: z.number().int().default(0),
     featured: z.boolean().default(false),
   }),
@@ -195,10 +233,27 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     relatedStoryHref: z.string().optional(),
     relatedFilmHref: z.string().optional(),
+    relatedFilmLabel: z.string().optional(),
     relatedGalleryHref: z.string().optional(),
+    relatedGalleryLabel: z.string().optional(),
+    relatedScriptHref: z.string().optional(),
+    relatedScriptLabel: z.string().optional(),
     featured: z.boolean().default(false),
     order: z.number().int().default(0),
   }),
 });
 
-export const collections = { novels, fiction, poems, characters, lore, films, blog };
+const scripts = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/scripts' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    filmSlug: z.string(),
+    duration: z.string(),
+    youtubeUrl: z.url().optional(),
+    date: z.string(),
+    summary: z.string(),
+  }),
+});
+
+export const collections = { novels, fiction, poems, characters, lore, films, blog, scripts };
