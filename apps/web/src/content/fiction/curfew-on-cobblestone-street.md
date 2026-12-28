@@ -50,4 +50,4 @@ By first light the storm broke into thin rain over the cathedral spires and harb
 
 ~ eterna2
 
-<p style="margin-top: 2rem; font-size: 0.9rem;"><a href="/films/?film=curfew-on-cobblestone-street" style="color: var(--gold);">Watch the animated short film (0:21) →</a></p>
+<p style="margin-top: 2rem; font-size: 0.9rem;"><a href="/films/?film=curfew-on-cobblestone-street" style="color: var(--gold);">Watch the animated short film (0:21) →</a> &nbsp;·&nbsp; <a href="/films/?film=curfew-on-cobblestone-street-noir" style="color: var(--gold);">Watch v2 (0:54) →</a></p>

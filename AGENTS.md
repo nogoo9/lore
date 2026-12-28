@@ -10,7 +10,7 @@ Canonical instructions for **Antigravity** and **Claude Code** agents working in
 - **Poems & Inscriptions** (`poems/` — 170 illustrated poems + 23 haiku across `/poems/`, `/poems/[slug]/`, and `/poems/haiku/`)
 - **Character Designs** (`characters/` — 12 Dramatis Personae dossiers & turnaround studies)
 - **World Lore Codex** (`lore/` — 9 cross-linked places, concepts, artifacts, realms)
-- **Short Films** (`films/` — 13 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
+- **Short Films** (`films/` — 14 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
 - **Gallery** (`/gallery/` — 8 curated artwork rooms with 4K desktop wallpaper downloads)
 - **Blog** (`/blog/` — making-of notes and process logs)
 - **3D Lab** (`/lab/` — click-to-load Three.js isometric diorama of E2bi and Novel using R2 sprites under `lab/`)
