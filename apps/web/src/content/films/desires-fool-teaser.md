@@ -12,7 +12,13 @@ posterKey: "films/desires-fool-teaser-poster.webp"
 summary: "A hand-inked 2D teaser: pulleys strung over the forest, Desire’s Puppeteer hanging beside a candle and hourglass, Anorien and The Forest Weaver drawn onto the stage before masked balconies, and a red drop hitting the floorboards."
 companionNovelSlug: "desires-fool"
 companionNovelLabel: "Desire’s Fool"
+companionFictionSlug: "desires-fool-novella"
 companionPoemId: "desires-fool-refrain"
+galleryLinks:
+  - { label: "Novella Plates", href: "/gallery/desktop-wallpapers/#desires-fool-banners" }
+  - { label: "Ink Story Plates", href: "/gallery/manga-and-ink/#ink-stories" }
+  - { label: "Act 0 Vertical Art", href: "/gallery/mobile-wallpapers/#act0-vertical" }
+  - { label: "Puppeteer Sheets", href: "/gallery/model-sheets/#puppeteer-sheets" }
 featured: true
 order: 3
 ---

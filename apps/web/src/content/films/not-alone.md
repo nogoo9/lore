@@ -12,7 +12,13 @@ posterKey: "films/not-alone-poster.webp"
 summary: "Alone in dark stone ruins with her watch-candle and imps, blind Anorien hears a voice promise she won’t be left behind. Paz Eterna takes her cold hand, leads her past the fading echo of her elder self, and stays below as sunrise dissolves her into golden light."
 companionNovelSlug: "not-alone"
 companionNovelLabel: "I Am Not Alone"
+companionFictionSlug: "dream-not-alone"
 companionPoemId: "not-alone-epitaph"
+galleryLinks:
+  - { label: "Story Wallpapers", href: "/gallery/desktop-wallpapers/#dream-not-alone" }
+  - { label: "Bonus Posters", href: "/gallery/posters-and-bookplates/#bonus-posters" }
+  - { label: "Eclipse City Art", href: "/gallery/worlds-and-realms/#theater-and-eclipse" }
+  - { label: "2004 Original Study", href: "/gallery/archival-originals/#early-studies" }
 featured: true
 order: 6
 ---

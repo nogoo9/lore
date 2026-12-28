@@ -39,7 +39,7 @@ const readMinutes = estimateReadingMinutes(entry.body ?? '');
     </p>
     <h1>{entry.data.title}</h1>
     <p>{entry.data.subtitle}</p>
-    {(entry.data.relatedStoryHref || entry.data.relatedFilmHref || entry.data.relatedGalleryHref) && (
+    {(entry.data.relatedStoryHref || entry.data.relatedFilmHref || entry.data.relatedGalleryHref || entry.data.relatedScriptHref) && (
       <div class="cross-links">
         {entry.data.relatedStoryHref && (
           <a class="btn btn-primary btn-sm" href={entry.data.relatedStoryHref}>
@@ -48,12 +48,17 @@ const readMinutes = estimateReadingMinutes(entry.body ?? '');
         )}
         {entry.data.relatedFilmHref && (
           <a class="btn btn-sm" href={entry.data.relatedFilmHref}>
-            Watch the Short Film (0:21) →
+            {entry.data.relatedFilmLabel ?? 'Watch the Short Film (0:21) →'}
+          </a>
+        )}
+        {entry.data.relatedScriptHref && (
+          <a class="btn btn-sm" href={entry.data.relatedScriptHref}>
+            {entry.data.relatedScriptLabel ?? 'Full Production Script →'}
           </a>
         )}
         {entry.data.relatedGalleryHref && (
           <a class="btn btn-sm" href={entry.data.relatedGalleryHref}>
-            4K Wallpaper Gallery →
+            {entry.data.relatedGalleryLabel ?? '4K Wallpaper Gallery →'}
           </a>
         )}
       </div>

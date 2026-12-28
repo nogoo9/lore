@@ -1,0 +1,123 @@
+---
+import { getCollection, render } from 'astro:content';
+import { estimateReadingMinutes, isRemoteMedia } from '@lore/shared';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { MEDIA_BASE_URL, resolveMedia as resolve } from '../../../lib/media';
+import { buildMarginToc } from '../../../lib/margin-toc';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('scripts');
+  return docs.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = buildMarginToc(headings);
+const hasToc = toc.length >= 3;
+const rawHtml = entry.rendered?.html ?? '';
+const renderedHtml = isRemoteMedia(MEDIA_BASE_URL)
+  ? rawHtml.replace(
+      /(src|srcset|data-lightbox-src)="\/media\/([^"]+)"/g,
+      (_, attr: string, key: string) => `${attr}="${resolve(key)}"`,
+    )
+  : rawHtml;
+const readMinutes = estimateReadingMinutes(entry.body ?? '');
+const films = await getCollection('films');
+const film = films.find((f) => f.id === entry.data.filmSlug);
+const blogHref = film?.data.blogHref;
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.summary}>
+  {film && (
+    <div class="novel-backdrop" aria-hidden="true">
+      <img src={resolve(film.data.posterKey)} alt="" decoding="async" />
+    </div>
+  )}
+
+  <section class="page-hero">
+    <p class="eyebrow">
+      <a href="/films/" style="color: var(--gold);">Short Films</a>
+      <span> · Production Script · {entry.data.duration} · {entry.data.date} · {readMinutes} min read</span>
+    </p>
+    <h1>{entry.data.title}</h1>
+    <p>{entry.data.subtitle}</p>
+    <div class="cross-links">
+      <a class="btn btn-primary btn-sm" href={`/films/?film=${entry.data.filmSlug}`}>
+        Watch Short Film ({entry.data.duration}) →
+      </a>
+      {entry.data.youtubeUrl && (
+        <a class="btn btn-sm" href={entry.data.youtubeUrl} target="_blank" rel="noopener noreferrer">
+          YouTube ↗
+        </a>
+      )}
+      {blogHref && (
+        <a class="btn btn-sm" href={blogHref}>
+          Read Making-Of →
+        </a>
+      )}
+    </div>
+  </section>
+
+  <div class={hasToc ? 'reading-layout reading-layout--blog' : 'reading-layout reading-layout--centered'}>
+    <div class="reading-topbar" role="region" aria-label="Reading options">
+      <span class="reading-topbar__label">Reading Options</span>
+      <div class="prose-controls prose-controls--inline">
+        <button type="button" class="btn btn-sm" id="theme-toggle" aria-pressed="false">Parchment</button>
+        <button type="button" class="btn btn-sm" id="font-dec" aria-label="Decrease font size">A−</button>
+        <button type="button" class="btn btn-sm" id="font-inc" aria-label="Increase font size">A+</button>
+      </div>
+    </div>
+
+    {hasToc && (
+      <details class="blog-toc" id="blog-toc" open>
+        <summary class="blog-toc__summary">
+          <span>Sections</span>
+          <span class="blog-toc__count">{toc.length} parts</span>
+        </summary>
+        <ol>
+          {toc.map((h, idx) => (
+            <li>
+              <a href={`#${h.slug}`}>
+                <span class="blog-toc__num">{h.num || idx + 1}</span>
+                <span>{h.label}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    )}
+
+    <article class="prose-shell blog-article" id="prose-shell" data-theme="dark">
+      <div class="prose-body" id="prose-body">
+        {renderedHtml ? <Fragment set:html={renderedHtml} /> : <Content />}
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initReaderTheme } from '../../../lib/reader-theme';
+  import { initMarginToc } from '../../../lib/margin-toc';
+
+  initReaderTheme('prose-shell', 'theme-toggle');
+  initMarginToc();
+
+  const body = document.getElementById('prose-body');
+  const incBtn = document.getElementById('font-inc');
+  const decBtn = document.getElementById('font-dec');
+
+  if (body) {
+    let size = 1.0;
+    incBtn?.addEventListener('click', () => {
+      size = Math.min(1.36, +(size + 0.08).toFixed(2));
+      body.style.setProperty('--reader-size', `${size}rem`);
+    });
+    decBtn?.addEventListener('click', () => {
+      size = Math.max(0.88, +(size - 0.08).toFixed(2));
+      body.style.setProperty('--reader-size', `${size}rem`);
+    });
+  }
+</script>

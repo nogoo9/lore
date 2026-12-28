@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { GALLERY_ROOMS } from '../apps/web/src/data/gallery';
 
 const rootDir = join(import.meta.dir, '..');
 const contentDir = join(rootDir, 'apps', 'web', 'src', 'content');
@@ -47,6 +48,18 @@ function parseYamlList(fm: string, key: string): string[] {
   return [];
 }
 
+function parseYamlGalleryLinks(fm: string): Array<{ label: string; href: string }> {
+  const block = /^galleryLinks:\s*\r?\n((?:\s*-\s+.*\r?\n?)+)/m.exec(fm);
+  if (!block?.[1]) return [];
+  const links: Array<{ label: string; href: string }> = [];
+  for (const line of block[1].split(/\r?\n/)) {
+    const label = /label:\s*["']([^"']+)["']/.exec(line)?.[1];
+    const href = /href:\s*["']([^"']+)["']/.exec(line)?.[1];
+    if (label && href) links.push({ label, href });
+  }
+  return links;
+}
+
 describe('security headers config', () => {
   test('defines baseline hardening headers including CSP and HSTS', () => {
     expect(existsSync(headersPath)).toBe(true);
@@ -85,7 +98,7 @@ describe('film metadata integrity', () => {
 });
 
 describe('content integrity', () => {
-  const collectionNames = ['novels', 'fiction', 'poems', 'characters', 'lore', 'films', 'blog'] as const;
+  const collectionNames = ['novels', 'fiction', 'poems', 'characters', 'lore', 'films', 'blog', 'scripts'] as const;
   const loaded = Object.fromEntries(
     collectionNames.map((name) => {
       const dir = join(contentDir, name);
@@ -146,11 +159,38 @@ describe('content integrity', () => {
       }
     }
 
+    const gallerySectionsByRoom = new Map(
+      GALLERY_ROOMS.map((room) => [room.slug, new Set(room.sections.map((s) => s.id))]),
+    );
+
     for (const [fid, fm] of loaded.films) {
       const cn = parseYamlString(fm, 'companionNovelSlug');
+      const cf = parseYamlString(fm, 'companionFictionSlug');
       const cp = parseYamlString(fm, 'companionPoemId');
+      const scriptHref = parseYamlString(fm, 'scriptHref');
+      const blogHref = parseYamlString(fm, 'blogHref');
       if (cn) expect(loaded.novels.has(cn), `films/${fid} -> missing novels/${cn}`).toBe(true);
+      if (cf) expect(loaded.fiction.has(cf), `films/${fid} -> missing fiction/${cf}`).toBe(true);
       if (cp) expect(loaded.poems.has(cp), `films/${fid} -> missing poems/${cp}`).toBe(true);
+      if (scriptHref) {
+        const sm = /^\/films\/([^/]+)\/script\/?$/.exec(scriptHref);
+        expect(sm && loaded.scripts.has(sm[1]!), `films/${fid} -> invalid or missing scriptHref ${scriptHref}`).toBeTruthy();
+      }
+      if (blogHref) {
+        const bm = /^\/blog\/([^/]+)\/?$/.exec(blogHref);
+        expect(bm && loaded.blog.has(bm[1]!), `films/${fid} -> invalid or missing blogHref ${blogHref}`).toBeTruthy();
+      }
+      for (const link of parseYamlGalleryLinks(fm)) {
+        const match = /^\/gallery\/([^/#]+)\/?(?:#([^/#]+))?$/.exec(link.href);
+        expect(match, `films/${fid} invalid galleryLinks href: ${link.href}`).not.toBeNull();
+        const roomSlug = match?.[1] ?? '';
+        const sectionId = match?.[2];
+        const sections = gallerySectionsByRoom.get(roomSlug);
+        expect(sections, `films/${fid} -> missing gallery room ${roomSlug}`).toBeDefined();
+        if (sectionId) {
+          expect(sections?.has(sectionId), `films/${fid} -> missing gallery section ${roomSlug}#${sectionId}`).toBe(true);
+        }
+      }
     }
 
     for (const [fid, fm] of loaded.fiction) {

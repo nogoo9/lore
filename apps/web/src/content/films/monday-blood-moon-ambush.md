@@ -11,6 +11,10 @@ youtubeUrl: "https://youtube.com/shorts/TjNR8qPunSc"
 videoKey: "films/monday-blood-moon-ambush.mp4"
 posterKey: "films/monday-blood-moon-ambush-poster.webp"
 summary: "A vertical 9:16 short. Riding colossal Horlicks over a flooded graveyard under a red moon, Monday holds steady as the ginger tabby drops onto a spiked rat warrior, slams him into the marsh water, and lets her raise a deadpan finger heart while Kopi blinks on her hat brim."
+galleryLinks:
+  - { label: "Mobile Wallpaper", href: "/gallery/mobile-wallpapers/#monday-action" }
+  - { label: "Ink Key Art", href: "/gallery/manga-and-ink/#ink-monday" }
+  - { label: "Monday Model Sheets", href: "/gallery/model-sheets/#monday-sheets" }
 featured: true
 order: 10
 ---

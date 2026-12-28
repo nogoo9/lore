@@ -11,6 +11,13 @@ youtubeUrl: "https://youtu.be/UdMxbyl7_Xk"
 videoKey: "films/curfew-on-cobblestone-street.mp4"
 posterKey: "films/curfew-on-cobblestone-street-poster.webp"
 summary: "Animated short adapting the Curfew on Cobblestone Street story. Monday, Kopi, and six-meter Horlicks step past the cathedral curfew gates, follow a glowing brass pocket watch down rain-wet cobblestones, push into a bottle-lined study over an open ledger, and reach the harbor at dawn with the brass armillary before closing on a cat-lined alley credit card."
+companionFictionSlug: "curfew-on-cobblestone-street"
+blogHref: "/blog/curfew-on-cobblestone-street/"
+galleryLinks:
+  - { label: "4K Wallpaper", href: "/gallery/desktop-wallpapers/#monday-4k" }
+  - { label: "Story Scene Plates", href: "/gallery/desktop-wallpapers/#curfew-story" }
+  - { label: "Watercolor Plates", href: "/gallery/nocturnal-watercolor/#watercolor-curfew" }
+  - { label: "Monday Model Sheets", href: "/gallery/model-sheets/#monday-sheets" }
 featured: false
 order: 13
 ---

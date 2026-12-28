@@ -13,6 +13,10 @@ summary: "A forest duet set in a sunlit clearing. Paz Eterna and Anorien sing ve
 companionNovelSlug: "bittersweet"
 companionNovelLabel: "Bittersweet"
 companionPoemId: "bittersweet"
+galleryLinks:
+  - { label: "Timberline Art", href: "/gallery/worlds-and-realms/#theater-and-eclipse" }
+  - { label: "Cast Model Sheets", href: "/gallery/model-sheets/#main-cast-sheets" }
+  - { label: "Tree Sprite Sheets", href: "/gallery/model-sheets/#tree-sprite-sheets" }
 featured: true
 order: 4
 ---

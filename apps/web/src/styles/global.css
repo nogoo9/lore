@@ -4455,6 +4455,35 @@ html.is-film-maximized {
   border-top: 1px solid var(--border);
 }
 
+.theater-gallery-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.theater-gallery-links[hidden] {
+  display: none;
+}
+
+.theater-gallery-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.theater-gallery-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
 .playlist-item {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
@@ -4890,6 +4919,127 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
   color: var(--gold);
+}
+
+/* ---------- Character Production Resources ---------- */
+
+.character-resources {
+  margin-top: 3rem;
+}
+
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.resources-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.35rem;
+}
+
+.resources-card h3,
+.resources-notes h3 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.85rem;
+  color: var(--text);
+}
+
+.resources-subhead {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1.15rem 0 0.55rem;
+}
+
+.resources-meta {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.resources-code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.12rem 0.38rem;
+  border-radius: 4px;
+  color: var(--gold);
+  user-select: all;
+}
+
+.resources-note {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.resources-role {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.resources-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.resources-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.35rem 0.65rem 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.resources-table td {
+  vertical-align: top;
+  color: var(--text-soft);
+  padding: 0.6rem 0.65rem 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.resources-table tr:last-child td {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.resources-notes {
+  margin-top: 1.25rem;
+}
+
+.resources-notes ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
+.resources-notes li + li {
+  margin-top: 0.45rem;
+}
+
+@media (max-width: 900px) {
+  .resources-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .cross-links {
