@@ -1,0 +1,11 @@
+{
+  "account_type": "personal_prepaid",
+  "preferred_cloud": "SECURE",
+  "fallback_cloud": "COMMUNITY",
+  "default_gpu_id": "NVIDIA A100-SXM4-80GB",
+  "default_disk_gb": 100,
+  "hard_budget_cap_usd": 10.0,
+  "active_pods": [],
+  "history": [],
+  "notes": "Copy to .agents/local/runpod.local.json (gitignored). Store RUNPOD_API_KEY in env vars only."
+}

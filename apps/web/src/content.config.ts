@@ -191,6 +191,7 @@ const films = defineCollection({
   schema: z.object({
     title: z.string(),
     series: z.string(),
+    tags: z.array(z.string()).default([]),
     sceneNumber: z.number().int(),
     duration: z.string(),
     resolution: z.string().default('1280×720 H.264'),

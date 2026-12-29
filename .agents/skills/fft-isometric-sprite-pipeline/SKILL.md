@@ -31,18 +31,20 @@ No local GPU, PyTorch, or Blender installation is required.
 
 ## Quick Start
 
-```powershell
-$SKILL = "c:\path\to\lore\.agents\skills\fft-isometric-sprite-pipeline"
-$OUT   = "c:\path\to\outputs\<character>_fft"
+*(Examples use POSIX `\`; on Windows PowerShell use single lines or `` ` ``.)*
+
+```sh
+SKILL="<path-to-skill>/fft-isometric-sprite-pipeline"
+OUT="<path-to-outputs>/<character>_fft"
 
 # Slice a Gemini sheet using classic FFT 2-base-pose mirroring (slots 1=SW, 2=NW -> mirrored SE, NE)
-uv run --with pillow --with numpy --with opencv-python `
-  python "$SKILL\scripts\slice_fft_sheet.py" `
-  --sheet "path\to\gemini_fft_sheet.jpg" `
-  --out-dir "$OUT\sprites" `
-  --size 192 `
-  --mirror-slots "sw=1,nw=2" `
-  --output "$OUT\slice_report.json"
+uv run --with pillow --with numpy --with opencv-python \
+  python "$SKILL/scripts/slice_fft_sheet.py" \
+  --sheet "<path-to>/gemini_fft_sheet.jpg" \
+  --out-dir "$OUT/sprites" \
+  --size 192 \
+  --mirror-slots "sw=1,nw=2" \
+  --output "$OUT/slice_report.json"
 
 # Or when all 4 distinct diagonal poses succeeded (0-indexed slots):
 # --direct-slots "se=0,ne=1,nw=2,sw=3"
@@ -119,14 +121,14 @@ Play the 4 frames with an **asymmetric blink cadence** (for example `rest 1.55s 
 
 Slice each 4-frame strip with `--animation-strip` using the same `--size`, `--padding-ratio`, and `--bottom-pad` as the character's static sheet, and check the JSON `metrics` for matching `h` and `bottom`:
 
-```powershell
-uv run --with pillow --with numpy --with opencv-python `
-  python "$SKILL\scripts\slice_fft_sheet.py" `
-  --sheet "path\to\idle_sw_4frame.jpg" `
-  --out-dir "$OUT\sprites" `
-  --animation-strip --out-prefix "idle_sw_" --frame-ms 200 `
-  --size 192 --padding-ratio 0.70 --bottom-pad 8 `
-  --output "$OUT\idle_sw_report.json"
+```sh
+uv run --with pillow --with numpy --with opencv-python \
+  python "$SKILL/scripts/slice_fft_sheet.py" \
+  --sheet "<path-to>/idle_sw_4frame.jpg" \
+  --out-dir "$OUT/sprites" \
+  --animation-strip --out-prefix "idle_sw_" --frame-ms 200 \
+  --size 192 --padding-ratio 0.70 --bottom-pad 8 \
+  --output "$OUT/idle_sw_report.json"
 ```
 
 If a back-diagonal retry repeats the opposite back view and hits `503`, mirroring the verified back loop (`Image.FLIP_LEFT_RIGHT`) works cleanly when the character has no back text (note the swapped prop hand).

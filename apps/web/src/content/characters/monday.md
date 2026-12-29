@@ -38,6 +38,11 @@ conceptArt:
     caption: "Standing turnaround of Horlicks in his 3.2-meter upright form, wearing his patched green knit sweater with amber and violet button eyes, a sewn-shut mouth, and the detached brass gas lantern."
     kind: "turnaround"
     aspect: "16 / 9"
+  - src: "characters/concept/kopi-turnaround-v3-2k.webp"
+    label: "Kopi — Familiar Model Sheet"
+    caption: "Turnaround of Kopi, a short 0.3-meter floating stitched tuxedo cat doll with yellow X-stitched button eyes, long sharp curved claws, patched seams, mid-air flight pose, and twin yellow laser-eye beams."
+    kind: "turnaround"
+    aspect: "16 / 9"
   - src: "characters/concept/monday-riding-horlicks-lookdev-pale-2k-v2.webp"
     label: "Riding Colossal Horlicks — Painterly 3D Look-Dev"
     caption: "Lineless painted-maquette scale study of six-meter Horlicks with matted ginger felt, scratched horn button eyes, sewn-shut mouth, pilled olive sweater, and worn saddle leather."
@@ -129,7 +134,7 @@ loreSlugs: ["chimera-woods"]
 appearances: ["nightmare-in-nyctophobia"]
 order: 12
 featured: false
-summary: "A deadpan witch who wears black flannel, has actual night blindness, and travels with two stitched cat dolls: Kopi on her hat brim and Horlicks, who grows past six meters tall."
+summary: "A deadpan witch who wears black flannel, has actual night blindness, and travels with two stitched cat dolls: Kopi (floating at 0.3 meters) and Horlicks (3.2m Giant Mode or 4.5m Colossal Mode)."
 production:
   ttsModel: "gemini-3.8-flash-tts (24 kHz source, resample to 48 kHz stereo)"
   primaryVoice: "voice_4bwzuwi3repd"
@@ -161,7 +166,8 @@ production:
     - "Generate lines split across a cut as one continuous TTS take without ellipses, then slice at the pause midpoint so pitch does not reset."
     - "Avoid dense sibilant clusters on short beats; add a 5.5 to 8.5 kHz de-esser on lines with repeated s sounds, and verify every stem by ear or transcription."
     - "In image-to-video prompts for Horlicks, name both anatomical and viewer side: anatomical right eye (viewer's left) is amber X-button, anatomical left eye (viewer's right) is violet X-button, notched right ear is viewer's left. Do not flip shots horizontally."
-    - "Keep Horlicks's mouth locked shut in giant mode with taut stitches and zero lip movement; avoid verbs like snarl, roar, jaw, or lips. State explicitly that exactly one Kopi sits on Monday's hat brim."
+    - "Keep Horlicks's mouth locked shut in giant mode with taut stitches and zero lip movement; avoid verbs like snarl, roar, jaw, or lips. Canon heights: Giant Mode is 3.2m upright (normal indoor/urban scenes, e.g. Curfew v2) and Colossal Mode is 4.5m upright (outdoor landscape/action scenes, e.g. Blood Moon Causeway). For Kopi, keep one short floating stitched tuxedo cat doll with vivid yellow X-stitched button eyes and long curved claws; Kopi can sit on Monday's hat brim or fly beside Monday and Horlicks firing twin yellow laser eye beams."
+    - "Monday's default charcoal-plaid legwear is intact matte black-and-charcoal horizontal striped thigh-high stockings with a visible pale bare upper-thigh band below the shirt-dress hem, tucked into black lace-up combat boots (no solid or torn leggings). Keep her ~1.5 m build slender at ~52% leg height (~7.25 to 7.5 heads tall, thigh ≈ shin ≈ 1:1, full leg ≈ 1.3× torso); when riding Horlicks, keep the shin roughly equal to torso length and watch for edit-anchoring compressing her thigh behind his ear."
     - "Mute native Omni audio except isolated, verified spot ambience or SFX stems."
 ---
 
@@ -173,12 +179,12 @@ She loses all discipline around cats. If one looks mildly put out, she drops her
 
 Paz Eterna is the sole exception to her flat expression. She keeps speeches out of it. Instead she holds a sunny spot out of the breeze, brings extra lanterns once evening drops, and tells Kopi to behave when Paz Eterna stops by. On dark marsh crossings where her night sight fails her, she rides Horlicks above the mud rather than picking her way across on foot.
 
-She stars in the graphic novel [***Nightmare in Nyctophobia***](/novels/nightmare-in-nyctophobia/), appears with both familiars in the short films [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush), [***Curfew on Cobblestone Street***](/films/?film=curfew-on-cobblestone-street) (`0:21`), and [***Curfew on Cobblestone Street v2***](/films/?film=curfew-on-cobblestone-street-noir) (`0:54`), investigates the post-curfew theft in the short story [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/), and grafts Paz Eterna's ivory right arm in [***The Whispering Hand***](/fiction/the-whispering-hand/).
+She stars in the graphic novel [***Nightmare in Nyctophobia***](/novels/nightmare-in-nyctophobia/), appears with both familiars in the short films [***Monday — The Daylight Witch***](/films/?film=monday-daylight-witch-intro) (`0:20` character intro PV), [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush), [***Curfew on Cobblestone Street***](/films/?film=curfew-on-cobblestone-street) (`0:21`), and [***Curfew on Cobblestone Street v2***](/films/?film=curfew-on-cobblestone-street-noir) (`0:54`), investigates the post-curfew theft in the short story [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/), and grafts Paz Eterna's ivory right arm in [***The Whispering Hand***](/fiction/the-whispering-hand/).
 
 In *Nightmare in Nyctophobia* (where the cast sheet also calls her **The Daytime Witch**), she works as an independent rogue occultist and infiltrator. She carries a gnarled twig wand that casts violet-magenta psychic magic, her **KIBBLES FOR KOPI** crossbody satchel, and hanging cat charms. Severe night blindness leaves her unable to see in true darkness, even when her expression stays flat through the raid.
 
 ### Kopi & Horlicks
 
-**Kopi** is a stitched tuxedo cat doll with four-hole button eyes and long claws, perched on Monday's hat brim next to the brass **M** badge. Whenever nearby chatter gets too loud, Kopi settles it from above by dropping a dead beetle or a bit of wire onto the speaker's head. In *Nightmare in Nyctophobia*, Kopi scouts in the dark and fires twin pink-violet psychic eye-beams in dream form. During the crimson-plaid camp raid, Kopi's button eyes glow yellow.
+**Kopi** is a short 0.3-meter floating stitched tuxedo cat doll with glossy yellow X-stitched button eyes, fabric patches, and long sharp curved claws. Kopi rides Monday's hat brim next to the brass **M** badge or hovers effortlessly beside Monday and Horlicks in combat, firing twin yellow laser beams from both button eyes. Whenever nearby chatter gets too loud, Kopi settles it from above by dropping a dead beetle or a bit of wire onto the speaker's head. In *Nightmare in Nyctophobia*, Kopi scouts in the dark and fires twin pink-violet psychic eye-beams in dream form.
 
-**Horlicks** is a 10-inch stitched ginger tabby wearing a patched green knit sweater, normally clipped to her back or riding inside her satchel. A tap from Monday's charm-strung twig wand scales him past six meters tall, sweater included, and in his giant doll form his mouth is always sewn shut with dark thread. With the leather saddle and harness buckled on, he acts as her mount across flooded ground and bad light. In the crimson-plaid variant, he wears a lavender sweater with a harness and small backpack; in *Nightmare in Nyctophobia*, his dream/beast form stands about 12 feet tall as a stitched juggernaut in that ripped lavender sweater, with mismatched amber and violet button eyes.
+**Horlicks** is a 10-inch stitched ginger tabby wearing a patched green knit sweater, normally clipped to her back or riding inside her satchel. A tap from Monday's charm-strung twig wand scales him up into **Giant Mode** (`3.2m` upright for normal indoor and street scenes) or **Colossal Mode** (`4.5m` upright for outdoor travel and battle scenes), sweater included, and in both enlarged doll forms his mouth is always sewn shut with dark thread. With the leather saddle and harness buckled on, he acts as her mount across flooded ground and bad light. In the crimson-plaid variant, he wears a lavender sweater with a harness and small backpack; in *Nightmare in Nyctophobia*, his dream/beast form stands about 12 feet tall as a stitched juggernaut in that ripped lavender sweater, with mismatched amber and violet button eyes.

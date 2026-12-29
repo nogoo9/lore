@@ -37,6 +37,7 @@ async function runCheck(name: string, cmd: string[], missingHint?: string): Prom
   }
 }
 
+await runCheck('Skill hygiene scan (check-skills)', ['bun', 'run', 'scripts/check-skills.ts']);
 await runCheck('Dependency audit (bun audit)', ['bun', 'audit']);
 await runCheck(
   'OSV vulnerability scan (osv-scanner)',

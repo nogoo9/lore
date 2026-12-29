@@ -57,7 +57,7 @@ Extra Anorien-mood treatment:
 Do **not** feed a heavy 2D black-ink turnaround directly into a single-step style-match prompt expecting Anorien's look-dev finish — image models cling strongly to ink lines in the identity reference.
 - **Pass 1 (if starting from 2D lineart):** Phrase the prompt as a **brand-new lineless 3D studio maquette / film look-dev render** using the inked sheet only as a costume/layout blueprint (never say *"convert"* or *"keep identical to reference"*, or the model copies black ink lines straight over).
 - **Pass 2 (style-lock to Anorien):** Generate the final sheet using **two lineless references**:
-  1. **Primary style, lighting, proportion & backdrop anchor:** `apps/web/public/media/characters/concept/anorien-turnaround-v1-spiral.webp`
+  1. **Primary style, lighting, proportion & backdrop anchor:** [assets/anorien-turnaround-anchor.webp](./assets/anorien-turnaround-anchor.webp) *(bundled inside this skill so it works standalone anywhere)*.
   2. **Identity, outfit, familiars & prop reference:** the lineless Pass 1 output from above (or an existing lineless render).
 - **2K master output (`gemini-api`):** When `gemini-nano-banana-3` hits `HTTP 503` or you need crisp 2K masters (`2752×1536` for `16:9`, `1792×2400` for `3:4`), use `gemini-api image` (`gemini-nano-banana-2.1` default) with `--image-size 2K --aspect-ratio <16:9|3:4> --output-mime-type image/jpeg` (see the `gemini-api-cli` skill).
 
@@ -71,7 +71,7 @@ ANORIEN's turnaround sheet.
 IMPORTANT: BOTH references are already lineless 3D look-dev renders (do NOT add
 black ink outlines anywhere):
 1. PRIMARY STYLE, PROPORTIONS, LIGHTING & FACIAL-SHADING ANCHOR:
-   <PATH_TO_anorien-turnaround-v1-spiral.webp>
+   <SKILL_DIR>/assets/anorien-turnaround-anchor.webp
 2. OUTFIT, CHARACTER, FAMILIARS & PROP IDENTITY REFERENCE:
    <PATH_TO_LINELESS_CHARACTER_SHEET>
 
@@ -107,8 +107,8 @@ Open the generated sheet at high resolution alongside `anorien-turnaround-v1-spi
 - **Backdrop & shadow harmony:** milky warm cream-grey parchment matches Anorien closely enough to sit side by side in `/characters/`.
 
 ### 5. Archive & publish (only when requested)
-1. Save the master JPG in `H:\My Drive\Collections\AI-art\concept-art\<character>\`.
-2. Add the sheet to `scripts/prepare-media.py` using a **fresh R2 key** (e.g. `<character>-turnaround-lookdev-v1.webp`), export, upload to R2 `lore-media`, and confirm HTTP `200` on `https://media.nogoo9.xyz/`.
+1. Save the master JPG in your local media archive (`sources/ai-art/concept-art/<character>/`; see `.agents/local/paths.local.json` for machine-specific path).
+2. Add the sheet to `scripts/prepare-media.py` using a **fresh R2 key** (e.g. `<character>-turnaround-lookdev-v1.webp`), export, upload to the R2 bucket configured in `.agents/config/project-production.json` (`deploy.r2_bucket`), and confirm HTTP `200` on `deploy.media_base_url`.
 3. Reference the sheet in `apps/web/src/content/characters/<character>.md` and verify locally before opening a PR.
 
 ## Common Mistakes

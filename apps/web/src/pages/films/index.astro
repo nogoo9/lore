@@ -20,6 +20,7 @@ const payload = films.map((f, idx) => {
     sceneNumber: f.data.sceneNumber,
     title: f.data.title,
     series: f.data.series,
+    tags: f.data.tags,
     duration: f.data.duration,
     resolution: f.data.resolution,
     aspectRatio: aspect.css,
@@ -118,7 +119,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
 
       <div class="theater-meta">
         <div class="card-meta">
-          <span id="theater-series">{initial.series} · 1 of {payload.length}</span>
+          <span id="theater-series">{initial.series}{initial.tags.length > 0 ? ` · ${initial.tags.join(' · ')}` : ''} · 1 of {payload.length}</span>
           <span id="theater-spec">
             {initial.duration} · {initial.youtubeId ? 'YouTube HD' : `${initial.resolution}${initial.sizeLabel ? ` · ${initial.sizeLabel}` : ''}`}
           </span>
@@ -242,7 +243,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
                     <img src={item.posterUrl} alt={item.title} loading="lazy" decoding="async" />
                     <div>
                       <span class="playlist-title">{item.title}</span>
-                      <span class="playlist-sub">{item.duration} · {item.youtubeId ? 'YouTube' : item.sizeLabel}</span>
+                      <span class="playlist-sub">{item.duration}{item.tags.length > 0 ? ` · ${item.tags[0]}` : ''} · {item.youtubeId ? 'YouTube' : item.sizeLabel}</span>
                     </div>
                   </button>
                 ))}
@@ -270,6 +271,7 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       sceneNumber: number;
       title: string;
       series: string;
+      tags: string[];
       duration: string;
       resolution: string;
       aspectRatio: string;
@@ -496,7 +498,10 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       if (fsTitleEl) fsTitleEl.textContent = item.title;
       const list = visibleIndices();
       const pos = list.indexOf(idx);
-      if (seriesEl) seriesEl.textContent = `${item.series} · ${pos >= 0 ? pos + 1 : idx + 1} of ${list.length}`;
+      if (seriesEl) {
+        const tagText = item.tags?.length ? ` · ${item.tags.join(' · ')}` : '';
+        seriesEl.textContent = `${item.series}${tagText} · ${pos >= 0 ? pos + 1 : idx + 1} of ${list.length}`;
+      }
       if (specEl) {
         specEl.textContent = item.youtubeId
           ? `${item.duration} · YouTube HD`
@@ -544,7 +549,9 @@ const totalRuntime = formatDuration(payload.reduce((sum, x) => sum + parseSecond
       } else {
         const pos = list.indexOf(currentIdx);
         if (seriesEl && payload[currentIdx]) {
-          seriesEl.textContent = `${payload[currentIdx].series} · ${pos >= 0 ? pos + 1 : 1} of ${list.length}`;
+          const cur = payload[currentIdx];
+          const tagText = cur.tags?.length ? ` · ${cur.tags.join(' · ')}` : '';
+          seriesEl.textContent = `${cur.series}${tagText} · ${pos >= 0 ? pos + 1 : 1} of ${list.length}`;
         }
         syncNavButtons(pos, list.length);
       }

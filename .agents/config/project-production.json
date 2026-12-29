@@ -1,0 +1,55 @@
+{
+  "project": "lore",
+  "repo": "nogoo9/lore",
+  "watermark": "lore.nogoo9.xyz",
+  "private_runtime_config": ".agents/local/runpod.local.json",
+  "private_paths_config": ".agents/local/paths.local.json",
+  "deploy": {
+    "domain": "lore.nogoo9.xyz",
+    "media_domain": "media.nogoo9.xyz",
+    "media_base_url": "https://media.nogoo9.xyz",
+    "r2_bucket": "lore-media",
+    "r2_region": "APAC",
+    "r2_storage_class": "Standard",
+    "worker_name": "lore",
+    "wrangler_config": "apps/web/wrangler.jsonc",
+    "r2_cors_config": "scripts/r2-cors.json",
+    "youtube_channel": "@TechnicallyArt-eterna2",
+    "youtube_channel_url": "https://www.youtube.com/channel/UCqRfWyUUi3erIbMPmhg7_0g",
+    "media_archive_symlink": "sources/ai-art/"
+  },
+  "defaults": {
+    "target_fps": 24,
+    "vace_resolution": "832x480",
+    "vace_frames": 81,
+    "vace_ref_bg_hex": "#292B37",
+    "omni_max_seconds": 30,
+    "subtitle_font_default": "serif",
+    "subtitle_font_windows": "Palatino Linotype",
+    "subtitle_font_macos": "Palatino",
+    "subtitle_font_linux": "Liberation Serif"
+  },
+  "characters": {
+    "monday": {
+      "epithet": "The Daylight Witch",
+      "lore_doc": "apps/web/src/content/characters/monday.md",
+      "tts_model": "gemini-3.8-flash-tts",
+      "voice_id": "voice_4bwzuwi3repd",
+      "alt_voices": {
+        "kopi_sfx": "Aoede",
+        "prebuilt_fallback": "en-us-assistant-1"
+      },
+      "pronunciations": {
+        "Horlicks": "Hor-licks",
+        "Kopi": "Koh-pee"
+      },
+      "video_defaults": {
+        "series": "Monday",
+        "pv_tags": ["Character Intro"],
+        "score_drop_s": 25.0,
+        "slam_lock_s": 14.04,
+        "vacuum_ms": 120
+      }
+    }
+  }
+}
