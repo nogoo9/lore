@@ -21,8 +21,8 @@ Captures the **nocturnal dark-folklore watercolor, gouache, and colored-pencil**
 
 Always pass the Watercolor plate **first** (`Image 1`) so the model inherits soft colored-pencil/wash edgework rather than cloning heavy black comic outlines from a layout reference:
 
-- **Drive master:** `H:\My Drive\Collections\AI-art\concept-art\monday\2026-12-26_monday-and-anorien_starlight-dragon_brian-froud-2k.jpg`
-- **Web R2 key:** `https://media.nogoo9.xyz/characters/concept/monday-and-anorien-starlight-dragon-froud.webp`
+- **Bundled style anchor:** [assets/froud-watercolor-anchor.webp](./assets/froud-watercolor-anchor.webp) *(self-contained inside this skill so it works without external R2/Drive access)*.
+- **Project archive (optional):** if you store higher-resolution masters locally, check `.agents/local/paths.local.json` (`local_media_archive`, gitignored) or `sources/ai-art/`.
 
 ## Style Hallmarks (Target Specification)
 
@@ -42,8 +42,8 @@ Always pass the Watercolor plate **first** (`Image 1`) so the model inherits sof
 
 ### 1. Drop inked comic drafts before final paint (critical!)
 Image models clone heavy black ink outlines even when an inked storyboard is passed only as `Image 2` ("staging only"). For authentic `starlight-dragon_brian-froud-2k.jpg` finish:
-- **`Image 1` (PRIMARY STYLE, FACE, MIST, BRUSHWORK & PALETTE ANCHOR):** `2026-12-26_monday-and-anorien_starlight-dragon_brian-froud-2k.jpg`
-- **`Image 2` (OPTIONAL COSTUME / IDENTITY REFERENCE):** lean JPEG turnaround sheet (e.g. `2026-12-27_monday_turnaround-sheet-v4-2k.jpg`) to stay under `gemini-api`'s 20 MB inline base64 limit.
+- **`Image 1` (PRIMARY STYLE, FACE, MIST, BRUSHWORK & PALETTE ANCHOR):** `./assets/froud-watercolor-anchor.webp`
+- **`Image 2` (OPTIONAL COSTUME / IDENTITY REFERENCE):** lean JPEG turnaround sheet (e.g. `<character>_turnaround_2k.jpg`) to stay under `gemini-api`'s 20 MB inline base64 limit.
 - **Describe the final scene layout in text** instead of feeding a heavy black-ink draft! (Only use a comic draft if it has already been stripped of black ink lines.)
 
 ### 2. Prompt template (`gemini-api image` / `gemini-nano-banana-3`)

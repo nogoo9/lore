@@ -37,31 +37,31 @@ Reference these installed skills rather than duplicating generic platform docs:
 - `frameworks-on-cloudflare` — Workers Static Assets routing rules for static Astro sites.
 - `astro` — Astro 7 build/check commands and content collections.
 
-## Environment Snapshot (verified 2026-12-24)
+## Environment Snapshot
 
-| Resource | Value |
+Project deployment constants (domain, media domain, R2 bucket, Worker name, YouTube channel, and symlink path) live in **`.agents/config/project-production.json`** under `deploy`. Resolve Cloudflare account ownership at runtime via `wrangler whoami` — never commit account IDs, emails, or API tokens.
+
+| Resource | Where Configured |
 | :--- | :--- |
-| Cloudflare account | Owner's Cloudflare account *(resolved via `wrangler whoami` — do not commit IDs/emails)* |
-| Zone | `nogoo9.xyz` (active, Free plan) |
-| Existing DNS | `@`, `www`, `opendv` → GitHub Pages (`lore` and `media` are free) |
-| Existing Workers | `engineer4ai`, `engineer4ai-production`, `engineer4ai-staging`, `when-llm-fail` |
-| R2 bucket | `lore-media` (provisioned: `APAC`, `Standard`, custom domain `media.nogoo9.xyz`, `minTLS: 1.2`, CORS via `scripts/r2-cors.json`) |
-| Worker name | `lore` |
-| Local toolchain | Node `v24.16.0`, Bun `1.4.5`, Moon `2.6.10`, Wrangler `4.177.0`, Python + Pillow + `ffmpeg`, `epubcheck` v5.4.0 |
-| Config files | `apps/web/wrangler.jsonc`, `apps/web/public/.assetsignore`, `apps/web/public/_headers`, `scripts/r2-cors.json` |
+| Domain / Media domain / R2 bucket / Worker / YouTube channel | `.agents/config/project-production.json` (`deploy.*`) |
+| Wrangler & R2 CORS configs | `apps/web/wrangler.jsonc`, `apps/web/public/.assetsignore`, `apps/web/public/_headers`, `scripts/r2-cors.json` |
+| Local machine archive path | Gitignored `.agents/local/paths.local.json` (linked at `sources/ai-art/`) |
+| Local toolchain | Node, Bun, Moon, Wrangler, Python + Pillow + `ffmpeg`, `epubcheck` |
 
 ## Quick Start
 
-```powershell
+*(POSIX `sh`; on Windows PowerShell set env vars with `$env:KEY="value"`.)*
+
+```sh
 # 1. Regenerate local web derivatives + media-manifest.json
 bun run prepare:media
 
 # 2. Preview R2 upload (skips YouTube MP4s, zero writes)
-$env:R2_BUCKET = "lore-media"
+export R2_BUCKET="<r2-bucket-from-project-production.json>"
 bun run upload:media -- --sync-dir apps/web/public/media --dry-run
 
 # 3. Verify R2 production build locally (0 `/media/` leaks)
-$env:PUBLIC_MEDIA_BASE_URL = "https://media.nogoo9.xyz"
+export PUBLIC_MEDIA_BASE_URL="https://<media-domain-from-project-production.json>"
 moon run :build --force
 ```
 
@@ -91,34 +91,34 @@ All 10 films (`126.96 MB`) are published as **Public** on [TechnicallyArt](https
 | `apps/web/src/content/films/monday-blood-moon-ambush.md` | `0:15` / `11.0 MB` | `TjNR8qPunSc` / https://youtube.com/shorts/TjNR8qPunSc | `concept-art\monday\videos\2026-12-26_monday_ambush_short-film.mp4` |
 
 ### 3. Validate EPUBs, Prepare Media & Sync R2
-- Master archive lives at `H:\My Drive\Collections\AI-art\` (linked read-only via Windows junction `lore/sources/ai-art/`).
-- Validate any rebuilt EPUB 3 with official W3C EPUBCheck v5.4.0 before syncing:
-  ```powershell
-  epubcheck "H:\My Drive\Collections\AI-art\2026-12-23_Not-Alone\graphic-novel\Not-Alone_eterna2.epub"
-  epubcheck "H:\My Drive\Collections\AI-art\2026-12-23_Desires-Fool\storyboard\Desires-Fool_eterna2.epub"
-  epubcheck "H:\My Drive\Collections\AI-art\2026-12-23_Bittersweet\graphic-novel\Bittersweet_eterna2.epub"
+- Master archive is linked at `sources/ai-art/` (machine-specific path lives in gitignored `.agents/local/paths.local.json`).
+- Validate any rebuilt EPUB 3 with official W3C EPUBCheck before syncing:
+  ```sh
+  epubcheck "sources/ai-art/2026-12-23_Not-Alone/graphic-novel/Not-Alone_eterna2.epub"
+  epubcheck "sources/ai-art/2026-12-23_Desires-Fool/storyboard/Desires-Fool_eterna2.epub"
+  epubcheck "sources/ai-art/2026-12-23_Bittersweet/graphic-novel/Bittersweet_eterna2.epub"
   ```
 - Regenerate derivatives and `media-manifest.json`:
-  ```powershell
+  ```sh
   bun run prepare:media
   ```
 - Upload non-video assets to R2 (`upload-media.ts` skips `*.mp4`/`*.webm` by default; pass `--include-videos` only to override):
-  ```powershell
-  $env:R2_BUCKET = "lore-media"
+  ```sh
+  export R2_BUCKET="<r2-bucket>"
   bun run upload:media -- --sync-dir apps/web/public/media --dry-run
   bun run upload:media -- --sync-dir apps/web/public/media
   ```
   - `upload-media.ts` automatically passes `--content-type`, `--cache-control "public, max-age=86400"`, `--remote`, and—for `*.epub`—`--content-disposition 'attachment; filename="..."'`.
 
 ### 4. Verify R2 Mode Build Locally
-```powershell
-$env:PUBLIC_MEDIA_BASE_URL = "https://media.nogoo9.xyz"
+```sh
+export PUBLIC_MEDIA_BASE_URL="https://<media-domain>"
 moon run :check
 moon run :build --force
 # Confirm zero leftover local /media/ references in generated HTML
-Get-ChildItem apps/web/dist -Recurse -Filter *.html | Select-String -Pattern '="/media/|data-lightbox-src="/media/|srcset="/media/'
+grep -rnE '="/media/|data-lightbox-src="/media/|srcset="/media/' apps/web/dist --include="*.html" || true
 ```
-*(Unset `$env:PUBLIC_MEDIA_BASE_URL` or start a new shell before running offline preview builds.)*
+*(Unset `PUBLIC_MEDIA_BASE_URL` or start a new shell before running offline preview builds.)*
 
 ### 5. Commit & Push `nogoo9/lore`
 - Verify `.gitignore` keeps `sources/`, `apps/web/public/media/`, `*.epub`, and `.env` untracked (`git status`).

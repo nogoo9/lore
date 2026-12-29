@@ -49,6 +49,9 @@ jobs:
           REQUIRE_DIST: '1'
         run: bun test
 
+      - name: Audit checked-in skills hygiene
+        run: bun run scripts/check-skills.ts
+
   dependency-review:
     name: Dependency review
     if: github.event_name == 'pull_request' && !github.event.repository.private

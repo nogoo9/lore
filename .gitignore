@@ -20,6 +20,11 @@ __pycache__/
 .env.*
 !.env.example
 
+# Private local agent/runtime state (pod IDs, account types, billing notes; never commit)
+.agents/local/
+*.local.json
+!*.local.example.json
+
 # OS & editor
 .DS_Store
 Thumbs.db

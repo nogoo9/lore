@@ -20,7 +20,7 @@ const hasToc = toc.length >= 4;
 const rawHtml = entry.rendered?.html ?? '';
 const renderedHtml = isRemoteMedia(MEDIA_BASE_URL)
   ? rawHtml.replace(
-      /(src|srcset|data-lightbox-src)="\/media\/([^"]+)"/g,
+      /(src|srcset|poster|data-lightbox-src)="\/media\/([^"]+)"/g,
       (_, attr: string, key: string) => `${attr}="${resolve(key)}"`,
     )
   : rawHtml;

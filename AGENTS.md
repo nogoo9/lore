@@ -40,9 +40,14 @@ Do not use `npm` or `yarn` for installs or lockfiles. Use `bun` only.
 - `.moon/` — Moon v2 workspace and toolchain configs
 - `apps/web/` — Astro 7 static portfolio site (`@lore/web`)
 - `packages/shared/` — Shared TypeScript types and constants (`@lore/shared`)
-- `.agents/rules/` — Modular rules for architecture, media/3D, code style, and content/voice/codex sync
+- `.agents/rules/` — Modular rules for architecture, media/3D, code style, content/voice/codex sync, and checked-in skill hygiene (`skills-hygiene.md`)
+- `.agents/config/project-production.json` — Checked-in non-sensitive project config (repo, deploy domains/R2/YouTube, watermark, character voice IDs, pronunciation locks, video/subtitle defaults)
+- `.agents/config/runpod.local.example.json` — Template for private runtime state (copy to gitignored `.agents/local/runpod.local.json`)
+- `.agents/local/runpod.local.json` — **Gitignored** private pod IDs, cloud/account type, budget cap, and billing history (never store API keys here; use `RUNPOD_API_KEY` env var)
+- `.agents/local/paths.local.json` — **Gitignored** machine-specific media archive paths (repo symlink lives at `sources/ai-art/`)
 - `.agents/skills/cloudflare-lore-deploy/` — Cloudflare R2 + Workers Static Assets + YouTube deploy runbook
 - `.agents/skills/fft-isometric-sprite-pipeline/` — Gemini isometric pixel-art sprite slicing, scale calibration, and diorama integration
+- `.agents/skills/hybrid-anime-action-pipeline/` — Consolidated RunPod `Wan 2.2 Fun VACE` + Omni 1.2 Flash + local *sakuga* / PV / dual-subtitle action pipeline & knowledge base
 - `docs/ARCHITECTURE.md` — Asset strategy, 3D viewer design, and scaling brainstorm
 - `LICENSING.md` / `LICENSE` / `LICENSE-CONTENT` — Split license (`MIT` code, `CC-BY-NC-ND-4.0` art & lore)
 - `SECURITY.md` / `CONTRIBUTING.md` / `CODE_OF_CONDUCT.md` — OpenSSF community & security docs
