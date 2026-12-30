@@ -228,6 +228,7 @@ CONCEPT_SHEETS = {
     "monday-wallpaper-deadpan-high-tea-2k": MONDAY_WALLPAPERS / "2026-12-27_monday_deadpan-high-tea_watercolor-2k.png",
     "monday-wallpaper-late-for-curfew-2k": MONDAY_WALLPAPERS / "2026-12-27_monday_late-for-curfew_watercolor-2k.png",
     "monday-wallpaper-no-fishing-after-midnight-2k": MONDAY_WALLPAPERS / "2026-12-27_monday_no-fishing-after-midnight_watercolor-2k.png",
+    "monday-dreams-in-dark-2k": MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_2k.jpg",
 }
 
 # World Codex standalone 4:3 key-art scenes -> lore/<slug>.webp (+ -thumb.webp)
@@ -988,6 +989,7 @@ def main() -> None:
         (MONDAY_WALLPAPERS / "2026-12-27_monday_deadpan-high-tea_watercolor-4k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-deadpan-high-tea-4k.jpg"),
         (MONDAY_WALLPAPERS / "2026-12-27_monday_late-for-curfew_watercolor-4k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-late-for-curfew-4k.jpg"),
         (MONDAY_WALLPAPERS / "2026-12-27_monday_no-fishing-after-midnight_watercolor-4k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-no-fishing-after-midnight-4k.jpg"),
+        (MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_2k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-dreams-in-dark-2k.jpg"),
     ]
     for src_jpg, dst_jpg in wallpaper_4k:
         if src_jpg.is_file():
