@@ -5992,7 +5992,7 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
 
   .poem-toolbar-selects {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     width: 100%;
     gap: 0.55rem;
   }
@@ -6008,6 +6008,7 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
     width: 100%;
     height: 38px;
     min-height: 38px;
+    padding-right: 2.1rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
