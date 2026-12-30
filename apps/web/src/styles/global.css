@@ -2132,8 +2132,21 @@ a:hover .sheen-cover::after {
   padding: 0.1rem 0.25rem 0.35rem;
   scrollbar-width: none;
   scroll-behavior: smooth;
+}
+
+.poem-recent-track.is-scrollable-right {
   -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 34px), transparent 100%);
   mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 34px), transparent 100%);
+}
+
+.poem-recent-track.is-scrollable-left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 100%);
+}
+
+.poem-recent-track.is-scrollable-left.is-scrollable-right {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 calc(100% - 34px), transparent 100%);
 }
 
 .poem-recent-track:focus-visible {
@@ -2238,11 +2251,11 @@ a:hover .sheen-cover::after {
 }
 
 .poem-recent-arrow--prev {
-  left: -0.65rem;
+  left: 0.35rem;
 }
 
 .poem-recent-arrow--next {
-  right: -0.65rem;
+  right: 0.35rem;
 }
 
 .poem-theme-shelf {
@@ -5932,6 +5945,71 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
 
   .poem-recent-arrow {
     display: none;
+  }
+
+  .poem-strip-cluster {
+    pointer-events: none;
+  }
+
+  .poem-strip-years {
+    gap: 0.35rem;
+    padding: 0.2rem 0.15rem 0.25rem;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  }
+
+  .poem-strip-year-btn {
+    min-height: 36px;
+    align-items: center;
+    padding: 0.35rem 0.72rem;
+    font-size: 0.76rem;
+    border-color: var(--border);
+  }
+
+  .poem-toolbar-row {
+    gap: 0.6rem;
+  }
+
+  .poem-toolbar-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.55rem;
+  }
+
+  .poem-toolbar-selects .poem-style-select-wrap {
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .poem-toolbar-selects .poem-style-select {
+    width: 100%;
+    min-height: 38px;
+  }
+
+  .poem-tag-toggles {
+    width: 100%;
+    gap: 0.45rem;
+  }
+
+  .poem-tag-toggle {
+    min-height: 36px;
+    padding: 0.38rem 0.82rem;
+    font-size: 0.74rem;
+  }
+
+  .poem-theme-gallery .section-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.75rem;
+  }
+
+  .poem-theme-gallery .section-head-left {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.7rem;
   }
 
   .poem-theme-shelf {

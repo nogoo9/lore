@@ -742,11 +742,15 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     }
     if (!recentTrackEl) return;
     const maxScroll = Math.max(0, recentTrackEl.scrollWidth - recentTrackEl.clientWidth);
+    const canScrollLeft = recentTrackEl.scrollLeft > 2;
+    const canScrollRight = recentLoadedCount < total || recentTrackEl.scrollLeft < maxScroll - 2;
+    recentTrackEl.classList.toggle('is-scrollable-left', canScrollLeft);
+    recentTrackEl.classList.toggle('is-scrollable-right', canScrollRight);
     if (recentPrevBtn) {
-      recentPrevBtn.disabled = recentTrackEl.scrollLeft <= 2;
+      recentPrevBtn.disabled = !canScrollLeft;
     }
     if (recentNextBtn) {
-      recentNextBtn.disabled = recentLoadedCount >= total && recentTrackEl.scrollLeft >= maxScroll - 2;
+      recentNextBtn.disabled = !canScrollRight;
     }
   };
 
