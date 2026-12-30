@@ -14,6 +14,7 @@ posterKey: "films/dreams-in-dark-poster.webp"
 summary: "A nocturnal visual poem adapting eterna2's 2004 verse for Monday, Horlicks, and Kopi. Moves from flooded colonnade ruins into a veiled close-up portrait, across mist plains, and out onto moonless golden wheat with a full six-line voice reading."
 companionPoemId: "dreams-in-dark-monday"
 galleryLinks:
+  - { label: "Mandarin Edition (暗夜之梦)", href: "/films/?film=dreams-in-dark-zh" }
   - { label: "Dreams in Dark Plates", href: "/gallery/desktop-wallpapers/#dreams-in-dark" }
   - { label: "Original Poem (Novel)", href: "/poems/dreams-in-dark/" }
 featured: false

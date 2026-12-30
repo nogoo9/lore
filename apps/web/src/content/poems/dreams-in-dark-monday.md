@@ -12,7 +12,7 @@ embedFilm: true
 translations:
   - lang: "zh"
     label: "中文"
-    title: "暗夜之梦（Monday 版）"
+    title: "暗夜之梦（曜一 版）"
     lines:
       - "无月之夜，无星之空，"
       - "浮生一念，今夜入梦。"
