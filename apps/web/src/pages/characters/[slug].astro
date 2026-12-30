@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import { resolveMedia as resolve } from '../../lib/media';
 import { lookupTitle } from '../../lib/lore';
 
@@ -119,6 +120,11 @@ const sections = [
             Lore · {loreTitle(slug)}
           </a>
         ))}
+        {data.featuredFilms.length > 0 && (
+          <a class="btn btn-sm" href="#featured-films">
+            Watch Dual-Track PV ↓
+          </a>
+        )}
         {data.production && (
           <a class="btn btn-sm" href="#production-resources">
             Film &amp; Voice Resources ↓
@@ -348,6 +354,56 @@ const sections = [
       </div>
     </section>
   ))}
+
+  {data.featuredFilms.length > 0 && (
+    <section class="band" id="featured-films" aria-label="Featured films" style="margin-top: 3rem;">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="section-num">DUAL TRACK</span>
+          <h2>Featured Film Showcase</h2>
+        </div>
+      </div>
+      <div style="display: grid; gap: 1.5rem;">
+        {data.featuredFilms.map((film) => (
+          <article class="card" style="overflow: hidden;">
+            <YouTubeEmbed
+              youtubeId={film.youtubeId}
+              title={film.title}
+              posterUrl={resolve(film.posterKey)}
+            />
+            <div class="card-body">
+              <div class="card-meta" style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+                {film.badges.map((badge) => (
+                  <span class="pill pill-gold">{badge}</span>
+                ))}
+                <span>{film.duration} · YouTube Multi-Audio</span>
+              </div>
+              <h3 class="card-title">{film.title}</h3>
+              <p class="card-summary">{film.summary}</p>
+              <div class="cross-links" style="margin-top: 0.85rem;">
+                {film.filmSlug && (
+                  <a class="btn btn-sm btn-primary" href={`/films/?film=${film.filmSlug}`}>
+                    Open in Screening Room →
+                  </a>
+                )}
+                <a
+                  class="btn btn-sm"
+                  href={`https://youtu.be/${film.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  YouTube ↗
+                </a>
+                <a class="btn btn-sm" href="/lab/#motion-pv-lab">
+                  Motion Lab Study →
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
 
   {data.production && (
     <section class="band character-resources" id="production-resources" aria-label="Film and voice resources">

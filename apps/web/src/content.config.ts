@@ -178,6 +178,19 @@ const characters = defineCollection({
     order: z.number().int().default(0),
     featured: z.boolean().default(false),
     summary: z.string(),
+    featuredFilms: z
+      .array(
+        z.object({
+          youtubeId: z.string(),
+          title: z.string(),
+          duration: z.string(),
+          posterKey: z.string(),
+          filmSlug: z.string().optional(),
+          badges: z.array(z.string()).default([]),
+          summary: z.string(),
+        }),
+      )
+      .default([]),
     production: characterProductionSchema.optional(),
   }),
 });
