@@ -422,6 +422,19 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
   initReaderTheme('poem-anthology', 'poems-theme-toggle');
 
   const ytFrame = document.getElementById('poem-film-frame');
+  let activeLang = 'en';
+  const buildYtEmbedUrl = (id: string, lang: string) => {
+    const params = new URLSearchParams({ autoplay: '1', rel: '0' });
+    if (lang === 'zh') {
+      params.set('hl', 'zh-Hans');
+      params.set('cc_lang_pref', 'zh');
+      params.set('cc_load_policy', '1');
+    } else if (lang === 'en') {
+      params.set('hl', 'en');
+      params.set('cc_lang_pref', 'en');
+    }
+    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params.toString()}`;
+  };
   const bindYtButton = () => {
     const btn = ytFrame?.querySelector<HTMLButtonElement>('[data-poem-yt-play]');
     if (!btn || !ytFrame) return;
@@ -429,7 +442,8 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
       const id = btn.dataset.poemYtPlay;
       if (!id) return;
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      iframe.src = buildYtEmbedUrl(id, activeLang);
+      iframe.dataset.poemYtId = id;
       iframe.title = btn.dataset.poemYtTitle || 'Short film';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -453,11 +467,26 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
   const langBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-poem-lang-btn]'));
   const titleEn = document.getElementById('poem-title-en');
   const captionTitle = document.getElementById('poem-film-caption-title');
+  const baseCaptionTitle = captionTitle?.textContent ?? '';
   const captionLink = document.getElementById('poem-film-caption-link') as HTMLAnchorElement | null;
 
   const swapFilm = (lang: string) => {
     const matchFilm = filmsData.find((f) => f.lang === lang);
-    if (!matchFilm || !ytFrame) return;
+    if (!ytFrame) return;
+    if (!matchFilm) {
+      const liveIframe = ytFrame.querySelector<HTMLIFrameElement>('iframe[data-poem-yt-id]');
+      if (liveIframe?.dataset.poemYtId) {
+        const nextSrc = buildYtEmbedUrl(liveIframe.dataset.poemYtId, lang);
+        if (liveIframe.src !== nextSrc) liveIframe.src = nextSrc;
+      }
+      if (captionTitle && baseCaptionTitle) {
+        captionTitle.textContent =
+          lang === 'zh'
+            ? `${baseCaptionTitle} · Switch audio: ⚙️ → Audio track → Chinese`
+            : baseCaptionTitle;
+      }
+      return;
+    }
     if (matchFilm.youtubeId) {
       const playBtn = document.createElement('button');
       playBtn.type = 'button';
@@ -533,6 +562,7 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
   for (const btn of langBtns) {
     btn.addEventListener('click', () => {
       const lang = btn.dataset.poemLangBtn || 'en';
+      activeLang = lang;
       for (const b of langBtns) {
         b.setAttribute('aria-pressed', String(b === btn));
       }
