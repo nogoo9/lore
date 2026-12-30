@@ -131,3 +131,55 @@ export const poemEra = (year: number): { key: string; label: string } => {
 
 export const formatPoemYear = (year: number, originYear?: number): string =>
   originYear && originYear !== year ? `${originYear} / ${year}` : String(year);
+
+export interface PoemDerivedTag {
+  readonly key: string;
+  readonly label: string;
+  readonly kind: 'media' | 'lang';
+}
+
+const LANG_LABELS: Record<string, string> = {
+  en: 'English',
+  zh: '中文',
+};
+
+export interface DerivePoemTagsInput {
+  body?: string;
+  hasVideo: boolean;
+  filmTags?: string[];
+  audioTracks?: Array<{ lang: string; label: string }>;
+  translations?: Array<{ lang: string; label: string }>;
+}
+
+export const derivePoemTags = (input: DerivePoemTagsInput): PoemDerivedTag[] => {
+  const tags: PoemDerivedTag[] = [];
+  if (input.hasVideo) tags.push({ key: 'video', label: 'Video', kind: 'media' });
+  const audioTracks = input.audioTracks ?? [];
+  const translations = input.translations ?? [];
+  const filmTags = input.filmTags ?? [];
+  const body = input.body ?? '';
+
+  if (audioTracks.length > 0) tags.push({ key: 'audio', label: 'Audio', kind: 'media' });
+
+  const langKeys = new Map<string, string>();
+  if (/[A-Za-z]/.test(body) || audioTracks.some((t) => t.lang === 'en')) {
+    langKeys.set('en', LANG_LABELS.en);
+  }
+  if (
+    hasCjk(body) ||
+    translations.some((t) => t.lang === 'zh') ||
+    audioTracks.some((t) => t.lang === 'zh') ||
+    filmTags.some((t) => ['Mandarin', 'Bilingual', 'Dual Audio'].includes(t))
+  ) {
+    langKeys.set('zh', LANG_LABELS.zh);
+  }
+  for (const t of [...translations, ...audioTracks]) {
+    if (!langKeys.has(t.lang)) langKeys.set(t.lang, LANG_LABELS[t.lang] ?? t.label);
+  }
+  for (const [code, label] of langKeys) {
+    tags.push({ key: `lang-${code}`, label, kind: 'lang' });
+  }
+  return tags;
+};
+
+export const POEM_TAG_ORDER = ['video', 'audio', 'lang-en', 'lang-zh'] as const;

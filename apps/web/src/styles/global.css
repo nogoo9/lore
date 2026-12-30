@@ -1872,6 +1872,8 @@ a:hover .sheen-cover::after {
 }
 
 .poem-style-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   padding: 0.34rem 1.85rem 0.34rem 0.72rem;
   border-radius: 999px;
@@ -1884,6 +1886,14 @@ a:hover .sheen-cover::after {
   font-size: 0.8rem;
   cursor: pointer;
   transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.poem-style-select::-ms-expand {
+  display: none;
+}
+
+.poem-style-select::picker-icon {
+  display: none;
 }
 
 .poem-style-select:hover,
@@ -2100,7 +2110,7 @@ a:hover .sheen-cover::after {
 }
 
 .poem-recent-shelf {
-  margin-bottom: 2.35rem;
+  margin-bottom: 1.75rem;
 }
 
 .poem-recent-shelf[hidden] {
@@ -2108,12 +2118,19 @@ a:hover .sheen-cover::after {
 }
 
 .poem-recent-shelf .section-head {
-  margin-bottom: 1.05rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.poem-recent-shelf .section-head h2 {
+  white-space: nowrap;
 }
 
 .poem-recent-status {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.04em;
 }
 
@@ -2124,14 +2141,29 @@ a:hover .sheen-cover::after {
 .poem-recent-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(195px, 222px);
-  gap: 1.1rem;
+  grid-auto-columns: minmax(134px, 148px);
+  gap: 0.85rem;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scroll-padding-inline: 0.25rem;
-  padding: 0.15rem 0.2rem 0.85rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
+  padding: 0.1rem 0.25rem 0.35rem;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.poem-recent-track.is-scrollable-right {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 34px), transparent 100%);
+}
+
+.poem-recent-track.is-scrollable-left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 100%);
+}
+
+.poem-recent-track.is-scrollable-left.is-scrollable-right {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 calc(100% - 34px), transparent 100%);
 }
 
 .poem-recent-track:focus-visible {
@@ -2141,36 +2173,46 @@ a:hover .sheen-cover::after {
 }
 
 .poem-recent-track::-webkit-scrollbar {
-  height: 6px;
+  display: none;
 }
 
-.poem-recent-track::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
+@media (prefers-reduced-motion: reduce) {
+  .poem-recent-track {
+    scroll-behavior: auto;
+  }
 }
 
 .poem-recent-card {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.42rem;
   min-width: 0;
   color: inherit;
   text-decoration: none;
   scroll-snap-align: start;
 }
 
+.poem-recent-card .poem-index-copy {
+  gap: 0.2rem;
+}
+
+.poem-recent-card .poem-index-meta {
+  font-size: 0.62rem;
+  gap: 0.28rem;
+}
+
 .poem-recent-card:hover .poem-index-thumb {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--gold);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
 }
 
 .poem-recent-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.02rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.24;
   color: var(--text);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -2226,11 +2268,11 @@ a:hover .sheen-cover::after {
 }
 
 .poem-recent-arrow--prev {
-  left: -0.65rem;
+  left: 0.35rem;
 }
 
 .poem-recent-arrow--next {
-  right: -0.65rem;
+  right: 0.35rem;
 }
 
 .poem-theme-shelf {
@@ -2238,6 +2280,7 @@ a:hover .sheen-cover::after {
 }
 
 .poem-theme-shelf[hidden],
+.poem-theme-gallery[hidden],
 #poem-all-plates-head[hidden] {
   display: none;
 }
@@ -2261,6 +2304,11 @@ a:hover .sheen-cover::after {
   padding-top: 0.65rem;
   font-size: 0.78rem;
   color: var(--gold);
+}
+
+.poem-theme-grid .card.is-active-theme {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(212, 162, 89, 0.35), 0 16px 36px rgba(0, 0, 0, 0.38);
 }
 
 .poem-index-grid {
@@ -2973,13 +3021,248 @@ a:hover .sheen-cover::after {
   font-family: var(--font-mono);
 }
 
+.poem-strip-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.7rem 0 0.55rem;
+  border-top: 1px solid var(--border);
+}
+
+.poem-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.75rem;
+}
+
+.poem-strip-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.poem-strip-axis {
+  position: relative;
+  height: 30px;
+  margin: 0.2rem 0.75rem 0.1rem;
+}
+
+.poem-strip-axis__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--border-strong);
+  transform: translateY(-50%);
+}
+
+.poem-strip-tick {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 16px;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+  background: rgba(212, 162, 89, 0.42);
+  pointer-events: none;
+  transition: height 0.16s ease, background 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+}
+
+.poem-strip-tick.is-hover {
+  height: 22px;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(212, 162, 89, 0.55);
+}
+
+.poem-strip-tick.is-active {
+  height: 24px;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(212, 162, 89, 0.72);
+}
+
+.poem-strip-tick.is-dim {
+  opacity: 0.2;
+}
+
+.poem-strip-cluster {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  transform: translateX(-50%);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.poem-strip-years {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.25rem 0.35rem;
+  padding: 0.1rem 0 0.15rem;
+}
+
+.poem-strip-year-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.22rem;
+  padding: 0.2rem 0.44rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.poem-strip-year-btn__count {
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.poem-strip-year-btn:hover,
+.poem-strip-year-btn:focus-visible {
+  border-color: var(--border-strong);
+  color: var(--gold);
+  outline: none;
+}
+
+.poem-strip-year-btn[aria-pressed='true'] {
+  background: rgba(212, 162, 89, 0.16);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.poem-strip-year-btn[aria-pressed='true'] .poem-strip-year-btn__count {
+  color: var(--gold);
+}
+
+.poem-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.poem-toolbar-selects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.95rem;
+}
+
+.poem-tag-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.poem-tag-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.poem-tag-toggle__count {
+  opacity: 0.68;
+}
+
+.poem-tag-toggle:hover,
+.poem-tag-toggle:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.poem-tag-toggle[aria-pressed='true'] {
+  background: rgba(212, 162, 89, 0.16);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.poem-tag-toggle[aria-pressed='true'] .poem-tag-toggle__count {
+  opacity: 1;
+}
+
 .poem-tag-pill--style {
   color: var(--anthology-accent);
   border-color: rgba(212, 162, 89, 0.36);
 }
 
-.poem-anthology[data-theme='parchment'] .poem-tag-pill--style {
+.poem-tag-pill--media {
+  color: var(--anthology-accent);
+  border-color: rgba(212, 162, 89, 0.44);
+  font-family: var(--font-mono);
+}
+
+.poem-tag-pill--lang {
+  color: var(--anthology-text);
+  border-color: rgba(244, 222, 170, 0.32);
+}
+
+.poem-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.15rem;
+}
+
+.poem-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.44rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-strong);
+  color: var(--text-soft);
+}
+
+.poem-card-tag--media,
+.poem-index-row-tag--media {
+  color: var(--gold);
+  border-color: rgba(212, 162, 89, 0.42);
+  font-family: var(--font-mono);
+}
+
+.poem-card-tag--lang,
+.poem-index-row-tag--lang {
+  color: var(--text);
+  border-color: rgba(244, 222, 170, 0.34);
+}
+
+.poem-anthology[data-theme='parchment'] .poem-tag-pill--style,
+.poem-anthology[data-theme='parchment'] .poem-tag-pill--media {
   border-color: rgba(139, 90, 34, 0.42);
+}
+
+.poem-anthology[data-theme='parchment'] .poem-tag-pill--lang {
+  border-color: rgba(42, 34, 24, 0.28);
 }
 
 .poem-tag-pill:hover,
@@ -5655,14 +5938,14 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
   }
 
   .poem-recent-shelf {
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.35rem;
   }
 
   .poem-recent-track {
-    grid-auto-columns: minmax(170px, 56vw);
-    gap: 0.85rem;
+    grid-auto-columns: minmax(116px, 34vw);
+    gap: 0.65rem;
     margin: 0 -0.75rem;
-    padding: 0.15rem 0.75rem 0.65rem;
+    padding: 0.1rem 0.75rem 0.55rem;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 0.75rem;
     scrollbar-width: none;
@@ -5674,6 +5957,84 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
 
   .poem-recent-arrow {
     display: none;
+  }
+
+  .poem-strip-cluster {
+    pointer-events: none;
+  }
+
+  .poem-strip-years {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 0.35rem;
+    padding: 0.2rem 0.15rem 0.25rem;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  }
+
+  .poem-strip-years::-webkit-scrollbar {
+    display: none;
+  }
+
+  .poem-strip-year-btn {
+    min-height: 36px;
+    align-items: center;
+    padding: 0.35rem 0.72rem;
+    font-size: 0.76rem;
+    border-color: var(--border);
+  }
+
+  .poem-toolbar-row {
+    gap: 0.6rem;
+  }
+
+  .poem-toolbar-selects {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    width: 100%;
+    gap: 0.55rem;
+  }
+
+  .poem-toolbar-selects .poem-style-select-wrap {
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .poem-toolbar-selects .poem-style-select {
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    padding-right: 2.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .poem-tag-toggles {
+    width: 100%;
+    gap: 0.45rem;
+  }
+
+  .poem-tag-toggle {
+    min-height: 36px;
+    padding: 0.38rem 0.82rem;
+    font-size: 0.74rem;
+  }
+
+  .poem-theme-gallery .section-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.75rem;
+  }
+
+  .poem-theme-gallery .section-head-left {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.7rem;
   }
 
   .poem-theme-shelf {
@@ -5691,6 +6052,8 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
     margin: 0 -0.75rem;
     padding: 0.1rem 0.75rem 0.65rem;
     scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 32px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 32px), transparent 100%);
   }
 
   .poem-theme-grid::-webkit-scrollbar {
