@@ -14,15 +14,10 @@ Every combat clip (`C1–C6`) is an independent **Gen-1 `1080p`** `--first-frame
 
 ## 1. Locked Release Specs & Pipeline Flow
 
-```text
-References (NOT fed to Omni)
-  ├─ Canon Refs: LOCK · S01b · S01c ──► Plate Gen (NB3 / 3.1-flash-image) ──► Actual Inputs: P1–P6 (2K)
-  └─ 3D Fight-1 Library (human ref) ──► Choreography & move names in prompts ──────┐
-                                                                                   ▼
-                                            Omni 1.2 Flash (1 single -i plate per clip, C1–C6)
-                                                                                   ▼
-                                          v8.0 Master (1.00× native 24 fps + 23f static holds)
-```
+<figure class="story-plate story-plate--wide" data-lightbox-src="/media/blog/monday-pv-v2/resources/v8-pipeline-flow.svg" data-lightbox-title="PV6 v8.0 Gen-1 Multi-Shot Pipeline" data-lightbox-desc="Upstream canon refs paint the six clean 2K start plates (P1–P6); those single plates are the only image inputs passed to Omni 1.2 Flash alongside timed video prompts.">
+  <img src="/media/blog/monday-pv-v2/resources/v8-pipeline-flow.svg" alt="Diagram showing Canon Refs feeding 2K Plate Gen to produce actual inputs P1–P6, which enter Omni 1.2 Flash as a single -i image per clip alongside timed video prompts inspired by the 3D Fight-1 library, outputting the 1080p 24fps v8.0 master" loading="eager" decoding="async" />
+  <figcaption>Exact separation of actual Omni <code>-i</code> inputs (gold) vs. plate-gen refs (blue) and design-only 3D Fight-1 choreography inspiration (dashed rose).</figcaption>
+</figure>
 
 <table class="blog-table">
 <thead>
