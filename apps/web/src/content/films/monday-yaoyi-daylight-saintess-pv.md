@@ -14,7 +14,8 @@ summary: "Dual-track 1080p character intro PV (v8.0) for 曜一 / Monday, the Da
 companionNovelSlug: "nightmare-in-nyctophobia"
 companionNovelLabel: "Nightmare in Nyctophobia"
 companionPoemId: "dreams-in-dark-monday"
-blogHref: "/blog/how-i-built-a-30-second-anime-fight-scene-for-under-5/"
+scriptHref: "/films/monday-yaoyi-daylight-saintess-pv/script/"
+blogHref: "/blog/rebuilding-monday-character-intro-v2/"
 galleryLinks:
   - { label: "Monday Model Sheets", href: "/gallery/model-sheets/#monday-sheets" }
   - { label: "Dreams in Dark Plates", href: "/gallery/desktop-wallpapers/#dreams-in-dark" }
