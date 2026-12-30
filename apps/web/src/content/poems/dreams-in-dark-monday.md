@@ -10,6 +10,17 @@ artworkThumb: "poems/dreams-in-dark-monday-plate-thumb-v2.webp"
 artworkAlt: "Monday with eyes closed behind round wire glasses and silver hat charms, veiled in drifting slate-blue mist beneath crumbling stone ruins"
 variantSlugs: ["dreams-in-dark"]
 embedFilm: true
+audioTracks:
+  - lang: "en"
+    label: "English"
+    src: "poems/audio/dreams-in-dark-en.mp3"
+    duration: "0:54"
+    caption: "Monday — nocturnal poem reading (112 kbps MP3)"
+  - lang: "zh"
+    label: "中文"
+    src: "poems/audio/dreams-in-dark-zh.mp3"
+    duration: "0:54"
+    caption: "曜一 — 幽情古筝箫二胡配乐 · 暗夜之梦朗诵 (112 kbps MP3)"
 translations:
   - lang: "zh"
     label: "中文"
