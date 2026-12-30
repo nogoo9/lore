@@ -1,7 +1,8 @@
 ---
 title: "Dreams in Dark (Monday Edition)"
 sourceWork: "Visual Poem · 28 Apr"
-year: 2004
+year: 2026
+releaseDate: "2026-12-30"
 originYear: 2004
 epigraph: "Veils of darkness, shroud the eyes"
 artwork: "poems/dreams-in-dark-monday-plate-v2.webp"

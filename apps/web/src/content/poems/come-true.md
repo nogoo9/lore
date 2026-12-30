@@ -1,7 +1,8 @@
 ---
 title: "Come True"
 sourceWork: "Standalone Verse · 8 Oct"
-year: 2005
+year: 2026
+releaseDate: "2026-12-31"
 originYear: 2005
 epigraph: "If joy could close a thousand wounds"
 artwork: "poems/come-true-plate.webp"
