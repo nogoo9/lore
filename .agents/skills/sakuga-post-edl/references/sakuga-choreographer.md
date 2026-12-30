@@ -1,6 +1,6 @@
 # Sakuga Choreographer & Frame-Speed EDL Guide
 
-Use this reference whenever an AI-generated action sequence feels floaty, mid-tempo, padded, or weighed down by dead holds, extend-seam freezes, or minor prop glitches (e.g., duplicate wands/weapons).
+Use this reference whenever an AI-generated action sequence feels floaty, mid-tempo, padded, or weighed down by dead holds, extend-seam freezes, or minor prop glitches (e.g., duplicate wands/weapons). For upstream camera/tempo/transition design and post-generation visual diffing against Blender previs, pair with **`fight-ekonte-director`**.
 
 ## 1. Core *Sakuga* Timing Laws
 

@@ -47,7 +47,8 @@ Do not use `npm` or `yarn` for installs or lockfiles. Use `bun` only.
 - `.agents/local/paths.local.json` — **Gitignored** machine-specific media archive paths (repo symlink lives at `sources/ai-art/`)
 - `.agents/skills/cloudflare-lore-deploy/` — Cloudflare R2 + Workers Static Assets + YouTube deploy runbook
 - `.agents/skills/fft-isometric-sprite-pipeline/` — Gemini isometric pixel-art sprite slicing, scale calibration, and diorama integration
-- `.agents/skills/hybrid-anime-action-pipeline/` — Consolidated RunPod `Wan 2.2 Fun VACE` + Omni 1.2 Flash + local *sakuga* / PV / dual-subtitle action pipeline & knowledge base
+- `.agents/skills/anime-action-studio/` — Composite router + knowledge base orchestrating the modular anime action suite (`fight-ekonte-director`, `action-3d-previs`, `wan-vace-runpod`, `omni-action-video`, `sakuga-post-edl`)
+- `.agents/plugins/anime-action-studio/` — Workspace Antigravity plugin manifest + native subagents (`fight-ekonte-artist`, `sakuga-choreographer`); bundle all 6 skills + agents into a global plugin via `bun run scripts/pack-anime-action-plugin.ts`
 - `docs/ARCHITECTURE.md` — Asset strategy, 3D viewer design, and scaling brainstorm
 - `LICENSING.md` / `LICENSE` / `LICENSE-CONTENT` — Split license (`MIT` code, `CC-BY-NC-ND-4.0` art & lore)
 - `SECURITY.md` / `CONTRIBUTING.md` / `CODE_OF_CONDUCT.md` — OpenSSF community & security docs

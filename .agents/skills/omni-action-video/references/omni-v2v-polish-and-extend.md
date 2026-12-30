@@ -15,9 +15,13 @@ Compare our verified runs:
 Omni 1.2 Flash accepts integer-second durations (`"3s"`, `"10s"`, `"7s"`). Always trim your `Wan VACE` output cleanly **before** V2V:
 
 ```sh
-uv run scripts/vace_pipeline.py trim-omni \
+# Option 1: vace_pipeline.py from sibling skill `wan-vace-runpod`
+uv run ../wan-vace-runpod/scripts/vace_pipeline.py trim-omni \
   --src outputs/EXP-04.mp4 --start 0.20 --seconds 3 --fps 24 \
   --out-mp4 outputs/EXP-04_trim_3s_72f.mp4 --output trim.json
+
+# Option 2: standalone ffmpeg (exact 3.000s / 72f @ 24 fps, -an)
+ffmpeg -y -ss 0.20 -i outputs/EXP-04.mp4 -frames:v 72 -an -c:v libx264 -crf 16 -pix_fmt yuv420p outputs/EXP-04_trim_3s_72f.mp4
 ```
 
 Trimming the first `0.20s` removes any static frame-0 ignition lag and produces an exact `72f @ 24 fps` (`3.000s`, `-an`) clip so Omni generates fresh `48 kHz` SFX rather than looping silence.
@@ -58,7 +62,10 @@ Verified on `EXP-07b -> EXP-08 -> EXP-09 -> EXP-10`:
 Before aggressive *sakuga* editing, archive a full-length seamless loop with a `0.50-0.55s` AV crossfade seam:
 
 ```sh
-uv run scripts/vace_pipeline.py build-loop \
+# Option 1: vace_pipeline.py from sibling skill `wan-vace-runpod`
+uv run ../wan-vace-runpod/scripts/vace_pipeline.py build-loop \
   --src outputs/EXP-10_ext30s_from_EXP09_720p.mp4 --crossfade 0.55 \
   --out-mp4 outputs/EXP-10_SEAMLESS_LOOP_29_45s_720p.mp4 --output loop.json
+
+# Option 2: standalone ffmpeg acrossfade=d=0.55 (audio) + xfade=duration=0.55 (video)
 ```

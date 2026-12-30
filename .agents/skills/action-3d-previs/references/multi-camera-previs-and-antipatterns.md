@@ -1,6 +1,6 @@
 # Multi-Camera 3D Previs, Scale Locking & Anti-Patterns
 
-Character-, IP-, and engine-agnostic rules distilled from multi-character AI fight R&D and current 2025/2026 industry previs workflows. Pair this with [sakuga-choreographer.md](./sakuga-choreographer.md) for post-edit pacing and [control-extraction-and-vace.md](./control-extraction-and-vace.md) for pose-locked humanoid renders.
+Character-, IP-, and engine-agnostic rules distilled from multi-character AI fight R&D and current 2025/2026 industry previs workflows. Pair this with **`fight-ekonte-director`** (genre grammar + Mode A/B/C previs design, audit & animated diff review), **`sakuga-post-edl`** (post-edit pacing), and **`wan-vace-runpod`** (pose-locked humanoid renders).
 
 ---
 
