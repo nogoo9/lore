@@ -2978,8 +2978,56 @@ a:hover .sheen-cover::after {
   border-color: rgba(212, 162, 89, 0.36);
 }
 
-.poem-anthology[data-theme='parchment'] .poem-tag-pill--style {
+.poem-tag-pill--media {
+  color: var(--anthology-accent);
+  border-color: rgba(212, 162, 89, 0.44);
+  font-family: var(--font-mono);
+}
+
+.poem-tag-pill--lang {
+  color: var(--anthology-text);
+  border-color: rgba(244, 222, 170, 0.32);
+}
+
+.poem-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.15rem;
+}
+
+.poem-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.44rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-strong);
+  color: var(--text-soft);
+}
+
+.poem-card-tag--media,
+.poem-index-row-tag--media {
+  color: var(--gold);
+  border-color: rgba(212, 162, 89, 0.42);
+  font-family: var(--font-mono);
+}
+
+.poem-card-tag--lang,
+.poem-index-row-tag--lang {
+  color: var(--text);
+  border-color: rgba(244, 222, 170, 0.34);
+}
+
+.poem-anthology[data-theme='parchment'] .poem-tag-pill--style,
+.poem-anthology[data-theme='parchment'] .poem-tag-pill--media {
   border-color: rgba(139, 90, 34, 0.42);
+}
+
+.poem-anthology[data-theme='parchment'] .poem-tag-pill--lang {
+  border-color: rgba(42, 34, 24, 0.28);
 }
 
 .poem-tag-pill:hover,

@@ -5,8 +5,10 @@ import FilterChips from '../../components/FilterChips.astro';
 import ShowcaseCard from '../../components/ShowcaseCard.astro';
 import {
   POEM_STYLES,
+  POEM_TAG_ORDER,
   POEM_THEMES,
   type PoemThemeKey,
+  derivePoemTags,
   formatPoemYear,
   poemEra,
   poemStyleLabel,
@@ -46,8 +48,6 @@ const yearRange = (entries: typeof sortedAll) => {
 };
 
 const haikuYearRange = yearRange(haiku);
-
-const hasFilm = (poemId: string) => films.some((f) => f.data.companionPoemId === poemId);
 
 const eraMap = new Map<string, { key: string; label: string; maxYear: number; count: number }>();
 for (const p of poems) {
@@ -110,14 +110,44 @@ const styleItems = POEM_STYLES.map((style) => ({
   count: poems.filter((p) => p.data.style === style.key).length,
 })).filter((item) => item.count > 0);
 
-const indexedPoems = poems.map((entry, idx) => ({
-  entry,
-  era: poemEra(entry.data.year),
-  plateNum: toRoman(idx + 1),
-  displayYear: formatPoemYear(entry.data.year, entry.data.originYear),
-  hasNovel: Boolean(entry.data.companionNovelSlug),
-  hasFilm: hasFilm(entry.id),
-}));
+const indexedPoems = poems.map((entry, idx) => {
+  const linkedFilms = films.filter((f) => f.data.companionPoemId === entry.id);
+  const derivedTags = derivePoemTags({
+    body: entry.body,
+    hasVideo: linkedFilms.length > 0,
+    filmTags: linkedFilms.flatMap((f) => f.data.tags),
+    audioTracks: entry.data.audioTracks,
+    translations: entry.data.translations,
+  });
+  return {
+    entry,
+    era: poemEra(entry.data.year),
+    plateNum: toRoman(idx + 1),
+    displayYear: formatPoemYear(entry.data.year, entry.data.originYear),
+    hasNovel: Boolean(entry.data.companionNovelSlug),
+    hasFilm: linkedFilms.length > 0,
+    derivedTags,
+    highlightTags: derivedTags.filter((t) => t.key !== 'lang-en'),
+    tagKeys: derivedTags.map((t) => t.key),
+  };
+});
+
+const tagCounts = new Map<string, { key: string; label: string; count: number }>();
+for (const item of indexedPoems) {
+  for (const t of item.derivedTags) {
+    const prev = tagCounts.get(t.key);
+    if (prev) prev.count += 1;
+    else tagCounts.set(t.key, { key: t.key, label: t.label, count: 1 });
+  }
+}
+const tagItems = [...tagCounts.values()].sort((a, b) => {
+  const ia = POEM_TAG_ORDER.indexOf(a.key as (typeof POEM_TAG_ORDER)[number]);
+  const ib = POEM_TAG_ORDER.indexOf(b.key as (typeof POEM_TAG_ORDER)[number]);
+  if (ia !== -1 || ib !== -1) {
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  }
+  return a.label.localeCompare(b.label);
+});
 
 const indexYears = [...new Set(indexedPoems.map((item) => item.entry.data.year))].sort((a, b) => b - a);
 const poemsByYear = indexYears.map((year) => ({
@@ -142,7 +172,7 @@ const recentPoems = [...indexedPoems]
     if (ra !== rb) return rb.localeCompare(ra);
     return a.entry.data.order - b.entry.data.order;
   })
-  .map(({ entry, era, plateNum, displayYear, hasNovel, hasFilm: filmLinked }) => ({
+  .map(({ entry, era, plateNum, displayYear, hasNovel, hasFilm: filmLinked, highlightTags, tagKeys }) => ({
     id: entry.id,
     href: `/poems/${entry.id}/`,
     plateNum,
@@ -153,6 +183,8 @@ const recentPoems = [...indexedPoems]
     year: String(entry.data.year),
     themes: entry.data.themes,
     style: entry.data.style,
+    tags: tagKeys,
+    highlightTags: highlightTags.map((t) => ({ key: t.key, label: t.label, kind: t.kind })),
     hasNovel,
     hasFilm: filmLinked,
     imgSrc: entry.data.artworkThumb ?? entry.data.artwork ? resolve(entry.data.artworkThumb ?? entry.data.artwork!) : '',
@@ -175,7 +207,7 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     <h1>Poems &amp; Inscriptions</h1>
     <p>
       Standalone verse, closing refrains, and epitaphs by eterna2, paired with ink-and-watercolor
-      plates. Filter by year, theme, or style, or open any plate for its full reading room.
+      plates. Filter by year, theme, tags, or style, or open any plate for its full reading room.
     </p>
   </section>
 
@@ -225,9 +257,9 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
 
     <details class="anthology-filters-drawer" id="anthology-filters-drawer">
       <summary class="anthology-filters-summary">
-        <span class="anthology-filters-summary__label">Year &amp; Theme</span>
+        <span class="anthology-filters-summary__label">Year, Theme &amp; Tags</span>
         <span class="anthology-filters-summary__meta">
-          <span id="poem-filter-meta">{eraItems.length} eras · {themeItems.length} themes</span>
+          <span id="poem-filter-meta">{eraItems.length} eras · {themeItems.length} themes · {tagItems.length} tags</span>
           <span class="anthology-filters-summary__chevron" aria-hidden="true">▾</span>
         </span>
       </summary>
@@ -250,6 +282,17 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
             total={poems.length}
             items={themeItems}
             dataAttr="data-theme-filter"
+            className="anthology-filters anthology-filters--secondary"
+          />
+        </div>
+
+        <div class="anthology-filter-row anthology-filter-row--secondary">
+          <span class="poem-filter-label">Tags</span>
+          <FilterChips
+            label="Filter poems by media or language tag"
+            total={poems.length}
+            items={tagItems}
+            dataAttr="data-tag-filter"
             className="anthology-filters anthology-filters--secondary"
           />
         </div>
@@ -323,6 +366,13 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
                 )}
               </div>
               <h3 class="poem-recent-title">{item.title}</h3>
+              {item.highlightTags.length > 0 && (
+                <div class="poem-card-tags" aria-label="Media and language tags">
+                  {item.highlightTags.map((t) => (
+                    <span class={`poem-card-tag poem-card-tag--${t.kind}`}>{t.label}</span>
+                  ))}
+                </div>
+              )}
             </div>
           </a>
         ))}
@@ -392,7 +442,7 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
   </div>
 
   <section class="poem-index-grid" id="poem-index-grid" aria-label="Illustrated poems" data-page-size={String(PAGE_SIZE)}>
-    {indexedPoems.map(({ entry, era, plateNum, displayYear, hasNovel, hasFilm: filmLinked }, idx) => {
+    {indexedPoems.map(({ entry, era, plateNum, displayYear, hasNovel, highlightTags, tagKeys }, idx) => {
       const snippet = firstSnippet(entry);
 
       return (
@@ -403,6 +453,7 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
           data-era={era.key}
           data-year={String(entry.data.year)}
           data-themes={entry.data.themes.join(',')}
+          data-tags={tagKeys.join(',')}
           data-style={entry.data.style}
           hidden={idx >= PAGE_SIZE}
         >
@@ -429,15 +480,16 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
                   <span>Novel</span>
                 </>
               )}
-              {filmLinked && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>Film</span>
-                </>
-              )}
             </div>
             <h2 class="poem-index-title">{entry.data.title}</h2>
             {snippet && <p class="poem-index-snippet">{snippet}</p>}
+            {highlightTags.length > 0 && (
+              <div class="poem-card-tags" aria-label="Media and language tags">
+                {highlightTags.map((t) => (
+                  <span class={`poem-card-tag poem-card-tag--${t.kind}`}>{t.label}</span>
+                ))}
+              </div>
+            )}
           </div>
         </a>
       );
@@ -479,13 +531,14 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
           </span>
         </div>
         <div class="poem-index-rows">
-          {items.map(({ entry, era, plateNum, displayYear, hasNovel, hasFilm: filmLinked }) => (
+          {items.map(({ entry, era, plateNum, displayYear, hasNovel, highlightTags, tagKeys }) => (
             <a
               class="poem-index-row"
               href={`/poems/${entry.id}/`}
               data-era={era.key}
               data-year={String(entry.data.year)}
               data-themes={entry.data.themes.join(',')}
+              data-tags={tagKeys.join(',')}
               data-style={entry.data.style}
             >
               <span class="poem-index-row-plate">{plateNum}</span>
@@ -500,7 +553,9 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
                   <span class="poem-index-row-tag">{poemThemeLabel(entry.data.themes[0])}</span>
                 )}
                 {hasNovel && <span class="poem-index-row-tag">Novel</span>}
-                {filmLinked && <span class="poem-index-row-tag">Film</span>}
+                {highlightTags.map((t) => (
+                  <span class={`poem-index-row-tag poem-index-row-tag--${t.kind}`}>{t.label}</span>
+                ))}
               </span>
               <span class="poem-index-row-year">{displayYear}</span>
             </a>
@@ -548,6 +603,7 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
   const yearJumps = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-year-jump]'));
   const eraButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-era-filter]'));
   const themeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-filter]'));
+  const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]'));
   const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]'));
   const themeCardLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-theme-card]'));
 
@@ -566,6 +622,7 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
   const pageSize = Number(gridEl?.dataset.pageSize || 24);
   const allowedEras = eraButtons.map((btn) => btn.dataset.eraFilter || 'all');
   const allowedThemes = themeButtons.map((btn) => btn.dataset.themeFilter || 'all');
+  const allowedTags = tagButtons.map((btn) => btn.dataset.tagFilter || 'all');
   const allowedStyles = styleSelect
     ? Array.from(styleSelect.options).map((opt) => opt.value)
     : ['all'];
@@ -578,6 +635,7 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
   let activeYear = readUrlParam('year', allowedYears, '');
   let activeEra = activeYear ? yearToEra.get(activeYear) ?? 'all' : readUrlParam('era', allowedEras, 'all');
   let activeTheme = readUrlParam('theme', allowedThemes, 'all');
+  let activeTag = readUrlParam('tag', allowedTags, 'all');
   let activeStyle = readUrlParam('style', allowedStyles, 'all');
   let activeView = readUrlParam('view', ['grid', 'index'], 'grid');
   let visibleLimit = pageSize;
@@ -591,6 +649,10 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     if (activeTheme !== 'all') {
       const list = (el.dataset.themes ?? '').split(',').filter(Boolean);
       if (!list.includes(activeTheme)) return false;
+    }
+    if (activeTag !== 'all') {
+      const list = (el.dataset.tags ?? '').split(',').filter(Boolean);
+      if (!list.includes(activeTag)) return false;
     }
     if (activeStyle !== 'all' && el.dataset.style !== activeStyle) {
       return false;
@@ -609,6 +671,8 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     year: string;
     themes: string[];
     style: string;
+    tags: string[];
+    highlightTags: Array<{ key: string; label: string; kind: 'media' | 'lang' }>;
     hasNovel: boolean;
     hasFilm: boolean;
     imgSrc: string;
@@ -630,6 +694,9 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
       return false;
     }
     if (activeTheme !== 'all' && !item.themes.includes(activeTheme)) {
+      return false;
+    }
+    if (activeTag !== 'all' && !item.tags.includes(activeTag)) {
       return false;
     }
     if (activeStyle !== 'all' && item.style !== activeStyle) {
@@ -690,6 +757,18 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     h3.className = 'poem-recent-title';
     h3.textContent = item.title;
     copy.append(meta, h3);
+    if (item.highlightTags.length > 0) {
+      const tagRow = document.createElement('div');
+      tagRow.className = 'poem-card-tags';
+      tagRow.setAttribute('aria-label', 'Media and language tags');
+      for (const t of item.highlightTags) {
+        const sp = document.createElement('span');
+        sp.className = `poem-card-tag poem-card-tag--${t.kind}`;
+        sp.textContent = t.label;
+        tagRow.append(sp);
+      }
+      copy.append(tagRow);
+    }
     a.append(copy);
     return a;
   };
@@ -798,19 +877,28 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     for (const btn of themeButtons) {
       btn.setAttribute('aria-pressed', String((btn.dataset.themeFilter || 'all') === activeTheme));
     }
+    for (const btn of tagButtons) {
+      btn.setAttribute('aria-pressed', String((btn.dataset.tagFilter || 'all') === activeTag));
+    }
     for (const btn of viewButtons) {
       btn.setAttribute('aria-pressed', String((btn.dataset.viewToggle || 'grid') === activeView));
     }
     if (styleSelect) styleSelect.value = activeStyle;
 
     const hasAnyFilter =
-      activeEra !== 'all' || Boolean(activeYear) || activeTheme !== 'all' || activeStyle !== 'all';
+      activeEra !== 'all' ||
+      Boolean(activeYear) ||
+      activeTheme !== 'all' ||
+      activeTag !== 'all' ||
+      activeStyle !== 'all';
     if (activeFiltersEl) activeFiltersEl.hidden = !hasAnyFilter;
     if (activeYearChipEl) activeYearChipEl.hidden = !activeYear;
     if (activeYearLabelEl && activeYear) activeYearLabelEl.textContent = `Year: ${activeYear}`;
     if (filterMetaEl) {
       const drawerActiveCount =
-        (activeYear || activeEra !== 'all' ? 1 : 0) + (activeTheme !== 'all' ? 1 : 0);
+        (activeYear || activeEra !== 'all' ? 1 : 0) +
+        (activeTheme !== 'all' ? 1 : 0) +
+        (activeTag !== 'all' ? 1 : 0);
       filterMetaEl.textContent = drawerActiveCount > 0 ? `${drawerActiveCount} active` : defaultMeta;
       filterMetaEl.classList.toggle('is-active', drawerActiveCount > 0);
     }
@@ -904,6 +992,15 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     });
   }
 
+  for (const btn of tagButtons) {
+    btn.addEventListener('click', () => {
+      activeTag = btn.dataset.tagFilter || 'all';
+      visibleLimit = pageSize;
+      syncUrlParam('tag', activeTag, 'all');
+      render();
+    });
+  }
+
   const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   for (const card of themeCardLinks) {
     card.addEventListener('click', (e) => {
@@ -942,11 +1039,13 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     activeYear = '';
     activeEra = 'all';
     activeTheme = 'all';
+    activeTag = 'all';
     activeStyle = 'all';
     visibleLimit = pageSize;
     syncUrlParam('year', '', '');
     syncUrlParam('era', 'all', 'all');
     syncUrlParam('theme', 'all', 'all');
+    syncUrlParam('tag', 'all', 'all');
     syncUrlParam('style', 'all', 'all');
     render();
   });

@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatPoemYear, hasCjk, parseStanzas, poemStyleLabel, poemThemeLabel, toRoman } from '../../lib/poems';
+import { derivePoemTags, formatPoemYear, hasCjk, parseStanzas, poemStyleLabel, poemThemeLabel, toRoman } from '../../lib/poems';
 import { resolveMedia as resolve } from '../../lib/media';
 import { lookupTitle } from '../../lib/lore';
 
@@ -81,6 +81,13 @@ if (primaryTranslation) {
 const showLangToggle = !isInterleaved && (filmSwitcher.length > 1 || hasTranslations);
 const filmStills = entry.data.stills;
 const audioTracks = entry.data.audioTracks;
+const derivedTags = derivePoemTags({
+  body: entry.body,
+  hasVideo: companionFilms.length > 0,
+  filmTags: companionFilms.flatMap((f) => f.data.tags),
+  audioTracks,
+  translations: entry.data.translations,
+});
 
 const shortFilmLabel = (title: string, count: number, duration: string) => {
   if (count === 1) return `Watch Short Film (${duration})`;
@@ -295,6 +302,11 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
           {entry.data.themes.map((theme) => (
             <a class="poem-tag-pill" href={`/poems/?theme=${theme}`}>
               {poemThemeLabel(theme)}
+            </a>
+          ))}
+          {derivedTags.map((tag) => (
+            <a class={`poem-tag-pill poem-tag-pill--${tag.kind}`} href={`/poems/?tag=${tag.key}`}>
+              {tag.label}
             </a>
           ))}
         </div>
