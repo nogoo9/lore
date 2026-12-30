@@ -125,6 +125,11 @@ conceptArt:
     caption: "Monday sits on a mossy bridge wall dangling a skull bobber above a skeletal fish, with Kopi watching the line and Horlicks tucked inside the wicker creel."
     kind: "wallpaper"
     aspect: "16 / 9"
+  - src: "characters/concept/monday-dreams-in-dark-2k.webp"
+    label: "Dreams in Dark"
+    caption: "Monday stands with her eyes closed in golden grain beneath storm clouds and a red moon, holding her sparking twig wand while Horlicks waits behind her in riding saddle and harness and Kopi floats overhead."
+    kind: "wallpaper"
+    aspect: "16 / 9"
 familiar: "Kopi (Tuxedo Cat Doll) & Horlicks (Ginger Tabby Doll)"
 binding: "Unbound"
 currency: "Clear air and a sunny seat"
@@ -166,7 +171,7 @@ production:
     - "Generate lines split across a cut as one continuous TTS take without ellipses, then slice at the pause midpoint so pitch does not reset."
     - "Avoid dense sibilant clusters on short beats; add a 5.5 to 8.5 kHz de-esser on lines with repeated s sounds, and verify every stem by ear or transcription."
     - "In image-to-video prompts for Horlicks, name both anatomical and viewer side: anatomical right eye (viewer's left) is amber X-button, anatomical left eye (viewer's right) is violet X-button, notched right ear is viewer's left. Do not flip shots horizontally."
-    - "Keep Horlicks's mouth locked shut in giant mode with taut stitches and zero lip movement; avoid verbs like snarl, roar, jaw, or lips. Canon heights: Giant Mode is 3.2m upright (normal indoor/urban scenes, e.g. Curfew v2) and Colossal Mode is 4.5m upright (outdoor landscape/action scenes, e.g. Blood Moon Causeway). For Kopi, keep one short floating stitched tuxedo cat doll with vivid yellow X-stitched button eyes and long curved claws; Kopi can sit on Monday's hat brim or fly beside Monday and Horlicks firing twin yellow laser eye beams."
+    - "Keep Horlicks's mouth locked shut in giant mode with taut stitches and zero lip movement; avoid verbs like snarl, roar, jaw, or lips. Canon heights: Giant Mode is 3.2m upright (normal indoor/urban scenes, e.g. Curfew v2) and Colossal Mode is 4.5m upright (outdoor landscape/action scenes, e.g. Blood Moon Causeway). For Kopi, keep one short floating stitched tuxedo cat doll with vivid yellow X-stitched button eyes and long curved claws; Kopi sits compact (~0.3m) on Monday's hat brim next to the brass M badge and enlarges slightly when leaving the hat to float beside Monday and Horlicks in the air or combat (firing twin yellow laser eye beams)."
     - "Monday's default charcoal-plaid legwear is intact matte black-and-charcoal horizontal striped thigh-high stockings with a visible pale bare upper-thigh band below the shirt-dress hem, tucked into black lace-up combat boots (no solid or torn leggings). Keep her ~1.5 m build slender at ~52% leg height (~7.25 to 7.5 heads tall, thigh ≈ shin ≈ 1:1, full leg ≈ 1.3× torso); when riding Horlicks, keep the shin roughly equal to torso length and watch for edit-anchoring compressing her thigh behind his ear."
     - "Mute native Omni audio except isolated, verified spot ambience or SFX stems."
 ---
@@ -185,6 +190,6 @@ In *Nightmare in Nyctophobia* (where the cast sheet also calls her **The Daytime
 
 ### Kopi & Horlicks
 
-**Kopi** is a short 0.3-meter floating stitched tuxedo cat doll with glossy yellow X-stitched button eyes, fabric patches, and long sharp curved claws. Kopi rides Monday's hat brim next to the brass **M** badge or hovers effortlessly beside Monday and Horlicks in combat, firing twin yellow laser beams from both button eyes. Whenever nearby chatter gets too loud, Kopi settles it from above by dropping a dead beetle or a bit of wire onto the speaker's head. In *Nightmare in Nyctophobia*, Kopi scouts in the dark and fires twin pink-violet psychic eye-beams in dream form.
+**Kopi** is a short floating stitched tuxedo cat doll (~0.3m when perched on Monday's hat brim, growing slightly larger when leaving the hat to float beside her) with glossy yellow X-stitched button eyes, fabric patches, and long sharp curved claws. Kopi rides Monday's hat brim next to the brass **M** badge or enlarges slightly to hover effortlessly beside Monday and Horlicks in combat, firing twin yellow laser beams from both button eyes. Whenever nearby chatter gets too loud, Kopi settles it from above by dropping a dead beetle or a bit of wire onto the speaker's head. In *Nightmare in Nyctophobia*, Kopi scouts in the dark and fires twin pink-violet psychic eye-beams in dream form.
 
 **Horlicks** is a 10-inch stitched ginger tabby wearing a patched green knit sweater, normally clipped to her back or riding inside her satchel. A tap from Monday's charm-strung twig wand scales him up into **Giant Mode** (`3.2m` upright for normal indoor and street scenes) or **Colossal Mode** (`4.5m` upright for outdoor travel and battle scenes), sweater included, and in both enlarged doll forms his mouth is always sewn shut with dark thread. With the leather saddle and harness buckled on, he acts as her mount across flooded ground and bad light. In the crimson-plaid variant, he wears a lavender sweater with a harness and small backpack; in *Nightmare in Nyctophobia*, his dream/beast form stands about 12 feet tall as a stitched juggernaut in that ripped lavender sweater, with mismatched amber and violet button eyes.

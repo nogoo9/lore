@@ -43,7 +43,7 @@ const sections = [
     num: 'WALLPAPERS',
     heading: 'Wallpapers & Key Scenes',
     items: wallpapers,
-    cols: wallpapers.length >= 3 ? 3 : 2,
+    cols: wallpapers.length === 4 ? 2 : wallpapers.length >= 3 ? 3 : 2,
     isWallpapers: true,
   },
 ].filter((sec) => sec.items.length > 0);
