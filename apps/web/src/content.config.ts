@@ -121,6 +121,19 @@ const poems = defineCollection({
     companionNovelSlug: z.string().optional(),
     variantSlugs: z.array(z.string()).default([]),
     embedFilm: z.boolean().default(false),
+    stanzasLayout: z.enum(['toggle', 'interleaved']).default('toggle'),
+    stills: z.array(pageSchema).default([]),
+    audioTracks: z
+      .array(
+        z.object({
+          lang: z.string(),
+          label: z.string(),
+          src: z.string(),
+          duration: z.string().optional(),
+          caption: z.string().optional(),
+        }),
+      )
+      .default([]),
     translations: z
       .array(
         z.object({

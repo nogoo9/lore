@@ -2099,6 +2099,140 @@ a:hover .sheen-cover::after {
   display: none;
 }
 
+.poem-recent-shelf {
+  margin-bottom: 2.35rem;
+}
+
+.poem-recent-shelf[hidden] {
+  display: none;
+}
+
+.poem-recent-shelf .section-head {
+  margin-bottom: 1.05rem;
+}
+
+.poem-recent-status {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.poem-recent-rail-wrap {
+  position: relative;
+}
+
+.poem-recent-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(195px, 222px);
+  gap: 1.1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 0.25rem;
+  padding: 0.15rem 0.2rem 0.85rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.poem-recent-track:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.poem-recent-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.poem-recent-track::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.poem-recent-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.poem-recent-card:hover .poem-index-thumb {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.poem-recent-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.18s ease;
+}
+
+.poem-recent-card:hover .poem-recent-title {
+  color: var(--gold);
+}
+
+.poem-recent-sentinel {
+  width: 1px;
+  height: 1px;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.poem-recent-sentinel[hidden] {
+  display: none;
+}
+
+.poem-recent-arrow {
+  position: absolute;
+  top: 38%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(12, 11, 16, 0.86);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+}
+
+.poem-recent-arrow:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.poem-recent-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.poem-recent-arrow--prev {
+  left: -0.65rem;
+}
+
+.poem-recent-arrow--next {
+  right: -0.65rem;
+}
+
 .poem-theme-shelf {
   margin-bottom: 2.5rem;
 }
@@ -2415,6 +2549,128 @@ a:hover .sheen-cover::after {
   letter-spacing: 0.06em;
   line-height: 2.05;
   font-size: clamp(1.12rem, 1.38vw, 1.28rem);
+}
+
+.poem-title-sub-zh {
+  font-family: "KaiTi", "STKaiti", "Noto Serif SC", "Songti SC", var(--font-serif);
+  font-size: 0.78em;
+  color: var(--anthology-accent);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.poem-body .poem-stanza--paired-en {
+  margin-bottom: 0.45em;
+}
+
+.poem-body .poem-stanza--interleaved-zh {
+  font-family: "KaiTi", "STKaiti", "Noto Serif SC", "Songti SC", var(--font-serif);
+  color: var(--anthology-accent);
+  font-size: clamp(0.98rem, 1.18vw, 1.10rem);
+  line-height: 1.85;
+  letter-spacing: 0.12em;
+  margin-top: 0;
+  margin-bottom: 1.7em;
+  padding-left: 0.85rem;
+  border-left: 2px solid color-mix(in srgb, var(--anthology-accent) 45%, transparent);
+  opacity: 0.92;
+}
+
+.poem-audio-box {
+  margin: 0.25rem 0 1.65rem;
+  padding: 0.85rem 1rem 0.8rem;
+  border: 1px solid var(--anthology-rule);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--anthology-text) 3%, transparent);
+}
+
+.poem-audio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.poem-audio-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--anthology-accent);
+}
+
+.poem-audio-toggle {
+  margin: 0;
+}
+
+.poem-audio-player {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.poem-audio-caption {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  color: var(--anthology-muted, var(--anthology-text));
+  opacity: 0.75;
+}
+
+.poem-stills-wrap {
+  margin-top: 1.4rem;
+}
+
+.poem-stills-heading {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--anthology-accent);
+  margin: 0 0 0.75rem;
+}
+
+.poem-stills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.75rem;
+}
+
+.poem-still-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0;
+  border: 1px solid var(--anthology-rule);
+  border-radius: 8px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--anthology-text) 3%, transparent);
+  color: var(--anthology-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.poem-still-btn:hover {
+  border-color: var(--anthology-accent);
+  transform: translateY(-2px);
+}
+
+.poem-still-btn img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.poem-still-label {
+  padding: 0 0.55rem 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  opacity: 0.88;
 }
 
 .poem-pager {
@@ -5396,6 +5652,28 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
 
   .poem-index-grid {
     grid-auto-rows: auto;
+  }
+
+  .poem-recent-shelf {
+    margin-bottom: 1.75rem;
+  }
+
+  .poem-recent-track {
+    grid-auto-columns: minmax(170px, 56vw);
+    gap: 0.85rem;
+    margin: 0 -0.75rem;
+    padding: 0.15rem 0.75rem 0.65rem;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.75rem;
+    scrollbar-width: none;
+  }
+
+  .poem-recent-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .poem-recent-arrow {
+    display: none;
   }
 
   .poem-theme-shelf {

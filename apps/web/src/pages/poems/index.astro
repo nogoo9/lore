@@ -15,6 +15,16 @@ import {
 } from '../../lib/poems';
 import { resolveMedia as resolve } from '../../lib/media';
 const PAGE_SIZE = 24;
+const RECENT_BATCH = 8;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const formatShortRelease = (iso?: string) => {
+  if (!iso) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+  if (!m) return iso;
+  const mon = MONTHS[Number(m[2]) - 1];
+  return mon ? `${Number(m[3])} ${mon} ${m[1]}` : iso;
+};
 
 const [poemsRaw, films] = await Promise.all([
   getCollection('poems'),
@@ -124,6 +134,34 @@ const firstSnippet = (entry: (typeof poems)[number]) => {
   return line ?? '';
 };
 
+const recentPoems = [...indexedPoems]
+  .sort((a, b) => {
+    if (b.entry.data.year !== a.entry.data.year) return b.entry.data.year - a.entry.data.year;
+    const ra = a.entry.data.releaseDate ?? '';
+    const rb = b.entry.data.releaseDate ?? '';
+    if (ra !== rb) return rb.localeCompare(ra);
+    return a.entry.data.order - b.entry.data.order;
+  })
+  .map(({ entry, era, plateNum, displayYear, hasNovel, hasFilm: filmLinked }) => ({
+    id: entry.id,
+    href: `/poems/${entry.id}/`,
+    plateNum,
+    title: entry.data.title,
+    displayYear,
+    releaseLabel: formatShortRelease(entry.data.releaseDate),
+    era: era.key,
+    year: String(entry.data.year),
+    themes: entry.data.themes,
+    style: entry.data.style,
+    hasNovel,
+    hasFilm: filmLinked,
+    imgSrc: entry.data.artworkThumb ?? entry.data.artwork ? resolve(entry.data.artworkThumb ?? entry.data.artwork!) : '',
+    imgAlt: entry.data.artworkAlt || entry.data.title,
+    snippet: firstSnippet(entry),
+  }));
+
+const initialRecent = recentPoems.slice(0, RECENT_BATCH);
+
 const initialVisible = Math.min(PAGE_SIZE, poems.length);
 const initialRemaining = Math.max(0, poems.length - initialVisible);
 ---
@@ -232,10 +270,80 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     </div>
   </nav>
 
-  <section class="poem-theme-shelf" id="poem-theme-shelf" aria-labelledby="poem-theme-shelf-heading">
+  <section class="poem-recent-shelf" id="poem-recent-shelf" aria-labelledby="poem-recent-heading" data-batch-size={String(RECENT_BATCH)}>
     <div class="section-head">
       <div class="section-head-left">
         <span class="section-num">01</span>
+        <h2 id="poem-recent-heading">Recent Poems</h2>
+      </div>
+      <span class="section-link poem-recent-status" id="poem-recent-status" aria-live="polite">
+        {initialRecent.length} of {recentPoems.length} · newest first
+      </span>
+    </div>
+
+    <div class="poem-recent-rail-wrap">
+      <button
+        type="button"
+        class="poem-recent-arrow poem-recent-arrow--prev"
+        id="poem-recent-prev"
+        aria-label="Scroll recent poems left"
+        disabled
+      >‹</button>
+      <div class="poem-recent-track" id="poem-recent-track" role="region" aria-label="Recent poems carousel" tabindex="0">
+        {initialRecent.map((item, idx) => (
+          <a class="poem-recent-card" href={item.href}>
+            {item.imgSrc && (
+              <div class="poem-index-thumb sheen-cover">
+                <img
+                  src={item.imgSrc}
+                  alt={item.imgAlt}
+                  loading={idx < 4 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  width="720"
+                  height="960"
+                />
+              </div>
+            )}
+            <div class="poem-index-copy">
+              <div class="poem-index-meta">
+                <span class="poem-numeral">Plate {item.plateNum}</span>
+                <span aria-hidden="true">·</span>
+                <span>{item.displayYear}</span>
+                {item.hasFilm && item.releaseLabel && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>Film</span>
+                  </>
+                )}
+                {item.hasNovel && !item.hasFilm && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>Novel</span>
+                  </>
+                )}
+              </div>
+              <h3 class="poem-recent-title">{item.title}</h3>
+            </div>
+          </a>
+        ))}
+        <div class="poem-recent-sentinel" id="poem-recent-sentinel" aria-hidden="true" hidden={recentPoems.length <= initialRecent.length}></div>
+      </div>
+      <button
+        type="button"
+        class="poem-recent-arrow poem-recent-arrow--next"
+        id="poem-recent-next"
+        aria-label="Scroll recent poems right"
+        disabled={recentPoems.length <= 1}
+      >›</button>
+    </div>
+
+    <script type="application/json" id="poem-recent-data" is:inline set:html={JSON.stringify(recentPoems).replaceAll('<', '\\u003c')} />
+  </section>
+
+  <section class="poem-theme-shelf" id="poem-theme-shelf" aria-labelledby="poem-theme-shelf-heading">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">02</span>
         <h2 id="poem-theme-shelf-heading">Browse by Theme</h2>
       </div>
     </div>
@@ -277,7 +385,7 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
 
   <div class="section-head" id="poem-all-plates-head">
     <div class="section-head-left">
-      <span class="section-num">02</span>
+      <span class="section-num">03</span>
       <h2>All Plates</h2>
     </div>
     <span class="section-link">{poems.length} poems</span>
@@ -407,6 +515,13 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
   import { readUrlParam, syncUrlParam } from '../../lib/filter-url';
 
   const gridEl = document.getElementById('poem-index-grid');
+  const recentShelfEl = document.getElementById('poem-recent-shelf');
+  const recentTrackEl = document.getElementById('poem-recent-track');
+  const recentSentinelEl = document.getElementById('poem-recent-sentinel');
+  const recentStatusEl = document.getElementById('poem-recent-status');
+  const recentPrevBtn = document.getElementById('poem-recent-prev') as HTMLButtonElement | null;
+  const recentNextBtn = document.getElementById('poem-recent-next') as HTMLButtonElement | null;
+  const recentDataEl = document.getElementById('poem-recent-data');
   const themeShelfEl = document.getElementById('poem-theme-shelf');
   const allPlatesHeadEl = document.getElementById('poem-all-plates-head');
   const navBarEl = document.querySelector<HTMLElement>('.anthology-nav-bar');
@@ -427,7 +542,7 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
   const filterMetaEl = document.getElementById('poem-filter-meta');
   const defaultMeta = filterMetaEl?.textContent ?? '';
 
-  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('.poem-index-card'));
+  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('#poem-index-grid .poem-index-card'));
   const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>('.poem-index-row'));
   const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('.poem-index-year-group'));
   const yearJumps = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-year-jump]'));
@@ -483,6 +598,199 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     return true;
   };
 
+  interface RecentPoemItem {
+    id: string;
+    href: string;
+    plateNum: string;
+    title: string;
+    displayYear: string;
+    releaseLabel: string;
+    era: string;
+    year: string;
+    themes: string[];
+    style: string;
+    hasNovel: boolean;
+    hasFilm: boolean;
+    imgSrc: string;
+    imgAlt: string;
+    snippet: string;
+  }
+
+  const recentBatchSize = Number(recentShelfEl?.dataset.batchSize || 8);
+  const allRecentItems: RecentPoemItem[] = recentDataEl
+    ? JSON.parse(recentDataEl.textContent || '[]')
+    : [];
+  let filteredRecent: RecentPoemItem[] = allRecentItems;
+  let recentLoadedCount = Math.min(recentBatchSize, allRecentItems.length);
+
+  const matchesRecentFilters = (item: RecentPoemItem) => {
+    if (activeYear) {
+      if (item.year !== activeYear) return false;
+    } else if (activeEra !== 'all' && item.era !== activeEra) {
+      return false;
+    }
+    if (activeTheme !== 'all' && !item.themes.includes(activeTheme)) {
+      return false;
+    }
+    if (activeStyle !== 'all' && item.style !== activeStyle) {
+      return false;
+    }
+    return true;
+  };
+
+  const buildRecentCard = (item: RecentPoemItem) => {
+    const a = document.createElement('a');
+    a.className = 'poem-recent-card';
+    a.href = item.href;
+
+    if (item.imgSrc) {
+      const thumb = document.createElement('div');
+      thumb.className = 'poem-index-thumb sheen-cover';
+      const img = document.createElement('img');
+      img.src = item.imgSrc;
+      img.alt = item.imgAlt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 720;
+      img.height = 960;
+      thumb.append(img);
+      a.append(thumb);
+    }
+
+    const copy = document.createElement('div');
+    copy.className = 'poem-index-copy';
+    const meta = document.createElement('div');
+    meta.className = 'poem-index-meta';
+    const plate = document.createElement('span');
+    plate.className = 'poem-numeral';
+    plate.textContent = `Plate ${item.plateNum}`;
+    const dot1 = document.createElement('span');
+    dot1.setAttribute('aria-hidden', 'true');
+    dot1.textContent = '·';
+    const yr = document.createElement('span');
+    yr.textContent = item.displayYear;
+    meta.append(plate, dot1, yr);
+    if (item.hasFilm && item.releaseLabel) {
+      const dot2 = document.createElement('span');
+      dot2.setAttribute('aria-hidden', 'true');
+      dot2.textContent = '·';
+      const tag = document.createElement('span');
+      tag.textContent = 'Film';
+      meta.append(dot2, tag);
+    } else if (item.hasNovel && !item.hasFilm) {
+      const dot2 = document.createElement('span');
+      dot2.setAttribute('aria-hidden', 'true');
+      dot2.textContent = '·';
+      const tag = document.createElement('span');
+      tag.textContent = 'Novel';
+      meta.append(dot2, tag);
+    }
+
+    const h3 = document.createElement('h3');
+    h3.className = 'poem-recent-title';
+    h3.textContent = item.title;
+    copy.append(meta, h3);
+    a.append(copy);
+    return a;
+  };
+
+  const updateRecentControls = () => {
+    const total = filteredRecent.length;
+    if (recentStatusEl) {
+      recentStatusEl.textContent =
+        recentLoadedCount >= total
+          ? `${total} ${total === 1 ? 'poem' : 'poems'} · newest first`
+          : `${recentLoadedCount} of ${total} · newest first`;
+    }
+    if (recentSentinelEl) {
+      recentSentinelEl.hidden = recentLoadedCount >= total;
+    }
+    if (!recentTrackEl) return;
+    const maxScroll = Math.max(0, recentTrackEl.scrollWidth - recentTrackEl.clientWidth);
+    if (recentPrevBtn) {
+      recentPrevBtn.disabled = recentTrackEl.scrollLeft <= 2;
+    }
+    if (recentNextBtn) {
+      recentNextBtn.disabled = recentLoadedCount >= total && recentTrackEl.scrollLeft >= maxScroll - 2;
+    }
+  };
+
+  const appendNextRecentBatch = () => {
+    if (!recentTrackEl || !recentSentinelEl) return false;
+    if (recentLoadedCount >= filteredRecent.length) return false;
+    const nextEnd = Math.min(filteredRecent.length, recentLoadedCount + recentBatchSize);
+    const frag = document.createDocumentFragment();
+    for (let i = recentLoadedCount; i < nextEnd; i += 1) {
+      frag.append(buildRecentCard(filteredRecent[i]));
+    }
+    recentTrackEl.insertBefore(frag, recentSentinelEl);
+    recentLoadedCount = nextEnd;
+    updateRecentControls();
+    return true;
+  };
+
+  const renderRecentRail = (isGrid: boolean) => {
+    if (!recentShelfEl || !recentTrackEl || !recentSentinelEl) return;
+    filteredRecent = allRecentItems.filter(matchesRecentFilters);
+    recentShelfEl.hidden = !isGrid || filteredRecent.length === 0;
+    if (!isGrid || filteredRecent.length === 0) return;
+
+    const firstBatch = filteredRecent.slice(0, recentBatchSize);
+    const frag = document.createDocumentFragment();
+    for (const item of firstBatch) {
+      frag.append(buildRecentCard(item));
+    }
+    frag.append(recentSentinelEl);
+    recentTrackEl.replaceChildren(frag);
+    recentTrackEl.scrollLeft = 0;
+    recentLoadedCount = firstBatch.length;
+    requestAnimationFrame(updateRecentControls);
+  };
+
+  let isRecentInitialRender = true;
+  if (recentTrackEl && recentSentinelEl) {
+    const maybeLoadMore = () => {
+      if (recentTrackEl.scrollLeft + recentTrackEl.clientWidth >= recentTrackEl.scrollWidth - 360) {
+        appendNextRecentBatch();
+      }
+      updateRecentControls();
+    };
+    recentTrackEl.addEventListener('scroll', maybeLoadMore, { passive: true });
+    if ('IntersectionObserver' in window) {
+      const recentObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            appendNextRecentBatch();
+          }
+        },
+        { root: recentTrackEl, rootMargin: '0px 320px 0px 0px' },
+      );
+      recentObserver.observe(recentSentinelEl);
+    }
+    window.addEventListener('resize', updateRecentControls, { passive: true });
+  }
+
+  recentPrevBtn?.addEventListener('click', () => {
+    if (!recentTrackEl) return;
+    const step = Math.max(240, Math.round(recentTrackEl.clientWidth * 0.78));
+    recentTrackEl.scrollBy({
+      left: -step,
+      behavior: reducedMotionMq.matches ? 'auto' : 'smooth',
+    });
+  });
+
+  recentNextBtn?.addEventListener('click', () => {
+    if (!recentTrackEl) return;
+    if (recentTrackEl.scrollLeft + recentTrackEl.clientWidth >= recentTrackEl.scrollWidth - 240) {
+      appendNextRecentBatch();
+    }
+    const step = Math.max(240, Math.round(recentTrackEl.clientWidth * 0.78));
+    recentTrackEl.scrollBy({
+      left: step,
+      behavior: reducedMotionMq.matches ? 'auto' : 'smooth',
+    });
+  });
+
   const render = () => {
     for (const btn of eraButtons) {
       btn.setAttribute('aria-pressed', String((btn.dataset.eraFilter || 'all') === activeEra));
@@ -509,6 +817,18 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
 
     const isGrid = activeView === 'grid';
     const showShelf = isGrid && !hasAnyFilter;
+    if (isRecentInitialRender) {
+      isRecentInitialRender = false;
+      filteredRecent = allRecentItems.filter(matchesRecentFilters);
+      if (recentShelfEl) recentShelfEl.hidden = !isGrid || filteredRecent.length === 0;
+      if (hasAnyFilter || !isGrid) {
+        renderRecentRail(isGrid);
+      } else {
+        requestAnimationFrame(updateRecentControls);
+      }
+    } else {
+      renderRecentRail(isGrid);
+    }
     if (themeShelfEl) themeShelfEl.hidden = !showShelf;
     if (allPlatesHeadEl) allPlatesHeadEl.hidden = !showShelf;
     if (gridEl) gridEl.hidden = !isGrid;
