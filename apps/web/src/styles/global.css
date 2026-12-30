@@ -3005,11 +3005,6 @@ a:hover .sheen-cover::after {
   max-width: none;
 }
 
-.poem-film-switcher {
-  display: inline-flex;
-  margin-bottom: 0.75rem;
-}
-
 .poem-film-frame {
   position: relative;
   width: 100%;

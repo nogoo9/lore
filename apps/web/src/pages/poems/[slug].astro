@@ -154,19 +154,9 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
           <div class="poem-audio-box" aria-label="Listen to poem recitation">
             <div class="poem-audio-head">
               <span class="poem-audio-label">Listen</span>
-              <div class="mode-toggle poem-audio-toggle" role="group" aria-label="Choose narration language">
-                {audioTracks.map((tk, idx) => (
-                  <button
-                    type="button"
-                    data-poem-audio-btn={tk.lang}
-                    data-audio-src={resolve(tk.src)}
-                    data-audio-caption={tk.caption || tk.label}
-                    aria-pressed={idx === 0 ? 'true' : 'false'}
-                  >
-                    {tk.label}{tk.duration ? ` · ${tk.duration}` : ''}
-                  </button>
-                ))}
-              </div>
+              <span class="poem-audio-label" id="poem-audio-meta">
+                {audioTracks[0].label}{audioTracks[0].duration ? ` · ${audioTracks[0].duration}` : ''}
+              </span>
             </div>
             <audio
               id="poem-audio-player"
@@ -180,6 +170,20 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
             <p class="poem-audio-caption" id="poem-audio-caption">
               {audioTracks[0].caption || audioTracks[0].label}
             </p>
+            <script
+              type="application/json"
+              id="poem-audio-payload"
+              is:inline
+              set:html={JSON.stringify(
+                audioTracks.map((tk) => ({
+                  lang: tk.lang,
+                  label: tk.label,
+                  duration: tk.duration || '',
+                  src: resolve(tk.src),
+                  caption: tk.caption || tk.label,
+                })),
+              ).replaceAll('<', '\\u003c')}
+            />
           </div>
         )}
 
@@ -298,19 +302,6 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
 
       {embedFilm ? (
         <figure class="poem-plate poem-plate--film">
-          {filmSwitcher.length > 1 && (
-            <div class="mode-toggle poem-film-switcher" role="group" aria-label="Switch film edition">
-              {filmSwitcher.map((f, idx) => (
-                <button
-                  type="button"
-                  data-poem-film-btn={f.lang}
-                  aria-pressed={idx === 0 ? 'true' : 'false'}
-                >
-                  {f.label} ({f.duration})
-                </button>
-              ))}
-            </div>
-          )}
           <div class="poem-film-frame" id="poem-film-frame">
             {embedFilm.data.youtubeId ? (
               <button
@@ -460,7 +451,6 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
   }> = payloadEl ? JSON.parse(payloadEl.textContent || '[]') : [];
 
   const langBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-poem-lang-btn]'));
-  const filmBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-poem-film-btn]'));
   const titleEn = document.getElementById('poem-title-en');
   const captionTitle = document.getElementById('poem-film-caption-title');
   const captionLink = document.getElementById('poem-film-caption-link') as HTMLAnchorElement | null;
@@ -468,9 +458,6 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
   const swapFilm = (lang: string) => {
     const matchFilm = filmsData.find((f) => f.lang === lang);
     if (!matchFilm || !ytFrame) return;
-    for (const b of filmBtns) {
-      b.setAttribute('aria-pressed', String((b.dataset.poemFilmBtn || '') === lang));
-    }
     if (matchFilm.youtubeId) {
       const playBtn = document.createElement('button');
       playBtn.type = 'button';
@@ -508,30 +495,25 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
     if (captionLink) captionLink.href = matchFilm.href;
   };
 
-  for (const btn of filmBtns) {
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.poemFilmBtn || 'en';
-      for (const b of filmBtns) {
-        b.setAttribute('aria-pressed', String(b === btn));
-      }
-      swapFilm(lang);
-    });
-  }
-
+  const audioPayloadEl = document.getElementById('poem-audio-payload');
+  const audioData: Array<{
+    lang: string;
+    label: string;
+    duration: string;
+    src: string;
+    caption: string;
+  }> = audioPayloadEl ? JSON.parse(audioPayloadEl.textContent || '[]') : [];
   const audioPlayer = document.getElementById('poem-audio-player') as HTMLAudioElement | null;
+  const audioMeta = document.getElementById('poem-audio-meta');
   const audioCaption = document.getElementById('poem-audio-caption');
-  const audioBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-poem-audio-btn]'));
-  const selectAudioTrack = (lang: string, autoPlayIfSame: boolean) => {
+  const selectAudioTrack = (lang: string) => {
     if (!audioPlayer) return;
-    const btn = audioBtns.find((b) => b.dataset.poemAudioBtn === lang);
-    if (!btn) return;
-    const nextSrc = btn.dataset.audioSrc;
-    if (!nextSrc) return;
+    const track = audioData.find((t) => t.lang === lang);
+    if (!track) return;
     const wasPlaying = !audioPlayer.paused;
     const prevTime = audioPlayer.currentTime;
-    for (const b of audioBtns) b.setAttribute('aria-pressed', String(b === btn));
-    if (audioPlayer.src !== nextSrc) {
-      audioPlayer.src = nextSrc;
+    if (audioPlayer.src !== track.src) {
+      audioPlayer.src = track.src;
       audioPlayer.load();
       if (prevTime > 0 && Number.isFinite(prevTime)) {
         audioPlayer.addEventListener('loadedmetadata', () => {
@@ -541,10 +523,11 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
       } else if (wasPlaying) {
         audioPlayer.play().catch(() => {});
       }
-    } else if (autoPlayIfSame) {
-      audioPlayer.play().catch(() => {});
     }
-    if (audioCaption) audioCaption.textContent = btn.dataset.audioCaption || '';
+    if (audioMeta) {
+      audioMeta.textContent = track.duration ? `${track.label} · ${track.duration}` : track.label;
+    }
+    if (audioCaption) audioCaption.textContent = track.caption;
   };
 
   for (const btn of langBtns) {
@@ -561,13 +544,7 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
         el.hidden = el.dataset.poemBodyLang !== lang;
       }
       swapFilm(lang);
-      selectAudioTrack(lang, false);
-    });
-  }
-
-  for (const btn of audioBtns) {
-    btn.addEventListener('click', () => {
-      selectAudioTrack(btn.dataset.poemAudioBtn || 'en', true);
+      selectAudioTrack(lang);
     });
   }
 </script>
