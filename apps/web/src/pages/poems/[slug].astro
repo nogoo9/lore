@@ -25,16 +25,25 @@ export async function getStaticPaths() {
 }
 
 const { entry, plateNum, index, total, prev, next } = Astro.props;
-const [novels, films] = await Promise.all([
+const [novels, films, allPoems] = await Promise.all([
   getCollection('novels'),
   getCollection('films'),
+  getCollection('poems'),
 ]);
 
 const novelTitle = (slug: string) => lookupTitle(novels, slug);
 
+const variantPoems = entry.data.variantSlugs
+  .map((slug) => allPoems.find((p) => p.id === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
 const companionFilms = films
   .filter((f) => f.data.companionPoemId === entry.id)
   .sort((a, b) => a.data.order - b.data.order);
+
+const embedFilm = entry.data.embedFilm
+  ? companionFilms.find((f) => Boolean(f.data.youtubeId || f.data.videoKey))
+  : undefined;
 
 const shortFilmLabel = (title: string, count: number, duration: string) => {
   if (count === 1) return `Watch Short Film (${duration})`;
@@ -118,7 +127,7 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
           })}
         </div>
 
-        {(entry.data.companionNovelSlug || companionFilms.length > 0) && (
+        {(entry.data.companionNovelSlug || companionFilms.length > 0 || variantPoems.length > 0) && (
           <div class="poem-links">
             {entry.data.companionNovelSlug && (
               <a class="btn btn-sm btn-primary" href={`/novels/${entry.data.companionNovelSlug}/`}>
@@ -128,6 +137,11 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
             {companionFilms.map((film) => (
               <a class="btn btn-sm poem-film-link" href={`/films/?film=${film.id}`}>
                 ▶ {shortFilmLabel(film.data.title, companionFilms.length, film.data.duration)}
+              </a>
+            ))}
+            {variantPoems.map((alt) => (
+              <a class="btn btn-sm" href={`/poems/${alt.id}/`}>
+                Variant · {alt.data.title} →
               </a>
             ))}
           </div>
@@ -148,7 +162,44 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
         </div>
       </div>
 
-      {entry.data.artwork && (
+      {embedFilm ? (
+        <figure class="poem-plate poem-plate--film">
+          <div class="poem-film-frame" id="poem-film-frame">
+            {embedFilm.data.youtubeId ? (
+              <button
+                type="button"
+                class="theater-poster-btn poem-film-poster-btn"
+                data-poem-yt-play={embedFilm.data.youtubeId}
+                data-poem-yt-title={embedFilm.data.title}
+                aria-label={`Play ${embedFilm.data.title} on YouTube`}
+              >
+                <img
+                  src={resolve(embedFilm.data.posterKey)}
+                  alt={`${embedFilm.data.title} video poster`}
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="play-overlay"><span class="play-icon" aria-hidden="true">▶</span></span>
+                <span class="card-badge-bottom">{embedFilm.data.duration}</span>
+              </button>
+            ) : (
+              <video
+                controls
+                playsinline
+                preload="metadata"
+                poster={resolve(embedFilm.data.posterKey)}
+                src={embedFilm.data.videoKey ? resolve(embedFilm.data.videoKey) : undefined}
+              >
+                Your browser does not support HTML5 video playback.
+              </video>
+            )}
+          </div>
+          <figcaption class="poem-plate-caption">
+            <span>{embedFilm.data.title} · {embedFilm.data.duration}</span>
+            <a href={`/films/?film=${embedFilm.id}`}>Open in Screening Room →</a>
+          </figcaption>
+        </figure>
+      ) : entry.data.artwork && (
         <figure class="poem-plate">
           <button
             type="button"
@@ -202,4 +253,20 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
 <script>
   import { initReaderTheme } from '../../lib/reader-theme';
   initReaderTheme('poem-anthology', 'poems-theme-toggle');
+
+  const ytBtn = document.querySelector<HTMLButtonElement>('[data-poem-yt-play]');
+  const ytFrame = document.getElementById('poem-film-frame');
+  if (ytBtn && ytFrame) {
+    ytBtn.addEventListener('click', () => {
+      const id = ytBtn.dataset.poemYtPlay;
+      if (!id) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      iframe.title = ytBtn.dataset.poemYtTitle || 'Short film';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      ytFrame.replaceChildren(iframe);
+    });
+  }
 </script>

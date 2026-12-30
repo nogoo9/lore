@@ -119,6 +119,8 @@ const poems = defineCollection({
     artworkThumb: z.string().optional(),
     artworkAlt: z.string().default(''),
     companionNovelSlug: z.string().optional(),
+    variantSlugs: z.array(z.string()).default([]),
+    embedFilm: z.boolean().default(false),
     form: z.enum(['poem', 'haiku']).default('poem'),
     themes: z
       .array(

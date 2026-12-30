@@ -229,6 +229,10 @@ CONCEPT_SHEETS = {
     "monday-wallpaper-late-for-curfew-2k": MONDAY_WALLPAPERS / "2026-12-27_monday_late-for-curfew_watercolor-2k.png",
     "monday-wallpaper-no-fishing-after-midnight-2k": MONDAY_WALLPAPERS / "2026-12-27_monday_no-fishing-after-midnight_watercolor-2k.png",
     "monday-dreams-in-dark-2k": MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_2k.jpg",
+    "monday-dreams-in-dark-parapet-2k": MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_parapet-2k.jpg",
+    "monday-dreams-in-dark-veils-portrait-2k": MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_veils-portrait-2k.jpg",
+    "monday-dreams-in-dark-freeborn-plains-2k": MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_freeborn-plains-2k.jpg",
+    "monday-dreams-in-dark-moonless-2k": MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_moonless-2k.jpg",
 }
 
 # World Codex standalone 4:3 key-art scenes -> lore/<slug>.webp (+ -thumb.webp)
@@ -242,6 +246,9 @@ WORLD_CODEX_SCENES = {
     "the-flawed-utopia": "2026-12-24_world-codex_the-flawed-utopia.jpg",
     "sun-gorge-and-vermilion-peaks": "2026-12-25_world-codex_sun-gorge-and-vermilion-peaks.jpg",
     "forgotten-playground-and-bubbly-spring": "2026-12-25_world-codex_forgotten-playground-and-bubbly-spring.jpg",
+    "sunken-colonnade": "2026-12-30_world-codex_sunken-colonnade-aerial.jpg",
+    "mist-plains": "2026-12-30_world-codex_mist-plains.jpg",
+    "lightless-plains": "2026-12-30_world-codex_lightless-wheat-plains.jpg",
 }
 
 # Poems standalone 3:4 full-bleed text-free fine-art plates -> poems/<slug>-plate.webp (+ -thumb.webp)
@@ -305,6 +312,7 @@ POEM_PLATES = {
     "hinderland": "2026-12-25_poem-plate_57_hinderland.jpg",
     "gone-home-red": "2026-12-25_poem-plate_58_gone-home-red.jpg",
     "dreams-in-dark": "2026-12-25_poem-plate_55_dreams-in-dark_novel-v2.jpg",
+    "dreams-in-dark-monday": "2026-12-30_poem-plate_55b_dreams-in-dark_monday-v2.jpg",
     "fairies-o-grave": "2026-12-25_poem-plate_60_fairies-o-grave.jpg",
     "whispering-tears": "2026-12-25_poem-plate_61_whispering-tears.jpg",
     "silent-night": "2026-12-25_poem-plate_62_silent-night.jpg",
@@ -787,6 +795,7 @@ def main() -> None:
         "couple-of-words": "-v2",
         "i-wanna-cry": "-v2",
         "dreams-in-dark": "-v2",
+        "dreams-in-dark-monday": "-v2",
         "of-my-soul": "-v2",
         "i-miss-you": "-v2",
     }
@@ -972,6 +981,21 @@ def main() -> None:
             with Image.open(src_img) as im:
                 save_webp(im, OUT_ROOT / "gallery" / "curfew-v2" / out_name, max_w=1920, quality=86)
 
+    # 5n. Dreams in Dark — Visual Poem (0:54 1080p 16:9 narrated short film)
+    did_mp4 = MONDAY_VID / "2026-12-30_monday_dreams-in-dark_short-film-1080p.mp4"
+    did_poster_src = MONDAY_VID / "2026-12-30_monday_dreams-in-dark_poster.jpg"
+    if not did_mp4.is_file():
+        raise FileNotFoundError(f"Missing video: {did_mp4}")
+    dst_did = OUT_ROOT / "films" / "dreams-in-dark.mp4"
+    dst_did.parent.mkdir(parents=True, exist_ok=True)
+    if not dst_did.exists() or dst_did.stat().st_size != did_mp4.stat().st_size:
+        shutil.copy2(did_mp4, dst_did)
+    if did_poster_src.is_file():
+        with Image.open(did_poster_src) as im:
+            save_webp(im, OUT_ROOT / "films" / "dreams-in-dark-poster.webp", max_w=960, quality=82)
+    else:
+        extract_poster(dst_did, OUT_ROOT / "films" / "dreams-in-dark-poster.webp", seek_sec=30.0)
+
     # 6. EPUB 3 downloadable editions
     epubs = [
         (DF_SB / "Desires-Fool_eterna2.epub", OUT_ROOT / "epubs" / "Desires-Fool_eterna2.epub"),
@@ -990,6 +1014,10 @@ def main() -> None:
         (MONDAY_WALLPAPERS / "2026-12-27_monday_late-for-curfew_watercolor-4k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-late-for-curfew-4k.jpg"),
         (MONDAY_WALLPAPERS / "2026-12-27_monday_no-fishing-after-midnight_watercolor-4k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-no-fishing-after-midnight-4k.jpg"),
         (MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_2k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-dreams-in-dark-2k.jpg"),
+        (MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_parapet-2k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-dreams-in-dark-parapet-2k.jpg"),
+        (MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_veils-portrait-2k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-dreams-in-dark-veils-portrait-2k.jpg"),
+        (MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_freeborn-plains-2k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-dreams-in-dark-freeborn-plains-2k.jpg"),
+        (MONDAY_WALLPAPERS / "2026-12-30_monday_dreams-in-dark_moonless-2k.jpg", OUT_ROOT / "gallery" / "wallpapers" / "monday-dreams-in-dark-moonless-2k.jpg"),
     ]
     for src_jpg, dst_jpg in wallpaper_4k:
         if src_jpg.is_file():

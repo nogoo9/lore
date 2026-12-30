@@ -23,7 +23,7 @@ binding: "Unbound"
 currency: "Fantasies, hopes, and realms"
 cue: "\"Fantasies, hopes and realms.\""
 accent: "gold"
-loreSlugs: ["forgotten-playground-and-bubbly-spring"]
+loreSlugs: ["forgotten-playground-and-bubbly-spring", "lightless-plains"]
 order: 11
 featured: false
 summary: "A faerie dreamer from eterna2’s 2002 illustrated poems who travels the winter woods with a pocket watch and her stitched, crowned plush familiar."

@@ -125,17 +125,40 @@ conceptArt:
     caption: "Monday sits on a mossy bridge wall dangling a skull bobber above a skeletal fish, with Kopi watching the line and Horlicks tucked inside the wicker creel."
     kind: "wallpaper"
     aspect: "16 / 9"
-  - src: "characters/concept/monday-dreams-in-dark-2k.webp"
+  - src: "characters/concept/monday-dreams-in-dark-parapet-2k.webp"
     label: "Dreams in Dark"
-    caption: "Monday stands with her eyes closed in golden grain beneath storm clouds and a red moon, holding her sparking twig wand while Horlicks waits behind her in riding saddle and harness and Kopi floats overhead."
+    caption: "Monday stands on the flooded colonnade parapet overlooking starless ruins while Kopi floats out across the fog and Horlicks waits behind her."
     kind: "wallpaper"
     aspect: "16 / 9"
+    variantLayout: "series"
+    storyHref: "/films/?film=dreams-in-dark"
+    variants:
+      - src: "characters/concept/monday-dreams-in-dark-parapet-2k.webp"
+        label: "The Parapet"
+        caption: "Monday rests one hand on the wet stone parapet overlooking the flooded colonnade arches while Kopi floats ahead in the mist and colossal Horlicks stands guard behind."
+        aspect: "16 / 9"
+      - src: "characters/concept/monday-dreams-in-dark-veils-portrait-2k.webp"
+        label: "Veils of Darkness"
+        caption: "Close-up portrait of Monday with eyes closed behind wire glasses, wearing her antique-brass M medallion and pewter-and-bone brim charms amid sweeping slate mist."
+        aspect: "16 / 9"
+      - src: "characters/concept/monday-dreams-in-dark-freeborn-plains-2k.webp"
+        label: "Wandering Free"
+        caption: "Colossal saddled Horlicks and Monday walk across fog-filled meadows toward a thin ochre horizon band while Kopi glides free ahead."
+        aspect: "16 / 9"
+      - src: "characters/concept/monday-dreams-in-dark-moonless-2k.webp"
+        label: "Moonless Golden Waves"
+        caption: "Golden wild grain rolls under starless storm clouds as Monday stands with eyes closed beside colossal Horlicks and floating Kopi."
+        aspect: "16 / 9"
+      - src: "characters/concept/monday-dreams-in-dark-2k.webp"
+        label: "Red Moon Key Art"
+        caption: "Earlier key-art study showing Monday with eyes closed in golden grain beneath storm clouds and a dim crimson moon."
+        aspect: "16 / 9"
 familiar: "Kopi (Tuxedo Cat Doll) & Horlicks (Ginger Tabby Doll)"
 binding: "Unbound"
 currency: "Clear air and a sunny seat"
 cue: "A kibble bag slung beside a twig wand."
 accent: "moss"
-loreSlugs: ["chimera-woods"]
+loreSlugs: ["chimera-woods", "sunken-colonnade", "mist-plains", "lightless-plains"]
 appearances: ["nightmare-in-nyctophobia"]
 order: 12
 featured: false
@@ -184,7 +207,7 @@ She loses all discipline around cats. If one looks mildly put out, she drops her
 
 Paz Eterna is the sole exception to her flat expression. She keeps speeches out of it. Instead she holds a sunny spot out of the breeze, brings extra lanterns once evening drops, and tells Kopi to behave when Paz Eterna stops by. On dark marsh crossings where her night sight fails her, she rides Horlicks above the mud rather than picking her way across on foot.
 
-She stars in the graphic novel [***Nightmare in Nyctophobia***](/novels/nightmare-in-nyctophobia/), appears with both familiars in the short films [***Monday — The Daylight Witch***](/films/?film=monday-daylight-witch-intro) (`0:20` character intro PV), [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush), [***Curfew on Cobblestone Street***](/films/?film=curfew-on-cobblestone-street) (`0:21`), and [***Curfew on Cobblestone Street v2***](/films/?film=curfew-on-cobblestone-street-noir) (`0:54`), investigates the post-curfew theft in the short story [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/), and grafts Paz Eterna's ivory right arm in [***The Whispering Hand***](/fiction/the-whispering-hand/).
+She stars in the graphic novel [***Nightmare in Nyctophobia***](/novels/nightmare-in-nyctophobia/), appears with both familiars in the short films [***Dreams in Dark***](/films/?film=dreams-in-dark) (`0:54` visual poem), [***Monday — The Daylight Witch***](/films/?film=monday-daylight-witch-intro) (`0:20` character intro PV), [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush), [***Curfew on Cobblestone Street***](/films/?film=curfew-on-cobblestone-street) (`0:21`), and [***Curfew on Cobblestone Street v2***](/films/?film=curfew-on-cobblestone-street-noir) (`0:54`), investigates the post-curfew theft in the short story [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/), and grafts Paz Eterna's ivory right arm in [***The Whispering Hand***](/fiction/the-whispering-hand/).
 
 In *Nightmare in Nyctophobia* (where the cast sheet also calls her **The Daytime Witch**), she works as an independent rogue occultist and infiltrator. She carries a gnarled twig wand that casts violet-magenta psychic magic, her **KIBBLES FOR KOPI** crossbody satchel, and hanging cat charms. Severe night blindness leaves her unable to see in true darkness, even when her expression stays flat through the raid.
 
