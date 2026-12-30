@@ -1,0 +1,12 @@
+{
+  "name": "anime-action-studio",
+  "displayName": "Anime Action Studio",
+  "description": "Modular anime fight and action production suite: composite router, fight e-konte director (10 curated action styles + Mode A/B/C), zero-GPU Blender 3D previs, ephemeral RunPod Wan 2.2 VACE, Omni 1.2 Flash combat prompting, and local sakuga post/EDL finishing.",
+  "version": "1.0.0",
+  "repository": "https://github.com/nogoo9/lore",
+  "suggestedPrompts": [
+    "Design a fight e-konte blueprint for a 15-second character profile showcase PV",
+    "Audit this Blender previs animatic and storyboard sheet before spending video credits",
+    "Diff-review my rendered anime fight clip against the locked Blender previs and output a sakuga EDL"
+  ]
+}

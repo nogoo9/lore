@@ -178,7 +178,7 @@ On screen, I tried floating info cards with a portrait thumbnail and cut them ri
 I wrote the working scripts and gotchas down into a reusable agent skill so I do not forget half of this next month. Once it is pushed to the repo, you can install it via [skills.sh](https://skills.sh/):
 
 ```sh
-npx skills add nogoo9/lore --skill hybrid-anime-action-pipeline
+npx skills add nogoo9/lore --skill anime-action-studio
 ```
 
 Next test, whenever I revisit it, is running a female martial arts clip through the depth map to see if matched proportions keep Monday's hat intact, plus trying `wan2.2_animate_14B`.
