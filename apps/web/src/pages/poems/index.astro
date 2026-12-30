@@ -302,11 +302,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
                   width="720"
                   height="960"
                 />
-                {(item.releaseLabel || item.hasFilm) && (
-                  <span class="card-badge-bottom">
-                    {item.releaseLabel || 'Film'}
-                  </span>
-                )}
               </div>
             )}
             <div class="poem-index-copy">
@@ -659,12 +654,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
       img.width = 720;
       img.height = 960;
       thumb.append(img);
-      if (item.releaseLabel || item.hasFilm) {
-        const badge = document.createElement('span');
-        badge.className = 'card-badge-bottom';
-        badge.textContent = item.releaseLabel || 'Film';
-        thumb.append(badge);
-      }
       a.append(thumb);
     }
 
