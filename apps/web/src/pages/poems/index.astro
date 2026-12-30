@@ -15,7 +15,6 @@ import {
   toRoman,
 } from '../../lib/poems';
 import { resolveMedia as resolve } from '../../lib/media';
-const PAGE_SIZE = 24;
 const RECENT_BATCH = 8;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -196,9 +195,6 @@ const recentPoems = [...indexedPoems]
   }));
 
 const initialRecent = recentPoems.slice(0, RECENT_BATCH);
-
-const initialVisible = Math.min(PAGE_SIZE, poems.length);
-const initialRemaining = Math.max(0, poems.length - initialVisible);
 ---
 
 <BaseLayout
@@ -444,86 +440,9 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     </div>
   </section>
 
-  <div class="section-head" id="poem-all-plates-head">
-    <div class="section-head-left">
-      <span class="section-num">03</span>
-      <h2>All Plates</h2>
-    </div>
-    <span class="section-link">{poems.length} poems</span>
-  </div>
-
-  <section class="poem-index-grid" id="poem-index-grid" aria-label="Illustrated poems" data-page-size={String(PAGE_SIZE)}>
-    {indexedPoems.map(({ entry, era, plateNum, displayYear, hasNovel, highlightTags, tagKeys }, idx) => {
-      const snippet = firstSnippet(entry);
-
-      return (
-        <a
-          class="poem-index-card"
-          href={`/poems/${entry.id}/`}
-          data-poem-id={entry.id}
-          data-era={era.key}
-          data-year={String(entry.data.year)}
-          data-themes={entry.data.themes.join(',')}
-          data-tags={tagKeys.join(',')}
-          data-style={entry.data.style}
-          hidden={idx >= PAGE_SIZE}
-        >
-          {entry.data.artwork && (
-            <div class="poem-index-thumb sheen-cover">
-              <img
-                src={resolve(entry.data.artworkThumb ?? entry.data.artwork)}
-                alt={entry.data.artworkAlt || entry.data.title}
-                loading="lazy"
-                decoding="async"
-                width="720"
-                height="960"
-              />
-            </div>
-          )}
-          <div class="poem-index-copy">
-            <div class="poem-index-meta">
-              <span class="poem-numeral">Plate {plateNum}</span>
-              <span aria-hidden="true">·</span>
-              <span>{displayYear}</span>
-              {hasNovel && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>Novel</span>
-                </>
-              )}
-            </div>
-            <h2 class="poem-index-title">{entry.data.title}</h2>
-            {snippet && <p class="poem-index-snippet">{snippet}</p>}
-            {highlightTags.length > 0 && (
-              <div class="poem-card-tags" aria-label="Media and language tags">
-                {highlightTags.map((t) => (
-                  <span class={`poem-card-tag poem-card-tag--${t.kind}`}>{t.label}</span>
-                ))}
-              </div>
-            )}
-          </div>
-        </a>
-      );
-    })}
-  </section>
-
   <p class="poem-empty-state" id="poem-empty-state" hidden>
     No poems match that combination. Try clearing one of the filters.
   </p>
-
-  <div class="load-more-bar" id="poem-load-more-bar">
-    <p class="load-more-status" id="poem-showing-count" aria-live="polite">
-      Showing {initialVisible} of {poems.length} {poems.length === 1 ? 'poem' : 'poems'}
-    </p>
-    <div class="load-more-actions" id="poem-load-more-actions" hidden={initialRemaining === 0}>
-      <button type="button" class="btn btn-primary btn-sm" id="poem-show-more">
-        Show {Math.min(PAGE_SIZE, initialRemaining)} more
-      </button>
-      <button type="button" class="btn btn-sm" id="poem-show-all" hidden={initialRemaining <= PAGE_SIZE}>
-        Show all {poems.length}
-      </button>
-    </div>
-  </div>
 
   <section class="poem-index-list" id="poem-index-list" aria-label="Poem index by year" hidden>
     <nav class="poem-year-jumps" id="poem-year-jumps" aria-label="Jump to year">
@@ -580,98 +499,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
 <script>
   import { readUrlParam, syncUrlParam } from '../../lib/filter-url';
 
-  const gridEl = document.getElementById('poem-index-grid');
-  const recentShelfEl = document.getElementById('poem-recent-shelf');
-  const recentTrackEl = document.getElementById('poem-recent-track');
-  const recentSentinelEl = document.getElementById('poem-recent-sentinel');
-  const recentStatusEl = document.getElementById('poem-recent-status');
-  const recentPrevBtn = document.getElementById('poem-recent-prev') as HTMLButtonElement | null;
-  const recentNextBtn = document.getElementById('poem-recent-next') as HTMLButtonElement | null;
-  const recentDataEl = document.getElementById('poem-recent-data');
-  const themeShelfEl = document.getElementById('poem-theme-shelf');
-  const allPlatesHeadEl = document.getElementById('poem-all-plates-head');
-  const navBarEl = document.querySelector<HTMLElement>('.anthology-nav-bar');
-  const listEl = document.getElementById('poem-index-list');
-  const emptyEl = document.getElementById('poem-empty-state');
-  const loadMoreBar = document.getElementById('poem-load-more-bar');
-  const showingEl = document.getElementById('poem-showing-count');
-  const actionsEl = document.getElementById('poem-load-more-actions');
-  const showMoreBtn = document.getElementById('poem-show-more');
-  const showAllBtn = document.getElementById('poem-show-all');
-  const themeSelect = document.getElementById('poem-theme-select') as HTMLSelectElement | null;
-  const styleSelect = document.getElementById('poem-style-select') as HTMLSelectElement | null;
-  const activeFiltersEl = document.getElementById('poem-active-filters');
-  const activeYearChipEl = document.getElementById('poem-active-year-chip');
-  const activeYearLabelEl = document.getElementById('poem-active-year-label');
-  const clearYearBtn = document.getElementById('poem-clear-year');
-  const resetBtn = document.getElementById('poem-reset-filters');
-  const bubbleMetaEl = document.getElementById('poem-bubble-meta');
-  const defaultBubbleMeta = bubbleMetaEl?.dataset.default ?? '';
-
-  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('#poem-index-grid .poem-index-card'));
-  const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>('.poem-index-row'));
-  const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('.poem-index-year-group'));
-  const yearJumps = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-year-jump]'));
-  const yearBubbles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-year-bubble]'));
-  const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]'));
-  const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]'));
-  const themeCardLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-theme-card]'));
-
-  const poemIds = cards.map((card) => card.dataset.poemId ?? '').filter(Boolean);
-
-  // Preserve legacy #anchor links from older bookmarks (/poems/#slug -> /poems/slug/).
-  const rawHash = window.location.hash.replace(/^#/, '');
-  if (rawHash === 'haiku') {
-    window.location.replace('/poems/haiku/');
-  } else if (rawHash.startsWith('haiku-')) {
-    window.location.replace(`/poems/haiku/#${rawHash}`);
-  } else if (rawHash && poemIds.includes(rawHash)) {
-    window.location.replace(`/poems/${rawHash}/`);
-  }
-
-  const pageSize = Number(gridEl?.dataset.pageSize || 24);
-  const allowedEras = ['all', ...new Set(cards.map((card) => card.dataset.era ?? '').filter(Boolean))];
-  const allowedThemes = themeSelect
-    ? Array.from(themeSelect.options).map((opt) => opt.value)
-    : ['all'];
-  const allowedTags = ['all', 'lang-en', ...tagButtons.map((btn) => btn.dataset.tagFilter || '')].filter(Boolean);
-  const allowedStyles = styleSelect
-    ? Array.from(styleSelect.options).map((opt) => opt.value)
-    : ['all'];
-  const allowedYears = [...new Set(cards.map((card) => card.dataset.year ?? '').filter(Boolean))];
-  const yearToEra = new Map<string, string>();
-  for (const card of cards) {
-    if (card.dataset.year && card.dataset.era) yearToEra.set(card.dataset.year, card.dataset.era);
-  }
-
-  let activeYear = readUrlParam('year', allowedYears, '');
-  let activeEra = activeYear ? yearToEra.get(activeYear) ?? 'all' : readUrlParam('era', allowedEras, 'all');
-  let activeTheme = readUrlParam('theme', allowedThemes, 'all');
-  let activeTag = readUrlParam('tag', allowedTags, 'all');
-  let activeStyle = readUrlParam('style', allowedStyles, 'all');
-  let activeView = readUrlParam('view', ['grid', 'index'], 'grid');
-  let visibleLimit = pageSize;
-
-  const matchesFilters = (el: HTMLElement) => {
-    if (activeYear) {
-      if (el.dataset.year !== activeYear) return false;
-    } else if (activeEra !== 'all' && el.dataset.era !== activeEra) {
-      return false;
-    }
-    if (activeTheme !== 'all') {
-      const list = (el.dataset.themes ?? '').split(',').filter(Boolean);
-      if (!list.includes(activeTheme)) return false;
-    }
-    if (activeTag !== 'all') {
-      const list = (el.dataset.tags ?? '').split(',').filter(Boolean);
-      if (!list.includes(activeTag)) return false;
-    }
-    if (activeStyle !== 'all' && el.dataset.style !== activeStyle) {
-      return false;
-    }
-    return true;
-  };
-
   interface RecentPoemItem {
     id: string;
     href: string;
@@ -692,12 +519,94 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     snippet: string;
   }
 
+  const recentShelfEl = document.getElementById('poem-recent-shelf');
+  const recentTrackEl = document.getElementById('poem-recent-track');
+  const recentSentinelEl = document.getElementById('poem-recent-sentinel');
+  const recentStatusEl = document.getElementById('poem-recent-status');
+  const recentPrevBtn = document.getElementById('poem-recent-prev') as HTMLButtonElement | null;
+  const recentNextBtn = document.getElementById('poem-recent-next') as HTMLButtonElement | null;
+  const recentDataEl = document.getElementById('poem-recent-data');
+  const themeShelfEl = document.getElementById('poem-theme-shelf');
+  const navBarEl = document.querySelector<HTMLElement>('.anthology-nav-bar');
+  const listEl = document.getElementById('poem-index-list');
+  const emptyEl = document.getElementById('poem-empty-state');
+  const themeSelect = document.getElementById('poem-theme-select') as HTMLSelectElement | null;
+  const styleSelect = document.getElementById('poem-style-select') as HTMLSelectElement | null;
+  const activeFiltersEl = document.getElementById('poem-active-filters');
+  const activeYearChipEl = document.getElementById('poem-active-year-chip');
+  const activeYearLabelEl = document.getElementById('poem-active-year-label');
+  const clearYearBtn = document.getElementById('poem-clear-year');
+  const resetBtn = document.getElementById('poem-reset-filters');
+  const bubbleMetaEl = document.getElementById('poem-bubble-meta');
+  const defaultBubbleMeta = bubbleMetaEl?.dataset.default ?? '';
+
+  const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>('.poem-index-row'));
+  const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('.poem-index-year-group'));
+  const yearJumps = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-year-jump]'));
+  const yearBubbles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-year-bubble]'));
+  const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]'));
+  const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]'));
+  const themeCardLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-theme-card]'));
+
   const recentBatchSize = Number(recentShelfEl?.dataset.batchSize || 8);
   const allRecentItems: RecentPoemItem[] = recentDataEl
     ? JSON.parse(recentDataEl.textContent || '[]')
     : [];
   let filteredRecent: RecentPoemItem[] = allRecentItems;
   let recentLoadedCount = Math.min(recentBatchSize, allRecentItems.length);
+
+  const poemIds = allRecentItems.map((item) => item.id);
+
+  // Preserve legacy #anchor links from older bookmarks (/poems/#slug -> /poems/slug/).
+  const rawHash = window.location.hash.replace(/^#/, '');
+  if (rawHash === 'haiku') {
+    window.location.replace('/poems/haiku/');
+  } else if (rawHash.startsWith('haiku-')) {
+    window.location.replace(`/poems/haiku/#${rawHash}`);
+  } else if (rawHash && poemIds.includes(rawHash)) {
+    window.location.replace(`/poems/${rawHash}/`);
+  }
+
+  const allowedEras = ['all', ...new Set(allRecentItems.map((item) => item.era).filter(Boolean))];
+  const allowedThemes = themeSelect
+    ? Array.from(themeSelect.options).map((opt) => opt.value)
+    : ['all'];
+  const allowedTags = ['all', 'lang-en', ...tagButtons.map((btn) => btn.dataset.tagFilter || '')].filter(Boolean);
+  const allowedStyles = styleSelect
+    ? Array.from(styleSelect.options).map((opt) => opt.value)
+    : ['all'];
+  const allowedYears = [...new Set(allRecentItems.map((item) => item.year).filter(Boolean))];
+  const yearToEra = new Map<string, string>();
+  for (const item of allRecentItems) {
+    if (item.year && item.era) yearToEra.set(item.year, item.era);
+  }
+
+  let activeYear = readUrlParam('year', allowedYears, '');
+  let activeEra = activeYear ? yearToEra.get(activeYear) ?? 'all' : readUrlParam('era', allowedEras, 'all');
+  let activeTheme = readUrlParam('theme', allowedThemes, 'all');
+  let activeTag = readUrlParam('tag', allowedTags, 'all');
+  let activeStyle = readUrlParam('style', allowedStyles, 'all');
+  let activeView = readUrlParam('view', ['grid', 'index'], 'grid');
+
+  const matchesFilters = (el: HTMLElement) => {
+    if (activeYear) {
+      if (el.dataset.year !== activeYear) return false;
+    } else if (activeEra !== 'all' && el.dataset.era !== activeEra) {
+      return false;
+    }
+    if (activeTheme !== 'all') {
+      const list = (el.dataset.themes ?? '').split(',').filter(Boolean);
+      if (!list.includes(activeTheme)) return false;
+    }
+    if (activeTag !== 'all') {
+      const list = (el.dataset.tags ?? '').split(',').filter(Boolean);
+      if (!list.includes(activeTag)) return false;
+    }
+    if (activeStyle !== 'all' && el.dataset.style !== activeStyle) {
+      return false;
+    }
+    return true;
+  };
 
   const matchesRecentFilters = (item: RecentPoemItem) => {
     if (activeYear) {
@@ -939,39 +848,10 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
       renderRecentRail(isGrid);
     }
     if (themeShelfEl) themeShelfEl.hidden = !showShelf;
-    if (allPlatesHeadEl) allPlatesHeadEl.hidden = !showShelf;
-    if (gridEl) gridEl.hidden = !isGrid;
     if (listEl) listEl.hidden = isGrid;
-    if (loadMoreBar) loadMoreBar.hidden = !isGrid;
 
     if (isGrid) {
-      const matching = cards.filter(matchesFilters);
-      const shown = Math.min(visibleLimit, matching.length);
-      const remaining = Math.max(0, matching.length - shown);
-
-      let seen = 0;
-      for (const card of cards) {
-        if (!matchesFilters(card)) {
-          card.hidden = true;
-          continue;
-        }
-        card.hidden = seen >= visibleLimit;
-        seen += 1;
-      }
-
-      if (emptyEl) emptyEl.hidden = matching.length > 0;
-      if (showingEl) {
-        const noun = matching.length === 1 ? 'poem' : 'poems';
-        showingEl.textContent = `Showing ${shown} of ${matching.length} ${noun}`;
-      }
-      if (actionsEl) actionsEl.hidden = remaining === 0;
-      if (showMoreBtn) {
-        showMoreBtn.textContent = `Show ${Math.min(pageSize, remaining)} more`;
-      }
-      if (showAllBtn) {
-        showAllBtn.hidden = remaining <= pageSize;
-        showAllBtn.textContent = `Show all ${matching.length}`;
-      }
+      if (emptyEl) emptyEl.hidden = filteredRecent.length > 0;
       return;
     }
 
@@ -1003,7 +883,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
         activeYear = yr;
         activeEra = yr ? yearToEra.get(yr) ?? 'all' : 'all';
       }
-      visibleLimit = pageSize;
       syncUrlParam('year', activeYear, '');
       syncUrlParam('era', activeYear ? 'all' : activeEra, 'all');
       render();
@@ -1012,7 +891,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
 
   themeSelect?.addEventListener('change', () => {
     activeTheme = themeSelect.value || 'all';
-    visibleLimit = pageSize;
     syncUrlParam('theme', activeTheme, 'all');
     render();
   });
@@ -1021,7 +899,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     btn.addEventListener('click', () => {
       const tag = btn.dataset.tagFilter || 'all';
       activeTag = activeTag === tag ? 'all' : tag;
-      visibleLimit = pageSize;
       syncUrlParam('tag', activeTag, 'all');
       render();
     });
@@ -1034,7 +911,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
       e.preventDefault();
       activeTheme = card.dataset.themeCard || 'all';
       activeView = 'grid';
-      visibleLimit = pageSize;
       syncUrlParam('theme', activeTheme, 'all');
       syncUrlParam('view', 'grid', 'grid');
       render();
@@ -1047,7 +923,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
 
   styleSelect?.addEventListener('change', () => {
     activeStyle = styleSelect.value || 'all';
-    visibleLimit = pageSize;
     syncUrlParam('style', activeStyle, 'all');
     render();
   });
@@ -1055,7 +930,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
   clearYearBtn?.addEventListener('click', () => {
     activeYear = '';
     activeEra = 'all';
-    visibleLimit = pageSize;
     syncUrlParam('year', '', '');
     syncUrlParam('era', 'all', 'all');
     render();
@@ -1067,7 +941,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     activeTheme = 'all';
     activeTag = 'all';
     activeStyle = 'all';
-    visibleLimit = pageSize;
     syncUrlParam('year', '', '');
     syncUrlParam('era', 'all', 'all');
     syncUrlParam('theme', 'all', 'all');
@@ -1083,16 +956,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
       render();
     });
   }
-
-  showMoreBtn?.addEventListener('click', () => {
-    visibleLimit += pageSize;
-    render();
-  });
-
-  showAllBtn?.addEventListener('click', () => {
-    visibleLimit = cards.length;
-    render();
-  });
 
   render();
 </script>
