@@ -2129,9 +2129,11 @@ a:hover .sheen-cover::after {
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scroll-padding-inline: 0.25rem;
-  padding: 0.1rem 0.15rem 0.65rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
+  padding: 0.1rem 0.25rem 0.35rem;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 34px), transparent 100%);
 }
 
 .poem-recent-track:focus-visible {
@@ -2141,12 +2143,13 @@ a:hover .sheen-cover::after {
 }
 
 .poem-recent-track::-webkit-scrollbar {
-  height: 6px;
+  display: none;
 }
 
-.poem-recent-track::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
+@media (prefers-reduced-motion: reduce) {
+  .poem-recent-track {
+    scroll-behavior: auto;
+  }
 }
 
 .poem-recent-card {
