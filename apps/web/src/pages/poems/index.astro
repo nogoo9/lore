@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import FilterChips from '../../components/FilterChips.astro';
 import ShowcaseCard from '../../components/ShowcaseCard.astro';
 import {
   POEM_STYLES,
@@ -48,21 +47,6 @@ const yearRange = (entries: typeof sortedAll) => {
 };
 
 const haikuYearRange = yearRange(haiku);
-
-const eraMap = new Map<string, { key: string; label: string; maxYear: number; count: number }>();
-for (const p of poems) {
-  const era = poemEra(p.data.year);
-  const prev = eraMap.get(era.key);
-  if (prev) {
-    prev.count += 1;
-    prev.maxYear = Math.max(prev.maxYear, p.data.year);
-  } else {
-    eraMap.set(era.key, { ...era, maxYear: p.data.year, count: 1 });
-  }
-}
-const eraItems = [...eraMap.values()]
-  .sort((a, b) => b.maxYear - a.maxYear)
-  .map(({ key, label, count }) => ({ key, label, count }));
 
 const themeItems = POEM_THEMES.map((theme) => ({
   key: theme.key,
@@ -140,14 +124,33 @@ for (const item of indexedPoems) {
     else tagCounts.set(t.key, { key: t.key, label: t.label, count: 1 });
   }
 }
-const tagItems = [...tagCounts.values()].sort((a, b) => {
-  const ia = POEM_TAG_ORDER.indexOf(a.key as (typeof POEM_TAG_ORDER)[number]);
-  const ib = POEM_TAG_ORDER.indexOf(b.key as (typeof POEM_TAG_ORDER)[number]);
-  if (ia !== -1 || ib !== -1) {
-    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-  }
-  return a.label.localeCompare(b.label);
-});
+const tagItems = [...tagCounts.values()]
+  .filter((t) => t.key !== 'lang-en')
+  .sort((a, b) => {
+    const ia = POEM_TAG_ORDER.indexOf(a.key as (typeof POEM_TAG_ORDER)[number]);
+    const ib = POEM_TAG_ORDER.indexOf(b.key as (typeof POEM_TAG_ORDER)[number]);
+    if (ia !== -1 || ib !== -1) {
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    }
+    return a.label.localeCompare(b.label);
+  });
+
+const yearBubbleCounts = new Map<number, number>();
+for (const p of poems) {
+  yearBubbleCounts.set(p.data.year, (yearBubbleCounts.get(p.data.year) ?? 0) + 1);
+}
+const maxYearCount = Math.max(1, ...yearBubbleCounts.values());
+const yearBubbles = [...yearBubbleCounts.entries()]
+  .sort((a, b) => a[0] - b[0])
+  .map(([year, count]) => ({
+    year,
+    count,
+    size: Math.round(10 + Math.sqrt(count / maxYearCount) * 26),
+    intensity: Math.min(1, 0.35 + (count / maxYearCount) * 0.65).toFixed(2),
+  }));
+const bubbleSpan = yearBubbles.length > 1
+  ? `${yearBubbles[0].year}\u2013${yearBubbles[yearBubbles.length - 1].year}`
+  : '';
 
 const indexYears = [...new Set(indexedPoems.map((item) => item.entry.data.year))].sort((a, b) => b - a);
 const poemsByYear = indexYears.map((year) => ({
@@ -223,16 +226,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
       </div>
 
       <div class="anthology-bar-controls">
-        <label class="poem-style-select-wrap">
-          <span class="poem-filter-label">Style</span>
-          <select id="poem-style-select" class="poem-style-select" aria-label="Filter poems by style">
-            <option value="all">All styles ({poems.length})</option>
-            {styleItems.map((item) => (
-              <option value={item.key}>{item.label} ({item.count})</option>
-            ))}
-          </select>
-        </label>
-
         <div class="view-toggle" role="group" aria-label="Poem layout">
           <button type="button" class="view-toggle-btn" data-view-toggle="grid" aria-pressed="true">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
@@ -255,54 +248,72 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
       </div>
     </div>
 
-    <details class="anthology-filters-drawer" id="anthology-filters-drawer">
-      <summary class="anthology-filters-summary">
-        <span class="anthology-filters-summary__label">Year, Theme &amp; Tags</span>
-        <span class="anthology-filters-summary__meta">
-          <span id="poem-filter-meta">{eraItems.length} eras · {themeItems.length} themes · {tagItems.length} tags</span>
-          <span class="anthology-filters-summary__chevron" aria-hidden="true">▾</span>
+    <div class="poem-bubble-panel" aria-label="Filter poems by year">
+      <div class="poem-bubble-head">
+        <span class="poem-filter-label">Year</span>
+        <span class="poem-bubble-meta" id="poem-bubble-meta" data-default={`${bubbleSpan} · ${poems.length} poems`}>
+          {bubbleSpan} · {poems.length} poems
         </span>
-      </summary>
-      <div class="anthology-filter-rows">
-        <div class="anthology-filter-row">
-          <span class="poem-filter-label">Year</span>
-          <FilterChips
-            label="Filter poems by year or era"
-            total={poems.length}
-            items={eraItems}
-            dataAttr="data-era-filter"
-            className="anthology-filters"
-          />
-        </div>
-
-        <div class="anthology-filter-row anthology-filter-row--secondary">
-          <span class="poem-filter-label">Theme</span>
-          <FilterChips
-            label="Filter poems by theme"
-            total={poems.length}
-            items={themeItems}
-            dataAttr="data-theme-filter"
-            className="anthology-filters anthology-filters--secondary"
-          />
-        </div>
-
-        <div class="anthology-filter-row anthology-filter-row--secondary">
-          <span class="poem-filter-label">Tags</span>
-          <FilterChips
-            label="Filter poems by media or language tag"
-            total={poems.length}
-            items={tagItems}
-            dataAttr="data-tag-filter"
-            className="anthology-filters anthology-filters--secondary"
-          />
-        </div>
       </div>
-    </details>
-    <script is:inline>
-      if (window.matchMedia('(min-width: 681px)').matches) {
-        document.getElementById('anthology-filters-drawer')?.setAttribute('open', '');
-      }
-    </script>
+      <div class="poem-bubble-strip" role="group" aria-label="Poems per year">
+        {yearBubbles.map((yb) => (
+          <button
+            type="button"
+            class="poem-year-bubble"
+            data-year-bubble={String(yb.year)}
+            data-year-count={String(yb.count)}
+            aria-pressed="false"
+            aria-label={`Filter to ${yb.year} (${yb.count} ${yb.count === 1 ? 'poem' : 'poems'})`}
+            title={`${yb.year} · ${yb.count} ${yb.count === 1 ? 'poem' : 'poems'}`}
+            style={`--bubble-size: ${yb.size}px; --bubble-alpha: ${yb.intensity};`}
+          >
+            <span class="poem-year-bubble__count" aria-hidden="true">{yb.count}</span>
+            <span class="poem-year-bubble__dot-slot" aria-hidden="true">
+              <span class="poem-year-bubble__dot"></span>
+            </span>
+            <span class="poem-year-bubble__label">{yb.year}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="poem-toolbar-row" aria-label="Theme, style, and tag filters">
+      <div class="poem-toolbar-selects">
+        <label class="poem-style-select-wrap">
+          <span class="poem-filter-label">Theme</span>
+          <select id="poem-theme-select" class="poem-style-select" aria-label="Filter poems by theme">
+            <option value="all">All themes ({poems.length})</option>
+            {themeItems.map((item) => (
+              <option value={item.key}>{item.label} ({item.count})</option>
+            ))}
+          </select>
+        </label>
+
+        <label class="poem-style-select-wrap">
+          <span class="poem-filter-label">Style</span>
+          <select id="poem-style-select" class="poem-style-select" aria-label="Filter poems by style">
+            <option value="all">All styles ({poems.length})</option>
+            {styleItems.map((item) => (
+              <option value={item.key}>{item.label} ({item.count})</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div class="poem-tag-toggles" role="group" aria-label="Filter poems by media or language">
+        {tagItems.map((item) => (
+          <button
+            type="button"
+            class="poem-tag-toggle"
+            data-tag-filter={item.key}
+            aria-pressed="false"
+          >
+            <span>{item.label}</span>
+            <span class="poem-tag-toggle__count">{item.count}</span>
+          </button>
+        ))}
+      </div>
+    </div>
 
     <div class="poem-active-filters" id="poem-active-filters" hidden>
       <span class="poem-active-year-chip" id="poem-active-year-chip" hidden>
@@ -587,22 +598,21 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
   const actionsEl = document.getElementById('poem-load-more-actions');
   const showMoreBtn = document.getElementById('poem-show-more');
   const showAllBtn = document.getElementById('poem-show-all');
+  const themeSelect = document.getElementById('poem-theme-select') as HTMLSelectElement | null;
   const styleSelect = document.getElementById('poem-style-select') as HTMLSelectElement | null;
   const activeFiltersEl = document.getElementById('poem-active-filters');
   const activeYearChipEl = document.getElementById('poem-active-year-chip');
   const activeYearLabelEl = document.getElementById('poem-active-year-label');
   const clearYearBtn = document.getElementById('poem-clear-year');
   const resetBtn = document.getElementById('poem-reset-filters');
-  const filtersDrawer = document.getElementById('anthology-filters-drawer') as HTMLDetailsElement | null;
-  const filterMetaEl = document.getElementById('poem-filter-meta');
-  const defaultMeta = filterMetaEl?.textContent ?? '';
+  const bubbleMetaEl = document.getElementById('poem-bubble-meta');
+  const defaultBubbleMeta = bubbleMetaEl?.dataset.default ?? '';
 
   const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('#poem-index-grid .poem-index-card'));
   const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>('.poem-index-row'));
   const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('.poem-index-year-group'));
   const yearJumps = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-year-jump]'));
-  const eraButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-era-filter]'));
-  const themeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-filter]'));
+  const yearBubbles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-year-bubble]'));
   const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]'));
   const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]'));
   const themeCardLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-theme-card]'));
@@ -620,9 +630,11 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
   }
 
   const pageSize = Number(gridEl?.dataset.pageSize || 24);
-  const allowedEras = eraButtons.map((btn) => btn.dataset.eraFilter || 'all');
-  const allowedThemes = themeButtons.map((btn) => btn.dataset.themeFilter || 'all');
-  const allowedTags = tagButtons.map((btn) => btn.dataset.tagFilter || 'all');
+  const allowedEras = ['all', ...new Set(cards.map((card) => card.dataset.era ?? '').filter(Boolean))];
+  const allowedThemes = themeSelect
+    ? Array.from(themeSelect.options).map((opt) => opt.value)
+    : ['all'];
+  const allowedTags = ['all', 'lang-en', ...tagButtons.map((btn) => btn.dataset.tagFilter || '')].filter(Boolean);
   const allowedStyles = styleSelect
     ? Array.from(styleSelect.options).map((opt) => opt.value)
     : ['all'];
@@ -871,18 +883,16 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
   });
 
   const render = () => {
-    for (const btn of eraButtons) {
-      btn.setAttribute('aria-pressed', String((btn.dataset.eraFilter || 'all') === activeEra));
-    }
-    for (const btn of themeButtons) {
-      btn.setAttribute('aria-pressed', String((btn.dataset.themeFilter || 'all') === activeTheme));
+    for (const btn of yearBubbles) {
+      btn.setAttribute('aria-pressed', String(Boolean(activeYear) && btn.dataset.yearBubble === activeYear));
     }
     for (const btn of tagButtons) {
-      btn.setAttribute('aria-pressed', String((btn.dataset.tagFilter || 'all') === activeTag));
+      btn.setAttribute('aria-pressed', String((btn.dataset.tagFilter || '') === activeTag));
     }
     for (const btn of viewButtons) {
       btn.setAttribute('aria-pressed', String((btn.dataset.viewToggle || 'grid') === activeView));
     }
+    if (themeSelect) themeSelect.value = activeTheme;
     if (styleSelect) styleSelect.value = activeStyle;
 
     const hasAnyFilter =
@@ -892,15 +902,26 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
       activeTag !== 'all' ||
       activeStyle !== 'all';
     if (activeFiltersEl) activeFiltersEl.hidden = !hasAnyFilter;
-    if (activeYearChipEl) activeYearChipEl.hidden = !activeYear;
-    if (activeYearLabelEl && activeYear) activeYearLabelEl.textContent = `Year: ${activeYear}`;
-    if (filterMetaEl) {
-      const drawerActiveCount =
-        (activeYear || activeEra !== 'all' ? 1 : 0) +
-        (activeTheme !== 'all' ? 1 : 0) +
-        (activeTag !== 'all' ? 1 : 0);
-      filterMetaEl.textContent = drawerActiveCount > 0 ? `${drawerActiveCount} active` : defaultMeta;
-      filterMetaEl.classList.toggle('is-active', drawerActiveCount > 0);
+    if (activeYearChipEl) activeYearChipEl.hidden = !activeYear && activeEra === 'all';
+    if (activeYearLabelEl) {
+      activeYearLabelEl.textContent = activeYear
+        ? `Year: ${activeYear}`
+        : activeEra !== 'all'
+          ? `Era: ${activeEra}`
+          : '';
+    }
+    if (bubbleMetaEl) {
+      const selBubble = activeYear
+        ? yearBubbles.find((b) => b.dataset.yearBubble === activeYear)
+        : undefined;
+      if (selBubble) {
+        const c = Number(selBubble.dataset.yearCount || 0);
+        bubbleMetaEl.textContent = `${activeYear} · ${c} ${c === 1 ? 'poem' : 'poems'}`;
+      } else if (activeEra !== 'all') {
+        bubbleMetaEl.textContent = `Era ${activeEra}`;
+      } else {
+        bubbleMetaEl.textContent = defaultBubbleMeta;
+      }
     }
 
     const isGrid = activeView === 'grid';
@@ -972,29 +993,34 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     }
   };
 
-  for (const btn of eraButtons) {
+  for (const btn of yearBubbles) {
     btn.addEventListener('click', () => {
-      activeEra = btn.dataset.eraFilter || 'all';
-      activeYear = '';
+      const yr = btn.dataset.yearBubble || '';
+      if (activeYear === yr) {
+        activeYear = '';
+        activeEra = 'all';
+      } else {
+        activeYear = yr;
+        activeEra = yr ? yearToEra.get(yr) ?? 'all' : 'all';
+      }
       visibleLimit = pageSize;
-      syncUrlParam('year', '', '');
-      syncUrlParam('era', activeEra, 'all');
+      syncUrlParam('year', activeYear, '');
+      syncUrlParam('era', activeYear ? 'all' : activeEra, 'all');
       render();
     });
   }
 
-  for (const btn of themeButtons) {
-    btn.addEventListener('click', () => {
-      activeTheme = btn.dataset.themeFilter || 'all';
-      visibleLimit = pageSize;
-      syncUrlParam('theme', activeTheme, 'all');
-      render();
-    });
-  }
+  themeSelect?.addEventListener('change', () => {
+    activeTheme = themeSelect.value || 'all';
+    visibleLimit = pageSize;
+    syncUrlParam('theme', activeTheme, 'all');
+    render();
+  });
 
   for (const btn of tagButtons) {
     btn.addEventListener('click', () => {
-      activeTag = btn.dataset.tagFilter || 'all';
+      const tag = btn.dataset.tagFilter || 'all';
+      activeTag = activeTag === tag ? 'all' : tag;
       visibleLimit = pageSize;
       syncUrlParam('tag', activeTag, 'all');
       render();
@@ -1067,14 +1093,6 @@ const initialRemaining = Math.max(0, poems.length - initialVisible);
     visibleLimit = cards.length;
     render();
   });
-
-  const desktopFiltersMq = window.matchMedia('(min-width: 681px)');
-  if (filtersDrawer) {
-    filtersDrawer.open = desktopFiltersMq.matches;
-    desktopFiltersMq.addEventListener('change', (e) => {
-      filtersDrawer.open = e.matches;
-    });
-  }
 
   render();
 </script>

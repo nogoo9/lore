@@ -2973,6 +2973,204 @@ a:hover .sheen-cover::after {
   font-family: var(--font-mono);
 }
 
+.poem-bubble-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.7rem 0 0.55rem;
+  border-top: 1px solid var(--border);
+}
+
+.poem-bubble-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.poem-bubble-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.poem-bubble-strip {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.2rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.1rem 0.2rem;
+  scrollbar-width: none;
+}
+
+.poem-bubble-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.poem-year-bubble {
+  position: relative;
+  flex: 1 0 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.15rem 0.1rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.poem-year-bubble__count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  color: var(--muted);
+  opacity: 0.72;
+  transition: color 0.16s ease, opacity 0.16s ease;
+}
+
+.poem-year-bubble__dot-slot {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poem-year-bubble__dot-slot::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--border-strong);
+  z-index: 0;
+}
+
+.poem-year-bubble:first-child .poem-year-bubble__dot-slot::before {
+  left: 50%;
+}
+
+.poem-year-bubble:last-child .poem-year-bubble__dot-slot::before {
+  right: 50%;
+}
+
+.poem-year-bubble__dot {
+  position: relative;
+  z-index: 1;
+  width: var(--bubble-size, 16px);
+  height: var(--bubble-size, 16px);
+  border-radius: 50%;
+  background: rgba(212, 162, 89, var(--bubble-alpha, 0.55));
+  border: 1px solid rgba(244, 222, 170, 0.55);
+  box-shadow: 0 0 12px rgba(212, 162, 89, 0.12);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.poem-year-bubble__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--text-soft);
+  transition: color 0.16s ease;
+}
+
+.poem-year-bubble:hover .poem-year-bubble__dot,
+.poem-year-bubble:focus-visible .poem-year-bubble__dot {
+  transform: scale(1.16);
+  background: var(--gold);
+  border-color: var(--text);
+  box-shadow: 0 0 18px rgba(212, 162, 89, 0.45);
+}
+
+.poem-year-bubble:hover .poem-year-bubble__count,
+.poem-year-bubble:hover .poem-year-bubble__label,
+.poem-year-bubble[aria-pressed='true'] .poem-year-bubble__count,
+.poem-year-bubble[aria-pressed='true'] .poem-year-bubble__label {
+  color: var(--gold);
+  opacity: 1;
+}
+
+.poem-year-bubble[aria-pressed='true'] .poem-year-bubble__dot {
+  transform: scale(1.14);
+  background: var(--gold);
+  border: 2px solid var(--text);
+  box-shadow: 0 0 0 4px rgba(212, 162, 89, 0.2), 0 0 22px rgba(212, 162, 89, 0.5);
+}
+
+.poem-year-bubble:focus-visible {
+  outline: none;
+}
+
+.poem-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+}
+
+.poem-toolbar-selects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.95rem;
+}
+
+.poem-tag-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.poem-tag-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.poem-tag-toggle__count {
+  opacity: 0.68;
+}
+
+.poem-tag-toggle:hover,
+.poem-tag-toggle:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.poem-tag-toggle[aria-pressed='true'] {
+  background: rgba(212, 162, 89, 0.16);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.poem-tag-toggle[aria-pressed='true'] .poem-tag-toggle__count {
+  opacity: 1;
+}
+
 .poem-tag-pill--style {
   color: var(--anthology-accent);
   border-color: rgba(212, 162, 89, 0.36);
