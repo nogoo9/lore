@@ -15,7 +15,7 @@ summary: "Mandarin edition (暗夜之梦) of eterna2's 2004 visual poem featurin
 companionPoemId: "dreams-in-dark-monday"
 galleryLinks:
   - { label: "Dreams in Dark Plates", href: "/gallery/desktop-wallpapers/#dreams-in-dark" }
-  - { label: "English Edition", href: "/films/?film=dreams-in-dark" }
+  - { label: "Night Realms Codex", href: "/gallery/worlds-and-realms/#night-plains" }
 featured: false
 order: 17
 ---

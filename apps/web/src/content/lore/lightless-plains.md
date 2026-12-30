@@ -7,7 +7,7 @@ image: "lore/lightless-plains.webp"
 imageThumb: "lore/lightless-plains-thumb.webp"
 imageAlt: "Golden wheat waves stretching beneath dark moonless storm clouds as Monday stands with eyes closed beside colossal Horlicks and floating Kopi"
 relatedCharacters: ["monday", "novel"]
-relatedNovels: ["nightmare-in-nyctophobia"]
+relatedNovels: []
 order: 12
 featured: false
 ---

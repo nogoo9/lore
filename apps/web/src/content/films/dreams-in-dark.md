@@ -14,11 +14,10 @@ posterKey: "films/dreams-in-dark-poster.webp"
 summary: "A nocturnal visual poem adapting eterna2's 2004 verse for Monday, Horlicks, and Kopi. Moves from flooded colonnade ruins into a veiled close-up portrait, across mist plains, and out onto moonless golden wheat with a full six-line voice reading."
 companionPoemId: "dreams-in-dark-monday"
 galleryLinks:
-  - { label: "Mandarin Edition (暗夜之梦)", href: "/films/?film=dreams-in-dark-zh" }
   - { label: "Dreams in Dark Plates", href: "/gallery/desktop-wallpapers/#dreams-in-dark" }
-  - { label: "Original Poem (Novel)", href: "/poems/dreams-in-dark/" }
+  - { label: "Night Realms Codex", href: "/gallery/worlds-and-realms/#night-plains" }
 featured: false
 order: 16
 ---
 
-Standalone visual poem featuring [**Monday**](/characters/monday/), **Horlicks**, and **Kopi** across the [**Sunken Colonnade**](/world/sunken-colonnade/), [**Mist Plains**](/world/mist-plains/), and [**Lightless Plains**](/world/lightless-plains/). Pair with the [Monday Edition verse](/poems/dreams-in-dark-monday/) or the original [Novel Edition](/poems/dreams-in-dark/).
+Standalone visual poem featuring [**Monday**](/characters/monday/), **Horlicks**, and **Kopi** across the [**Sunken Colonnade**](/world/sunken-colonnade/), [**Mist Plains**](/world/mist-plains/), and [**Lightless Plains**](/world/lightless-plains/). Also watch the [Mandarin Edition (暗夜之梦)](/films/?film=dreams-in-dark-zh), or read the [Monday Edition verse](/poems/dreams-in-dark-monday/) and the original [Novel Edition](/poems/dreams-in-dark/).

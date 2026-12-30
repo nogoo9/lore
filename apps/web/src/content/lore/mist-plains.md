@@ -7,7 +7,7 @@ image: "lore/mist-plains.webp"
 imageThumb: "lore/mist-plains-thumb.webp"
 imageAlt: "Colossal stitched ginger tabby cat Horlicks and witch Monday walking rightward through misty nocturnal plains while tuxedo cat Kopi flies ahead toward a pale ochre horizon"
 relatedCharacters: ["monday"]
-relatedNovels: ["nightmare-in-nyctophobia"]
+relatedNovels: []
 order: 11
 featured: false
 ---

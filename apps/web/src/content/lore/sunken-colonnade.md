@@ -7,7 +7,7 @@ image: "lore/sunken-colonnade.webp"
 imageThumb: "lore/sunken-colonnade-thumb.webp"
 imageAlt: "High-angle view of flooded gothic stone arches and broken columns shrouded in slate-blue mist beneath overcast moonless clouds"
 relatedCharacters: ["monday"]
-relatedNovels: ["nightmare-in-nyctophobia"]
+relatedNovels: []
 order: 10
 featured: false
 ---

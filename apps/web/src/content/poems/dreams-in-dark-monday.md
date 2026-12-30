@@ -24,7 +24,7 @@ translations:
       - "无光之日，暗夜之梦。"
     sig: "— eterna2"
 featured: false
-order: 55
+order: 207
 themes: ["reflection-hope", "nature-seasons"]
 style: "lyric"
 ---
