@@ -971,6 +971,7 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     }
 
     if (inThemeGallery) {
+      if (recentShelfEl) recentShelfEl.hidden = true;
       if (themeShelfEl) themeShelfEl.hidden = true;
       renderThemeGallery(filteredRecent);
     } else {
