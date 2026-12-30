@@ -2417,6 +2417,128 @@ a:hover .sheen-cover::after {
   font-size: clamp(1.12rem, 1.38vw, 1.28rem);
 }
 
+.poem-title-sub-zh {
+  font-family: "KaiTi", "STKaiti", "Noto Serif SC", "Songti SC", var(--font-serif);
+  font-size: 0.78em;
+  color: var(--anthology-accent);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.poem-body .poem-stanza--paired-en {
+  margin-bottom: 0.45em;
+}
+
+.poem-body .poem-stanza--interleaved-zh {
+  font-family: "KaiTi", "STKaiti", "Noto Serif SC", "Songti SC", var(--font-serif);
+  color: var(--anthology-accent);
+  font-size: clamp(0.98rem, 1.18vw, 1.10rem);
+  line-height: 1.85;
+  letter-spacing: 0.12em;
+  margin-top: 0;
+  margin-bottom: 1.7em;
+  padding-left: 0.85rem;
+  border-left: 2px solid color-mix(in srgb, var(--anthology-accent) 45%, transparent);
+  opacity: 0.92;
+}
+
+.poem-audio-box {
+  margin: 0.25rem 0 1.65rem;
+  padding: 0.85rem 1rem 0.8rem;
+  border: 1px solid var(--anthology-rule);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--anthology-text) 3%, transparent);
+}
+
+.poem-audio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.poem-audio-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--anthology-accent);
+}
+
+.poem-audio-toggle {
+  margin: 0;
+}
+
+.poem-audio-player {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.poem-audio-caption {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  color: var(--anthology-muted, var(--anthology-text));
+  opacity: 0.75;
+}
+
+.poem-stills-wrap {
+  margin-top: 1.4rem;
+}
+
+.poem-stills-heading {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--anthology-accent);
+  margin: 0 0 0.75rem;
+}
+
+.poem-stills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.75rem;
+}
+
+.poem-still-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0;
+  border: 1px solid var(--anthology-rule);
+  border-radius: 8px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--anthology-text) 3%, transparent);
+  color: var(--anthology-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.poem-still-btn:hover {
+  border-color: var(--anthology-accent);
+  transform: translateY(-2px);
+}
+
+.poem-still-btn img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.poem-still-label {
+  padding: 0 0.55rem 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  opacity: 0.88;
+}
+
 .poem-pager {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

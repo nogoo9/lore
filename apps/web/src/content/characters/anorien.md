@@ -64,7 +64,7 @@ featured: true
 summary: "An ancient elf carrying a living candle and winged imp familiar, traced from eterna2’s August 2004 drawing across Desire’s Fool, I Am Not Alone, Bittersweet, Never Forgotten Always, A Flaw, and Nightmare in Nyctophobia."
 ---
 
-Across the archive, **Anorien** draws on eterna2’s **August 15, 2004** sketch in several roles:
+Across the archive, **Anorien** (**`曦诺`**, *Xīnuò*, **燃灯古灵**) draws on eterna2’s **August 15, 2004** sketch in several roles:
 
 - In ***Desire’s Fool***, she is the **Lantern-Watch Scout** of the borderlands, taught to trim tallow wicks before she could read. With rope, staff, brim watch-candle, and imp familiar, she heads past the timberline for the **First Spark** to save her freezing home.
 - In ***I Am Not Alone***, she is the **blind ancient elf** waiting in darkness, struggling to remember her first sunrise until Paz Eterna leads her out to meet the dawn.
@@ -72,6 +72,6 @@ Across the archive, **Anorien** draws on eterna2’s **August 15, 2004** sketch 
 - In ***Never Forgotten, Always*** (*A Hug*), she stands in rainy woods before a massive stitched hound and kneels to whisper, *"Never forgotten, always."*
 - In ***A Flaw*** (*The Travelers of the Gaze*), she serves as **Light-Bearer & Seeker**. Her candle burns on her own lifeforce and leans toward the first freezing crack, warning her that paradise is an illusion.
 - In ***Nightmare in Nyctophobia***, she serves as a forest sanctuary rescuer and key binder in Chimera Woods. She carries a burning wishing candle and an ornate brass key on a cord, using golden wishing flame to dissolve cursed cage locks and free the Forest Weavers alongside Monday.
-- In the illustrated poems, she appears amidst swirling silk ribbons, silver needles, and crimson thread ([*Words*](/poems/words/)), alone at a wooden table beside an untouched bowl as her candle burns low ([*Cannot*](/poems/cannot/)), and sightless beneath fading stars with golden dust rising from her open palms ([*Come True*](/poems/come-true/)).
+- In the illustrated poems, she appears amidst swirling silk ribbons, silver needles, and crimson thread ([*Words*](/poems/words/)), alone at a wooden table beside an untouched bowl as her candle burns low ([*Cannot*](/poems/cannot/)), and sightless beneath turning stars with golden dust rising from her open palms in [*Come True* (`《成真》`)](/poems/come-true/) — also adapted as a [bilingual dual-audio visual poem film](/films/?film=come-true).
 
 Her spiral-emblem yellow halter, yellow-and-black striped scarf and thigh-high leggings, pointed faerie boots, candle-topped curled brim hat, and winged imp keep her recognizable across every story.

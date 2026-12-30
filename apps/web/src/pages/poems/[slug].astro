@@ -58,7 +58,23 @@ const filmSwitcher = embedFilms.length > 1
     }))
   : [];
 const hasTranslations = entry.data.translations.length > 0;
-const showLangToggle = filmSwitcher.length > 1 || hasTranslations;
+const isInterleaved = entry.data.stanzasLayout === 'interleaved' && hasTranslations;
+const primaryTranslation = isInterleaved ? entry.data.translations[0] : null;
+const interleavedBlocks: string[][] = [];
+if (primaryTranslation) {
+  let cur: string[] = [];
+  for (const ln of primaryTranslation.lines) {
+    if (!ln.trim()) {
+      if (cur.length) { interleavedBlocks.push(cur); cur = []; }
+    } else {
+      cur.push(ln);
+    }
+  }
+  if (cur.length) interleavedBlocks.push(cur);
+}
+const showLangToggle = !isInterleaved && (filmSwitcher.length > 1 || hasTranslations);
+const filmStills = entry.data.stills;
+const audioTracks = entry.data.audioTracks;
 
 const shortFilmLabel = (title: string, count: number, duration: string) => {
   if (count === 1) return `Watch Short Film (${duration})`;
@@ -107,8 +123,13 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
           <span>{displayYear}</span>
         </div>
 
-        <h1 class="poem-title poem-title--detail" id="poem-title-en">{entry.data.title}</h1>
-        {entry.data.translations.map((tr) => (
+        <h1 class="poem-title poem-title--detail" id="poem-title-en">
+          {entry.data.title}
+          {isInterleaved && primaryTranslation && (
+            <span class="poem-title-sub-zh" lang={primaryTranslation.lang}> · {primaryTranslation.title}</span>
+          )}
+        </h1>
+        {!isInterleaved && entry.data.translations.map((tr) => (
           <h1 class="poem-title poem-title--detail" lang={tr.lang} data-poem-title-lang={tr.lang} hidden>
             {tr.title}
           </h1>
@@ -123,40 +144,90 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
           </div>
         )}
 
-        <div class:list={['poem-body', entry.data.acrostic && 'poem-body--acrostic']} data-poem-body-lang="en">
-          {stanzas.map((lines) => {
-            if (lines.length === 1 && lines[0] === '.') {
-              return (
-                <div class="poem-stanza-break" aria-hidden="true">
-                  <span>✦</span>
-                </div>
-              );
-            }
-            if (lines.length === 1 && lines[0].startsWith('—')) {
-              return <p class="poem-sig">{lines[0]}</p>;
-            }
-            if (lines.length === 1 && /^\*[^*]+\*$/.test(lines[0])) {
-              return <p class="poem-stage-cue">{lines[0].slice(1, -1)}</p>;
-            }
-            const cjkBlock = lines.some((l) => hasCjk(l));
-            return (
-              <p class:list={['poem-stanza', cjkBlock && 'poem-stanza--cjk']} lang={cjkBlock ? 'zh' : undefined}>
-                {lines.map((line, i) => (
-                  <>
-                    {entry.data.acrostic ? (
-                      <><span class="acrostic-lead">{line.charAt(0)}</span>{line.slice(1)}</>
-                    ) : (
-                      line
-                    )}
-                    {i < lines.length - 1 && <br />}
-                  </>
+        {audioTracks.length > 0 && (
+          <div class="poem-audio-box" aria-label="Listen to poem recitation">
+            <div class="poem-audio-head">
+              <span class="poem-audio-label">Listen</span>
+              <div class="mode-toggle poem-audio-toggle" role="group" aria-label="Choose narration language">
+                {audioTracks.map((tk, idx) => (
+                  <button
+                    type="button"
+                    data-poem-audio-btn={tk.lang}
+                    data-audio-src={resolve(tk.src)}
+                    data-audio-caption={tk.caption || tk.label}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    {tk.label}{tk.duration ? ` · ${tk.duration}` : ''}
+                  </button>
                 ))}
-              </p>
-            );
-          })}
+              </div>
+            </div>
+            <audio
+              id="poem-audio-player"
+              class="poem-audio-player"
+              controls
+              preload="none"
+              src={resolve(audioTracks[0].src)}
+            >
+              Your browser does not support audio playback.
+            </audio>
+            <p class="poem-audio-caption" id="poem-audio-caption">
+              {audioTracks[0].caption || audioTracks[0].label}
+            </p>
+          </div>
+        )}
+
+        <div class:list={['poem-body', entry.data.acrostic && 'poem-body--acrostic']} data-poem-body-lang="en">
+          {(() => {
+            let stanzaIdx = 0;
+            return stanzas.map((lines) => {
+              if (lines.length === 1 && lines[0] === '.') {
+                return (
+                  <div class="poem-stanza-break" aria-hidden="true">
+                    <span>✦</span>
+                  </div>
+                );
+              }
+              if (lines.length === 1 && lines[0].startsWith('—')) {
+                return <p class="poem-sig">{lines[0]}</p>;
+              }
+              if (lines.length === 1 && /^\*[^*]+\*$/.test(lines[0])) {
+                return <p class="poem-stage-cue">{lines[0].slice(1, -1)}</p>;
+              }
+              const cjkBlock = lines.some((l) => hasCjk(l));
+              const pairedZh = isInterleaved ? interleavedBlocks[stanzaIdx] : undefined;
+              stanzaIdx += 1;
+              return (
+                <>
+                  <p class:list={['poem-stanza', cjkBlock && 'poem-stanza--cjk', pairedZh && 'poem-stanza--paired-en']} lang={cjkBlock ? 'zh' : undefined}>
+                    {lines.map((line, i) => (
+                      <>
+                        {entry.data.acrostic ? (
+                          <><span class="acrostic-lead">{line.charAt(0)}</span>{line.slice(1)}</>
+                        ) : (
+                          line
+                        )}
+                        {i < lines.length - 1 && <br />}
+                      </>
+                    ))}
+                  </p>
+                  {pairedZh && primaryTranslation && (
+                    <p class="poem-stanza poem-stanza--cjk poem-stanza--interleaved-zh" lang={primaryTranslation.lang}>
+                      {pairedZh.map((zhLine, zi) => (
+                        <>
+                          {zhLine}
+                          {zi < pairedZh.length - 1 && <br />}
+                        </>
+                      ))}
+                    </p>
+                  )}
+                </>
+              );
+            });
+          })()}
         </div>
 
-        {entry.data.translations.map((tr) => {
+        {!isInterleaved && entry.data.translations.map((tr) => {
           const blocks: string[][] = [];
           let cur: string[] = [];
           for (const ln of tr.lines) {
@@ -257,6 +328,32 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
           </figcaption>
           {filmSwitcher.length > 1 && (
             <script type="application/json" id="poem-films-payload" is:inline set:html={JSON.stringify(filmSwitcher).replaceAll('<', '\\u003c')} />
+          )}
+          {filmStills.length > 0 && (
+            <div class="poem-stills-wrap" aria-label="Film stills">
+              <h2 class="poem-stills-heading">Film Stills · 劇照 ({filmStills.length})</h2>
+              <div class="poem-stills-grid">
+                {filmStills.map((still) => (
+                  <button
+                    type="button"
+                    class="poem-still-btn"
+                    data-lightbox-src={resolve(still.src)}
+                    data-lightbox-caption={still.caption ? `${still.label} — ${still.caption}` : still.label}
+                    aria-label={`Enlarge ${still.label}`}
+                  >
+                    <img
+                      src={resolve(still.thumb ?? still.src)}
+                      alt={still.caption || still.label}
+                      loading="lazy"
+                      decoding="async"
+                      width="640"
+                      height="360"
+                    />
+                    <span class="poem-still-label">{still.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           )}
         </figure>
       ) : entry.data.artwork && (
@@ -399,6 +496,35 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
         if (captionTitle) captionTitle.textContent = `${matchFilm.title} · ${matchFilm.duration}`;
         if (captionLink) captionLink.href = matchFilm.href;
       }
+    });
+  }
+
+  const audioPlayer = document.getElementById('poem-audio-player') as HTMLAudioElement | null;
+  const audioCaption = document.getElementById('poem-audio-caption');
+  const audioBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-poem-audio-btn]'));
+  for (const btn of audioBtns) {
+    btn.addEventListener('click', () => {
+      if (!audioPlayer) return;
+      const nextSrc = btn.dataset.audioSrc;
+      if (!nextSrc) return;
+      const wasPlaying = !audioPlayer.paused;
+      const prevTime = audioPlayer.currentTime;
+      for (const b of audioBtns) b.setAttribute('aria-pressed', String(b === btn));
+      if (audioPlayer.src !== nextSrc) {
+        audioPlayer.src = nextSrc;
+        audioPlayer.load();
+        if (prevTime > 0 && Number.isFinite(prevTime)) {
+          audioPlayer.addEventListener('loadedmetadata', () => {
+            if (prevTime < audioPlayer.duration - 0.5) audioPlayer.currentTime = prevTime;
+            if (wasPlaying) audioPlayer.play().catch(() => {});
+          }, { once: true });
+        } else if (wasPlaying) {
+          audioPlayer.play().catch(() => {});
+        }
+      } else {
+        audioPlayer.play().catch(() => {});
+      }
+      if (audioCaption) audioCaption.textContent = btn.dataset.audioCaption || '';
     });
   }
 </script>
