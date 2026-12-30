@@ -138,12 +138,24 @@ const yearStripCounts = new Map<number, number>();
 for (const p of poems) {
   yearStripCounts.set(p.data.year, (yearStripCounts.get(p.data.year) ?? 0) + 1);
 }
-const yearStrips = [...yearStripCounts.entries()]
-  .sort((a, b) => a[0] - b[0])
-  .map(([year, count]) => ({ year, count }));
-const stripSpan = yearStrips.length > 1
-  ? `${yearStrips[0].year}\u2013${yearStrips[yearStrips.length - 1].year}`
-  : '';
+const stripYears = [...yearStripCounts.keys()].sort((a, b) => b - a);
+const minYear = stripYears[stripYears.length - 1] ?? 1996;
+const maxYear = stripYears[0] ?? 2026;
+const yearSpan = Math.max(1, maxYear - minYear);
+const yearStrips = stripYears.map((year) => {
+  const count = yearStripCounts.get(year) ?? 0;
+  const centerPct = ((maxYear - year) / yearSpan) * 100;
+  // Deterministic tiny spread inside each year's narrow calendar slot for a clean 1D rug/strip.
+  const halfSpread = count > 1 ? Math.min(1.25, 0.22 + count * 0.03) : 0;
+  const ticks = Array.from({ length: count }, (_, i) => {
+    const t = count === 1 ? 0 : (i / (count - 1)) * 2 - 1;
+    const jitter = count > 1 ? (((i * 7 + year * 13) % 5) - 2) * 0.04 : 0;
+    const pct = Math.max(0.2, Math.min(99.8, centerPct + t * halfSpread + jitter));
+    return pct.toFixed(2);
+  });
+  return { year, count, centerPct: centerPct.toFixed(2), ticks };
+});
+const stripSpan = stripYears.length > 1 ? `${maxYear}\u2013${minYear}` : '';
 
 const indexYears = [...new Set(indexedPoems.map((item) => item.entry.data.year))].sort((a, b) => b - a);
 const poemsByYear = indexYears.map((year) => ({
@@ -241,28 +253,47 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     <div class="poem-strip-panel" aria-label="Filter poems by year">
       <div class="poem-strip-head">
         <span class="poem-filter-label">Year</span>
-        <span class="poem-strip-meta" id="poem-strip-meta" data-default={`${stripSpan} · ${poems.length} poems · 1 dot = 1 poem`}>
-          {stripSpan} · {poems.length} poems · 1 dot = 1 poem
+        <span class="poem-strip-meta" id="poem-strip-meta" data-default={`${stripSpan} · ${poems.length} poems · 1 mark = 1 poem`}>
+          {stripSpan} · {poems.length} poems · 1 mark = 1 poem
         </span>
       </div>
-      <div class="poem-strip-plot" role="group" aria-label="Poems per year strip plot">
+      <div class="poem-strip-axis" role="group" aria-label="1D poem timeline strip plot">
+        <span class="poem-strip-axis__line" aria-hidden="true"></span>
         {yearStrips.map((ys) => (
           <button
             type="button"
-            class="poem-year-strip"
+            class="poem-strip-cluster"
             data-year-select={String(ys.year)}
             data-year-count={String(ys.count)}
             aria-pressed="false"
             aria-label={`Filter to ${ys.year} (${ys.count} ${ys.count === 1 ? 'poem' : 'poems'})`}
             title={`${ys.year} · ${ys.count} ${ys.count === 1 ? 'poem' : 'poems'}`}
+            style={`left: ${ys.centerPct}%;`}
+          />
+        ))}
+        {yearStrips.map((ys) =>
+          ys.ticks.map((pct) => (
+            <span
+              class="poem-strip-tick"
+              data-tick-year={String(ys.year)}
+              style={`left: ${pct}%;`}
+              aria-hidden="true"
+            />
+          )),
+        )}
+      </div>
+      <div class="poem-strip-years" role="group" aria-label="Select year">
+        {yearStrips.map((ys) => (
+          <button
+            type="button"
+            class="poem-strip-year-btn"
+            data-year-select={String(ys.year)}
+            data-year-count={String(ys.count)}
+            aria-pressed="false"
+            title={`${ys.year} · ${ys.count} ${ys.count === 1 ? 'poem' : 'poems'}`}
           >
-            <span class="poem-year-strip__count" aria-hidden="true">{ys.count}</span>
-            <span class="poem-year-strip__dots" aria-hidden="true">
-              {Array.from({ length: ys.count }).map(() => (
-                <span class="poem-year-strip__dot"></span>
-              ))}
-            </span>
-            <span class="poem-year-strip__label">{ys.year}</span>
+            <span>{ys.year}</span>
+            <span class="poem-strip-year-btn__count">{ys.count}</span>
           </button>
         ))}
       </div>
@@ -539,6 +570,7 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
   const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('.poem-index-year-group'));
   const yearJumps = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-year-jump]'));
   const yearButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-year-select]'));
+  const stripTicks = Array.from(document.querySelectorAll<HTMLElement>('[data-tick-year]'));
   const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]'));
   const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]'));
   const themeCardLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-theme-card]'));
@@ -780,6 +812,11 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     for (const btn of yearButtons) {
       btn.setAttribute('aria-pressed', String(Boolean(activeYear) && btn.dataset.yearSelect === activeYear));
     }
+    for (const tick of stripTicks) {
+      const yr = tick.dataset.tickYear || '';
+      tick.classList.toggle('is-active', Boolean(activeYear) && yr === activeYear);
+      tick.classList.toggle('is-dim', Boolean(activeYear) && yr !== activeYear);
+    }
     for (const btn of tagButtons) {
       btn.setAttribute('aria-pressed', String((btn.dataset.tagFilter || '') === activeTag));
     }
@@ -852,8 +889,16 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
   };
 
   for (const btn of yearButtons) {
+    const yr = btn.dataset.yearSelect || '';
+    btn.addEventListener('mouseenter', () => {
+      for (const tick of stripTicks) {
+        tick.classList.toggle('is-hover', tick.dataset.tickYear === yr);
+      }
+    });
+    btn.addEventListener('mouseleave', () => {
+      for (const tick of stripTicks) tick.classList.remove('is-hover');
+    });
     btn.addEventListener('click', () => {
-      const yr = btn.dataset.yearSelect || '';
       activeYear = activeYear === yr ? '' : yr;
       syncUrlParam('year', activeYear, '');
       render();
