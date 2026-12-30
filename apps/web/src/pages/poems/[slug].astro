@@ -298,7 +298,7 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
 
       {embedFilm ? (
         <figure class="poem-plate poem-plate--film">
-          {isInterleaved && filmSwitcher.length > 1 && (
+          {filmSwitcher.length > 1 && (
             <div class="mode-toggle poem-film-switcher" role="group" aria-label="Switch film edition">
               {filmSwitcher.map((f, idx) => (
                 <button
@@ -468,6 +468,9 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
   const swapFilm = (lang: string) => {
     const matchFilm = filmsData.find((f) => f.lang === lang);
     if (!matchFilm || !ytFrame) return;
+    for (const b of filmBtns) {
+      b.setAttribute('aria-pressed', String((b.dataset.poemFilmBtn || '') === lang));
+    }
     if (matchFilm.youtubeId) {
       const playBtn = document.createElement('button');
       playBtn.type = 'button';
@@ -515,6 +518,35 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
     });
   }
 
+  const audioPlayer = document.getElementById('poem-audio-player') as HTMLAudioElement | null;
+  const audioCaption = document.getElementById('poem-audio-caption');
+  const audioBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-poem-audio-btn]'));
+  const selectAudioTrack = (lang: string, autoPlayIfSame: boolean) => {
+    if (!audioPlayer) return;
+    const btn = audioBtns.find((b) => b.dataset.poemAudioBtn === lang);
+    if (!btn) return;
+    const nextSrc = btn.dataset.audioSrc;
+    if (!nextSrc) return;
+    const wasPlaying = !audioPlayer.paused;
+    const prevTime = audioPlayer.currentTime;
+    for (const b of audioBtns) b.setAttribute('aria-pressed', String(b === btn));
+    if (audioPlayer.src !== nextSrc) {
+      audioPlayer.src = nextSrc;
+      audioPlayer.load();
+      if (prevTime > 0 && Number.isFinite(prevTime)) {
+        audioPlayer.addEventListener('loadedmetadata', () => {
+          if (prevTime < audioPlayer.duration - 0.5) audioPlayer.currentTime = prevTime;
+          if (wasPlaying) audioPlayer.play().catch(() => {});
+        }, { once: true });
+      } else if (wasPlaying) {
+        audioPlayer.play().catch(() => {});
+      }
+    } else if (autoPlayIfSame) {
+      audioPlayer.play().catch(() => {});
+    }
+    if (audioCaption) audioCaption.textContent = btn.dataset.audioCaption || '';
+  };
+
   for (const btn of langBtns) {
     btn.addEventListener('click', () => {
       const lang = btn.dataset.poemLangBtn || 'en';
@@ -529,35 +561,13 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
         el.hidden = el.dataset.poemBodyLang !== lang;
       }
       swapFilm(lang);
+      selectAudioTrack(lang, false);
     });
   }
 
-  const audioPlayer = document.getElementById('poem-audio-player') as HTMLAudioElement | null;
-  const audioCaption = document.getElementById('poem-audio-caption');
-  const audioBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-poem-audio-btn]'));
   for (const btn of audioBtns) {
     btn.addEventListener('click', () => {
-      if (!audioPlayer) return;
-      const nextSrc = btn.dataset.audioSrc;
-      if (!nextSrc) return;
-      const wasPlaying = !audioPlayer.paused;
-      const prevTime = audioPlayer.currentTime;
-      for (const b of audioBtns) b.setAttribute('aria-pressed', String(b === btn));
-      if (audioPlayer.src !== nextSrc) {
-        audioPlayer.src = nextSrc;
-        audioPlayer.load();
-        if (prevTime > 0 && Number.isFinite(prevTime)) {
-          audioPlayer.addEventListener('loadedmetadata', () => {
-            if (prevTime < audioPlayer.duration - 0.5) audioPlayer.currentTime = prevTime;
-            if (wasPlaying) audioPlayer.play().catch(() => {});
-          }, { once: true });
-        } else if (wasPlaying) {
-          audioPlayer.play().catch(() => {});
-        }
-      } else {
-        audioPlayer.play().catch(() => {});
-      }
-      if (audioCaption) audioCaption.textContent = btn.dataset.audioCaption || '';
+      selectAudioTrack(btn.dataset.poemAudioBtn || 'en', true);
     });
   }
 </script>

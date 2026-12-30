@@ -10,7 +10,6 @@ artworkThumb: "poems/dreams-in-dark-monday-plate-thumb-v2.webp"
 artworkAlt: "Monday with eyes closed behind round wire glasses and silver hat charms, veiled in drifting slate-blue mist beneath crumbling stone ruins"
 variantSlugs: ["dreams-in-dark"]
 embedFilm: true
-stanzasLayout: "interleaved"
 translations:
   - lang: "zh"
     label: "中文"
