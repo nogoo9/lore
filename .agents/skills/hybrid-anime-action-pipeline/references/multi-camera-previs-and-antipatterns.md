@@ -87,3 +87,38 @@ Before generating or stitching any combat shot into a larger film:
 - [ ] **Weather & sky match:** Same moon/rift, mist density, and rain/no-rain rule as adjacent reels?
 - [ ] **State continuity:** Does the opponent's end state (standing / fleeing / kneeling / defeated) match the very next shot of the film?
 - [ ] **Palette & line-weight match:** Same luminance floor, saturation, and ink thickness (no `360p` thick-outline pop against `720p` fine ink)?
+
+---
+
+## 6. Cloud GPU Offload & Zero-GPU 3D Reconstruction Checklist
+
+`VACE` itself is a **2D consumer** — saving only `ctrl_depth`, `ctrl_pose` MP4, and `Pass 1`/`Pass 2` still traps you in 2D (rotating into close-in shots breaks occluded anatomy). Before terminating **any** cloud GPU pod, pull these sidecars (`~15–30s` extra, `<$0.01` on mid-tier FP8 GPUs):
+
+| Category | What to Export | Typical Size | What It Unlocks Offline (`$0` CPU) |
+| --- | --- | :---: | --- |
+| **True 3D skeleton** *(if starting from real RGB video)* | Run **GVHMR / WHAM / 4D-Humans** on the *original RGB video* → **`.bvh` / `.fbx` / SMPL `.npz`** + estimated **camera JSON** | `0.5–5 MB` | Open in local Blender forever; fix bad kicks/wrists, shoot unlimited close-in, OTS, and side-profile cameras, swap characters. |
+| **Raw numeric 2D controls** | **`dwpose_keypoints.json`** (`x,y,conf` per frame) alongside `ctrl_pose_*.mp4` and `ctrl_depth_*.mp4` | `0.2–2 MB` | Edit stick limbs or delete background bystanders cleanly without re-running detection; `ctrl_depth` unlocks 2D fog, parallax, and relighting. |
+| **Per-subject alpha masks** | `mask_hero.mp4`, `mask_boss.mp4` (grayscale/binary matte) | `0.5–3 MB` | Composite light ribbons, explosions, or new backgrounds strictly *behind* or *in front of* fighters locally. |
+| **Clean visual plates** | Raw **ungraded, high-bitrate (`CRF ≤ 16`)** `Pass 1`/`Pass 2` + empty **BG plate** + exact `START`/`END` `.png` frames | `10–40 MB` | Re-cut, speed-ramp, grade, or feed into future video edits without baked-in letterboxes, subs, or compression mush. |
+| **Exact workflow recipe** | Exported **ComfyUI API JSON** + manifest (seeds, LoRA weights, model filenames/hashes, exact FPS/resolution) | `<50 KB` | Re-render any single tweaked shot identically months later. |
+| **Unmixed audio stems** | Raw SFX, VO/TTS, score WAVs, and `.srt` saved separately | `5–20 MB` | Re-time hit-stops and sub-drops without losing clean SFX or music. |
+
+*(Starting from local 3D blocking instead of stock video? Keep the master `.blend` — you already own clean multi-camera 3D at `$0`.)*
+
+---
+
+## 7. Humanoid Kick Biomechanics & Multi-Angle 3D Hand-Blocking (Reusable Pattern)
+
+2D pose extractors (`DWPose` / `OpenPose`) systematically break on **aerial rotations and spinning kicks** — dropping left/right depth ordering so legs swap like 2D paper dolls mid-air, sagging knees on high kicks, and losing grounded weight on landings. For short `3–4s` hero combos, hand-blocking **`10–13` keyframes in Blender** (`~20s` CPU Workbench render, `$0`) fixes every defect and yields unlimited wide + close-in cameras:
+
+1. **Color-code limbs asymmetrically:** Paint **RIGHT = warm (e.g., amber)**, **LEFT = cool (e.g., cyan)**, plus a sharp front-face marker (glasses/visor bar) and trailing cape/prop proxy. Depth ordering during `180°–360°` spins reads unambiguously from every camera.
+2. **Use canonical body ratios before keying:** Match the character's exact head-height ratio (e.g., `~1.5m`, `7.25` heads, `52%` legs, `1:1` thigh:shin) and place an off-axis height ruler (`0.75m` / `1.50m` bands) + `1m` floor grid.
+3. **5-beat kick timing template (`24 fps`, `~3.4s / 81f`):**
+   - **Spring-coil duck (`f01–f08`):** Hips drop `~25%` (`pelvis ~0.59m`), knees bent forward, chin tucked behind guard fists.
+   - **Pivot + high chamber (`f09–f15`):** Standing foot pivots open (`~25–35°`), kicking knee drives high above hip *before* extending.
+   - **Kick apex + `2f` hold (`f23–f24`):** Knee locks straight (`~4°–6°`), heel flexed, **torso counter-leans back** (`~16°–22°`) for authentic mass/balance, **opposite arm whips down-back** for torque. Always pull back through a high **recoil chamber (`f29`)** — never drop a limp straight leg.
+   - **Jump-switch / 3D spin (`f35–f54`):** Load hips deep (`f35`) → launch with knee drive (`f42`) → rotate pelvis cleanly in true `(x, y, z)` (`f48`) → fire opposite-leg apex kick (`f53–f54`) with rear leg tucked tight underneath (**zero** limb clipping).
+   - **Split-stance absorb (`f69–f81`):** Lead foot touches first → squash deep (`~f73`) → recover into balanced combat guard (`f81`).
+4. **Always print world-space kinematics assertions after keying:** Log `pelvis (x, z)`, `head_z`, `R_ankle (x, z)`, `L_ankle (x, z)`, and `fwd = pelvis.x - ankle.x` at key frames. That catches flipped Euler right-hand signs (e.g., kicking backward behind the torso) and floating rear boots (`ankle_z > 0.08m`) in 1 second before painting a single keyframe.
+5. **Pair close-in cameras with wide proofs:** Alongside `cam_wide_side` (full arc + ruler), place `cam_close_kick_low` (`~30mm`, `z≈0.5m` looking up past the kicking boot) and `cam_cu_face` (`44–50mm` tracking the head for razor-sharp glasses/expression shots with zero background scale clash).
+6. **Drop raw low-poly MP4s on close-up video renders:** Use the `.blend` frames to paint locked `START`/`KEY`/`END` keyframes, then follow Section 1 (omit faceted proxy MP4s when `START`/`END` already lock the pose cleanly).
