@@ -1872,6 +1872,8 @@ a:hover .sheen-cover::after {
 }
 
 .poem-style-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   padding: 0.34rem 1.85rem 0.34rem 0.72rem;
   border-radius: 999px;
@@ -1884,6 +1886,14 @@ a:hover .sheen-cover::after {
   font-size: 0.8rem;
   cursor: pointer;
   transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.poem-style-select::-ms-expand {
+  display: none;
+}
+
+.poem-style-select::picker-icon {
+  display: none;
 }
 
 .poem-style-select:hover,
@@ -2108,7 +2118,14 @@ a:hover .sheen-cover::after {
 }
 
 .poem-recent-shelf .section-head {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
   margin-bottom: 0.8rem;
+}
+
+.poem-recent-shelf .section-head h2 {
+  white-space: nowrap;
 }
 
 .poem-recent-status {
@@ -3014,9 +3031,10 @@ a:hover .sheen-cover::after {
 
 .poem-strip-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.2rem 0.75rem;
 }
 
 .poem-strip-meta {
@@ -3029,7 +3047,7 @@ a:hover .sheen-cover::after {
 .poem-strip-axis {
   position: relative;
   height: 30px;
-  margin: 0.2rem 0.5rem 0.1rem;
+  margin: 0.2rem 0.75rem 0.1rem;
 }
 
 .poem-strip-axis__line {
@@ -3084,17 +3102,11 @@ a:hover .sheen-cover::after {
 
 .poem-strip-years {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem;
-  overflow-x: auto;
+  justify-content: flex-start;
+  gap: 0.25rem 0.35rem;
   padding: 0.1rem 0 0.15rem;
-  scrollbar-width: none;
-}
-
-.poem-strip-years::-webkit-scrollbar {
-  display: none;
 }
 
 .poem-strip-year-btn {
@@ -5952,10 +5964,18 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
   }
 
   .poem-strip-years {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
     gap: 0.35rem;
     padding: 0.2rem 0.15rem 0.25rem;
+    scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
     mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  }
+
+  .poem-strip-years::-webkit-scrollbar {
+    display: none;
   }
 
   .poem-strip-year-btn {
@@ -5986,7 +6006,11 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
 
   .poem-toolbar-selects .poem-style-select {
     width: 100%;
+    height: 38px;
     min-height: 38px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .poem-tag-toggles {
@@ -6027,6 +6051,8 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
     margin: 0 -0.75rem;
     padding: 0.1rem 0.75rem 0.65rem;
     scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 32px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 32px), transparent 100%);
   }
 
   .poem-theme-grid::-webkit-scrollbar {
