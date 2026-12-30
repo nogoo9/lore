@@ -462,6 +462,7 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
         headingTag="h3"
         summary={`Short pieces arranged newest years first, spanning ${haikuYearRange}.`}
         cta="Open haiku →"
+        dataAttrs={{ 'data-haiku-card': 'true' }}
       />
     </div>
   </section>
@@ -573,7 +574,8 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
   const stripTicks = Array.from(document.querySelectorAll<HTMLElement>('[data-tick-year]'));
   const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]'));
   const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]'));
-  const themeCardLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-theme-card]'));
+  const themeCards = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-theme-card]'));
+  const haikuCardEl = document.querySelector<HTMLAnchorElement>('[data-haiku-card]');
 
   const recentBatchSize = Number(recentShelfEl?.dataset.batchSize || 8);
   const allRecentItems: RecentPoemItem[] = recentDataEl
@@ -849,7 +851,6 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     }
 
     const isGrid = activeView === 'grid';
-    const showShelf = isGrid && !hasAnyFilter;
     if (isRecentInitialRender) {
       isRecentInitialRender = false;
       filteredRecent = allRecentItems.filter(matchesRecentFilters);
@@ -862,7 +863,32 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     } else {
       renderRecentRail(isGrid);
     }
-    if (themeShelfEl) themeShelfEl.hidden = !showShelf;
+
+    // Keep Browse by Theme cards visible in Grid view for any theme with >= 1 poem matching Year/Style/Tag.
+    let visibleThemeCount = 0;
+    for (const card of themeCards) {
+      const key = card.dataset.themeCard || '';
+      const count = allRecentItems.filter((item) => {
+        if (activeYear && item.year !== activeYear) return false;
+        if (activeTag !== 'all' && !item.tags.includes(activeTag)) return false;
+        if (activeStyle !== 'all' && item.style !== activeStyle) return false;
+        return item.themes.includes(key);
+      }).length;
+      card.hidden = !isGrid || count === 0;
+      card.classList.toggle('is-active-theme', activeTheme === key && count > 0);
+      if (count > 0) visibleThemeCount += 1;
+      const badgeEl = card.querySelector('.card-badge-bottom');
+      if (badgeEl) {
+        badgeEl.textContent = `${count} ${count === 1 ? 'poem' : 'poems'}`;
+      }
+    }
+    if (haikuCardEl) {
+      haikuCardEl.hidden = !isGrid || hasAnyFilter;
+    }
+    if (themeShelfEl) {
+      const showHaiku = Boolean(haikuCardEl && !haikuCardEl.hidden);
+      themeShelfEl.hidden = !isGrid || (visibleThemeCount === 0 && !showHaiku);
+    }
     if (listEl) listEl.hidden = isGrid;
 
     if (isGrid) {
@@ -921,11 +947,12 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
   }
 
   const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-  for (const card of themeCardLinks) {
+  for (const card of themeCards) {
     card.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
-      activeTheme = card.dataset.themeCard || 'all';
+      const clicked = card.dataset.themeCard || 'all';
+      activeTheme = activeTheme === clicked ? 'all' : clicked;
       activeView = 'grid';
       syncUrlParam('theme', activeTheme, 'all');
       syncUrlParam('view', 'grid', 'grid');
