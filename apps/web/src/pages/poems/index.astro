@@ -134,21 +134,15 @@ const tagItems = [...tagCounts.values()]
     return a.label.localeCompare(b.label);
   });
 
-const yearBubbleCounts = new Map<number, number>();
+const yearStripCounts = new Map<number, number>();
 for (const p of poems) {
-  yearBubbleCounts.set(p.data.year, (yearBubbleCounts.get(p.data.year) ?? 0) + 1);
+  yearStripCounts.set(p.data.year, (yearStripCounts.get(p.data.year) ?? 0) + 1);
 }
-const maxYearCount = Math.max(1, ...yearBubbleCounts.values());
-const yearBubbles = [...yearBubbleCounts.entries()]
+const yearStrips = [...yearStripCounts.entries()]
   .sort((a, b) => a[0] - b[0])
-  .map(([year, count]) => ({
-    year,
-    count,
-    size: Math.round(10 + Math.sqrt(count / maxYearCount) * 26),
-    intensity: Math.min(1, 0.35 + (count / maxYearCount) * 0.65).toFixed(2),
-  }));
-const bubbleSpan = yearBubbles.length > 1
-  ? `${yearBubbles[0].year}\u2013${yearBubbles[yearBubbles.length - 1].year}`
+  .map(([year, count]) => ({ year, count }));
+const stripSpan = yearStrips.length > 1
+  ? `${yearStrips[0].year}\u2013${yearStrips[yearStrips.length - 1].year}`
   : '';
 
 const indexYears = [...new Set(indexedPoems.map((item) => item.entry.data.year))].sort((a, b) => b - a);
@@ -244,30 +238,31 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
       </div>
     </div>
 
-    <div class="poem-bubble-panel" aria-label="Filter poems by year">
-      <div class="poem-bubble-head">
+    <div class="poem-strip-panel" aria-label="Filter poems by year">
+      <div class="poem-strip-head">
         <span class="poem-filter-label">Year</span>
-        <span class="poem-bubble-meta" id="poem-bubble-meta" data-default={`${bubbleSpan} · ${poems.length} poems`}>
-          {bubbleSpan} · {poems.length} poems
+        <span class="poem-strip-meta" id="poem-strip-meta" data-default={`${stripSpan} · ${poems.length} poems · 1 dot = 1 poem`}>
+          {stripSpan} · {poems.length} poems · 1 dot = 1 poem
         </span>
       </div>
-      <div class="poem-bubble-strip" role="group" aria-label="Poems per year">
-        {yearBubbles.map((yb) => (
+      <div class="poem-strip-plot" role="group" aria-label="Poems per year strip plot">
+        {yearStrips.map((ys) => (
           <button
             type="button"
-            class="poem-year-bubble"
-            data-year-bubble={String(yb.year)}
-            data-year-count={String(yb.count)}
+            class="poem-year-strip"
+            data-year-select={String(ys.year)}
+            data-year-count={String(ys.count)}
             aria-pressed="false"
-            aria-label={`Filter to ${yb.year} (${yb.count} ${yb.count === 1 ? 'poem' : 'poems'})`}
-            title={`${yb.year} · ${yb.count} ${yb.count === 1 ? 'poem' : 'poems'}`}
-            style={`--bubble-size: ${yb.size}px; --bubble-alpha: ${yb.intensity};`}
+            aria-label={`Filter to ${ys.year} (${ys.count} ${ys.count === 1 ? 'poem' : 'poems'})`}
+            title={`${ys.year} · ${ys.count} ${ys.count === 1 ? 'poem' : 'poems'}`}
           >
-            <span class="poem-year-bubble__count" aria-hidden="true">{yb.count}</span>
-            <span class="poem-year-bubble__dot-slot" aria-hidden="true">
-              <span class="poem-year-bubble__dot"></span>
+            <span class="poem-year-strip__count" aria-hidden="true">{ys.count}</span>
+            <span class="poem-year-strip__dots" aria-hidden="true">
+              {Array.from({ length: ys.count }).map(() => (
+                <span class="poem-year-strip__dot"></span>
+              ))}
             </span>
-            <span class="poem-year-bubble__label">{yb.year}</span>
+            <span class="poem-year-strip__label">{ys.year}</span>
           </button>
         ))}
       </div>
@@ -537,13 +532,13 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
   const activeYearLabelEl = document.getElementById('poem-active-year-label');
   const clearYearBtn = document.getElementById('poem-clear-year');
   const resetBtn = document.getElementById('poem-reset-filters');
-  const bubbleMetaEl = document.getElementById('poem-bubble-meta');
-  const defaultBubbleMeta = bubbleMetaEl?.dataset.default ?? '';
+  const stripMetaEl = document.getElementById('poem-strip-meta');
+  const defaultStripMeta = stripMetaEl?.dataset.default ?? '';
 
   const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>('.poem-index-row'));
   const yearGroups = Array.from(document.querySelectorAll<HTMLElement>('.poem-index-year-group'));
   const yearJumps = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-year-jump]'));
-  const yearBubbles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-year-bubble]'));
+  const yearButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-year-select]'));
   const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]'));
   const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-toggle]'));
   const themeCardLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-theme-card]'));
@@ -567,7 +562,6 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     window.location.replace(`/poems/${rawHash}/`);
   }
 
-  const allowedEras = ['all', ...new Set(allRecentItems.map((item) => item.era).filter(Boolean))];
   const allowedThemes = themeSelect
     ? Array.from(themeSelect.options).map((opt) => opt.value)
     : ['all'];
@@ -576,22 +570,15 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     ? Array.from(styleSelect.options).map((opt) => opt.value)
     : ['all'];
   const allowedYears = [...new Set(allRecentItems.map((item) => item.year).filter(Boolean))];
-  const yearToEra = new Map<string, string>();
-  for (const item of allRecentItems) {
-    if (item.year && item.era) yearToEra.set(item.year, item.era);
-  }
 
   let activeYear = readUrlParam('year', allowedYears, '');
-  let activeEra = activeYear ? yearToEra.get(activeYear) ?? 'all' : readUrlParam('era', allowedEras, 'all');
   let activeTheme = readUrlParam('theme', allowedThemes, 'all');
   let activeTag = readUrlParam('tag', allowedTags, 'all');
   let activeStyle = readUrlParam('style', allowedStyles, 'all');
   let activeView = readUrlParam('view', ['grid', 'index'], 'grid');
 
   const matchesFilters = (el: HTMLElement) => {
-    if (activeYear) {
-      if (el.dataset.year !== activeYear) return false;
-    } else if (activeEra !== 'all' && el.dataset.era !== activeEra) {
+    if (activeYear && el.dataset.year !== activeYear) {
       return false;
     }
     if (activeTheme !== 'all') {
@@ -609,9 +596,7 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
   };
 
   const matchesRecentFilters = (item: RecentPoemItem) => {
-    if (activeYear) {
-      if (item.year !== activeYear) return false;
-    } else if (activeEra !== 'all' && item.era !== activeEra) {
+    if (activeYear && item.year !== activeYear) {
       return false;
     }
     if (activeTheme !== 'all' && !item.themes.includes(activeTheme)) {
@@ -792,8 +777,8 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
   });
 
   const render = () => {
-    for (const btn of yearBubbles) {
-      btn.setAttribute('aria-pressed', String(Boolean(activeYear) && btn.dataset.yearBubble === activeYear));
+    for (const btn of yearButtons) {
+      btn.setAttribute('aria-pressed', String(Boolean(activeYear) && btn.dataset.yearSelect === activeYear));
     }
     for (const btn of tagButtons) {
       btn.setAttribute('aria-pressed', String((btn.dataset.tagFilter || '') === activeTag));
@@ -805,31 +790,24 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     if (styleSelect) styleSelect.value = activeStyle;
 
     const hasAnyFilter =
-      activeEra !== 'all' ||
       Boolean(activeYear) ||
       activeTheme !== 'all' ||
       activeTag !== 'all' ||
       activeStyle !== 'all';
     if (activeFiltersEl) activeFiltersEl.hidden = !hasAnyFilter;
-    if (activeYearChipEl) activeYearChipEl.hidden = !activeYear && activeEra === 'all';
+    if (activeYearChipEl) activeYearChipEl.hidden = !activeYear;
     if (activeYearLabelEl) {
-      activeYearLabelEl.textContent = activeYear
-        ? `Year: ${activeYear}`
-        : activeEra !== 'all'
-          ? `Era: ${activeEra}`
-          : '';
+      activeYearLabelEl.textContent = activeYear ? `Year: ${activeYear}` : '';
     }
-    if (bubbleMetaEl) {
-      const selBubble = activeYear
-        ? yearBubbles.find((b) => b.dataset.yearBubble === activeYear)
+    if (stripMetaEl) {
+      const selYear = activeYear
+        ? yearButtons.find((b) => b.dataset.yearSelect === activeYear)
         : undefined;
-      if (selBubble) {
-        const c = Number(selBubble.dataset.yearCount || 0);
-        bubbleMetaEl.textContent = `${activeYear} · ${c} ${c === 1 ? 'poem' : 'poems'}`;
-      } else if (activeEra !== 'all') {
-        bubbleMetaEl.textContent = `Era ${activeEra}`;
+      if (selYear) {
+        const c = Number(selYear.dataset.yearCount || 0);
+        stripMetaEl.textContent = `${activeYear} · ${c} ${c === 1 ? 'poem' : 'poems'}`;
       } else {
-        bubbleMetaEl.textContent = defaultBubbleMeta;
+        stripMetaEl.textContent = defaultStripMeta;
       }
     }
 
@@ -873,18 +851,11 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     }
   };
 
-  for (const btn of yearBubbles) {
+  for (const btn of yearButtons) {
     btn.addEventListener('click', () => {
-      const yr = btn.dataset.yearBubble || '';
-      if (activeYear === yr) {
-        activeYear = '';
-        activeEra = 'all';
-      } else {
-        activeYear = yr;
-        activeEra = yr ? yearToEra.get(yr) ?? 'all' : 'all';
-      }
+      const yr = btn.dataset.yearSelect || '';
+      activeYear = activeYear === yr ? '' : yr;
       syncUrlParam('year', activeYear, '');
-      syncUrlParam('era', activeYear ? 'all' : activeEra, 'all');
       render();
     });
   }
@@ -929,20 +900,16 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
 
   clearYearBtn?.addEventListener('click', () => {
     activeYear = '';
-    activeEra = 'all';
     syncUrlParam('year', '', '');
-    syncUrlParam('era', 'all', 'all');
     render();
   });
 
   resetBtn?.addEventListener('click', () => {
     activeYear = '';
-    activeEra = 'all';
     activeTheme = 'all';
     activeTag = 'all';
     activeStyle = 'all';
     syncUrlParam('year', '', '');
-    syncUrlParam('era', 'all', 'all');
     syncUrlParam('theme', 'all', 'all');
     syncUrlParam('tag', 'all', 'all');
     syncUrlParam('style', 'all', 'all');
