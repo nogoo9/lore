@@ -467,6 +467,17 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     </div>
   </section>
 
+  <section class="poem-theme-gallery" id="poem-theme-gallery" aria-labelledby="poem-theme-gallery-heading" hidden>
+    <div class="section-head">
+      <div class="section-head-left">
+        <button type="button" class="btn btn-sm" id="poem-theme-back">← All Themes</button>
+        <h2 id="poem-theme-gallery-heading"></h2>
+      </div>
+      <span class="section-link" id="poem-theme-gallery-count" aria-live="polite"></span>
+    </div>
+    <div class="poem-index-grid" id="poem-theme-gallery-grid"></div>
+  </section>
+
   <p class="poem-empty-state" id="poem-empty-state" hidden>
     No poems match that combination. Try clearing one of the filters.
   </p>
@@ -554,6 +565,11 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
   const recentNextBtn = document.getElementById('poem-recent-next') as HTMLButtonElement | null;
   const recentDataEl = document.getElementById('poem-recent-data');
   const themeShelfEl = document.getElementById('poem-theme-shelf');
+  const themeGalleryEl = document.getElementById('poem-theme-gallery');
+  const themeGalleryHeadingEl = document.getElementById('poem-theme-gallery-heading');
+  const themeGalleryCountEl = document.getElementById('poem-theme-gallery-count');
+  const themeGalleryGridEl = document.getElementById('poem-theme-gallery-grid');
+  const themeBackBtn = document.getElementById('poem-theme-back');
   const navBarEl = document.querySelector<HTMLElement>('.anthology-nav-bar');
   const listEl = document.getElementById('poem-index-list');
   const emptyEl = document.getElementById('poem-empty-state');
@@ -810,6 +826,95 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     });
   });
 
+  const buildGalleryCard = (item: RecentPoemItem) => {
+    const a = document.createElement('a');
+    a.className = 'poem-index-card';
+    a.href = item.href;
+
+    if (item.imgSrc) {
+      const thumb = document.createElement('div');
+      thumb.className = 'poem-index-thumb sheen-cover';
+      const img = document.createElement('img');
+      img.src = item.imgSrc;
+      img.alt = item.imgAlt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 720;
+      img.height = 960;
+      thumb.append(img);
+      a.append(thumb);
+    }
+
+    const copy = document.createElement('div');
+    copy.className = 'poem-index-copy';
+    const meta = document.createElement('div');
+    meta.className = 'poem-index-meta';
+    const plate = document.createElement('span');
+    plate.className = 'poem-numeral';
+    plate.textContent = `Plate ${item.plateNum}`;
+    const dot1 = document.createElement('span');
+    dot1.setAttribute('aria-hidden', 'true');
+    dot1.textContent = '·';
+    const yr = document.createElement('span');
+    yr.textContent = item.displayYear;
+    meta.append(plate, dot1, yr);
+    if (item.hasNovel) {
+      const dot2 = document.createElement('span');
+      dot2.setAttribute('aria-hidden', 'true');
+      dot2.textContent = '·';
+      const tag = document.createElement('span');
+      tag.textContent = 'Novel';
+      meta.append(dot2, tag);
+    }
+
+    const h3 = document.createElement('h3');
+    h3.className = 'poem-index-title';
+    h3.textContent = item.title;
+    copy.append(meta, h3);
+
+    if (item.snippet) {
+      const p = document.createElement('p');
+      p.className = 'poem-index-snippet';
+      p.textContent = item.snippet;
+      copy.append(p);
+    }
+    if (item.highlightTags.length > 0) {
+      const tagRow = document.createElement('div');
+      tagRow.className = 'poem-card-tags';
+      tagRow.setAttribute('aria-label', 'Media and language tags');
+      for (const t of item.highlightTags) {
+        const sp = document.createElement('span');
+        sp.className = `poem-card-tag poem-card-tag--${t.kind}`;
+        sp.textContent = t.label;
+        tagRow.append(sp);
+      }
+      copy.append(tagRow);
+    }
+    a.append(copy);
+    return a;
+  };
+
+  const renderThemeGallery = (items: RecentPoemItem[]) => {
+    if (!themeGalleryEl || !themeGalleryGridEl) return;
+    const isOpen = activeView === 'grid' && activeTheme !== 'all';
+    themeGalleryEl.hidden = !isOpen || items.length === 0;
+    if (!isOpen || items.length === 0) {
+      themeGalleryGridEl.replaceChildren();
+      return;
+    }
+    const selOpt = themeSelect?.selectedOptions?.[0];
+    const themeTitle = selOpt
+      ? selOpt.textContent?.replace(/\s*\(\d+\)\s*$/, '') ?? activeTheme
+      : activeTheme;
+    if (themeGalleryHeadingEl) themeGalleryHeadingEl.textContent = themeTitle;
+    if (themeGalleryCountEl) {
+      themeGalleryCountEl.textContent = `${items.length} ${items.length === 1 ? 'poem' : 'poems'}`;
+    }
+    const frag = document.createDocumentFragment();
+    for (const item of items) frag.append(buildGalleryCard(item));
+    themeGalleryGridEl.replaceChildren(frag);
+  };
+
   const render = () => {
     for (const btn of yearButtons) {
       btn.setAttribute('aria-pressed', String(Boolean(activeYear) && btn.dataset.yearSelect === activeYear));
@@ -851,44 +956,53 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     }
 
     const isGrid = activeView === 'grid';
-    if (isRecentInitialRender) {
-      isRecentInitialRender = false;
-      filteredRecent = allRecentItems.filter(matchesRecentFilters);
-      if (recentShelfEl) recentShelfEl.hidden = !isGrid || filteredRecent.length === 0;
-      if (hasAnyFilter || !isGrid) {
-        renderRecentRail(isGrid);
-      } else {
-        requestAnimationFrame(updateRecentControls);
-      }
+    const inThemeGallery = isGrid && activeTheme !== 'all';
+    filteredRecent = allRecentItems.filter(matchesRecentFilters);
+    if (inThemeGallery) {
+      if (recentShelfEl) recentShelfEl.hidden = true;
+      if (themeShelfEl) themeShelfEl.hidden = true;
+      renderThemeGallery(filteredRecent);
     } else {
-      renderRecentRail(isGrid);
-    }
+      renderThemeGallery([]);
+      if (isRecentInitialRender) {
+        isRecentInitialRender = false;
+        if (recentShelfEl) recentShelfEl.hidden = !isGrid || filteredRecent.length === 0;
+        if (hasAnyFilter || !isGrid) {
+          renderRecentRail(isGrid);
+        } else {
+          requestAnimationFrame(updateRecentControls);
+        }
+      } else {
+        renderRecentRail(isGrid);
+      }
 
-    // Keep Browse by Theme cards visible in Grid view for any theme with >= 1 poem matching Year/Style/Tag.
-    let visibleThemeCount = 0;
-    for (const card of themeCards) {
-      const key = card.dataset.themeCard || '';
-      const count = allRecentItems.filter((item) => {
-        if (activeYear && item.year !== activeYear) return false;
-        if (activeTag !== 'all' && !item.tags.includes(activeTag)) return false;
-        if (activeStyle !== 'all' && item.style !== activeStyle) return false;
-        return item.themes.includes(key);
-      }).length;
-      card.hidden = !isGrid || count === 0;
-      card.classList.toggle('is-active-theme', activeTheme === key && count > 0);
-      if (count > 0) visibleThemeCount += 1;
-      const badgeEl = card.querySelector('.card-badge-bottom');
-      if (badgeEl) {
-        badgeEl.textContent = `${count} ${count === 1 ? 'poem' : 'poems'}`;
+      // Keep Browse by Theme cards visible whenever they have >= 1 poem matching Year/Style/Tag.
+      let visibleThemeCount = 0;
+      for (const card of themeCards) {
+        const key = card.dataset.themeCard || '';
+        const count = allRecentItems.filter((item) => {
+          if (activeYear && item.year !== activeYear) return false;
+          if (activeTag !== 'all' && !item.tags.includes(activeTag)) return false;
+          if (activeStyle !== 'all' && item.style !== activeStyle) return false;
+          return item.themes.includes(key);
+        }).length;
+        card.hidden = !isGrid || count === 0;
+        card.classList.toggle('is-active-theme', activeTheme === key && count > 0);
+        if (count > 0) visibleThemeCount += 1;
+        const badgeEl = card.querySelector('.card-badge-bottom');
+        if (badgeEl) {
+          badgeEl.textContent = `${count} ${count === 1 ? 'poem' : 'poems'}`;
+        }
+      }
+      if (haikuCardEl) {
+        haikuCardEl.hidden = !isGrid || hasAnyFilter;
+      }
+      if (themeShelfEl) {
+        const showHaiku = Boolean(haikuCardEl && !haikuCardEl.hidden);
+        themeShelfEl.hidden = !isGrid || (visibleThemeCount === 0 && !showHaiku);
       }
     }
-    if (haikuCardEl) {
-      haikuCardEl.hidden = !isGrid || hasAnyFilter;
-    }
-    if (themeShelfEl) {
-      const showHaiku = Boolean(haikuCardEl && !haikuCardEl.hidden);
-      themeShelfEl.hidden = !isGrid || (visibleThemeCount === 0 && !showHaiku);
-    }
+    if (isRecentInitialRender) isRecentInitialRender = false;
     if (listEl) listEl.hidden = isGrid;
 
     if (isGrid) {
@@ -945,6 +1059,12 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
       render();
     });
   }
+
+  themeBackBtn?.addEventListener('click', () => {
+    activeTheme = 'all';
+    syncUrlParam('theme', 'all', 'all');
+    render();
+  });
 
   const reducedMotionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   for (const card of themeCards) {

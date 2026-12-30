@@ -2238,6 +2238,7 @@ a:hover .sheen-cover::after {
 }
 
 .poem-theme-shelf[hidden],
+.poem-theme-gallery[hidden],
 #poem-all-plates-head[hidden] {
   display: none;
 }
