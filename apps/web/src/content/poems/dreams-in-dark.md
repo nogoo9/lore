@@ -10,6 +10,23 @@ artworkAlt: "Novel walking with eyes closed and a slight smile across glowing go
 featured: false
 order: 55
 variantSlugs: ["dreams-in-dark-monday"]
+filmSlugs: ["dreams-in-dark", "dreams-in-dark-zh"]
+embedFilm: true
+stanzasLayout: "interleaved"
+translations:
+  - lang: "zh"
+    label: "中文"
+    title: "暗夜之梦"
+    lines:
+      - "无月之夜，无星之空，"
+      - "浮生一念，今夜入梦。"
+      - ""
+      - "幽暗之纱，遮蔽双眼，"
+      - "自由之魂，自在漫游。"
+      - ""
+      - "遥远原野，金色麦浪，"
+      - "无光之日，暗夜之梦。"
+    sig: "— eterna2"
 themes: ["reflection-hope", "nature-seasons"]
 style: "lyric"
 ---
