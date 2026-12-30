@@ -958,24 +958,23 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
     const isGrid = activeView === 'grid';
     const inThemeGallery = isGrid && activeTheme !== 'all';
     filteredRecent = allRecentItems.filter(matchesRecentFilters);
+    if (isRecentInitialRender) {
+      isRecentInitialRender = false;
+      if (recentShelfEl) recentShelfEl.hidden = !isGrid || filteredRecent.length === 0;
+      if (hasAnyFilter || !isGrid) {
+        renderRecentRail(isGrid);
+      } else {
+        requestAnimationFrame(updateRecentControls);
+      }
+    } else {
+      renderRecentRail(isGrid);
+    }
+
     if (inThemeGallery) {
-      if (recentShelfEl) recentShelfEl.hidden = true;
       if (themeShelfEl) themeShelfEl.hidden = true;
       renderThemeGallery(filteredRecent);
     } else {
       renderThemeGallery([]);
-      if (isRecentInitialRender) {
-        isRecentInitialRender = false;
-        if (recentShelfEl) recentShelfEl.hidden = !isGrid || filteredRecent.length === 0;
-        if (hasAnyFilter || !isGrid) {
-          renderRecentRail(isGrid);
-        } else {
-          requestAnimationFrame(updateRecentControls);
-        }
-      } else {
-        renderRecentRail(isGrid);
-      }
-
       // Keep Browse by Theme cards visible whenever they have >= 1 poem matching Year/Style/Tag.
       let visibleThemeCount = 0;
       for (const card of themeCards) {
@@ -1002,7 +1001,6 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
         themeShelfEl.hidden = !isGrid || (visibleThemeCount === 0 && !showHaiku);
       }
     }
-    if (isRecentInitialRender) isRecentInitialRender = false;
     if (listEl) listEl.hidden = isGrid;
 
     if (isGrid) {
