@@ -36,6 +36,8 @@ Load only the reference file needed for the current task:
 - **Control extraction (`OpenPose` vs `Depth` mismatch law, `30px` pillar crop, `4-step` vs `20-step`, single-view ref prep):** [references/control-extraction-and-vace.md](./references/control-extraction-and-vace.md)
 - **Omni 1.2 Flash direct V2V polish, painted BG + tracking pan, integer-second `-an` trim, 3-turn `--extend` to `30.0s`:** [references/omni-v2v-polish-and-extend.md](./references/omni-v2v-polish-and-extend.md)
 - **Local `$0` *sakuga* speed-ramp, `120ms` vacuum + `2f` flash + `3f` hit-stop, minimal PV titles, VO ducking, `.srt`/`.ass` dual export:** [references/sakuga-post-vo-and-pv.md](./references/sakuga-post-vo-and-pv.md)
+- **Sakuga Choreographer & Frame-Speed EDL guide (`2 fps` labeled sheets, `0.48x–2.65x` velocity contrast, hit-stops, decay shakes, punch-zooms, sub-bass drops, 2-stem score lock, `POD-02` `L40S`/scale learnings):** [references/sakuga-choreographer.md](./references/sakuga-choreographer.md)
+- **Multi-camera 3D previs, scale locking & anti-patterns ledger (saved `.blend` 4–5 angle packs, Start+End keyframes, extreme `4×–6×` scale anchors, 180° axis & weather parity, 10 verified failure modes):** [references/multi-camera-previs-and-antipatterns.md](./references/multi-camera-previs-and-antipatterns.md)
 - **Verified ComfyUI API workflow JSONs:** [assets/wan22_vace_pose_20step.api.json](./assets/wan22_vace_pose_20step.api.json) (winner) and [assets/wan22_vace_pose_4step.api.json](./assets/wan22_vace_pose_4step.api.json) (fast draft).
 
 ## Dependencies
@@ -121,6 +123,7 @@ uv run scripts/vace_pipeline.py pod-terminate --pod-id <POD_ID> --output term.js
   - `vo-subs`: Measures exact speech edges and internal pauses in TTS `.wav` stems, emitting broadcast-split `.srt` and styled serif `.ass` (`--font` defaults to cross-platform `serif`).
   - `mux-subs`: Produces both lossless soft-subbed MP4 (`-c copy`, `mov_text`) and styled hard-subbed MP4 (`ass=`, `-c:a copy`).
   - `stark-flash`: Generates a `2f` high-contrast dark/cream impact frame PNG with crimson border for `sakuga` peak strikes.
+- **`scripts/make_contact_sheets.py`** — PEP 723 (`pillow`) helper that extracts labeled `2 fps` `4×5` contact sheets (`t=XX.XXs` badges) for the [sakuga choreographer](./references/sakuga-choreographer.md) EDL review.
 
 ## Rate Limiting
 
