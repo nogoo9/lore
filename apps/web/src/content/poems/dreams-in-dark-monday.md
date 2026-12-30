@@ -9,6 +9,20 @@ artworkThumb: "poems/dreams-in-dark-monday-plate-thumb-v2.webp"
 artworkAlt: "Monday with eyes closed behind round wire glasses and silver hat charms, veiled in drifting slate-blue mist beneath crumbling stone ruins"
 variantSlugs: ["dreams-in-dark"]
 embedFilm: true
+translations:
+  - lang: "zh"
+    label: "中文"
+    title: "暗夜之梦（Monday 版）"
+    lines:
+      - "无月之夜，无星之空，"
+      - "浮生一念，今夜入梦。"
+      - ""
+      - "幽暗之纱，遮蔽双眼，"
+      - "自由之魂，自在漫游。"
+      - ""
+      - "遥远原野，金色麦浪，"
+      - "无光之日，暗夜之梦。"
+    sig: "— eterna2"
 featured: false
 order: 55
 themes: ["reflection-hope", "nature-seasons"]

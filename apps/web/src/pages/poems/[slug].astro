@@ -41,9 +41,24 @@ const companionFilms = films
   .filter((f) => f.data.companionPoemId === entry.id)
   .sort((a, b) => a.data.order - b.data.order);
 
-const embedFilm = entry.data.embedFilm
-  ? companionFilms.find((f) => Boolean(f.data.youtubeId || f.data.videoKey))
-  : undefined;
+const embedFilms = entry.data.embedFilm
+  ? companionFilms.filter((f) => Boolean(f.data.youtubeId || f.data.videoKey))
+  : [];
+const embedFilm = embedFilms[0];
+const filmSwitcher = embedFilms.length > 1
+  ? embedFilms.map((f, idx) => ({
+      lang: f.data.tags.includes('Mandarin') ? 'zh' : idx === 0 ? 'en' : `alt-${idx}`,
+      label: f.data.tags.includes('Mandarin') ? '中文' : idx === 0 ? 'English' : f.data.title,
+      title: f.data.title,
+      duration: f.data.duration,
+      youtubeId: f.data.youtubeId ?? '',
+      videoSrc: !f.data.youtubeId && f.data.videoKey ? resolve(f.data.videoKey) : '',
+      posterSrc: resolve(f.data.posterKey),
+      href: `/films/?film=${f.id}`,
+    }))
+  : [];
+const hasTranslations = entry.data.translations.length > 0;
+const showLangToggle = filmSwitcher.length > 1 || hasTranslations;
 
 const shortFilmLabel = (title: string, count: number, duration: string) => {
   if (count === 1) return `Watch Short Film (${duration})`;
@@ -92,9 +107,23 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
           <span>{displayYear}</span>
         </div>
 
-        <h1 class="poem-title poem-title--detail">{entry.data.title}</h1>
+        <h1 class="poem-title poem-title--detail" id="poem-title-en">{entry.data.title}</h1>
+        {entry.data.translations.map((tr) => (
+          <h1 class="poem-title poem-title--detail" lang={tr.lang} data-poem-title-lang={tr.lang} hidden>
+            {tr.title}
+          </h1>
+        ))}
 
-        <div class:list={['poem-body', entry.data.acrostic && 'poem-body--acrostic']}>
+        {showLangToggle && (
+          <div class="mode-toggle poem-edition-toggle" id="poem-lang-toggle" role="group" aria-label="Switch language">
+            <button type="button" data-poem-lang-btn="en" aria-pressed="true">English</button>
+            {entry.data.translations.map((tr) => (
+              <button type="button" data-poem-lang-btn={tr.lang} aria-pressed="false">{tr.label}</button>
+            ))}
+          </div>
+        )}
+
+        <div class:list={['poem-body', entry.data.acrostic && 'poem-body--acrostic']} data-poem-body-lang="en">
           {stanzas.map((lines) => {
             if (lines.length === 1 && lines[0] === '.') {
               return (
@@ -126,6 +155,34 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
             );
           })}
         </div>
+
+        {entry.data.translations.map((tr) => {
+          const blocks: string[][] = [];
+          let cur: string[] = [];
+          for (const ln of tr.lines) {
+            if (!ln.trim()) {
+              if (cur.length) { blocks.push(cur); cur = []; }
+            } else {
+              cur.push(ln);
+            }
+          }
+          if (cur.length) blocks.push(cur);
+          return (
+            <div class="poem-body" data-poem-body-lang={tr.lang} lang={tr.lang} hidden>
+              {blocks.map((blk) => (
+                <p class:list={['poem-stanza', blk.some((l) => hasCjk(l)) && 'poem-stanza--cjk']}>
+                  {blk.map((line, i) => (
+                    <>
+                      {line}
+                      {i < blk.length - 1 && <br />}
+                    </>
+                  ))}
+                </p>
+              ))}
+              {tr.sig && <p class="poem-sig">{tr.sig}</p>}
+            </div>
+          );
+        })}
 
         {(entry.data.companionNovelSlug || companionFilms.length > 0 || variantPoems.length > 0) && (
           <div class="poem-links">
@@ -195,9 +252,12 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
             )}
           </div>
           <figcaption class="poem-plate-caption">
-            <span>{embedFilm.data.title} · {embedFilm.data.duration}</span>
-            <a href={`/films/?film=${embedFilm.id}`}>Open in Screening Room →</a>
+            <span id="poem-film-caption-title">{embedFilm.data.title} · {embedFilm.data.duration}</span>
+            <a id="poem-film-caption-link" href={`/films/?film=${embedFilm.id}`}>Open in Screening Room →</a>
           </figcaption>
+          {filmSwitcher.length > 1 && (
+            <script type="application/json" id="poem-films-payload" is:inline set:html={JSON.stringify(filmSwitcher).replaceAll('<', '\\u003c')} />
+          )}
         </figure>
       ) : entry.data.artwork && (
         <figure class="poem-plate">
@@ -254,19 +314,91 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
   import { initReaderTheme } from '../../lib/reader-theme';
   initReaderTheme('poem-anthology', 'poems-theme-toggle');
 
-  const ytBtn = document.querySelector<HTMLButtonElement>('[data-poem-yt-play]');
   const ytFrame = document.getElementById('poem-film-frame');
-  if (ytBtn && ytFrame) {
-    ytBtn.addEventListener('click', () => {
-      const id = ytBtn.dataset.poemYtPlay;
+  const bindYtButton = () => {
+    const btn = ytFrame?.querySelector<HTMLButtonElement>('[data-poem-yt-play]');
+    if (!btn || !ytFrame) return;
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.poemYtPlay;
       if (!id) return;
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
-      iframe.title = ytBtn.dataset.poemYtTitle || 'Short film';
+      iframe.title = btn.dataset.poemYtTitle || 'Short film';
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.allowFullscreen = true;
       ytFrame.replaceChildren(iframe);
+    });
+  };
+  bindYtButton();
+
+  const payloadEl = document.getElementById('poem-films-payload');
+  const filmsData: Array<{
+    lang: string;
+    title: string;
+    duration: string;
+    youtubeId: string;
+    videoSrc: string;
+    posterSrc: string;
+    href: string;
+  }> = payloadEl ? JSON.parse(payloadEl.textContent || '[]') : [];
+
+  const langBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-poem-lang-btn]'));
+  const titleEn = document.getElementById('poem-title-en');
+  const captionTitle = document.getElementById('poem-film-caption-title');
+  const captionLink = document.getElementById('poem-film-caption-link') as HTMLAnchorElement | null;
+
+  for (const btn of langBtns) {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.poemLangBtn || 'en';
+      for (const b of langBtns) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      }
+      if (titleEn) titleEn.hidden = lang !== 'en';
+      for (const el of document.querySelectorAll<HTMLElement>('[data-poem-title-lang]')) {
+        el.hidden = el.dataset.poemTitleLang !== lang;
+      }
+      for (const el of document.querySelectorAll<HTMLElement>('[data-poem-body-lang]')) {
+        el.hidden = el.dataset.poemBodyLang !== lang;
+      }
+      const matchFilm = filmsData.find((f) => f.lang === lang);
+      if (matchFilm && ytFrame) {
+        if (matchFilm.youtubeId) {
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'theater-poster-btn poem-film-poster-btn';
+          playBtn.dataset.poemYtPlay = matchFilm.youtubeId;
+          playBtn.dataset.poemYtTitle = matchFilm.title;
+          playBtn.setAttribute('aria-label', `Play ${matchFilm.title} on YouTube`);
+          const img = document.createElement('img');
+          img.src = matchFilm.posterSrc;
+          img.alt = `${matchFilm.title} video poster`;
+          img.decoding = 'async';
+          const overlay = document.createElement('span');
+          overlay.className = 'play-overlay';
+          const icon = document.createElement('span');
+          icon.className = 'play-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = '▶';
+          overlay.append(icon);
+          const badge = document.createElement('span');
+          badge.className = 'card-badge-bottom';
+          badge.textContent = matchFilm.duration;
+          playBtn.replaceChildren(img, overlay, badge);
+          ytFrame.replaceChildren(playBtn);
+          bindYtButton();
+        } else if (matchFilm.videoSrc) {
+          const vid = document.createElement('video');
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.preload = 'metadata';
+          vid.poster = matchFilm.posterSrc;
+          vid.src = matchFilm.videoSrc;
+          ytFrame.replaceChildren(vid);
+        }
+        if (captionTitle) captionTitle.textContent = `${matchFilm.title} · ${matchFilm.duration}`;
+        if (captionLink) captionLink.href = matchFilm.href;
+      }
     });
   }
 </script>

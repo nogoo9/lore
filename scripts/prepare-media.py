@@ -996,6 +996,14 @@ def main() -> None:
     else:
         extract_poster(dst_did, OUT_ROOT / "films" / "dreams-in-dark-poster.webp", seek_sec=30.0)
 
+    # 5o. Dreams in Dark — Mandarin Edition (暗夜之梦, 0:54 1080p 16:9, youqing score)
+    did_zh_mp4 = MONDAY_VID / "2026-12-30_monday_dreams-in-dark_zh-short-film-1080p-v11.mp4"
+    if did_zh_mp4.is_file():
+        dst_did_zh = OUT_ROOT / "films" / "dreams-in-dark-zh.mp4"
+        dst_did_zh.parent.mkdir(parents=True, exist_ok=True)
+        if not dst_did_zh.exists() or dst_did_zh.stat().st_size != did_zh_mp4.stat().st_size:
+            shutil.copy2(did_zh_mp4, dst_did_zh)
+
     # 6. EPUB 3 downloadable editions
     epubs = [
         (DF_SB / "Desires-Fool_eterna2.epub", OUT_ROOT / "epubs" / "Desires-Fool_eterna2.epub"),

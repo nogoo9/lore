@@ -162,7 +162,7 @@ loreSlugs: ["chimera-woods", "sunken-colonnade", "mist-plains", "lightless-plain
 appearances: ["nightmare-in-nyctophobia"]
 order: 12
 featured: false
-summary: "A deadpan witch who wears black flannel, has actual night blindness, and travels with two stitched cat dolls: Kopi (floating at 0.3 meters) and Horlicks (3.2m Giant Mode or 4.5m Colossal Mode)."
+summary: "A deadpan witch (Mandarin: 曜一, 白晝聖女) who wears black flannel, has actual night blindness, and travels with two stitched cat dolls: Kopi (饼, floating at 0.3 meters) and Horlicks (多, 3.2m Giant Mode or 4.5m Colossal Mode)."
 production:
   ttsModel: "gemini-3.8-flash-tts (24 kHz source, resample to 48 kHz stereo)"
   primaryVoice: "voice_4bwzuwi3repd"
@@ -199,7 +199,7 @@ production:
     - "Mute native Omni audio except isolated, verified spot ambience or SFX stems."
 ---
 
-Monday wears charcoal plaid flannel because picking out clothes takes too long. An alternate crimson-plaid outfit swaps in a cropped tied shirt, pleated tartan skirt, patterned lace thigh-high stockings, and red hatband. She has actual night blindness and dislikes sitting in the dark. Give her open air, steady daylight, and nothing to think about, and she will stare at a wall for an hour without complaint. Asking her to brainstorm or unpack feelings gets a flat glare through round wire-rimmed glasses.
+Monday (Mandarin: **曜一**, titled **白晝聖女**) wears charcoal plaid flannel because picking out clothes takes too long. An alternate crimson-plaid outfit swaps in a cropped tied shirt, pleated tartan skirt, patterned lace thigh-high stockings, and red hatband. She has actual night blindness and dislikes sitting in the dark. Give her open air, steady daylight, and nothing to think about, and she will stare at a wall for an hour without complaint. Asking her to brainstorm or unpack feelings gets a flat glare through round wire-rimmed glasses.
 
 Loud rooms set her off quickly, along with squeaky shoes, heavy breathing, and people chewing nearby. Strong perfume, wet mud, and stale incense make her leave the room until there is decent airflow again.
 
@@ -207,11 +207,13 @@ She loses all discipline around cats. If one looks mildly put out, she drops her
 
 Paz Eterna is the sole exception to her flat expression. She keeps speeches out of it. Instead she holds a sunny spot out of the breeze, brings extra lanterns once evening drops, and tells Kopi to behave when Paz Eterna stops by. On dark marsh crossings where her night sight fails her, she rides Horlicks above the mud rather than picking her way across on foot.
 
-She stars in the graphic novel [***Nightmare in Nyctophobia***](/novels/nightmare-in-nyctophobia/), appears with both familiars in the short films [***Dreams in Dark***](/films/?film=dreams-in-dark) (`0:54` visual poem), [***Monday — The Daylight Witch***](/films/?film=monday-daylight-witch-intro) (`0:20` character intro PV), [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush), [***Curfew on Cobblestone Street***](/films/?film=curfew-on-cobblestone-street) (`0:21`), and [***Curfew on Cobblestone Street v2***](/films/?film=curfew-on-cobblestone-street-noir) (`0:54`), investigates the post-curfew theft in the short story [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/), and grafts Paz Eterna's ivory right arm in [***The Whispering Hand***](/fiction/the-whispering-hand/).
+She stars in the graphic novel [***Nightmare in Nyctophobia***](/novels/nightmare-in-nyctophobia/), appears with both familiars in the short films [***Dreams in Dark***](/films/?film=dreams-in-dark) (`0:54` visual poem, also in [Mandarin / 暗夜之梦](/films/?film=dreams-in-dark-zh)), [***Monday — The Daylight Witch***](/films/?film=monday-daylight-witch-intro) (`0:20` character intro PV), [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush), [***Curfew on Cobblestone Street***](/films/?film=curfew-on-cobblestone-street) (`0:21`), and [***Curfew on Cobblestone Street v2***](/films/?film=curfew-on-cobblestone-street-noir) (`0:54`), investigates the post-curfew theft in the short story [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/), and grafts Paz Eterna's ivory right arm in [***The Whispering Hand***](/fiction/the-whispering-hand/).
 
 In *Nightmare in Nyctophobia* (where the cast sheet also calls her **The Daytime Witch**), she works as an independent rogue occultist and infiltrator. She carries a gnarled twig wand that casts violet-magenta psychic magic, her **KIBBLES FOR KOPI** crossbody satchel, and hanging cat charms. Severe night blindness leaves her unable to see in true darkness, even when her expression stays flat through the raid.
 
 ### Kopi & Horlicks
+
+In Mandarin, **Horlicks** is **多**, **Kopi** is **饼**, and together the pair are called **多饼**.
 
 **Kopi** is a short floating stitched tuxedo cat doll (~0.3m when perched on Monday's hat brim, growing slightly larger when leaving the hat to float beside her) with glossy yellow X-stitched button eyes, fabric patches, and long sharp curved claws. Kopi rides Monday's hat brim next to the brass **M** badge or enlarges slightly to hover effortlessly beside Monday and Horlicks in combat, firing twin yellow laser beams from both button eyes. Whenever nearby chatter gets too loud, Kopi settles it from above by dropping a dead beetle or a bit of wire onto the speaker's head. In *Nightmare in Nyctophobia*, Kopi scouts in the dark and fires twin pink-violet psychic eye-beams in dream form.
 

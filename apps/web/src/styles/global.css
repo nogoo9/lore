@@ -2787,6 +2787,11 @@ a:hover .sheen-cover::after {
   text-decoration: underline;
 }
 
+.poem-edition-toggle {
+  display: inline-flex;
+  margin: 0.25rem 0 1.25rem;
+}
+
 .poem-plate-btn {
   display: block;
   width: 100%;
