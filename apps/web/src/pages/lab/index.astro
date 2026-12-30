@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import { resolveMedia as resolve } from '../../lib/media';
 
 const labBase = resolve('lab');
 const posterUrl = resolve('lab/poster-v3.webp');
+const pvPosterUrl = resolve('films/monday-yaoyi-daylight-saintess-pv-poster.webp');
 ---
 
 <BaseLayout
@@ -80,6 +82,48 @@ const posterUrl = resolve('lab/poster-v3.webp');
         <a class="btn btn-sm" href="/characters/novel/">Character Dossier: Novel</a>
         <a class="btn btn-sm" href="/characters/monday/">Character Dossier: Monday</a>
         <a class="btn btn-sm" href="/world/forgotten-playground-and-bubbly-spring/">World Codex: Forgotten Playground</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band lab-motion-section" id="motion-pv-lab" aria-label="Dual-Track Motion PV Study">
+    <div class="section-head">
+      <div class="section-head-left">
+        <span class="section-num">MOTION LAB</span>
+        <div>
+          <h2>曜一 · 白晝聖女 — Dual-Track 1080p PV (v8.0)</h2>
+          <p class="gallery-section-sub">
+            Separate Gen-1 multi-shot timing study comparing fixed 1.00× (24 fps) choreography + crisp static hold pauses
+            against daisy-chained video extends, finished with Mandarin &amp; English multi-language audio tracks.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-shell">
+      <YouTubeEmbed
+        youtubeId="bWAPFguy5bI"
+        title="曜一 · 白晝聖女 — 角色介紹 PV | Monday: The Daylight Witch (1080p)"
+        posterUrl={pvPosterUrl}
+      />
+      <div class="lab-status">
+        <strong>Audio switcher:</strong> click the YouTube gear icon (<code>Settings → Audio track</code>) to toggle between
+        <strong>Mandarin (曜一 · 白晝聖女)</strong> and <strong>English (Monday · The Daylight Witch)</strong> with matching captions.
+      </div>
+    </div>
+
+    <div class="info-panel lab-notes">
+      <p style="margin: 0;">
+        <strong>Pipeline notes (v8.0):</strong> six independent Gen-1 <code>1920×1080</code> shots rendered directly from clean <code>2K</code> start plates
+        (zero <code>T1→T2→T3</code> daisy-chaining, eliminating generational I2V over-sharpening halos), timed inside each prompt for
+        strict <strong><code>1.00×</code> native 24 fps</strong> playback (<code>424f</code> moving + <code>23f</code> verified crisp static hold pauses on peak frames,
+        zero speed-ramping, zero crimson-bordered B&amp;W flashes, and a <code>5.00s</code> dark End-Screen outro tail).
+      </p>
+      <div class="cross-links" style="margin-top: 1rem;">
+        <a class="btn btn-sm btn-primary" href="/films/?film=monday-yaoyi-daylight-saintess-pv">Open in Screening Room →</a>
+        <a class="btn btn-sm" href="https://youtu.be/bWAPFguy5bI" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a class="btn btn-sm" href="/characters/monday/">Character Dossier: Monday</a>
+        <a class="btn btn-sm" href="/blog/how-i-built-a-30-second-anime-fight-scene-for-under-5/">Making-Of Post →</a>
       </div>
     </div>
   </section>
@@ -195,6 +239,12 @@ const posterUrl = resolve('lab/poster-v3.webp');
 
   .lab-notes {
     margin-top: 1.25rem;
+  }
+
+  .lab-motion-section {
+    padding-top: 2.5rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
   }
 
   @media (max-width: 640px) {
