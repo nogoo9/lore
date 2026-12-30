@@ -120,7 +120,6 @@ const poems = defineCollection({
     artworkAlt: z.string().default(''),
     companionNovelSlug: z.string().optional(),
     variantSlugs: z.array(z.string()).default([]),
-    filmSlugs: z.array(z.string()).default([]),
     embedFilm: z.boolean().default(false),
     stanzasLayout: z.enum(['toggle', 'interleaved']).default('toggle'),
     stills: z.array(pageSchema).default([]),

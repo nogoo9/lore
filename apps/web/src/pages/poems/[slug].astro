@@ -38,7 +38,7 @@ const variantPoems = entry.data.variantSlugs
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
 const companionFilms = films
-  .filter((f) => f.data.companionPoemId === entry.id || entry.data.filmSlugs.includes(f.id))
+  .filter((f) => f.data.companionPoemId === entry.id)
   .sort((a, b) => a.data.order - b.data.order);
 
 const embedFilms = entry.data.embedFilm
@@ -48,7 +48,13 @@ const embedFilm = embedFilms[0];
 const filmSwitcher = embedFilms.length > 1
   ? embedFilms.map((f, idx) => ({
       lang: f.data.tags.includes('Mandarin') ? 'zh' : idx === 0 ? 'en' : `alt-${idx}`,
-      label: f.data.tags.includes('Mandarin') ? '中文' : idx === 0 ? 'English' : f.data.title,
+      label: f.data.tags.includes('Mandarin')
+        ? '中文'
+        : /PV/i.test(f.data.title)
+          ? 'PV'
+          : idx === 0
+            ? 'English'
+            : f.data.title,
       title: f.data.title,
       duration: f.data.duration,
       youtubeId: f.data.youtubeId ?? '',

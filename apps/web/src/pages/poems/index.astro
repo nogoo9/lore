@@ -47,8 +47,7 @@ const yearRange = (entries: typeof sortedAll) => {
 
 const haikuYearRange = yearRange(haiku);
 
-const hasFilm = (poemId: string, filmSlugs: string[] = []) =>
-  films.some((f) => f.data.companionPoemId === poemId || filmSlugs.includes(f.id));
+const hasFilm = (poemId: string) => films.some((f) => f.data.companionPoemId === poemId);
 
 const eraMap = new Map<string, { key: string; label: string; maxYear: number; count: number }>();
 for (const p of poems) {
@@ -117,7 +116,7 @@ const indexedPoems = poems.map((entry, idx) => ({
   plateNum: toRoman(idx + 1),
   displayYear: formatPoemYear(entry.data.year, entry.data.originYear),
   hasNovel: Boolean(entry.data.companionNovelSlug),
-  hasFilm: hasFilm(entry.id, entry.data.filmSlugs),
+  hasFilm: hasFilm(entry.id),
 }));
 
 const indexYears = [...new Set(indexedPoems.map((item) => item.entry.data.year))].sort((a, b) => b - a);
