@@ -33,6 +33,11 @@ conceptArt:
     caption: "Scale study of Horlicks in his six-meter form with leather saddle, harness, and stretched green sweater."
     kind: "turnaround"
     aspect: "3 / 4"
+  - src: "characters/concept/monday-riding-horlicks-lookdev-pale-2k-v2.webp"
+    label: "Riding Colossal Horlicks — Painterly 3D Look-Dev"
+    caption: "Lineless painted-maquette scale study of six-meter Horlicks with matted ginger felt, scratched horn button eyes, sewn-shut mouth, pilled olive sweater, and worn saddle leather."
+    kind: "turnaround"
+    aspect: "3 / 4"
   - src: "characters/concept/giant-horlicks-turnaround-2k.webp"
     label: "Horlicks — Giant Mode"
     caption: "Standing turnaround of Horlicks in his 3.2-meter upright form, wearing his patched green knit sweater with amber and violet button eyes, a sewn-shut mouth, and the detached brass gas lantern."
@@ -43,11 +48,36 @@ conceptArt:
     caption: "Turnaround of Kopi, a short 0.3-meter floating stitched tuxedo cat doll with yellow X-stitched button eyes, long sharp curved claws, patched seams, mid-air flight pose, and twin yellow laser-eye beams."
     kind: "turnaround"
     aspect: "16 / 9"
-  - src: "characters/concept/monday-riding-horlicks-lookdev-pale-2k-v2.webp"
-    label: "Riding Colossal Horlicks — Painterly 3D Look-Dev"
-    caption: "Lineless painted-maquette scale study of six-meter Horlicks with matted ginger felt, scratched horn button eyes, sewn-shut mouth, pilled olive sweater, and worn saddle leather."
+  - src: "characters/concept/monday-bmc-anchor-2k.webp"
+    label: "Monday — Blood Moon Causeway"
+    caption: "Front, profile, and back angles with her twig wand, armillary sphere, and violet magic-clad left fist."
     kind: "turnaround"
-    aspect: "3 / 4"
+    aspect: "16 / 9"
+  - src: "characters/concept/horlicks-bmc-anchor-2k.webp"
+    label: "Horlicks — Blood Moon Causeway"
+    caption: "Quadruped travel angles in his patched olive sweater with leather saddle, sewn-shut mouth, amber right and violet left button eyes, and ear-expression studies."
+    kind: "turnaround"
+    aspect: "16 / 9"
+  - src: "characters/concept/kopi-bmc-anchor-2k.webp"
+    label: "Kopi — Blood Moon Causeway"
+    caption: "Stitched tuxedo cat doll at 0.3m scale next to Monday, showing curved claws, rear seam patches, mid-air flight pose, and yellow laser eye beams."
+    kind: "turnaround"
+    aspect: "16 / 9"
+  - src: "characters/concept/wererat-bmc-anchor-2k.webp"
+    label: "Wererat — Blood Moon Causeway"
+    caption: "Bipedal dagger stance and quadruped sprint poses (~0.6m to 1.2m next to 1.5m Monday), with a buckled skull mask over glowing yellow eyes."
+    kind: "turnaround"
+    aspect: "16 / 9"
+  - src: "characters/concept/monday-riding-horlicks-kopi-4.5m-v2-2k.webp"
+    label: "Monday, Horlicks & Kopi — 4.5m Scale"
+    caption: "Four-legged riding scale pairing 0.3m Kopi, 1.5m Monday, and 4.5m Horlicks, plus saddle hardware and the hanging armillary."
+    kind: "turnaround"
+    aspect: "16 / 9"
+  - src: "characters/concept/rat-ogre-turnaround-v2-2k.webp"
+    label: "Rat Ogre — 9m Scale"
+    caption: "Pale armored brute in spiked pauldrons with a war mace, scaled at 9m beside 6m Horlicks and 1.5m Monday."
+    kind: "turnaround"
+    aspect: "16 / 9"
   - src: "characters/concept/monday-alt-red-plaid-key-art-v2.webp"
     label: "Crimson Plaid — Breaking the Cages"
     caption: "Monday fires gold-and-violet flame from her twig wand in torn red plaid, with Kopi perched on her brim. Under the full moon behind her, colossal Horlicks rises in his stretched lavender sweater with mismatched amber and violet button eyes above a burning tent camp, an iron cage, and hooded raiders."
@@ -162,7 +192,7 @@ loreSlugs: ["chimera-woods", "sunken-colonnade", "mist-plains", "lightless-plain
 appearances: ["nightmare-in-nyctophobia"]
 order: 12
 featured: false
-summary: "A deadpan witch (Mandarin: 曜一, 白晝聖女) who wears black flannel, has actual night blindness, and travels with two stitched cat dolls: Kopi (饼, floating at 0.3 meters) and Horlicks (多, 3.2m Giant Mode or 4.5m Colossal Mode)."
+summary: "A deadpan witch (Mandarin: 曜一, 白晝聖女) who wears black flannel, has actual night blindness, and travels with two stitched cat dolls: Kopi (饼, floating at 0.3 meters) and Horlicks (多, 3.2m bipedal Giant Mode or 4.5m Colossal Mode in bipedal or 4-legged riding mode)."
 featuredFilms:
   - youtubeId: "bWAPFguy5bI"
     title: "曜一 · 白晝聖女 — 角色介紹 PV (Monday: The Daylight Witch)"
@@ -202,7 +232,7 @@ production:
     - "Generate lines split across a cut as one continuous TTS take without ellipses, then slice at the pause midpoint so pitch does not reset."
     - "Avoid dense sibilant clusters on short beats; add a 5.5 to 8.5 kHz de-esser on lines with repeated s sounds, and verify every stem by ear or transcription."
     - "In image-to-video prompts for Horlicks, name both anatomical and viewer side: anatomical right eye (viewer's left) is amber X-button, anatomical left eye (viewer's right) is violet X-button, notched right ear is viewer's left. Do not flip shots horizontally."
-    - "Keep Horlicks's mouth locked shut in giant mode with taut stitches and zero lip movement; avoid verbs like snarl, roar, jaw, or lips. Canon heights: Giant Mode is 3.2m upright (normal indoor/urban scenes, e.g. Curfew v2) and Colossal Mode is 4.5m upright (outdoor landscape/action scenes, e.g. Blood Moon Causeway). For Kopi, keep one short floating stitched tuxedo cat doll with vivid yellow X-stitched button eyes and long curved claws; Kopi sits compact (~0.3m) on Monday's hat brim next to the brass M badge and enlarges slightly when leaving the hat to float beside Monday and Horlicks in the air or combat (firing twin yellow laser eye beams)."
+    - "Keep Horlicks's mouth locked shut in enlarged doll forms with taut stitches and zero lip movement; avoid verbs like snarl, roar, jaw, or lips. Canon modes & heights: Giant Mode is 3.2m bipedal upright (normal indoor/urban scenes, e.g. Curfew v2), while Colossal Mode (4.5m outdoor landscape/action scale, or 6m+ mount study) can operate in either bipedal upright OR 4-legged quadruped ('riding') mode depending on the situation — use 4-legged quadruped mode for riding, marsh travel, stalking, or ambush scenes (saddle/harness worn when mounted, optional when unmounted) and bipedal upright mode when towering or holding props like the gas lantern. For Kopi, keep one short floating stitched tuxedo cat doll with vivid yellow X-stitched button eyes and long curved claws; Kopi sits compact (~0.3m) on Monday's hat brim next to the brass M badge and enlarges slightly when leaving the hat to float beside Monday and Horlicks in the air or combat (firing twin yellow laser eye beams)."
     - "Monday's default charcoal-plaid legwear is intact matte black-and-charcoal horizontal striped thigh-high stockings with a visible pale bare upper-thigh band below the shirt-dress hem, tucked into black lace-up combat boots (no solid or torn leggings). Keep her ~1.5 m build slender at ~52% leg height (~7.25 to 7.5 heads tall, thigh ≈ shin ≈ 1:1, full leg ≈ 1.3× torso); when riding Horlicks, keep the shin roughly equal to torso length and watch for edit-anchoring compressing her thigh behind his ear."
     - "Mute native Omni audio except isolated, verified spot ambience or SFX stems."
 ---
@@ -225,4 +255,4 @@ In Mandarin, **Horlicks** is **多**, **Kopi** is **饼**, and together the pair
 
 **Kopi** is a short floating stitched tuxedo cat doll (~0.3m when perched on Monday's hat brim, growing slightly larger when leaving the hat to float beside her) with glossy yellow X-stitched button eyes, fabric patches, and long sharp curved claws. Kopi rides Monday's hat brim next to the brass **M** badge or enlarges slightly to hover effortlessly beside Monday and Horlicks in combat, firing twin yellow laser beams from both button eyes. Whenever nearby chatter gets too loud, Kopi settles it from above by dropping a dead beetle or a bit of wire onto the speaker's head. In *Nightmare in Nyctophobia*, Kopi scouts in the dark and fires twin pink-violet psychic eye-beams in dream form.
 
-**Horlicks** is a 10-inch stitched ginger tabby wearing a patched green knit sweater, normally clipped to her back or riding inside her satchel. A tap from Monday's charm-strung twig wand scales him up into **Giant Mode** (`3.2m` upright for normal indoor and street scenes) or **Colossal Mode** (`4.5m` upright for outdoor travel and battle scenes), sweater included, and in both enlarged doll forms his mouth is always sewn shut with dark thread. With the leather saddle and harness buckled on, he acts as her mount across flooded ground and bad light. In the crimson-plaid variant, he wears a lavender sweater with a harness and small backpack; in *Nightmare in Nyctophobia*, his dream/beast form stands about 12 feet tall as a stitched juggernaut in that ripped lavender sweater, with mismatched amber and violet button eyes.
+**Horlicks** is a 10-inch stitched ginger tabby wearing a patched green knit sweater, normally clipped to her back or riding inside her satchel. A tap from Monday's charm-strung twig wand scales him up into **Giant Mode** (`3.2m` bipedal upright for normal indoor and street scenes) or **Colossal Mode** (`4.5m` outdoor travel and battle scale, up to `6m+` in mount studies — able to switch between **bipedal upright** and **4-legged quadruped / riding mode** depending on the situation), sweater included, and in all enlarged doll forms his mouth is always sewn shut with dark thread. In 4-legged mode with the leather saddle and harness buckled on, he acts as her mount across flooded ground and bad light; unmounted, he prowls and ambushes low on all fours. In the crimson-plaid variant, he wears a lavender sweater with a harness and small backpack; in *Nightmare in Nyctophobia*, his dream/beast form stands about 12 feet tall as a stitched juggernaut in that ripped lavender sweater, with mismatched amber and violet button eyes.
