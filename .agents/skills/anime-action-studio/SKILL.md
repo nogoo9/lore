@@ -27,17 +27,32 @@ Do **not** cram every stage into one tool or prompt. Route each task to the exac
 
 *(For end-to-end story bibles, cast turnarounds, style shootouts, and cold-viewer audits across a full multi-scene short film, also pair with `ai-short-film-studio` if installed.)*
 
-## 2. Recommended End-to-End DAG
+## 2. Canonical 10-Stage AI Anime & Fight Production Pipeline
 
-```text
-1. Style & Blueprint    -> fight-ekonte-director (Mode A: #1–#10 style, axis, camera inertia, tempo wave)
-2. Ref & Plate Prep     -> pillow-edit-anchoring-fix (+ built-in NB3 $0 stills before any paid image CLI)
-3. 3D Previs Block      -> action-3d-previs (saved .blend, grounded set, dominant arm FG, ray-locked moon)
-4. Pre-Spend Gate       -> fight-ekonte-director (Mode B: MUST pass before spending paid image/video credits)
-5. Motion / Video Gen   -> wan-vace-runpod (humanoid pose-lock) OR omni-action-video (giant/narrative/START+END)
-6. Post-Gen Diff Audit  -> fight-ekonte-director (Mode C: 6-gate /10 diff -> $0 post-edit vs isolated re-roll)
-7. Local $0 Finishing   -> sakuga-post-edl (speed-ramp EDL, flashes, hit-stops, vacuums, VO/subs, loop)
-```
+Mirrors traditional anime production (*Settei → e-konte → Layout → Genga → Leica Reel → Douga → Satsuei*), re-ordered so **every expensive error gets caught at `$0` before touching paid video credits**:
+
+| Stage | Traditional Equivalent | Owner Skill / Agent | Deliverable & Hard Exit Gate | Cost |
+| --- | --- | --- | --- | --- |
+| **1. Story & Move Inventory** | *Kyakuhon* (Script) | User / `ai-short-film-studio` | Scene conflict, canon move/quirk list, opponent move archetypes, and turn outcomes. | `$0` |
+| **2. Character & Arena Lock** | *Settei* (Design Sheets) | `pillow-edit-anchoring-fix` (+ built-in NB3) | Clean **low-accessory combat turnarounds**, fixed armor/prop chirality, **2-Row Action-Move FX Sheets** (see §2A), arena geometry, and **matched render finish** (`2D cel` vs `3D CG` — no accidental mix!). | `$0` |
+| **3. *e-konte* Blueprint** | *e-konte* (Storyboard) | **`fight-ekonte-director` (`Mode A`)** / `fight-ekonte-artist` | Shot-by-shot cut list: style `#1–#11`, `180°`-safe axis, 7-shot rotation, `≥2` axes changed per cut, `Hold`/`Burst` purity, `max/min ≥ 2.5×`, `0.5–1.2s` seam-hiding inserts, SFX/vacuum cues. | `$0` |
+| **4. 3D Previs / Layout** *(2-shots)* | *Layout* | **`action-3d-previs`** | Saved `.blend` locking world scale, reach, ground contact (`min_z=0.00m`), compass-locked key/moon, and **0** arm-overlap rear-flank errors. Run **`fight-ekonte-director` (`Mode B`)** before painting. | `$0` |
+| **5. Shot Keyframes + Wireframe QA** | *Genga* (Key Art) | Built-in NB3 + `pillow-edit-anchoring-fix` | One **composite locked-scale `START` (+ settled `END`)** per multi-char cut + standalone solo/surface inserts. Fix hands/weapons **here**, never in video! **Gate:** verify every 2-shot with **neon-cyan 3D edge wireframes + UV boxes** (`Boot y%`, `Ratio`). | `$0` |
+| **6. Timed Animatic (*Leica Reel*)** | *Video Board / Leica Reel* | **`sakuga-post-edl`** (local FFmpeg/PIL) | `$0` MP4 cutting Stage-5 stills at **exact target frame counts** with simple Ken-Burns moves, temp SFX, silence vacuums, flashes, and burned-in Shot IDs/timecodes. **Gate:** approve pacing & shot contrast *before* video spend! | `$0` |
+| **7. Low-Res Motion Drafts** | *Rough Douga* | **`wan-vace-runpod`** *(humanoid pose-lock)* or **`omni-action-video`** *(`360p`/`480p`)* | Cheap draft clips proving trajectory, mass, living *tame*, and clean silhouettes (omit raw low-poly 3D MP4s on locked `START+END` pairs). | Low `$` |
+| **8. Post-Gen Diff & Isolated Re-Roll** | *Sakkan* (Animation Check) | **`fight-ekonte-director` (`Mode C`)** | `2 fps` labeled sheets + `6`-gate `/10` scores splitting **`POST-EDIT ($0)`** from **`RE-ROLL (single shot only)`**. Never re-roll clean neighbors! | `$0` |
+| **9. Final High-Res Renders** | *Clean Douga / Paint* | **`omni-action-video`** (`720p`/`1080p`) / `wan-vace-runpod` `20-step` | **Explicit pre-spend OK first!** Render **fresh Gen-1 clips** directly from locked Stage-5 plates (**never daisy-chain `clip N → clip N+1`** — causes halo/sharpening decay!). | Paid `$` |
+| **10. Compositing, Audio & Mix** | *Satsuei* (Finish) | **`sakuga-post-edl`** / `sakuga-choreographer` | Speed-ramps (or crisp `1.00×` + `3–5f` hit-stops / stepped `12fps` option), `2f` flashes, decay shakes, `120–160ms` vacuums, `36 Hz` sub-drops, unified grade/particles, Foley/score/dual-audio `.srt`, seamless loop or `5s` YouTube dark tail. | `$0` |
+
+> **Fast-fail rule:** If a fight feels flat or confusing, fix it at **Stage 3 (`e-konte`)** or **Stage 6 (Animatic)** — never burn Stage-9 renders trying to rescue bad shot variety, timing, or choreography.
+
+### 2A. Standard Layout for Action-Move Concept Art (`2-Row` Neutral-Slate Sheet)
+
+Use a **`16:9` two-row layout** on a **matte neutral mid-dark slate grey background (`~#464D58`)** whenever designing signature move concept sheets (so both dark costumes **and** bright white-gold/energy FX pop cleanly — never pale parchment for glowing/whiteout moves, and never jam wide action FX into tight 4-column strips):
+
+- **Top Row (`~56%` height) — Clean `4`-View Riggable Peak-Silhouette Turnaround:** `FRONT`, `3/4 ACTION`, `SIDE PROFILE`, and `BACK` sharing **the exact same single frozen 3D pose** on horizontal ground/knee/hip/waist/shoulder/head datum lines — **capture the move's single most dramatic peak silhouette** (falling back to post-fire/release only when massive FX would bury the joints, as in delayed-detonation domes). Watch vertical height budgets so raised arms/props never compress character proportions: angle diagonal ~`40–45°` or widen the stance rather than squishing the body. Keep joints clear of giant rings or flares (hairline trails/wisps only) and lock exact weapon/prop handedness and active limb chirality across all `4` views.
+- **Bottom Row (`~34%` height) — `3`-Beat FX Timing Strip:** Three equal side-view panels separated by thin borders showing the move's temporal arc and spatial gap (e.g., *Beat 1: Initiation / Trigger* → *Beat 2: Hang / Compression / Dead-Silence Beat* → *Beat 3: Peak Release / Detached Impact Dome*, with scale/rim-light/wind reaction clearly readable).
+- **Resolution workflow:** Draft and lock layout at `$0` built-in (`1344×756`), then promote approved masters to true **`2K` (`2720×1530` PNG)** via Gemini web app or approved `gemini-api image --image-size 2K`.
 
 ## 3. Config Separation (Keep Repo Skills Agnostic)
 

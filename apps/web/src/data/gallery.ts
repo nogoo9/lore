@@ -751,6 +751,7 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
         cols: 3,
         plates: [
           { src: 'characters/concept/monday-bmc-anchor-2k.webp', title: 'Monday — Blood Moon Causeway', caption: 'Front, profile, and back angles with her twig wand, armillary sphere, and violet magic-clad left fist.', meta: '2048×1143', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/monday-simplified-battle-v4-2k.webp', title: 'Monday — Simplified Battle Turnaround', caption: 'Animation-ready stripped-down sheet: M witch hat, round wire glasses, clasp-free tattered cloak, beltless straight shorter plaid shirt dress, bare hands, right-hand twig wand, and short ankle boots.', meta: '2048×1152 · 2K Master', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
           { src: 'characters/concept/horlicks-bmc-anchor-2k.webp', title: 'Horlicks — Blood Moon Causeway', caption: 'Quadruped travel angles in his patched olive sweater with leather saddle, sewn-shut mouth, and ear expressions.', meta: '1344×756', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
           { src: 'characters/concept/kopi-bmc-anchor-2k.webp', title: 'Kopi — Blood Moon Causeway', caption: '0.3m stitched tuxedo cat doll with curved claws, seam patches, flight pose, and yellow laser eye beams.', meta: '2048×1143', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
           { src: 'characters/concept/wererat-bmc-anchor-2k.webp', title: 'Wererat — Blood Moon Causeway', caption: 'Skull-masked bipedal dagger stance and quadruped chase poses next to 1.5m Monday.', meta: '1344×756', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
@@ -758,8 +759,27 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
         ],
       },
       {
-        id: 'main-cast-sheets',
+        id: 'signature-action-sheets',
         num: '03',
+        title: 'Signature Action-Move Sheets (2-Row Standard)',
+        subtitle: 'All 10 neutral mid-dark slate (#464D58) production sheets pairing a clean 4-view riggable peak-silhouette turnaround (top) with a 3-beat FX timing strip (bottom).',
+        cols: 2,
+        plates: [
+          { src: 'characters/concept/monday-sig-crescent-arc-2row-2k.webp', title: '01 · Crescent Arc (月牙)', caption: 'Deep low flank-slip lunge with right-hand wand forward above a 3-beat electric-violet crescent slash strip.', meta: '2048×1152 · 2K Master', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/monday-sig-twilight-roundhouse-2row-2k.webp', title: '02 · Twilight Roundhouse (暮旋)', caption: 'Aerial small-leap face-level right-leg roundhouse kick (7/7 wand & leg lock, foreshortened front view) with rising chamber trail and overhead-sweeping rose-magenta smash arc.', meta: '2048×1152 · 2K Master', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/monday-sig-inverted-moonflip-2row-2k.webp', title: '03 · Inverted Moonflip (逆月)', caption: 'One flying kick, two movements: high skyward rise kick whipping straight down into a vertical crescent qi knife and cracked-floor heel smash.', meta: '2048×1152 · 2K Master', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/monday-sig-starlight-vault-2row-2k.webp', title: '04 · Starlight Vault (星躍)', caption: 'Soaring rocket-vault turnaround above a 3-beat flat horizontal starlight glyph-circle detonation strip.', meta: '2048×1152 · 2K Master', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/monday-sig-midnight-cyclone-2row-2k.webp', title: '05 · Midnight Cyclone (夜旋)', caption: 'Levitating wand-skyward summoning turnaround above a hollow double-helix silver-and-rose wind vortex leaving her face clear.', meta: '2048×1152 · 2K Master', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/monday-sig-moonrise-cleave-2row-2k.webp', title: '06 · Moonrise Cleave (月蝕)', caption: 'Overhead eclipse wind-up turnaround above a dark-slate Gather → Smash → Explode strip culminating in a full-frame crimson-and-ivory petal detonation.', meta: '2048×1152 · 2K Master', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/monday-sig-petal-tempest-2row-2k.webp', title: '07 · Petal Tempest (落華)', caption: 'Deep downward-diagonal lunge above a crimson cleave exploding into a roaring 360° ivory-and-rose petal vortex.', meta: '2048×1152 · 2K Master', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/monday-sig-daylight-gather-2row-2k.webp', title: '08 · Daylight Gather (凝輝)', caption: 'Full-proportion 45° diagonal light-beacon stance above a 3-beat Dawn-Gold residual pull, crown gather, and ignition stillness strip.', meta: '2048×1152 · 2K Master', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/monday-sig-noonbreak-2row-2k.webp', title: '09 · Noonbreak (破曉)', caption: 'Wide crouched post-fire turnaround with cool smoking right-hand wand above T+0.0s Hairline Fire → T+0.35s Silent Hang → T+0.50s detached Whiteout Dome.', meta: '2048×1152 · 2K Master', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/monday-sig-daylight-guard-2row-2k.webp', title: '10 · Daylight Guard (白晝結界)', caption: 'Impact-absorbing deep brace pairing an empty left-palm gold geometric rune shield with the right wand cocked rearward to counter-fire.', meta: '2048×1152 · 2K Master', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+        ],
+      },
+      {
+        id: 'main-cast-sheets',
+        num: '04',
         title: 'Anorien, Paz Eterna, Dark Knight & Echoes',
         subtitle: 'Primary character sheets and alternate costume studies.',
         cols: 4,
@@ -776,7 +796,7 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
       },
       {
         id: 'puppeteer-sheets',
-        num: '04',
+        num: '05',
         title: 'Desire’s Puppeteer Variants',
         subtitle: 'Four costume iterations spanning chained stage attire to jester courtier armor.',
         cols: 4,
@@ -789,7 +809,7 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
       },
       {
         id: 'tree-sprite-sheets',
-        num: '05',
+        num: '06',
         title: 'The Three Tree Sprites',
         subtitle: 'Adult, teen, and child woodland sprites plus their alternate bark material sheets.',
         cols: 3,
@@ -805,7 +825,7 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
       },
       {
         id: 'companion-sheets',
-        num: '06',
+        num: '07',
         title: 'Companion Realms & Group Appendix',
         subtitle: 'Turnarounds for Princess Xia, E2bi, Novel, Megan, Lance, and the theater appendix.',
         cols: 3,

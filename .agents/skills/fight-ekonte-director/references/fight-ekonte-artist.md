@@ -122,3 +122,115 @@ ACTION: [Attack/Move -> Dodge/Block -> Recoil -> Recovery (single causal beat!)]
 TRANS OUT: [McCloud + film cut + exact frame cue] | AUDIO: [J/L-cut, vacuum ms, Foley, sub-Hz]
 CANON: [scale ratio, L/R chirality, prop state, 2-frame Start+End notes]
 ```
+
+---
+
+## 6. Fight Shot Variety, Sequencing & Hybrid Duel Craft
+
+Distilled from high-craft cinematic anime/crossover duels — use this playbook whenever composing a **brand-new fight turn** so sequences feel directed rather than repeating wide 2-shots:
+
+### A. Rotate the 7-Shot Fight Vocabulary
+1. **Establishing Wide 2-Shot (`16–24mm`):** Locks arena geography, floor spacing, scale ruler, and key/moon landmark.
+2. **Close-Up / Standoff (`50–85mm`):** Eyes, glasses/scar glint, breath plumes, dialogue shot/reverse-shot — sets intent & stakes before the first blow.
+3. **Over-the-Shoulder (`20–28mm`):** Hero-side low OTS (awe/threat) or titan-side high OTS (forced dominance hierarchy).
+4. **Surface / Weapon Micro-Insert (`0.5–1.2s`):** Ground-level weapon drag carving grass/water, boot heel loading, hilt grip tightening, cracked tile, hand priming a sign/spell.
+5. **Lateral Melee / Kinetic Beat (`24–35mm`):** Clean side/3/4 profile holding both incoming strike and block/evade/counter inside one readable frame.
+6. **Upward Wind-Up / Apex Shot (`+12°–22°` low):** Sells mass, overhead haul, and aerial height (never flattened top-down!).
+7. **Wide Pull-Back / Skid Aftermath:** Re-establishes distance via physical tracks (dual dirt/water wakes, crater rubble, rising dust), cleanly seeding the next turn's `START`.
+
+### B. 6-Phase Escalation Blueprint (Default New-Turn Arc)
+1. **Calm Hook / Standoff (`Hold`):** `2–4s` close-ups or medium 2-shot (eye-line, breath, cue) → break tension on weapon draw/ready.
+2. **Tactile Commit (`Insert → Wind-Up`):** `0.6–1.0s` ground/contact insert (dragging steel/wood, boot plant) into an upward haul/coil.
+3. **Opening Exchange (`Burst`):** Fast lateral clash or evade-and-counter (1 causal attack + reaction per short AI clip, or `2–3` crisp clashes in grounded duels).
+4. **Elevation Flip / Counter (`OTS / Tight`):** Cut on physical weight transfer, blade deflection, or `120–160ms` silence drop into a contrasting height/angle.
+5. **Climax Strike / Release (`Burst` + Hit-Stop):** Unobstructed silhouette impact against high-contrast BG (never buried inside an opaque light pillar) + `2f` flash / `3–5f` hit-stop / damped shake.
+6. **Wide Pull-Back / Reset (`Hold`):** Pull wide onto aftermath skid tracks / cracked floor / drifting particles — becomes the exact settled `START` state for the next turn.
+
+### C. Adjacent-Cut Contrast & Seam-Hiding Rules
+- **Change ≥ 2 axes per cut:** Vary **Shot Size** (`Wide ↔ Medium ↔ Insert/ECU`), **Elevation** (`Low ↔ Eye ↔ High`), **Subject** (`Attacker ↔ Defender ↔ Weapon/Surface`), or **Mode** (`Hold ↔ Burst`). Never stack 3 consecutive wide 2-shots!
+- **Alternate lens energy:** e.g., `18mm` dread/space → `85mm` intent/ECU → `24mm` lateral strike → `0.8s` surface insert → `18mm` pull-back skid.
+- **Keep 1 continuity bridge across big jumps:** Preserve shared `180°` screen axis, incoming/outgoing motion vector, or eye-trace (`y = 40–55%`) so aggressive shot-size jumps still flow smoothly.
+- **Inserts hide seams & boost punch:** Place `0.5–1.2s` tight inserts between tricky wide poses to eliminate awkward limb/arm-overlap transitions while multiplying perceived cinematic weight.
+- **Short-cut rhythm + atmospheric glue:** Stitch fights from **`1–3s` single-beat cuts** bound by persistent particles (swirling dust, floating petals/ash, sparks, grass/water wakes, volumetric rim haze), consistent color grade, and punchy Foley — over half the perceived fidelity comes from shot variety, debris interaction, and sound rather than ultra-high-res character meshes.
+- **Match render finish across reference plates (2D vs. 3D CG check):** Avoid unintentionally pairing a flat-ink 2D anime character ref with a hyper-textured 3D CG game ref inside the same shot unless deliberate crossover contrast is the goal.
+
+### D. Power-Flex, Color-Script & AI-Safe Impact Craft
+- **Stillness vs. kinetic chaos:** Contrast massive, ground-shaking giant wind-ups with minimal, unhurried hero motion (a half-step, slight wrist tilt, flat gaze) — economy of movement sells dominance faster than extra flurry frames.
+- **Engulfing cast-shadow overhang:** Let a giant's cast shadow or backlit silhouette swallow the smaller hero whole; standing unflinching inside that shadow communicates both scale dread and composure at zero extra animation cost.
+- **Asymmetric pre-contact telegraphing:** Give giants *heavy physical* tells *before* contact (floor cracking underfoot, dust lifting during weapon haul) and arcane/poised heroes *eerie stillness* tells (ripples/mist halting, droplets suspending, sound dipping).
+- **Macro eye-flare & pupil-reflection triggers:** Tight cuts to an unblinking eye convey cold control; a sharp horizontal glint or dilating eye (hero or floating familiar) acts as an unmistakable trigger right before a sudden beam/strike. Reflecting a looming weapon or shadow inside a pupil sells scale cheaply.
+- **Per-shot color-script shifts (highest AI ROI):** Prompt deliberate palette shifts per phase instead of frantic camera moves — cold desaturated mist for looming menace → crisp incandescent rim-light on hero cast → **`2–4f` pure-black single-color slash/laser line** or B&W impact flash (paired with brief blackout/audio dropout → delayed stagger reveal).
+- **Color-coded spatial zones + mid-fight breather + 3-cut launch ramp:** Tag distinct arena zones by color temperature so ultra-fast `0.3–0.8s` cuts never lose geography; drop **1 calm `1.0–1.5s` physical-flex breather** between rounds (flexing grip, adjusting glasses/brim, exhaling mist) before the next eruption; and sell explosive launches with a **3-cut buildup (`boot-splash CU → eye ECU → launch`)** rather than one long run-up.
+- **Debris cutaways beat prolonged grappling:** Replace risky continuous body-to-body melee clashes with localized surface-reaction inserts (shattering stone, shockwaves whipping cloaks, dust/ember clouds covering the lens) — heavier impact, fewer limb-merging artifacts.
+- **What NOT to prompt in short-cut AI fights:** Avoid wild `360°` orbital/fisheye warps (bend architecture & shrink giant scale), hand-drawn smear/limb-multiplication prompts (temporal mush & extra fingers), prolonged grappling in one take, **persistent falling water / rain deluges across rapid cuts** (heavy flicker/morphing — swap for embers, ash, dust, and surface ripples!), crowd-collapse/multi-panel reaction grids, neon rainbow aura bloat, and city-nuke cloud-splits (erase dark-fantasy tone and tactile giant weight).
+
+### E. Proven Sequencing Formulas & AI-Safe Camera-Angle Toolkit
+- **Formula 1 — `Exchange → Reset → Breather → Rupture → Blitz` Loop** *(prevents fast-cut fatigue over longer fights):*
+  `fast micro-cut exchange (2–4s) → wide geography reset (1s, dust settling) → calm physical-flex breather MCU (1.0–1.5s, hand flex / gear adjust) → arena-rupture wide (floor/stone erupting!) → tight reaction CU → extreme wide lateral blitz past vertical pillars`.
+- **Formula 2 — `Launch-to-Impact Climax Stack`:**
+  `boot/surface CU (0.35–0.6s) → eye/flare ECU (0.35–0.6s) → low-angle launch (0.5–0.8s) → slow-mo tension apex (0.6–1.0s) → 1–2f B&W or pure-black slash flash → wide recoil/skid → calm aftermath settle (1.5–2.5s)`.
+- **Formula 3 — `Scale-Ladder Power Reveal`:**
+  `macro contact detail (weapon crushing stone / fist clench) → engulfing cast shadow swallowing small hero → slow extreme low-angle tilt-up climbing giant's frame → macro eye/flare snap → delayed aftermath reveal`.
+- **Power-Up Escalation Timing Grammar (`24 fps`, `~5.0–7.5s` earned buildup — never cram coil + eruption into 1 cut!):**
+
+  | Phase | Mode | Frames (`s`) | Visual / Camera Beat | Audio Cue |
+  | --- | --- | ---: | --- | --- |
+  | 1. **Standoff / Ground** | `HOLD` | `36–48f` (`1.5–2.0s`) | Wide 2-shot establishing distance & calm baseline | Low wind / ambient drone |
+  | 2. **Contact Tremor** | `BURST` | `16–20f` (`0.65–0.85s`) | Ground-level `35mm` heel/fist cracking stone; pebbles lift `10–15cm` | `32–38 Hz` sub-thud + rock crack |
+  | 3. **Compression Coil / Inhale** | `HOLD` | `30–42f` (`1.25–1.75s`) | Tight `85mm` ECU: clamped jaw inhaling, veins tightening, dust/droplets rising silently, pinpoint eye glint | Rising tight inhale drone → **cut to `120–160ms` pure digital-zero silence vacuum!** |
+  | 4. **Release / Eruption** | `BURST` | `32–42f` (`1.35–1.75s`) | Low `+20°–28°` angle climbing giant: pressurized steam/shockwave blasts outward (no neon aura bloat!), lens embers whipping | Explosive roar + layered crack/steam hiss |
+  | 5. **Shadow / Observer Reaction** | `HOLD` | `26–36f` (`1.1–1.5s`) | Engulfing cast shadow swallowing smaller hero's unflinching gaze (stillness beats chaos!) | Quiet muted exhale / high wind |
+  | 6. **Weapon Ready / Bridge** | `BURST` | `20–26f` (`0.85–1.1s`) | Ground-level weapon drag/grip tighten aligned cleanly to travel axis (`L→R`), seeding next shot's haul | Metallic scrape crescendo + J-cut haul |
+
+- **AI-Safe Camera Angles (prefer these):**
+  - *Low-angle wide track (`18–24mm`)* — anchors foot slides & scale.
+  - *Extreme wide lateral side-track past pillars/arches* — vertical landmarks act as a **visual speedometer** without warping depth.
+  - *Ground-level surface/footwork CU (`35–50mm`, `z ≈ 0.2–0.3m`)* — hides seams & sells mass/friction.
+  - *Stacked `85mm` ECU shot/reverse-shot (eye, hand, weapon draw)* — sharpest detail, zero multi-limb risk.
+  - *Slow vertical tilt-up / wide pull-back* — sells towering height & post-hit skid distance.
+- **Fragile Angles (simulate in post or skip):** Don't prompt handheld shaky-cam inside tight interiors (add shake in `$0` post-edit instead!), long POV tunnel launches, or continuous spinning aerial tracks — they bend architecture and drift scale ratios.
+
+### F. Mage / Spellcaster Sequencing & Camera-View Playbook
+Distilled from tactical artillery duels (*Magical Girl Lyrical Nanoha* S1) and minimalist elemental casting (*Secrets of the Silent Witch*):
+
+- **Sequence 4A — `Tactical Artillery Spell Stack` (Earned CC → Charge → Glare → Release → Payoff):**
+
+  | Step | Mode | Camera View / Lens | Duration | Visual / Combat Beat |
+  | --- | --- | --- | ---: | --- |
+  | 1. **Focus / Device ECU** | `HOLD` | `85–135mm` tight core | `0.5–0.9s` | Weapon core flares, rails split, or spell sigil ignites |
+  | 2. **Eye Lock-On ECU** | `HOLD` | `85mm` macro eye | `0.4–0.7s` | Warm/spell flare floods pupil (lock-on cue) |
+  | 3. **Coaxial Firing Setup** | `BURST` | **High-angle `3/4` wide (`24–35mm`)** | `0.8–1.2s` | Floor rune circle + **3–4 coaxial shrinking rings** lined down barrel vector toward target *(never flat side view!)* |
+  | 4. **CC / Bind-Ring Lock** | `BURST` | Medium-wide (`24–35mm`) | `0.6–0.9s` | Compact luminous cuffs clamp mobile target's wrists/ankles *before* long-charge finisher |
+  | 5. **Glare-First Target CU** | `HOLD` | `50–85mm` face/collar | `0.5–1.0s` | Incoming spell color washes one side of target's face *before* beam lands (builds cheap dread!) |
+  | 6. **Release & Impact Crown** | `BURST` | `18–24mm` extreme wide / vertical pillar | `0.8–1.4s` | `1–2f` pure white flash / cross-flare → sculpted water/debris crown + scuff/wear payoff |
+  | 7. **Witness / Knockback** | `HOLD` | Slight Dutch cutaway or extreme wide | `0.6–1.0s` | Distant observer bathed in reflected sky glow, or tiny falling/skidding silhouette |
+  | 8. **Aftermath Settle** | `HOLD` | Soft MCU (`50–85mm`) | `1.4–2.2s` | Calm downward gaze, weapon lowered, lingering sparks/mist |
+
+- **Sequence 4B — `Poised Elemental Witch Tableau` (Stillness → Shape Contrast → Distant Boom → One-Eye Close):**
+
+  | Step | Mode | Camera View / Lens | Duration | Visual / Combat Beat |
+  | --- | --- | --- | ---: | --- |
+  | 1. **Minimal Gesture Cast** | `HOLD` | Low/side `3/4` medium (`35–50mm`) | `1.2–1.8s` | Planted calm stance, **one raised hand / two-finger conductor gesture** conjuring un-inked ribbon |
+  | 2. **Opposing Silhouette** | `HOLD` | Backlit profile (`35–50mm`, slow-mo) | `1.0–1.5s` | Jagged/angular counter-element erupts & shatters into flying shards |
+  | 3. **Symmetrical Tableau** | `HOLD` | Level `0°` wide (`18–24mm`) | `1.5–2.2s` | Fluid ribbon (one side) vs. jagged spire (other); **dual-color ground bounce light** splits arena |
+  | 4. **Breath / Emotional Insert** | `HOLD` | Soft CU (`85mm`) in mist/shards | `0.8–1.2s` | Optional psychological beat right before detonation |
+  | 5. **Pillar-Framed Detonation** | `BURST` | **Deep FG-silhouetted extreme wide (`18mm`)** | `1.2–1.8s` | Camera pulled back **between dark piers/trunks**; tiny mage vs. towering white-hot collision plume |
+  | 6. **One-Eye Closing Portrait** | `HOLD` | Dead-center medium (`50mm`) | `1.6–2.4s` | Half-shadowed hood/brim showing **one lit eye**, two-finger gesture, symmetrical ribbon coiled behind shoulders |
+
+- **Mage Camera-View Quick Map (Pick Angle by Spell Function):**
+  - **Beam / Cannon Force** → High-angle `3/4` wide (`24–35mm`) revealing coaxial rings in perspective down the firing axis.
+  - **Barrier / Shield Parry** → Level `0°` side medium-wide (`28–35mm`), oversized geometric ward separating beam & braced caster (off-hand ward / weapon hand cocked rearward).
+  - **Area / Sky Charge** → Low-angle vertical beacon shot (`20–24mm` tilted up, focus raised straight overhead like a lightning rod + heel/hem stabilizers).
+  - **Peak Detonation Scale** → Deep foreground-silhouetted extreme wide (`18mm` framed through dark stone arches/trees, optional foreground spectator silhouette).
+  - **Quiet Dominance** → Dead-center half-shadowed portrait (`50mm`), single lit eye, un-inked luminous ribbon coiling behind shoulders.
+- **Blocking & Spell-Casting Mechanics:**
+  - **3 Blocking / Defense Patterns:**
+    1. *Off-hand directional geometric ward:* Extend the **empty off-hand flat** to spawn an oversized circular rune barrier (`2–4×` caster height) bracing against the beam/shockwave while the **weapon hand stays cocked rearward** for an instant counter; sell strain with split-leg bracing, swept-back hair/cloak, and blinding beam glare spilling across collar/cheek.
+    2. *Cost & attrition beat:* Never let a shield negate massive force effortlessly — follow hard blocks with a `0.8–1.2s` hold showing **scuffed skin, torn hem/cloth, or heavy breathing** so stakes stay physical.
+    3. *Elemental wrap / evasion signifiers:* Wrap fluid ribbons defensively around the shoulders (or erect faceted angular crystal plates that shatter into flying shards on hit), and flash compact **boot/heel glow stabilizers** on rapid side-steps or flips.
+  - **3 Casting Mechanics (pick by spell weight!):**
+    1. *Minimalist / One-Hand Conductor Cast (fast/poised):* Planted stillness, single raised hand or **two-finger conducting gesture** steering flexible un-inked elemental ribbons (no magic circle required).
+    2. *Two-Handed Artillery / Railgun Cast (heavy directional):* Weapon/focus visibly **reconfigures** (core flare / split muzzle) → **3–4 coaxial shrinking rune rings** line up down the firing axis → two-handed braced rifle grip.
+    3. *Vertical Beacon / Residual Harvest Cast (finisher):* Raise focus **straight overhead** like a lightning rod while a distant tilted halo **pulls scattered residual mana** from earlier clashes into a new core orb — visually earns why the climax dwarfs earlier hits!
+  - **Trigger & Readability Cues:** Combine **core inscription / device shift** + **eye flare reflection** + **glare-first face wash on the target** before release.
+- **Anti-Patterns for Mage Fights:** Never drop flat glowing additive beams with zero ground/face/cloth bounce light; never confuse spell roles with identical VFX shapes; never stand motionless charging a long finisher against a melee brute without a **bind-ring / barrier / distraction** window first; and never put coaxial ring cannons in flat `90°` profile (hides ring depth).

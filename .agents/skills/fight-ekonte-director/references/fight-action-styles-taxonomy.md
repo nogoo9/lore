@@ -20,6 +20,7 @@ IP-, character-, and platform-agnostic style library for designing fight scenes,
 | Tiny hero vs. `4×–6×` colossal boss / titan | **#8 Colossal Scale Combat** | #1 or #5 | `1.5–2.5s` awe/OTS · `0.60–1.10s` dodge/strike cuts |
 | Escape, sprint, mount pursuit, parkour | **#9 High-Velocity Chase & Parkour** | #5 Aerial | `0.50–1.20s` @ `1.5–2.15×` + FG wipes |
 | Solo character moveset intro / showcase PV | **#10 Character Profile Intro PV** | Any 1 of #1–#7 | Elastic wave `max/min ≥ 2.5×` (`2.0s` bookends!) |
+| Mage duel, spell artillery, barrier/ribbon combat | **#11 Spellcaster & Mage Duel** | #2 Gothic Poise or #8 Colossal | `1.2–2.2s` poise/glare holds · `0.5–1.2s` lock/cast/blast cuts |
 
 ---
 
@@ -81,13 +82,15 @@ IP-, character-, and platform-agnostic style library for designing fight scenes,
 - **FX & Impact Signature:** Expressive warped perspective, high-contrast 2–3 tone cel shapes, chromatic/glitch accents used sparingly on climax hits, geometric burst shards.
 - **Previs & AI Notes:** Strongest fit for **locked `.blend` cameras → painted keyframes**; omit faceted raw 3D MP4s on close-ups to avoid polygon leaks into bold 2D ink!
 
-### 8. Colossal Scale Combat (Giant vs. Human `4×–6×+`)
+### 8. Colossal Scale Combat (Giant vs. Human `2.2×–6×+`)
 - **Craft Refs:** *Attack on Titan* (Titans vs. Scouts), *Shadow of the Colossus*, *Elden Ring* cinematic framing.
-- **Camera & Lens:** `14–20mm` worm's-eye awe looking up past tiny foreground hero; `20mm` high behind-titan shoulder OTS forcing height hierarchy; **macro single-landmark contact cuts** (hero vs. giant buckle/eye/knuckle). **Ban waist-up equalized 2-shots!**
-- **Tempo & *Ma*:** **Asymmetric physics!** Human dodges/darts fast (`1.6–2.4×`), giant moves with immense mass (slow telegraph → distal weapon lag → earth-shaking slam → **overshoot stagger opening!** → `3–5f` grounded hold).
-- **Transitions:** Dust-plume wipes after slams, scale-ladder cuts (wide `6×` geography → macro impact → tight hero reaction), `120–160ms` silence before colossus strikes land.
+- **Camera & Lens:** `14–20mm` worm's-eye awe looking up past tiny foreground hero; `20mm` low hero-side OTS forcing height hierarchy; **macro single-landmark / surface inserts (`0.5–1.2s`)** (weapon dragging water/soil, boot coil, giant knuckle/eye). **Ban waist-up equalized 2-shots**, and avoid **rear-3/4 behind-giant angles** where the near weapon arm overlaps the far shoulder (causes 2D image/video models to mirror weapon handedness).
+- **Tempo & *Ma*:** **Asymmetric physics!** Human dodges/darts fast (`1.6–2.4×`), giant moves with immense mass (slow telegraph → distal weapon lag → living *tame* apex → earth-shaking slam → **overshoot stagger opening!** → `3–5f` grounded hold).
+- **Giant Move Archetypes (Don't Repeat Overhead Slams):** Rotate **(1) surface-drag sweep** (carving sparks/spray trench → wide horizontal knockback), **(2) delayed guillotine slam** (slow haul exposing torso → crater drop), **(3) empty off-hand artillery** (free hand scoops rubble/debris and pitches with full-body twist), **(4) linear juggernaut charge / leap-slam**, **(5) blindside tail/limb whip** (punishing flankers), and **(6) stagger rip / steam-roar reset** (freeing lodged weapon with heavy breath/mist plume).
+- **Causal Small-vs-Large Counter Grammar:** Every giant attack should *provoke* a specific nimble answer — exploit **linear overshoot and rigid wide sweeps** via low burst evades, **vertical vaults over horizontal arcs**, sensory/visibility primes (lighting dark arenas, smoke/petal screens), and counter-strikes targeting exposed torso/stagger windows rather than trading equal hits. Hold back any allied giant/summon for late-turn rescues or epilogues so the core scale ratio stays readable.
+- **Transitions:** Dust/debris-plume wipes after slams, scale-ladder cuts (wide geography → `0.5–1.2s` surface/weapon insert → hero OTS → tight reaction), `120–160ms` silence before colossus strikes land.
 - **FX & Impact Signature:** Atmospheric depth haze veiling giant's upper torso, delayed secondary masonry collapse, thick ground dust billows, `30–42 Hz` sub-bass crater booms, foot-anchored ground tiles preventing teleporting.
-- **Previs & AI Notes:** Never feed two equal-sized `1:1` character sheets into a wide 2-shot AI video call (models equalize height toward `~2×`!). Always paint **one composite locked-scale keyframe** first.
+- **Previs & AI Notes:** Never feed two equal-sized `1:1` character sheets into a wide 2-shot AI video call (models equalize height toward `~2×`!). Always paint **one composite locked-scale keyframe** first. Also verify painted stills against **cyan 3D edge wireframes** (not just text descriptions) to catch feet dropping below the horizon/groundline or small fighters landing inside the 3D weapon-impact box.
 
 ### 9. High-Velocity Pursuit / Chase & Parkour
 - **Craft Refs:** *Mad Max: Fury Road*, *Princess Mononoke*, *Akira* bike chase.
@@ -109,9 +112,23 @@ IP-, character-, and platform-agnostic style library for designing fight scenes,
   6. **Bookend Mirror (`Hold`, `1.8–2.5s`):** Exact lens/height/crop visual rhyme to Shot 1 + optional companion payoff.
 - **FX & Impact Signature:** Keep **`S02–S(N-1)` strictly 1 actor** so AI video gen preserves identity cleanly; limit companion cameos to calm `Hold` bookends.
 
+### 11. Spellcaster / Mage Duel & Artillery Control
+- **Craft Refs:** *Magical Girl Lyrical Nanoha* (S1 duel — tactical artillery, wards, binds), *Secrets of the Silent Witch* (minimalist wandless poise, living ribbons, dual-color lighting).
+- **Camera & Lens:** Match lens/angle strictly to **spell function**:
+  - `85–135mm` **focus/eye ECUs** (core ignition, split device rails, spell flare reflected inside pupil).
+  - **High-angle `3/4` wide (`24–35mm`)** on artillery shots so floor sigil + **3–4 coaxial shrinking rings** read as perspective ellipses straight down the barrel line (flat side views collapse rings into useless vertical lines!).
+  - **Level `0°` side medium-wide** for barrier clashes (oversized vertical geometric ward clearly dividing incoming beam from braced caster: off-hand ward, weapon hand cocked back).
+  - **Low-angle vertical beacon shot** (focus raised overhead like a lightning rod) for area/orbital charges.
+  - **Deep foreground-silhouetted extreme wide (`18mm`)** pulled far back *between dark stone piers/trunks* with tiny caster vs. towering blast plume + optional **slight Dutch witness cutaway** staring upward at reflected sky glow.
+  - **Dead-center medium closing portrait** under half-shadowed hood/brim showing **one lit eye** and calm coiling ribbon.
+- **Tempo & *Ma*:** Alternate **minimalist stillness holds** (`1.2–2.2s`, planted stance / single two-finger conductor gesture) with **crisp artillery stacks** (`0.5–1.2s`: focus/eye anticipation → **CC bind rings** locking a mobile foe → **glare-first target reaction CU** bathed in incoming spell color *before* impact → `1f` white flash / cross-flare pillar → costume scuff wear → quiet aftermath + tiny falling silhouette).
+- **Transitions:** Whiteout/cross-flare cuts (`1–2f`) separating clash smoke from fresh casting phases; light-spill J-cuts (target squinting under off-camera glow before cutting to the caster); dark foreground silhouette wipes framing detonations.
+- **FX & Impact Signature:** **Shape-by-function coding** — flat ornate geometric circles = shields/prep, coaxial shrinking rings = barrel acceleration, compact luminous cuffs = movement binds, **un-inked fluid coiling ribbons** = living elemental control vs. **faceted angular shards** = opposing burst force, neon core script = named-spell cue. Always paint **dual-color ground/robe bounce light** and rim spill across skin, cloth, and target armor (never flat additive glows with zero environment spill!).
+- **Previs & AI Notes:** Never stand motionless charging a long beam against a charging brute without a **CC/bind-ring lock or off-hand barrier beat** first — makes mage casts feel tactically earned. Pair curved soft ribbons against jagged brute/debris shapes for instant figure-ground clarity.
+
 ---
 
-## Anti-Patterns Across ALL 10 Styles
+## Anti-Patterns Across ALL 11 Styles
 1. **Unmotivated zig-zag Dutch tilts (`+18° → -14° → +22°` on static tripods):** Feels seasick, not kinetic. Tie rolls strictly to torque/impact/centripetal bank, and return to **`0°`** for poise, pure horizontal speed, vertical triumph, and plumb-line drops.
 2. **Mixing `Hold` and `Burst` inside one shot/clip:** Breaks pacing control and forces AI video gen to morph mid-fall directly into settled smoke.
 3. **Dead-static cameras during high-torque combat:** Add subtle physical camera inertia (crane rise, lateral dolly, orbital push-in, whip-tilt dive) — static cameras belong to deliberate `Hold` standoffs and `85mm` *ma*.
