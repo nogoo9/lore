@@ -77,6 +77,8 @@ Before generating or stitching any combat shot into a larger film:
 | **Projectile words (`"comet"`, `"orb"`, `"core"`, `"explodes"`, `"rockets"`) on dodge trails** | Triggers the model's energy-blast prior: the dodging character vanishes while their glowing ring detaches into a boomerang orb that loops *back* into the weapon clash. | Never use orb/comet/explosion words for evasion. Require a **100% persistent solid silhouette** moving strictly **away** from impact, a **thin translucent trailing ribbon** strictly from start→landing boots, and **visible landing *before* the weapon strikes**. |
 | **Leaving an empty off-hand unmentioned in opening frames** | Video models hallucinate a stray phantom handle/stick/prop inside the empty off-hand on frames `0.00–0.20s` (especially on two-hand weapon grab transitions), even when the `START` image shows an empty hand. | Explicitly lock opening hand state right beside foot-anchoring: *"in the opening frames (`0.0–0.5s`), the off-hand is a completely EMPTY, open hand/claw with spread fingers — holding NO stick, handle, weapon, or prop."* |
 | **Passing a large close-up raw low-poly 3D MP4 with `START` + `END` keyframes** | Video models can composite/leak the faceted low-poly proxy mesh (cone snouts, cylinder bracers, blocky shoulders) directly onto the 2D character over `0.0–1.2s` before snapping back to anime at `END`. | Once foot-anchored `START` and `END` already lock both poses cleanly (especially in close side profiles), **drop the raw 3D MP4** and interpolate purely from `START` + `END` (or smooth/shade the proxy heavily before passing it). |
+| **Rear-3/4 flank camera overlapping giant's near weapon arm across far shoulder** | 2D image/video editors anchor onto the overlapping silhouette, mirror weapon handedness onto the far arm, and fail to shift the distant small fighter out of the 3D weapon-impact zone. | Replace rear-flank 2-shots with open **low hero-OTS**, **wide establishing**, and **`0.5–1.2s` single-subject/surface inserts** (zero limb overlap across chests!). |
+| **Checking painted keyframes by eye alone (skipping 3D edge-wireframe overlay)** | Image models quietly drop both fighters' feet `8–10%` below Blender's groundline (copying closer style refs) or leave a small fighter inside the giant's impact box. | Always superimpose **neon-cyan 3D edge wireframes + exact UV bounding boxes** over every painted still (`Giant`, `Weapon`, `Hero`, `Boot y%`) before approving video spend. |
 
 ---
 
@@ -87,6 +89,20 @@ Before generating or stitching any combat shot into a larger film:
 - [ ] **Weather & sky match:** Same moon/rift, mist density, and rain/no-rain rule as adjacent reels?
 - [ ] **State continuity:** Does the opponent's end state (standing / fleeing / kneeling / defeated) match the very next shot of the film?
 - [ ] **Palette & line-weight match:** Same luminance floor, saturation, and ink thickness (no `360p` thick-outline pop against `720p` fine ink)?
+
+---
+
+## 6. Smooth 3D Video Refs vs. Low-Poly `START/END` Blocking (ROI Rule)
+
+When deciding whether to invest in higher-detail 3D character models for direct **video-to-video restyle** (e.g., Blender/Unreal playblasts or mocap from Mixamo/Cascadeur fed into Seedance, Kling, Omni, or Wan VACE):
+
+- **Smooth silhouettes matter — AAA textures do not:** Video models already invent fine ink, cloth folds, facial acting, and lighting. What breaks raw 3D video refs is **flat low-poly facets** (cone snouts, blocky calves, cylinder bracers) leaking into 2D ink — *not* missing skin pores or hair strands. Clean SubSurf / auto-rigged base meshes (e.g., image-to-3D meshes cleaned up with Rigify/Mixamo/AccuRIG) shaded in **flat high-contrast cel colors** (or paired with Depth/Outline passes) give ~95% of the benefit at minimal effort.
+- **Stick with `$0` blocky `.blend` → painted `START`/`END` stills** for **locked static `3–4s` cuts** — painted keyframes deliver crisper 2D ink and avoid proxy leaks without rigging overhead.
+- **Upgrade to smooth rigged 3D video refs when you need:**
+  1. **Continuous moving or orbiting cameras** (`START`/`END` stills alone drift in mid-shot perspective),
+  2. **Complex mid-shot 3D spins or tight lateral clashes** (where overlapping limbs trigger mirrored arms or morphs between stills), or
+  3. **Multi-episode cast reuse** across 5+ fights (amortizing one clean rig + mocap workflow).
+- **Motion still beats mesh count:** A smooth high-res model with stiff keyframes still yields stiff animation — always pair upgraded rigs with proper anticipation, weight arcs, and secondary follow-through (or Cascadeur/mocap curves).
 
 ---
 
