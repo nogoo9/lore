@@ -741,8 +741,25 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
         ],
       },
       {
-        id: 'main-cast-sheets',
+        id: 'blood-moon-causeway-sheets',
         num: '02',
+        title: 'Blood Moon Causeway & Familiar Solos',
+        subtitle: 'Character turnarounds, 4.5m riding scale, enemies, and solo sheets for Horlicks and Kopi.',
+        cols: 4,
+        plates: [
+          { src: 'characters/concept/monday-bmc-anchor-2k.webp', title: 'Monday — Blood Moon Causeway', caption: 'Front, profile, and back angles with her twig wand, armillary sphere, and violet magic-clad left fist.', meta: '2048×1143', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/horlicks-bmc-anchor-2k.webp', title: 'Horlicks — Blood Moon Causeway', caption: 'Quadruped travel angles in his patched olive sweater with leather saddle, sewn-shut mouth, and ear expressions.', meta: '1344×756', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/kopi-bmc-anchor-2k.webp', title: 'Kopi — Blood Moon Causeway', caption: '0.3m stitched tuxedo cat doll with curved claws, seam patches, flight pose, and yellow laser eye beams.', meta: '2048×1143', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/wererat-bmc-anchor-2k.webp', title: 'Wererat — Blood Moon Causeway', caption: 'Skull-masked bipedal dagger stance and quadruped chase poses next to 1.5m Monday.', meta: '1344×756', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/rat-ogre-turnaround-v2-2k.webp', title: 'Rat Ogre — 9m Scale', caption: 'Pale armored brute with spiked pauldrons and war mace beside 6m Horlicks and 1.5m Monday.', meta: '2048×1152', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/monday-riding-horlicks-kopi-4.5m-v2-2k.webp', title: '4.5m Mounted Scale', caption: 'Four-legged riding scale pairing 0.3m Kopi, 1.5m Monday, and 4.5m Horlicks with saddle hardware.', meta: '2048×1152', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/giant-horlicks-turnaround-2k.webp', title: 'Horlicks — Giant Mode (3.2m Solo)', caption: 'Standing turnaround in 3.2m bipedal form with amber and violet button eyes and brass gas lantern.', meta: '2048×1152', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+          { src: 'characters/concept/kopi-turnaround-v3-2k.webp', title: 'Kopi — Solo Turnaround', caption: '0.3m tuxedo familiar with yellow X-stitched button eyes, curved claws, flight pose, and laser eye beams.', meta: '2048×1143', sourceHref: '/characters/monday/', sourceLabel: 'Monday' },
+        ],
+      },
+      {
+        id: 'main-cast-sheets',
+        num: '03',
         title: 'Anorien, Paz Eterna, Dark Knight & Echoes',
         subtitle: 'Primary character sheets and alternate costume studies.',
         cols: 4,
@@ -759,7 +776,7 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
       },
       {
         id: 'puppeteer-sheets',
-        num: '03',
+        num: '04',
         title: 'Desire’s Puppeteer Variants',
         subtitle: 'Four costume iterations spanning chained stage attire to jester courtier armor.',
         cols: 4,
@@ -772,7 +789,7 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
       },
       {
         id: 'tree-sprite-sheets',
-        num: '04',
+        num: '05',
         title: 'The Three Tree Sprites',
         subtitle: 'Adult, teen, and child woodland sprites plus their alternate bark material sheets.',
         cols: 3,
@@ -788,7 +805,7 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
       },
       {
         id: 'companion-sheets',
-        num: '05',
+        num: '06',
         title: 'Companion Realms & Group Appendix',
         subtitle: 'Turnarounds for Princess Xia, E2bi, Novel, Megan, Lance, and the theater appendix.',
         cols: 3,
