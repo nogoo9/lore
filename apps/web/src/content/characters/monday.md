@@ -249,6 +249,13 @@ order: 12
 featured: false
 summary: "A deadpan witch (Mandarin: 曜一, 白晝聖女) who wears black flannel, has actual night blindness, and travels with two stitched cat dolls: Kopi (饼, floating at 0.3 meters) and Horlicks (多, 3.2m bipedal Giant Mode or 4.5m Colossal Mode in bipedal or 4-legged riding mode)."
 featuredFilms:
+  - youtubeId: "8C-z51nptg4"
+    title: "NOONBREAK · A Fresh New Day (破晓・新岁)"
+    duration: "1:10"
+    posterKey: "films/noonbreak-2027-poster.webp"
+    filmSlug: "noonbreak-2027"
+    badges: ["Dual Audio (EN / 中文)", "1080p · 24fps", "New Year 2027 OP"]
+    summary: "Dual-audio 1080p anime opening featuring all ten signature moves (月牙 through 破曉) with 曜一, 多, and 饼 under midnight-to-dawn fireworks, adapting eterna2's 1999 poem A Fresh New Day. Use YouTube's gear menu (Audio track) to switch between English and Mandarin."
   - youtubeId: "bWAPFguy5bI"
     title: "曜一 · 白晝聖女 — 角色介紹 PV (Monday: The Daylight Witch)"
     duration: "0:53"
@@ -301,7 +308,7 @@ She loses all discipline around cats. If one looks mildly put out, she drops her
 
 Paz Eterna is the sole exception to her flat expression. She keeps speeches out of it. Instead she holds a sunny spot out of the breeze, brings extra lanterns once evening drops, and tells Kopi to behave when Paz Eterna stops by. On dark marsh crossings where her night sight fails her, she rides Horlicks above the mud rather than picking her way across on foot.
 
-She stars in the graphic novel [***Nightmare in Nyctophobia***](/novels/nightmare-in-nyctophobia/), appears with both familiars in the short films [***曜一 · 白晝聖女 — 角色介紹 PV***](/films/?film=monday-yaoyi-daylight-saintess-pv) (`0:53` dual-audio `1080p` PV), [***Dreams in Dark***](/films/?film=dreams-in-dark) (`0:54` visual poem, also in [Mandarin / 暗夜之梦](/films/?film=dreams-in-dark-zh)), [***Monday — The Daylight Witch***](/films/?film=monday-daylight-witch-intro) (`0:20` character intro PV), [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush), [***Curfew on Cobblestone Street***](/films/?film=curfew-on-cobblestone-street) (`0:21`), and [***Curfew on Cobblestone Street v2***](/films/?film=curfew-on-cobblestone-street-noir) (`0:54`), investigates the post-curfew theft in the short story [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/), and grafts Paz Eterna's ivory right arm in [***The Whispering Hand***](/fiction/the-whispering-hand/).
+She stars in the graphic novel [***Nightmare in Nyctophobia***](/novels/nightmare-in-nyctophobia/), appears with both familiars in the short films [***NOONBREAK · A Fresh New Day (破晓・新岁)***](/films/?film=noonbreak-2027) (`1:10` dual-audio `1080p` New Year 2027 OP), [***曜一 · 白晝聖女 — 角色介紹 PV***](/films/?film=monday-yaoyi-daylight-saintess-pv) (`0:53` dual-audio `1080p` PV), [***Dreams in Dark***](/films/?film=dreams-in-dark) (`0:54` visual poem, also in [Mandarin / 暗夜之梦](/films/?film=dreams-in-dark-zh)), [***Monday — The Daylight Witch***](/films/?film=monday-daylight-witch-intro) (`0:20` character intro PV), [***Monday — Blood Moon Ambush***](/films/?film=monday-blood-moon-ambush), [***Curfew on Cobblestone Street***](/films/?film=curfew-on-cobblestone-street) (`0:21`), and [***Curfew on Cobblestone Street v2***](/films/?film=curfew-on-cobblestone-street-noir) (`0:54`), investigates the post-curfew theft in the short story [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/), and grafts Paz Eterna's ivory right arm in [***The Whispering Hand***](/fiction/the-whispering-hand/).
 
 In *Nightmare in Nyctophobia* (where the cast sheet also calls her **The Daytime Witch**), she works as an independent rogue occultist and infiltrator. She carries a gnarled twig wand that casts violet-magenta psychic magic, her **KIBBLES FOR KOPI** crossbody satchel, and hanging cat charms. Severe night blindness leaves her unable to see in true darkness, even when her expression stays flat through the raid.
 
