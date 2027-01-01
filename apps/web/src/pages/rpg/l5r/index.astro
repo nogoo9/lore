@@ -80,7 +80,7 @@ const ownedEditions = [
       <circle cx="96" cy="18" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.85" />
     </svg>
     <p class="eyebrow">
-      <a href="/rpg/" style="color: var(--l5r-gold);">RPG Archives</a>
+      <span style="color: var(--l5r-gold);">Campaigns</span>
       <span> · Rokugan · {entries.length} Entries · ~{Math.round(totalWords / 1000)}k words</span>
     </p>
     <h1>Legend of the Five Rings</h1>
@@ -92,10 +92,7 @@ const ownedEditions = [
 
   <nav class="anthology-nav-bar" aria-label="RPG archives">
     <div class="anthology-bar-top">
-      <div class="anthology-tabs" role="tablist" aria-label="RPG collections">
-        <a class="anthology-tab" href="/rpg/">
-          All Campaigns <span>2</span>
-        </a>
+      <div class="anthology-tabs" role="tablist" aria-label="Campaign collections">
         <a class="anthology-tab" href="/rpg/thelandria/">
           Thelandria <span>{thelandriaEntries.length}</span>
         </a>

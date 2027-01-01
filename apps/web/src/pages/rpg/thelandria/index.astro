@@ -34,8 +34,7 @@ const chipItems = grouped.map((g) => ({
 >
   <section class="page-hero">
     <p class="eyebrow">
-      <a href="/rpg/" style="color: var(--gold);">RPG Archives</a>
-      <span> · Tabletop Campaign Archive · {entries.length} Chapters · ~{Math.round(totalWords / 1000)}k words · ~{totalMinutes} min read</span>
+      <span>Campaigns · {entries.length} Chapters · ~{Math.round(totalWords / 1000)}k words · ~{totalMinutes} min read</span>
     </p>
     <h1>Thelandria</h1>
     <p>
@@ -47,10 +46,7 @@ const chipItems = grouped.map((g) => ({
 
   <nav class="anthology-nav-bar" aria-label="RPG sections and arc filters">
     <div class="anthology-bar-top">
-      <div class="anthology-tabs" role="tablist" aria-label="RPG collections">
-        <a class="anthology-tab" href="/rpg/">
-          All Campaigns <span>2</span>
-        </a>
+      <div class="anthology-tabs" role="tablist" aria-label="Campaign collections">
         <a class="anthology-tab is-active" href="/rpg/thelandria/" aria-current="page">
           Thelandria <span>{entries.length}</span>
         </a>
