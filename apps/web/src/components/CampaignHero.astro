@@ -6,9 +6,18 @@ interface Props {
   title: string;
   accentColor?: string;
   campaignId?: string;
+  bannerSrc?: string;
+  bannerAlt?: string;
 }
 
-const { meta, title, accentColor = 'var(--gold)', campaignId } = Astro.props;
+const {
+  meta,
+  title,
+  accentColor = 'var(--gold)',
+  campaignId,
+  bannerSrc,
+  bannerAlt = '',
+} = Astro.props;
 
 const idx = campaignId ? CAMPAIGNS.findIndex((c) => c.id === campaignId) : -1;
 const hasSiblings = idx >= 0 && CAMPAIGNS.length > 1;
@@ -17,14 +26,31 @@ const nextCampaign = hasSiblings ? CAMPAIGNS[(idx + 1) % CAMPAIGNS.length] : nul
 ---
 
 <section
-  class:list={['page-hero', 'campaign-hero', !hasSiblings && 'campaign-hero--solo']}
+  class:list={[
+    'page-hero',
+    'campaign-hero',
+    !hasSiblings && 'campaign-hero--solo',
+    bannerSrc ? 'campaign-hero--has-banner' : 'campaign-hero--vignette',
+  ]}
   style={`--campaign-accent: ${accentColor};`}
 >
+  {bannerSrc && (
+    <img
+      class="campaign-hero__banner"
+      src={bannerSrc}
+      alt={bannerAlt}
+      aria-hidden={bannerAlt ? undefined : 'true'}
+      loading="eager"
+      decoding="async"
+    />
+  )}
+
   {prevCampaign && (
     <a
       class="campaign-hero__edge campaign-hero__edge--prev"
       href={prevCampaign.href}
       rel="prev"
+      data-campaign-nav-dir="prev"
       aria-label={`Previous campaign: ${prevCampaign.label}`}
       title={`Previous: ${prevCampaign.label}`}
     >
@@ -52,6 +78,7 @@ const nextCampaign = hasSiblings ? CAMPAIGNS[(idx + 1) % CAMPAIGNS.length] : nul
       class="campaign-hero__edge campaign-hero__edge--next"
       href={nextCampaign.href}
       rel="next"
+      data-campaign-nav-dir="next"
       aria-label={`Next campaign: ${nextCampaign.label}`}
       title={`Next: ${nextCampaign.label}`}
     >
@@ -61,27 +88,130 @@ const nextCampaign = hasSiblings ? CAMPAIGNS[(idx + 1) % CAMPAIGNS.length] : nul
   )}
 </section>
 
+<script>
+  const DIR_KEY = 'lore-campaign-nav-dir';
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-campaign-nav-dir]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const dir = link.dataset.campaignNavDir;
+      if (dir === 'prev' || dir === 'next') {
+        try {
+          sessionStorage.setItem(DIR_KEY, dir);
+        } catch {
+          // ignore storage errors in restricted contexts
+        }
+      }
+    });
+  });
+
+  type ViewTransitionLike = { types?: { add: (name: string) => void } };
+
+  window.addEventListener('pageswap', (event) => {
+    const vt = (event as Event & { viewTransition?: ViewTransitionLike }).viewTransition;
+    if (!vt?.types) return;
+    try {
+      const dir = sessionStorage.getItem(DIR_KEY);
+      if (dir === 'prev' || dir === 'next') {
+        vt.types.add(`campaign-${dir}`);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  });
+
+  window.addEventListener('pagereveal', (event) => {
+    const vt = (event as Event & { viewTransition?: ViewTransitionLike }).viewTransition;
+    let dir: string | null = null;
+    try {
+      dir = sessionStorage.getItem(DIR_KEY);
+      sessionStorage.removeItem(DIR_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    if (vt?.types && (dir === 'prev' || dir === 'next')) {
+      vt.types.add(`campaign-${dir}`);
+    }
+  });
+</script>
+
 <style>
   .campaign-hero {
+    position: relative;
     display: grid;
     grid-template-columns: clamp(8rem, 12.5vw, 11rem) minmax(0, 1fr) clamp(8rem, 12.5vw, 11rem);
     align-items: stretch;
+    min-height: 212px;
     padding: 0;
+    margin-bottom: 1.25rem;
     text-align: center;
+    overflow: hidden;
+    view-transition-name: campaign-hero;
   }
 
   .campaign-hero--solo {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .campaign-hero--vignette::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 70% 85% at 50% 48%,
+      rgba(8, 12, 11, 0.24) 0%,
+      transparent 74%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .campaign-hero--has-banner {
+    border: 1px solid color-mix(in srgb, var(--campaign-accent) 26%, var(--border));
+    border-radius: var(--radius);
+    background: #0c1012;
+  }
+
+  .campaign-hero--has-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 11, 14, 0.56) 0%,
+      rgba(8, 11, 14, 0.68) 55%,
+      rgba(8, 11, 14, 0.78) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .campaign-hero__banner {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    z-index: 0;
+  }
+
   .campaign-hero__body {
-    padding: 2.25rem 1.25rem 2rem;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem 1.85rem;
     min-width: 0;
   }
 
   .campaign-hero__emblem {
     display: flex;
+    align-items: center;
     justify-content: center;
+    height: 44px;
     margin: 0 auto 0.65rem;
     filter: drop-shadow(0 0 10px color-mix(in srgb, currentColor 28%, transparent));
   }
@@ -96,6 +226,8 @@ const nextCampaign = hasSiblings ? CAMPAIGNS[(idx + 1) % CAMPAIGNS.length] : nul
   }
 
   .campaign-hero__edge {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 0.4rem;

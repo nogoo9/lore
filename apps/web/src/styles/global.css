@@ -7252,3 +7252,168 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
 .prose-shell[data-theme='parchment'] .colophon-card__fine {
   border-top-color: var(--parchment-border);
 }
+
+/* ---------- Campaign Sub-Nav & Cross-Page Transitions ---------- */
+.campaign-subnav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0.6rem 1rem;
+  margin: 0 0 1.75rem;
+  border: 1px solid var(--campaign-subnav-border, var(--border));
+  border-radius: var(--radius);
+  background: var(--campaign-subnav-bg, var(--surface));
+  scroll-margin-top: 72px;
+  view-transition-name: campaign-subnav;
+}
+
+.campaign-subnav__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.5rem;
+}
+
+.campaign-subnav__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0.36rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.79rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.campaign-subnav__pill:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.campaign-subnav .filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  border-bottom: none;
+}
+
+.campaign-subnav .filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  line-height: 1.2;
+}
+
+@media (max-width: 680px) {
+  .campaign-subnav {
+    min-height: 58px;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .campaign-subnav__pill,
+  .campaign-subnav .filter-chip {
+    min-height: 36px;
+    padding: 0.42rem 0.78rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-old(campaign-subnav),
+  ::view-transition-new(campaign-subnav) {
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-old(campaign-hero),
+  ::view-transition-new(campaign-hero) {
+    animation-duration: 280ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-group(site-header),
+  ::view-transition-group(campaign-subnav),
+  ::view-transition-group(campaign-hero) {
+    animation-duration: 260ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html:active-view-transition-type(campaign-next)::view-transition-old(campaign-hero) {
+    animation-name: campaign-slide-out-left;
+  }
+
+  html:active-view-transition-type(campaign-next)::view-transition-new(campaign-hero) {
+    animation-name: campaign-slide-in-right;
+  }
+
+  html:active-view-transition-type(campaign-prev)::view-transition-old(campaign-hero) {
+    animation-name: campaign-slide-out-right;
+  }
+
+  html:active-view-transition-type(campaign-prev)::view-transition-new(campaign-hero) {
+    animation-name: campaign-slide-in-left;
+  }
+
+  @keyframes campaign-slide-out-left {
+    to {
+      opacity: 0;
+      transform: translateX(-28px);
+    }
+  }
+
+  @keyframes campaign-slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(28px);
+    }
+  }
+
+  @keyframes campaign-slide-out-right {
+    to {
+      opacity: 0;
+      transform: translateX(28px);
+    }
+  }
+
+  @keyframes campaign-slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-28px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaign-subnav__pill {
+    transition: none;
+  }
+}

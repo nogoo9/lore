@@ -84,13 +84,13 @@ const ownedEditions = [
     Backstory short stories, vignettes, and character sheets from a July 2000 Rokugan campaign.
   </CampaignHero>
 
-  <nav class="anthology-nav-bar l5r-local-nav" aria-label="On this page">
-    <div class="l5r-jump-links">
-      <a href="#intro">01 Intro</a>
-      <a href="#stories">02 Stories</a>
-      <a href="#sheets">03 Sheets</a>
-      <a href="#concept-art">04 Artwork</a>
-      <a href="#shelf">05 Shelf</a>
+  <nav class="campaign-subnav l5r-local-nav" aria-label="On this page">
+    <div class="campaign-subnav__links l5r-jump-links">
+      <a class="campaign-subnav__pill" href="#intro">01 Intro</a>
+      <a class="campaign-subnav__pill" href="#stories">02 Stories</a>
+      <a class="campaign-subnav__pill" href="#sheets">03 Sheets</a>
+      <a class="campaign-subnav__pill" href="#concept-art">04 Artwork</a>
+      <a class="campaign-subnav__pill" href="#shelf">05 Shelf</a>
     </div>
   </nav>
 
@@ -498,30 +498,16 @@ const ownedEditions = [
   }
 
   .l5r-local-nav {
-    padding: 0.65rem 1rem;
-  }
-
-  .l5r-jump-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35rem 1.05rem;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.04em;
-  }
-
-  .l5r-jump-links a {
-    color: var(--muted);
-    white-space: nowrap;
-    padding-block: 0.2rem;
-    transition: color 140ms ease;
+    --campaign-subnav-bg: var(--l5r-lacquer);
+    --campaign-subnav-border: var(--l5r-border);
+    backdrop-filter: blur(6px);
   }
 
   .l5r-jump-links a:hover,
   .l5r-jump-links a:focus-visible {
-    color: var(--l5r-gold);
+    border-color: var(--l5r-gold);
+    color: #f7eed6;
+    background: linear-gradient(180deg, rgba(27, 77, 62, 0.56), rgba(16, 38, 30, 0.78));
   }
 
   .l5r-intro {

@@ -44,14 +44,14 @@ const chipItems = grouped.map((g) => ({
     Early-2000s D&amp;D (2e–3.5e) campaign stories written with friends, plus the <em>Chronicles of FIAP</em> side story.
   </CampaignHero>
 
-  <div class="anthology-nav-bar thelandria-filter-bar">
+  <nav class="campaign-subnav thelandria-filter-bar" aria-label="Filter chapters by arc">
     <FilterChips
       label="Filter Thelandria chapters by arc"
       total={entries.length}
       items={chipItems}
       dataAttr="data-arc-filter"
     />
-  </div>
+  </nav>
 
   <section class="band" id="intro" style="padding-top: 0;">
     <SectionHead num="01" title="About Thelandria" />
