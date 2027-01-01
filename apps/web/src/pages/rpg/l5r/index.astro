@@ -56,7 +56,7 @@ const ownedEditions = [
 
 <BaseLayout
   title="Legend of the Five Rings — RPG Archive"
-  description="Introduction to Legend of the Five Rings (Rokugan), early messageboard RPG stories featuring Mirumoto Mairu, and the Tamori Dudigong character sheet."
+  description="Introduction to Legend of the Five Rings (Rokugan), early messageboard RPG stories featuring Mirumoto Mairu, and character sheets for Tamori Dudigong and Bayushii Kanashii."
 >
   <section class="page-hero">
     <p class="eyebrow">
@@ -66,8 +66,8 @@ const ownedEditions = [
     <h1>Legend of the Five Rings</h1>
     <p>
       Online messageboard roleplaying stories from July 2000 set in the Emerald Empire of Rokugan,
-      featuring <strong>Mirumoto Mairu</strong> and the Dragon Clan character sheet for
-      <strong>Tamori Dudigong</strong>.
+      featuring <strong>Mirumoto Mairu</strong> and character sheets for
+      <strong>Tamori Dudigong</strong> and <strong>Bayushii Kanashii</strong>.
     </p>
   </section>
 
@@ -246,7 +246,11 @@ const ownedEditions = [
                   {entry.data.clan && <span class="pill">{entry.data.clan}</span>}
                 </div>
                 <p class="l5r-row__sub">{entry.data.subtitle}</p>
-                <p class="l5r-row__authors">Includes poster, animation turnaround sheet &amp; full backstory</p>
+                <p class="l5r-row__authors">
+                  {entry.id === '04-tamori-dudigong'
+                    ? 'Includes poster, animation turnaround sheet & full backstory'
+                    : 'Includes poster, rings, traits, techniques, advantages, disadvantages, wounds & skills'}
+                </p>
               </div>
               <div class="l5r-row__meta">
                 <span>Dossier</span>

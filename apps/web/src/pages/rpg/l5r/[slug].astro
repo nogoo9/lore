@@ -165,4 +165,45 @@ const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
     border-top-color: var(--parchment-border);
     color: var(--parchment-muted);
   }
+
+  :global(.prose-shell table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0 1.5rem;
+    font-size: 0.92rem;
+    border: 1px solid var(--border);
+  }
+
+  :global(.prose-shell th),
+  :global(.prose-shell td) {
+    padding: 0.5rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  :global(.prose-shell thead th) {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border));
+  }
+
+  :global(.prose-shell tbody tr:last-child td) {
+    border-bottom: none;
+  }
+
+  :global(.prose-shell[data-theme='parchment'] table),
+  :global(.prose-shell[data-theme='parchment'] th),
+  :global(.prose-shell[data-theme='parchment'] td) {
+    border-color: var(--parchment-border);
+  }
+
+  :global(.prose-shell[data-theme='parchment'] thead th) {
+    color: var(--crimson);
+    background: rgba(91, 83, 73, 0.07);
+    border-bottom-color: color-mix(in srgb, var(--crimson) 35%, var(--parchment-border));
+  }
 </style>

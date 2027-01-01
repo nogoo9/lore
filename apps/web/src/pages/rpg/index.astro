@@ -83,7 +83,7 @@ const l5rSheets = l5rEntries.filter((e) => e.data.kind === 'Character Sheet').le
     <SectionHead
       num="02"
       title="Legend of the Five Rings — Rokugan"
-      meta={`${l5rStories} stories · ${l5rSheets} character sheet · ~${Math.round(l5rWords / 1000)}k words`}
+      meta={`${l5rStories} stories · ${l5rSheets} character ${l5rSheets === 1 ? 'sheet' : 'sheets'} · ~${Math.round(l5rWords / 1000)}k words`}
     />
     <div class="gallery-companion-strip rpg-companion rpg-companion--l5r">
       <a class="rpg-companion__thumb sheen-cover rpg-companion__thumb--portrait" href="/rpg/l5r/">
