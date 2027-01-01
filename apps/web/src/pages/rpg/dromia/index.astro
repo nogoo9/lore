@@ -4,6 +4,11 @@ import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CampaignHero from '../../../components/CampaignHero.astro';
 import SectionHead from '../../../components/SectionHead.astro';
+import { resolveMedia as resolve } from '../../../lib/media';
+
+const FACE_THUMB_BY_ID: Record<string, string> = {
+  '02-myra': 'rpg/dromia/myra-1999-face-v1.webp',
+};
 
 const entries = (await getCollection('dromia')).sort((a, b) => a.data.order - b.data.order);
 const mainStories = entries.filter((e) => e.data.group === 'stories' && e.data.kind === 'PBEM Thread');
@@ -108,9 +113,20 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
         {separateCampaigns.map((entry, idx) => {
           const readMin = estimateReadingMinutes(entry.body ?? '');
           const words = countWords(entry.body ?? '');
+          const thumb = FACE_THUMB_BY_ID[entry.id];
           return (
-            <a class="dromia-row" href={`/rpg/dromia/${entry.id}/`}>
+            <a class:list={['dromia-row', thumb && 'dromia-row--with-portrait']} href={`/rpg/dromia/${entry.id}/`}>
               <span class="dromia-row__num">{String(idx + 1).padStart(2, '0')}</span>
+              {thumb && (
+                <div class="dromia-row__portrait">
+                  <img
+                    src={resolve(thumb)}
+                    alt={`${entry.data.title} facial portrait`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              )}
               <div class="dromia-row__main">
                 <div class="dromia-row__title-line">
                   <span class="dromia-row__title">{entry.data.title}</span>
@@ -293,6 +309,27 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
     background: rgba(140, 180, 232, 0.08);
   }
 
+  .dromia-row--with-portrait {
+    grid-template-columns: 2.2rem 72px minmax(0, 1fr) auto;
+  }
+
+  .dromia-row__portrait {
+    aspect-ratio: 1 / 1;
+    width: 72px;
+    border-radius: calc(var(--radius-sm) - 2px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #141216;
+  }
+
+  .dromia-row__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+  }
+
   .dromia-row:last-child {
     border-bottom: 0;
   }
@@ -359,6 +396,18 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
       flex-direction: row;
       gap: 0.7rem;
       align-items: center;
+    }
+
+    .dromia-row--with-portrait {
+      grid-template-columns: 2rem 58px minmax(0, 1fr);
+    }
+
+    .dromia-row__portrait {
+      width: 58px;
+    }
+
+    .dromia-row--with-portrait .dromia-row__meta {
+      grid-column: 3;
     }
   }
 </style>

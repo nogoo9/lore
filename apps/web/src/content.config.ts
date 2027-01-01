@@ -298,6 +298,8 @@ const dromia = defineCollection({
     source: z.string(),
     summary: z.string(),
     note: z.string().optional(),
+    cover: z.string().optional(),
+    coverAlt: z.string().default(''),
   }),
 });
 

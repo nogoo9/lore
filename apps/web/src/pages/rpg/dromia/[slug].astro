@@ -4,7 +4,7 @@ import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import EntryPager from '../../../components/EntryPager.astro';
 import ReaderShell from '../../../components/ReaderShell.astro';
-import { rewriteMediaUrls } from '../../../lib/media';
+import { rewriteMediaUrls, resolveMedia as resolve } from '../../../lib/media';
 import { buildMarginToc } from '../../../lib/margin-toc';
 
 export async function getStaticPaths() {
@@ -53,6 +53,26 @@ const [overviewHtml, statsHtml] = hasStatsTab
       <span class="dromia-note__kicker">Note</span>
       <p>{entry.data.note}</p>
     </aside>
+  )}
+
+  {entry.data.cover && (
+    <figure
+      class="dromia-poster-frame"
+      data-lightbox-src={resolve(entry.data.cover)}
+      data-lightbox-title={entry.data.title}
+      data-lightbox-caption={entry.data.coverAlt || entry.data.subtitle}
+    >
+      <img
+        src={resolve(entry.data.cover)}
+        alt={entry.data.coverAlt || entry.data.title}
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption class="dromia-poster-frame__cap">
+        <span>Original 1999 digital artwork</span>
+        <span>Swamp of the Dead</span>
+      </figcaption>
+    </figure>
   )}
 
   {hasStatsTab && (
@@ -212,6 +232,44 @@ const [overviewHtml, statsHtml] = hasStatsTab
     margin: 0;
     color: var(--text-soft);
     line-height: 1.55;
+  }
+
+  .dromia-poster-frame {
+    max-width: 380px;
+    margin: 0 auto 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    cursor: zoom-in;
+  }
+
+  .dromia-poster-frame img {
+    width: 100%;
+    display: block;
+  }
+
+  .dromia-poster-frame__cap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid var(--border);
+  }
+
+  .dromia-poster-frame__cap a {
+    color: #8cb4e8;
+    text-decoration: none;
+  }
+
+  .dromia-poster-frame__cap a:hover {
+    text-decoration: underline;
   }
 
   :global([data-dromia-panel] table),

@@ -8,6 +8,8 @@ date: "1998"
 source: "Dromia — Myra Campaign"
 summary: "Teleported into the Swamp of the Dead with nervous troops, the dark elven commander Myra contemplates her high priest's mission as something wakes beneath the water."
 note: "From a separate PBEM campaign set in Dromia. Only this opening scene survives; original 1998 text kept verbatim."
+cover: "rpg/dromia/myra-1999-v1.webp"
+coverAlt: "Myra — original 1999 digital illustration by William Teo showing the dark elven commander in the Swamp of the Dead"
 ---
 
 It was night, a seemingly peaceful one. Other than the occasional insects, the swamp seemed devoid of life. Trees after trees flooded by murky waters spread for several miles before a solid land could be seen. This vast swamp was known as the swamp of the dead. A name well earned. And this night, it was going to earn its dark reputation again. A bloodshot eye opened, fingers twitched… Something had awakened! The swamp had sensed the presence of uninvited life.
