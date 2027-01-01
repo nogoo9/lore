@@ -21,10 +21,18 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
   title="Woldian Games — RPG Archive"
   description="Mid-2000s to early-2010s play-by-post characters and stories from Woldian Games (The Wold), led by Anrete Nanoc in the Uncharted Lands."
 >
+  <div
+    class="wold-theme-backdrop"
+    aria-hidden="true"
+    style={`background-image: linear-gradient(180deg, rgba(16, 12, 9, 0.34) 0%, rgba(20, 15, 11, 0.44) 52%, rgba(15, 11, 8, 0.62) 100%), url('${resolve('rpg/woldian/wold-backdrop-v1.webp')}');`}
+  ></div>
+
+  <div class="wold-page-shell">
   <CampaignHero
     campaignId="woldian"
     meta="D&D 3.5e / Pathfinder · The Wold"
     title="Woldian Games"
+    accentColor="var(--wold-amber)"
   >
     <svg slot="emblem" viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true">
       <circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="1.35" opacity="0.6" />
@@ -65,7 +73,7 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
         </p>
         <div class="campaign-context-card__links">
           <a
-            class="btn btn-sm"
+            class="btn btn-sm wold-official-btn"
             href="https://www.woldiangames.com"
             target="_blank"
             rel="noopener noreferrer"
@@ -246,21 +254,87 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
       </figure>
     </div>
   </section>
+  </div>
 </BaseLayout>
 
 <style>
+  :global(body:has(.wold-theme-backdrop)) {
+    background: transparent;
+  }
+
+  .wold-theme-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #14100d;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .wold-page-shell {
+    --wold-amber: #e2a246;
+    --wold-crimson: #a23228;
+    --wold-steel: #929ca6;
+    --wold-oak: rgba(20, 15, 12, 0.80);
+    --wold-border: rgba(226, 162, 70, 0.34);
+    position: relative;
+    z-index: 1;
+  }
+
+  .wold-page-shell :global(.campaign-hero h1) {
+    color: #f6e9d5;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.68), 0 0 1px rgba(226, 162, 70, 0.45);
+  }
+
+  .wold-page-shell :global(.section-head) {
+    border-bottom-color: rgba(226, 162, 70, 0.28);
+  }
+
+  .wold-page-shell :global(.section-num) {
+    color: var(--wold-amber);
+  }
+
+  .wold-page-shell :global(.info-panel) {
+    background: var(--wold-oak);
+    border-color: var(--wold-border);
+    border-top: 1px solid rgba(226, 162, 70, 0.42);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  }
+
+  .wold-official-btn {
+    border-color: rgba(226, 162, 70, 0.56);
+    color: #f8ebd6;
+    background: linear-gradient(180deg, rgba(162, 50, 40, 0.68), rgba(108, 30, 24, 0.88));
+  }
+
+  .wold-official-btn:hover,
+  .wold-official-btn:focus-visible {
+    border-color: var(--wold-amber);
+    color: #fff6e6;
+    background: linear-gradient(180deg, rgba(196, 118, 36, 0.72), rgba(138, 66, 20, 0.90));
+  }
+
+  .wold-page-shell .woldian-local-nav {
+    --campaign-subnav-bg: var(--wold-oak);
+    --campaign-subnav-border: var(--wold-border);
+    backdrop-filter: blur(6px);
+  }
+
   .woldian-jump-links a:hover,
   .woldian-jump-links a:focus-visible {
-    border-color: var(--gold);
-    color: var(--text);
-    background: var(--gold-soft);
+    border-color: var(--wold-amber);
+    color: #f8ebd6;
+    background: linear-gradient(180deg, rgba(162, 50, 40, 0.50), rgba(92, 28, 22, 0.72));
   }
 
   .woldian-intro {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    border-left: 3px solid var(--gold);
+    border-left: 3px solid var(--wold-crimson);
   }
 
   .woldian-intro p {
@@ -277,9 +351,12 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
   .woldian-index-list {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--border);
+    border: 1px solid var(--wold-border);
+    border-top: 1px solid rgba(226, 162, 70, 0.42);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--wold-oak);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
     overflow: hidden;
   }
 
@@ -293,6 +370,11 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
     color: var(--text);
     border-bottom: 1px solid var(--border);
     transition: background-color 140ms ease;
+  }
+
+  .woldian-row:hover,
+  .woldian-row:focus-visible {
+    background: rgba(162, 50, 40, 0.22);
   }
 
   .woldian-row--with-portrait {
@@ -320,15 +402,10 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
     border-bottom: 0;
   }
 
-  .woldian-row:hover,
-  .woldian-row:focus-visible {
-    background: color-mix(in srgb, var(--gold) 7%, transparent);
-  }
-
   .woldian-row__num {
     font-family: var(--font-mono);
     font-size: 0.85rem;
-    color: var(--gold);
+    color: var(--wold-amber);
     padding-top: 0.16rem;
   }
 
@@ -393,9 +470,12 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
 
   .woldian-art-card {
     margin: 0;
-    border: 1px solid var(--border);
+    border: 1px solid var(--wold-border);
+    border-top: 1px solid rgba(226, 162, 70, 0.42);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: var(--wold-oak);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
     overflow: hidden;
     cursor: zoom-in;
     transition: border-color 140ms ease, transform 140ms ease;
@@ -403,7 +483,7 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
 
   .woldian-art-card:hover,
   .woldian-art-card:focus-visible {
-    border-color: var(--gold);
+    border-color: var(--wold-amber);
     transform: translateY(-2px);
   }
 
