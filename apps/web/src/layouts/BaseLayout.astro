@@ -67,6 +67,7 @@ const modeLabel = isRemoteMedia(MEDIA_BASE_URL) ? 'Cloudflare R2' : 'Local Archi
 
             <div class="footer-col">
               <h2 class="footer-col__heading">Campaigns</h2>
+              <a href="/rpg/">All Campaigns</a>
               {CAMPAIGNS.map((c) => (
                 <a href={c.href} aria-label={c.shortLabel !== c.label ? c.label : undefined}>
                   {c.shortLabel}

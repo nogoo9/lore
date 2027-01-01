@@ -1,0 +1,322 @@
+---
+import { getCollection } from 'astro:content';
+import { countWords } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { resolveMedia as resolve } from '../../lib/media';
+
+const [thelandriaAll, thelandriaCast, dromiaAll, l5rAll, woldianAll] = await Promise.all([
+  getCollection('thelandria'),
+  getCollection('thelandriaCast'),
+  getCollection('dromia'),
+  getCollection('l5r'),
+  getCollection('woldian'),
+]);
+
+const thelandriaMain = thelandriaAll.filter((e) => e.data.arc !== 'fiap');
+const fiapEntries = thelandriaAll.filter((e) => e.data.arc === 'fiap');
+const thelandriaMainWords = thelandriaMain.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
+const fiapWords = fiapEntries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
+const dromiaWords = dromiaAll.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
+const l5rWords = l5rAll.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
+const woldianWords = woldianAll.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
+
+const thelandriaFamily = [
+  {
+    href: '/rpg/thelandria/',
+    badge: 'Main Tabletop · 2000–2002',
+    badgeClass: 'pill pill-gold',
+    title: 'Thelandria',
+    system: 'D&D 2e–3.5e · Peace Centre',
+    img: 'rpg/thelandria/girls-of-thelandria-v1-thumb.webp',
+    imgAlt: 'The Girls of Thelandria watercolor artwork',
+    imgPos: 'center 25%',
+    contain: false,
+    summary:
+      'The core real-life tabletop campaign around Polan, guild assassins, cursed rings, the Mold Queen alternate timeline, and post-campaign epilogues.',
+    meta: `${thelandriaMain.length} chapters · ${thelandriaCast.length + 3} cast · ~${Math.round(thelandriaMainWords / 1000)}k words`,
+    cta: 'Open Thelandria →',
+    accent: 'var(--gold)',
+  },
+  {
+    href: '/rpg/thelandria/fiap/',
+    badge: 'Side Campaign · 2000',
+    badgeClass: 'pill pill-gold',
+    title: 'Chronicles of FIAP',
+    system: 'Same World · Comedic Arena Serial',
+    img: 'rpg/thelandria/chibi-fiap-lineup-by-sandara-v1.webp',
+    imgAlt: 'FIAP party chibi lineup by Sandara',
+    imgPos: 'center center',
+    contain: true,
+    summary:
+      'A comedic arena side campaign featuring original Thelandria players: polymorphed griffon sorcerer Eru Nagisa, Kamatari, Viper, and Fang.',
+    meta: `Episodes 1–8 + Epilogue · ~${Math.round(fiapWords / 1000)}k words`,
+    cta: 'Open FIAP →',
+    accent: 'var(--gold)',
+  },
+  {
+    href: '/rpg/dromia/',
+    badge: 'PBEM Variant · 1998–2005',
+    badgeClass: 'pill pill-moss',
+    title: 'Dromia',
+    system: 'AD&D 2e & 3.5e · Play-by-Email',
+    img: 'rpg/dromia/myra-1999-v1.webp',
+    imgAlt: 'Myra in Swamp of the Dead (1999)',
+    imgPos: 'center 20%',
+    contain: false,
+    summary:
+      'Three separate play-by-email runs set in the homebrew variant of Thelandria: the 1998 AD&D 2e thread, Myra (Swamp of the Dead), and surviving 2005 3.5e sheets.',
+    meta: `${dromiaAll.length} files · 3 runs · ~${Math.round(dromiaWords / 1000)}k words`,
+    cta: 'Open Dromia →',
+    accent: '#8cb4e8',
+  },
+];
+
+const otherCampaigns = [
+  {
+    href: '/rpg/l5r/',
+    badge: 'Play-by-Post · July 2000',
+    badgeClass: 'pill pill-crimson',
+    title: 'Legend of the Five Rings',
+    system: 'L5R · Rokugan',
+    img: 'rpg/l5r/rokugan-backdrop-v1.webp',
+    imgAlt: 'Rokugan ink-and-watercolor backdrop',
+    imgPos: 'center center',
+    summary:
+      'Emerald Empire stories, court intrigue, and character dossiers including Tamori Dudigong, Bayushii Kanashii, and Mirumoto Mairu.',
+    meta: `${l5rAll.length} stories & dossiers · ~${Math.round(l5rWords / 1000)}k words`,
+    cta: 'Open L5R →',
+    accent: 'var(--gold)',
+  },
+  {
+    href: '/rpg/woldian/',
+    badge: 'Play-by-Post · Mid-2000s–2010s',
+    badgeClass: 'pill pill-gold',
+    title: 'Woldian Games (The Wold)',
+    system: 'D&D 3.5e · Uncharted Lands & Cinnamon Valley',
+    img: 'rpg/woldian/wold-backdrop-v1.webp',
+    imgAlt: 'Woldian Games parchment backdrop',
+    imgPos: 'center center',
+    summary:
+      'Long-running online forum campaigns starring Anrete Nanoc, Eater of the Nuts, Broom, and Villemus Bralfah with recovered campaign dispatches.',
+    meta: `${woldianAll.length} dossiers & dispatches · ~${Math.round(woldianWords / 1000)}k words`,
+    cta: 'Open Woldian →',
+    accent: 'var(--gold)',
+  },
+];
+---
+
+<BaseLayout
+  title="RPG Campaign Archives"
+  description="Tabletop, play-by-post, and play-by-email RPG campaigns from 1998 to the early 2010s — Thelandria, FIAP, Dromia, Legend of the Five Rings, and Woldian Games."
+>
+  <section class="page-hero">
+    <p class="eyebrow">Tabletop · Play-by-Email · Play-by-Post · 1998–2010s</p>
+    <h1>RPG Campaign Archives</h1>
+    <p>
+      Collaborative stories, character dossiers, maps, and original artwork saved from real-life tables, email threads, and online forums.
+    </p>
+  </section>
+
+  <section class="band" style="padding-top: 0;">
+    <SectionHead
+      num="01"
+      title="Thelandria Universe"
+      meta="1 shared world · 3 campaign branches"
+    />
+    <p class="rpg-hub-desc">
+      Three distinct runs sharing the same early world and player circle — the main real-life tabletop campaign, its comedic arena side story, and the play-by-email variant spanning 1998 to 2005.
+    </p>
+    <div class="rpg-hub-grid rpg-hub-grid--three">
+      {thelandriaFamily.map((card) => (
+        <a class="rpg-hub-card" href={card.href} style={`--hub-accent: ${card.accent};`}>
+          <div class:list={['rpg-hub-card__media', card.contain && 'rpg-hub-card__media--contain']}>
+            <img
+              src={resolve(card.img)}
+              alt={card.imgAlt}
+              style={`object-position: ${card.imgPos};`}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="rpg-hub-card__body">
+            <div class="rpg-hub-card__pills">
+              <span class={card.badgeClass}>{card.badge}</span>
+            </div>
+            <h3>{card.title}</h3>
+            <p class="rpg-hub-card__system">{card.system}</p>
+            <p class="rpg-hub-card__summary">{card.summary}</p>
+            <div class="rpg-hub-card__foot">
+              <span>{card.meta}</span>
+              <strong>{card.cta}</strong>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="band">
+    <SectionHead
+      num="02"
+      title="Other Campaigns"
+      meta="2 standalone worlds"
+    />
+    <div class="rpg-hub-grid rpg-hub-grid--two">
+      {otherCampaigns.map((card) => (
+        <a class="rpg-hub-card" href={card.href} style={`--hub-accent: ${card.accent};`}>
+          <div class="rpg-hub-card__media">
+            <img
+              src={resolve(card.img)}
+              alt={card.imgAlt}
+              style={`object-position: ${card.imgPos};`}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="rpg-hub-card__body">
+            <div class="rpg-hub-card__pills">
+              <span class={card.badgeClass}>{card.badge}</span>
+            </div>
+            <h3>{card.title}</h3>
+            <p class="rpg-hub-card__system">{card.system}</p>
+            <p class="rpg-hub-card__summary">{card.summary}</p>
+            <div class="rpg-hub-card__foot">
+              <span>{card.meta}</span>
+              <strong>{card.cta}</strong>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rpg-hub-desc {
+    color: var(--muted);
+    max-width: 72ch;
+    margin: -0.55rem 0 1.1rem;
+    line-height: 1.6;
+  }
+
+  .rpg-hub-grid {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .rpg-hub-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rpg-hub-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rpg-hub-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-top: 2px solid color-mix(in srgb, var(--hub-accent) 65%, transparent);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    overflow: hidden;
+    transition: border-color 150ms ease, transform 150ms ease, background-color 150ms ease;
+  }
+
+  .rpg-hub-card:hover,
+  .rpg-hub-card:focus-visible {
+    border-color: var(--hub-accent);
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--hub-accent) 5%, var(--surface));
+  }
+
+  .rpg-hub-card__media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #141216;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rpg-hub-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .rpg-hub-card__media--contain {
+    background: #ffffff;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rpg-hub-card__media--contain img {
+    object-fit: contain;
+  }
+
+  .rpg-hub-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1rem 1.1rem 1.05rem;
+  }
+
+  .rpg-hub-card__pills {
+    margin-bottom: 0.5rem;
+  }
+
+  .rpg-hub-card h3 {
+    margin: 0;
+    font-size: 1.18rem;
+  }
+
+  .rpg-hub-card__system {
+    margin: 0.22rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .rpg-hub-card__summary {
+    margin: 0.55rem 0 0.9rem;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .rpg-hub-card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .rpg-hub-card__foot strong {
+    color: var(--hub-accent);
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    .rpg-hub-grid--three {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .rpg-hub-grid--two {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

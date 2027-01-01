@@ -136,6 +136,8 @@ const [overviewHtml, statsHtml] = hasStatsTab
           <Fragment set:html={statsHtml} />
         </div>
       </>
+    ) : renderedHtml ? (
+      <Fragment set:html={renderedHtml} />
     ) : (
       <Content />
     )}

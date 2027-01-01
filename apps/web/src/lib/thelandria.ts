@@ -62,5 +62,5 @@ export function thelandriaArcMeta(id: string) {
 
 export function thelandriaArcLabel(id: string): string {
   const arc = thelandriaArcMeta(id);
-  return arc ? `${arc.num} · ${arc.title}` : id;
+  return arc ? arc.title : id;
 }

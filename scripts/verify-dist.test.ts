@@ -98,7 +98,7 @@ describe('film metadata integrity', () => {
 });
 
 describe('content integrity', () => {
-  const collectionNames = ['novels', 'fiction', 'thelandria', 'l5r', 'poems', 'characters', 'lore', 'films', 'blog', 'scripts'] as const;
+  const collectionNames = ['novels', 'fiction', 'thelandria', 'thelandria-cast', 'l5r', 'woldian', 'dromia', 'poems', 'characters', 'lore', 'films', 'blog', 'scripts'] as const;
   const loaded = Object.fromEntries(
     collectionNames.map((name) => {
       const dir = join(contentDir, name);
@@ -201,6 +201,17 @@ describe('content integrity', () => {
     for (const [pid, fm] of loaded.poems) {
       const cn = parseYamlString(fm, 'companionNovelSlug');
       if (cn) expect(loaded.novels.has(cn), `poems/${pid} -> missing novels/${cn}`).toBe(true);
+    }
+
+    for (const [cid, fm] of loaded['thelandria-cast']) {
+      for (const ch of parseYamlList(fm, 'chapters')) {
+        expect(loaded.thelandria.has(ch), `thelandria-cast/${cid} -> missing thelandria/${ch}`).toBe(true);
+      }
+    }
+
+    for (const [lid, fm] of loaded.l5r) {
+      const rp = parseYamlString(fm, 'relatedPoemSlug');
+      if (rp) expect(loaded.poems.has(rp), `l5r/${lid} -> missing poems/${rp}`).toBe(true);
     }
   });
 

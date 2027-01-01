@@ -412,7 +412,7 @@ const sections = [
       <SectionHead
         num="ORIGINALS"
         title="Original Art"
-        meta={`${originals.length} archival pieces · click any thumbnail to zoom`}
+        meta={`${originals.length} archival ${originals.length === 1 ? 'piece' : 'pieces'} · click any thumbnail to zoom`}
       />
       {originalGroups.map((grp) => (
         <div class="orig-group">

@@ -1,14 +1,21 @@
-export interface CampaignMeta {
-  id: string;
+export interface CampaignSubLink {
   href: string;
   label: string;
   shortLabel: string;
 }
 
+export interface CampaignMeta {
+  id: string;
+  href: string;
+  label: string;
+  shortLabel: string;
+  subLinks?: CampaignSubLink[];
+}
+
 /**
- * Single registry for all tabletop & online RPG campaign archives.
- * Add new campaigns (e.g. Rifts, Woldian) here to automatically wire
- * the top-nav Campaigns dropdown, footer links, Home links, and Fiction cross-links.
+ * Single registry for top-level tabletop & online RPG campaign worlds.
+ * Sub-branches of a shared world (e.g. FIAP and Dromia under Thelandria)
+ * live in `subLinks` so navigation and world switchers stay aligned.
  */
 export const CAMPAIGNS: CampaignMeta[] = [
   {
@@ -16,6 +23,10 @@ export const CAMPAIGNS: CampaignMeta[] = [
     href: '/rpg/thelandria/',
     label: 'Thelandria',
     shortLabel: 'Thelandria',
+    subLinks: [
+      { href: '/rpg/thelandria/fiap/', label: 'FIAP (Side Story)', shortLabel: 'FIAP' },
+      { href: '/rpg/dromia/', label: 'Dromia (PBEM)', shortLabel: 'Dromia' },
+    ],
   },
   {
     id: 'l5r',

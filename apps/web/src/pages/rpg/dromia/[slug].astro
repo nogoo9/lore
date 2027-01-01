@@ -9,17 +9,42 @@ import { buildMarginToc } from '../../../lib/margin-toc';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('dromia')).sort((a, b) => a.data.order - b.data.order);
-  return entries.map((entry, idx) => ({
-    params: { slug: entry.id },
-    props: {
-      entry,
-      prev: idx > 0 ? entries[idx - 1] : null,
-      next: idx < entries.length - 1 ? entries[idx + 1] : null,
-    },
-  }));
+  const run1Stories = entries.filter(
+    (e) => (e.data.group === 'stories' && e.data.kind === 'PBEM Thread') || e.data.group === 'drafts',
+  );
+  const run1Cast = entries.filter((e) => e.data.group === 'characters' && e.data.kind === 'Character Dossier');
+  const run3Lost = entries.filter((e) => e.data.group === 'characters' && e.data.kind === 'Character Sheet');
+
+  const getRun = (entry: (typeof entries)[number]) => {
+    if (entry.data.group === 'stories' && entry.data.kind !== 'PBEM Thread') {
+      return { list: [entry], runLabel: 'Myra (1998/1999)', runAnchor: '#run-myra' };
+    }
+    if (entry.data.group === 'characters' && entry.data.kind === 'Character Sheet') {
+      return { list: run3Lost, runLabel: '2005 Lost Run', runAnchor: '#run-2005' };
+    }
+    if (entry.data.group === 'characters') {
+      return { list: run1Cast, runLabel: '1998 Main Thread', runAnchor: '#run-1998' };
+    }
+    return { list: run1Stories, runLabel: '1998 Main Thread', runAnchor: '#run-1998' };
+  };
+
+  return entries.map((entry) => {
+    const { list, runLabel, runAnchor } = getRun(entry);
+    const idx = list.findIndex((e) => e.id === entry.id);
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        runLabel,
+        runAnchor,
+        prev: idx > 0 ? list[idx - 1] : null,
+        next: idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null,
+      },
+    };
+  });
 }
 
-const { entry, prev, next } = Astro.props;
+const { entry, runLabel, runAnchor, prev, next } = Astro.props;
 const { Content, headings } = await render(entry);
 const readMinutes = estimateReadingMinutes(entry.body ?? '');
 const wordCount = countWords(entry.body ?? '');
@@ -35,10 +60,11 @@ const [overviewHtml, statsHtml] = hasStatsTab
 <BaseLayout title={`${entry.data.title} — Dromia`} description={entry.data.summary}>
   <section class="page-hero" id="top">
     <p class="eyebrow">
-      <span>Campaigns · </span>
+      <a href="/rpg/" style="color: var(--muted);">Campaigns</a>
+      <span> · </span>
       <a href="/rpg/thelandria/" style="color: var(--gold);">Thelandria</a>
       <span> · </span>
-      <a href="/rpg/dromia/" style="color: #8cb4e8;">Dromia (PBEM)</a>
+      <a href={`/rpg/dromia/${runAnchor}`} style="color: #8cb4e8;">Dromia ({runLabel})</a>
       <span> · {entry.data.kind} · {readMinutes} min read ({wordCount.toLocaleString()} words)</span>
     </p>
     <h1>{entry.data.title}</h1>
@@ -136,6 +162,8 @@ const [overviewHtml, statsHtml] = hasStatsTab
           <Fragment set:html={statsHtml} />
         </div>
       </>
+    ) : renderedHtml ? (
+      <Fragment set:html={renderedHtml} />
     ) : (
       <Content />
     )}
