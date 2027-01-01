@@ -1,0 +1,428 @@
+---
+import { getCollection } from 'astro:content';
+import { countWords, estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CampaignHero from '../../../components/CampaignHero.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+
+const entries = (await getCollection('woldian')).sort((a, b) => a.data.order - b.data.order);
+const uncharted = entries.filter((e) => e.data.group === 'uncharted');
+const otherWold = entries.filter((e) => e.data.group === 'other');
+
+const unchartedDrafts = [
+  { name: 'Anrete Rogue', build: 'Human · Rogue 11', file: 'The Uncharted Heroes - Anrete Rogue.gsheet' },
+  { name: 'Anrete v4', build: 'Human · Fighter 11 (Dual Kukri)', file: 'The Uncharted Heroes - Anrete v4.gsheet' },
+  { name: 'Anrete Nanoc (alt)', build: 'Human · Rogue 4 / Barbarian 1 / Fighter 5', file: 'The Uncharted Heroes - Anrete.gsheet' },
+  { name: 'Fang (Anrete v2.0)', build: 'Human · Rogue 4', file: 'Anrete v2.0.gsheet' },
+  { name: 'Uncharted Hooks — Barbarian', build: 'Human · Barbarian 11 (202,750 XP)', file: 'Uncharted Hooks - Anrete Barbarian.gsheet' },
+  { name: 'Uncharted Hooks — Stone Horse', build: 'Human · Barbarian 10 (incl. Witcher Signs notes)', file: 'Uncharted Hooks - Stone Horse.gsheet' },
+  { name: 'Arraga', build: 'Dwarf · Barbarian 10 (Waraxe & Lion’s Shield)', file: 'The Uncharted Heroes - Arraga.gsheet' },
+  { name: 'Bibi Orunitia', build: 'Dwarf · Barbarian 10 (template copy)', file: 'The Uncharted Heroes - Bibi Orunitia.gsheet' },
+  { name: 'Eterna', build: 'Elf · Fighter 2 / Wizard 5 / Eldritch Knight 4', file: 'The Uncharted Heroes - Eterna.gsheet' },
+  { name: 'Thorne', build: 'Human · Fighter 11 (Shield Slam)', file: 'The Uncharted Heroes - Thorne.gsheet' },
+  { name: 'Gruff', build: 'Dwarf · Rogue 1 (untitled sheet)', file: 'Untitled spreadsheet.gsheet' },
+  { name: 'Loot Table', build: 'Caravan Raid / Ambush Drakes loot & party tracker', file: 'Uncharted Lands Loot Table.gsheet' },
+];
+
+const fourthEdSheets = [
+  { name: 'El Cid', build: 'Genasi · Fighter 13 · Elemental Tempest', file: 'El Cid.gsheet' },
+  { name: 'Enough', build: 'Tiefling · Warlock 8 · The Raven Queen', file: 'Htriber.gsheet' },
+  { name: 'Maero Eterna', build: 'Tiefling · Ranger 11 · Feral Spirit', file: 'Maero Eterna.gsheet' },
+  { name: 'Vagrant', build: 'Genasi · Rogue 12 · Shadow Assassin', file: 'Vagrant.gsheet' },
+  { name: 'Vin Torment', build: 'Dwarf · Fighter 8', file: 'Vin.gsheet' },
+];
+---
+
+<BaseLayout
+  title="Woldian Games — RPG Archive"
+  description="Mid-2000s to early-2010s play-by-post characters and stories from Woldian Games (The Wold), led by Anrete Nanoc in the Uncharted Lands."
+>
+  <CampaignHero
+    campaignId="woldian"
+    meta="D&D 3.5e / Pathfinder · The Wold"
+    title="Woldian Games"
+  >
+    <svg slot="emblem" viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="1.35" opacity="0.6" />
+      <polygon points="24,4 28,20 44,24 28,28 24,44 20,28 4,24 20,20" stroke="currentColor" stroke-width="1.45" opacity="0.92" />
+      <circle cx="24" cy="24" r="3" fill="currentColor" opacity="0.9" />
+    </svg>
+    Play-by-post characters and backstories from the mid-2000s to early-2010s — led by Anrete Nanoc in the <em>Uncharted Lands</em>.
+  </CampaignHero>
+
+  <nav class="campaign-subnav woldian-local-nav" aria-label="On this page">
+    <div class="campaign-subnav__links woldian-jump-links">
+      <a class="campaign-subnav__pill" href="#intro">01 Intro</a>
+      <a class="campaign-subnav__pill" href="#uncharted">02 Uncharted Lands</a>
+      <a class="campaign-subnav__pill" href="#other">03 Other Campaigns</a>
+      <a class="campaign-subnav__pill" href="#dnd4e">04 D&amp;D 4e Sheets</a>
+      <a class="campaign-subnav__pill" href="#notes">05 Archive Notes</a>
+    </div>
+  </nav>
+
+  <section class="band" id="intro" style="padding-top: 0;">
+    <SectionHead num="01" title="About Woldian Games" />
+    <div class="info-panel woldian-intro">
+      <p>
+        From a scarred street orphan riding a stolen steppe pony named Copper across the <em>Uncharted Lands</em>, to a ten-foot albino minotaur monk hauling a fossilised log through <em>The Silk Tapestry</em>, to a shy dwarf librarian swatting giant rats with his tattered broom in <em>Crescent Trading</em> — these sheets capture years of characters built across Woldian play-by-post campaigns.
+      </p>
+      <p class="woldian-intro__note">
+        <strong>Author&rsquo;s Note:</strong> Played on and off from the mid-2000s to the early 2010s. These dossiers were exported from archived Google Sheets and Docs, keeping the original writing and builds intact (old email addresses removed).
+      </p>
+    </div>
+
+    <div class="campaign-context-grid">
+      <div class="info-panel campaign-context-card">
+        <p class="eyebrow">About the Club · The Wold</p>
+        <p>
+          <em>The Wold</em> began in 1985 as a homegrown Texas D&amp;D campaign by Jerry Phelps (<em>Gericko</em>) and moved online in 1996–1997, growing into one of the longest-running <a class="campaign-inline-link" href="https://en.wikipedia.org/wiki/Play-by-post_role-playing_game" target="_blank" rel="noopener noreferrer">play-by-post</a> communities on the web.
+        </p>
+        <p>
+          Built around a shared setting wiki (<em>Woldipedia</em>) and family-friendly Good-aligned play, it transitioned from D&amp;D 3.5e to Pathfinder in 2011 and later modern D&amp;D — running multi-year <em>Career Games</em> alongside shorter <em>Tapestry</em> adventures.
+        </p>
+        <div class="campaign-context-card__links">
+          <a
+            class="btn btn-sm"
+            href="https://www.woldiangames.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official Woldian Games Website ↗
+          </a>
+        </div>
+      </div>
+      <div class="info-panel campaign-context-card">
+        <p class="eyebrow">Main Campaign · Uncharted Lands</p>
+        <p>
+          Led by <strong>Anrete Nanoc</strong> signing on with the Stonehelm Mining &amp; Exploration Company, defending Bryn Baraz from lizardmen, losing Copper, and surviving Al Mathir patrols in the wilds.
+        </p>
+        <p>
+          The campaign&rsquo;s saved loot sheet also preserves the party roster alongside Anrete: <strong>Jet</strong>, <strong>Mikal</strong>, <strong>Alexi</strong>, <strong>Caelnin</strong>, <strong>Keela</strong>, <strong>Beren</strong>, and <strong>Fatine</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="uncharted">
+    <SectionHead
+      num="02"
+      title="Uncharted Lands"
+      meta="Primary campaign · D&D 3.5e → Pathfinder"
+    />
+    <div class="woldian-index-list">
+      {uncharted.map((entry) => {
+        const readMin = estimateReadingMinutes(entry.body ?? '');
+        const words = countWords(entry.body ?? '');
+        return (
+          <a class="woldian-row" href={`/rpg/woldian/${entry.id}/`}>
+            <span class="woldian-row__num">{String(entry.data.order).padStart(2, '0')}</span>
+            <div class="woldian-row__main">
+              <div class="woldian-row__title-line">
+                <span class="woldian-row__title">{entry.data.title}</span>
+                <span class="pill pill-gold">{entry.data.system}</span>
+              </div>
+              <p class="woldian-row__sub">{entry.data.subtitle}</p>
+              <p class="woldian-row__desc">{entry.data.summary}</p>
+            </div>
+            <div class="woldian-row__meta">
+              <span>{readMin} min</span>
+              <span class="woldian-row__words">{words.toLocaleString()}w</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <p class="eyebrow woldian-subhead">Alternate Builds, Companion Drafts &amp; Campaign Sheets</p>
+    <div class="info-panel woldian-table-wrap">
+      <table class="woldian-table">
+        <thead>
+          <tr>
+            <th>Sheet</th>
+            <th>Build / Role</th>
+            <th>Source File</th>
+          </tr>
+        </thead>
+        <tbody>
+          {unchartedDrafts.map((d) => (
+            <tr>
+              <td><strong>{d.name}</strong></td>
+              <td>{d.build}</td>
+              <td class="woldian-table__file">{d.file}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" id="other">
+    <SectionHead
+      num="03"
+      title="Other Woldian Campaigns"
+      meta={`${otherWold.length} character dossiers`}
+    />
+    <div class="woldian-index-list">
+      {otherWold.map((entry) => {
+        const readMin = estimateReadingMinutes(entry.body ?? '');
+        const words = countWords(entry.body ?? '');
+        return (
+          <a class="woldian-row" href={`/rpg/woldian/${entry.id}/`}>
+            <span class="woldian-row__num">{String(entry.data.order).padStart(2, '0')}</span>
+            <div class="woldian-row__main">
+              <div class="woldian-row__title-line">
+                <span class="woldian-row__title">{entry.data.title}</span>
+                <span class="pill">{entry.data.campaign}</span>
+                <span class="pill pill-moss">{entry.data.system}</span>
+              </div>
+              <p class="woldian-row__sub">{entry.data.subtitle}</p>
+              <p class="woldian-row__desc">{entry.data.summary}</p>
+            </div>
+            <div class="woldian-row__meta">
+              <span>{readMin} min</span>
+              <span class="woldian-row__words">{words.toLocaleString()}w</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="band" id="dnd4e">
+    <SectionHead
+      num="04"
+      title="Standalone D&D 4e Character Sheets"
+      meta="5 side builds saved in the same folder"
+    />
+    <p class="woldian-section-note">
+      These five sheets use the D&amp;D 4th Edition template (with Paragon Paths and Raven Queen / Unaligned fields) rather than Woldian&rsquo;s 3.5e/Pathfinder rules. Each workbook also contains unmodified blank example tabs (<em>Sewan</em> and <em>Priscilla</em>), which are omitted here.
+    </p>
+    <div class="info-panel woldian-table-wrap">
+      <table class="woldian-table">
+        <thead>
+          <tr>
+            <th>Character</th>
+            <th>Race / Class / Path</th>
+            <th>Source File</th>
+          </tr>
+        </thead>
+        <tbody>
+          {fourthEdSheets.map((c) => (
+            <tr>
+              <td><strong>{c.name}</strong></td>
+              <td>{c.build}</td>
+              <td class="woldian-table__file">{c.file}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" id="notes">
+    <SectionHead num="05" title="Archive Notes" />
+    <div class="info-panel woldian-notes">
+      <p>
+        All 28 exported Google Sheets (<code>.xlsx</code>) and Google Docs (<code>.docx</code>) are backed up locally under <code>C:\Archive\Artworks\RPG\Woldian\exports\</code>.
+      </p>
+      <p>
+        Skipped as empty or non-content: <code>Uncharted Charactersheet.gsheet</code> (blank template), <code>Untitled document.gdoc</code> (blank sheet headings), <code>SilkTap Map.gdoc</code> (no text or embedded image data), and a 28 MB 2012 Apache access log file (<code>woldiangames.com</code>).
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .woldian-jump-links a:hover,
+  .woldian-jump-links a:focus-visible {
+    border-color: var(--gold);
+    color: var(--text);
+    background: var(--gold-soft);
+  }
+
+  .woldian-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .woldian-intro p {
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .woldian-intro__note {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .woldian-index-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .woldian-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: 0.75rem 1.15rem;
+    align-items: start;
+    padding: 1.05rem 1.25rem;
+    text-decoration: none;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    transition: background-color 140ms ease;
+  }
+
+  .woldian-row:last-child {
+    border-bottom: 0;
+  }
+
+  .woldian-row:hover,
+  .woldian-row:focus-visible {
+    background: color-mix(in srgb, var(--gold) 7%, transparent);
+  }
+
+  .woldian-row__num {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--gold);
+    padding-top: 0.16rem;
+  }
+
+  .woldian-row__main {
+    min-width: 0;
+  }
+
+  .woldian-row__title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .woldian-row__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .woldian-row__sub {
+    margin: 0.22rem 0 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .woldian-row__desc {
+    margin: 0.35rem 0 0;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .woldian-row__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .woldian-row__words {
+    opacity: 0.72;
+  }
+
+  .woldian-subhead {
+    margin: 1.5rem 0 0.65rem;
+    color: var(--gold);
+  }
+
+  .woldian-section-note {
+    margin: -0.5rem 0 1rem;
+    max-width: 70ch;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .woldian-table-wrap {
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  .woldian-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+  }
+
+  .woldian-table th,
+  .woldian-table td {
+    text-align: left;
+    padding: 0.68rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .woldian-table th {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .woldian-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .woldian-table__file {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .woldian-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+    color: var(--text-soft);
+  }
+
+  .woldian-notes p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .woldian-notes code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--gold);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.08rem 0.32rem;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 640px) {
+    .woldian-row {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .woldian-row__meta {
+      grid-column: 2;
+      flex-direction: row;
+      gap: 0.7rem;
+      align-items: center;
+    }
+  }
+</style>

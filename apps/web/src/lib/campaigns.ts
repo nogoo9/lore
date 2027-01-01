@@ -23,4 +23,10 @@ export const CAMPAIGNS: CampaignMeta[] = [
     label: 'Legend of the Five Rings',
     shortLabel: 'L5R',
   },
+  {
+    id: 'woldian',
+    href: '/rpg/woldian/',
+    label: 'Woldian Games (The Wold)',
+    shortLabel: 'Woldian',
+  },
 ];

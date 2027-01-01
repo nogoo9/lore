@@ -266,6 +266,23 @@ const l5r = defineCollection({
   }),
 });
 
+const woldian = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/woldian' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    order: z.number().int(),
+    group: z.enum(['uncharted', 'other']).default('other'),
+    campaign: z.string(),
+    system: z.string(),
+    kind: z.enum(['Character Sheet', 'Story & Sheet']).default('Character Sheet'),
+    date: z.string().optional(),
+    source: z.string(),
+    summary: z.string(),
+    note: z.string().optional(),
+  }),
+});
+
 const films = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/films' }),
   schema: z.object({
@@ -337,4 +354,4 @@ const scripts = defineCollection({
   }),
 });
 
-export const collections = { novels, fiction, thelandria, l5r, poems, characters, lore, films, blog, scripts };
+export const collections = { novels, fiction, thelandria, l5r, woldian, poems, characters, lore, films, blog, scripts };
