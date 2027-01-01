@@ -469,10 +469,21 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
       {
         id: 'new-year-2027',
         num: '01',
-        title: 'New Year 2027 — Shareable Poster',
-        subtitle: '3:4 theatrical key visual composed from the NOONBREAK 2K stills and anime opening.',
+        title: 'New Year 2027 — Poster & Greeting Card',
+        subtitle: 'Shareable theatrical poster (3:4) and lightweight instant-messaging greeting card (4:5, 331 KB) built from the NOONBREAK 2K stills.',
         cols: 2,
         plates: [
+          {
+            src: 'gallery/posters/new-year-2027-greeting-card-v2.webp',
+            title: 'New Year 2027 Greeting Card (IM Ready)',
+            caption: 'Lightweight 4:5 postcard built for WhatsApp, Telegram, WeChat, and Discord, pairing the 00:00 dawn fireworks bookend with bilingual New Year wishes.',
+            meta: '1200×1500 · 4:5 · 331 KB',
+            aspect: '3 / 4',
+            sourceHref: '/films/?film=noonbreak-2027',
+            sourceLabel: 'Watch OP',
+            downloadKey: 'gallery/posters/new-year-2027-greeting-card-v2.jpg',
+            downloadLabel: 'Download Card JPG (331 KB)',
+          },
           {
             src: 'gallery/posters/noonbreak-2027-poster-v2.webp',
             title: 'NOONBREAK · A Fresh New Day (2027 Poster)',
