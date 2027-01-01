@@ -429,7 +429,7 @@ const ownedEditions = [
   .l5r-theme-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
     pointer-events: none;
     background-color: #0b1210;
     background-position: center center;
@@ -446,12 +446,6 @@ const ownedEditions = [
     --l5r-border: rgba(47, 125, 98, 0.42);
     position: relative;
     z-index: 1;
-  }
-
-  :global(body:has(.l5r-theme-backdrop) .site-header),
-  :global(body:has(.l5r-theme-backdrop) .site-footer) {
-    position: relative;
-    z-index: 2;
   }
 
   .l5r-page-shell :global(.campaign-hero h1) {
