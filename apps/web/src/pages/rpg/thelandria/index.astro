@@ -14,10 +14,17 @@ const otherCast = cast.filter((c) => c.data.group !== 'heroines');
 const dromiaEntries = await getCollection('dromia');
 
 const GLOBAL_LINKED_CAST = [
-  { name: 'Megan', role: 'The Priestess · Shiallia', href: '/characters/megan/', img: 'characters/megan-avatar-card.webp' },
   { name: 'Lance', role: 'The Cleric', href: '/characters/lance/', img: 'characters/lance-avatar-card.webp' },
   { name: 'Paz Eterna', role: 'Tabletop Origin', href: '/characters/paz-eterna/', img: 'characters/paz-eterna-card.webp' },
 ];
+
+const MEGAN_HEROINE_ENTRY = {
+  name: 'Megan',
+  role: 'The Priestess · Shiallia',
+  href: '/characters/megan/',
+  face: 'rpg/thelandria/megan-watercolor-face-v1.webp',
+  summary: 'Green-robed priestess of Shiallia carrying her wooden staff; accompanied by her grey wolf beside Lance the Cleric.',
+};
 
 const campaignEntries = entries.filter((e) => e.data.arc !== 'fiap');
 const fiapEntries = entries.filter((e) => e.data.arc === 'fiap');
@@ -201,7 +208,7 @@ const tocLinks = [
     <SectionHead
       num={String(castSectionNum).padStart(2, '0')}
       title="Characters & Cast"
-      meta={`${heroines.length + otherCast.length} dossiers · ${GLOBAL_LINKED_CAST.length} linked profiles`}
+      meta={`${heroines.length + 1 + otherCast.length} cast entries · ${GLOBAL_LINKED_CAST.length + 1} full profiles`}
     />
 
     <div class="thelandria-cast-feature">
@@ -209,7 +216,7 @@ const tocLinks = [
         class="thelandria-group-art"
         data-lightbox-src={resolve('rpg/thelandria/girls-of-thelandria-v1.webp')}
         data-lightbox-title="The Girls of Thelandria"
-        data-lightbox-caption="Original ink-and-watercolor illustration by eterna2 featuring Rainee (top, winged), Soril (blonde elf), Sandara (center, red flame hand), Iris (right, green robes & staff), Britney Speare (red hair & mace), and Kasumi (crouching rogue)."
+        data-lightbox-caption="Original ink-and-watercolor illustration by eterna2 featuring Rainee (top, winged), Soril (blonde elf), Sandara (center, red flame hand), Megan (right, green robes & staff), Britney Speare (red hair & mace), and Kasumi (crouching rogue)."
       >
         <img
           src={resolve('rpg/thelandria/girls-of-thelandria-v1-thumb.webp')}
@@ -245,6 +252,23 @@ const tocLinks = [
             </div>
           </a>
         ))}
+        <a class="thelandria-row thelandria-row--with-face" href={MEGAN_HEROINE_ENTRY.href}>
+          <div class="thelandria-row__face">
+            <img
+              src={resolve(MEGAN_HEROINE_ENTRY.face)}
+              alt="Megan portrait cropped from The Girls of Thelandria watercolor"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="thelandria-row__main">
+            <div class="thelandria-row__title-line">
+              <span class="thelandria-row__title">{MEGAN_HEROINE_ENTRY.name}</span>
+              <span class="pill pill-moss">{MEGAN_HEROINE_ENTRY.role}</span>
+            </div>
+            <p class="thelandria-row__sub">{MEGAN_HEROINE_ENTRY.summary} →</p>
+          </div>
+        </a>
       </div>
     </div>
 
@@ -523,7 +547,7 @@ const tocLinks = [
 
   .thelandria-global-cast {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.85rem;
     margin-top: 1rem;
   }
