@@ -4,7 +4,7 @@ import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import EntryPager from '../../../components/EntryPager.astro';
 import ReaderShell from '../../../components/ReaderShell.astro';
-import { rewriteMediaUrls } from '../../../lib/media';
+import { rewriteMediaUrls, resolveMedia as resolve } from '../../../lib/media';
 import { buildMarginToc } from '../../../lib/margin-toc';
 
 export async function getStaticPaths() {
@@ -53,6 +53,22 @@ const [overviewHtml, statsHtml] = hasStatsTab
       <span class="archival-note__kicker">Archival Note</span>
       <p>{entry.data.note}</p>
     </aside>
+  )}
+
+  {entry.data.cover && (
+    <figure
+      class="woldian-poster-frame"
+      data-lightbox-src={resolve(entry.data.cover)}
+      data-lightbox-title={entry.data.title}
+      data-lightbox-caption={entry.data.coverAlt || entry.data.subtitle}
+    >
+      <img
+        src={resolve(entry.data.cover)}
+        alt={entry.data.coverAlt || entry.data.title}
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
   )}
 
   {hasStatsTab && (
@@ -180,6 +196,21 @@ const [overviewHtml, statsHtml] = hasStatsTab
   .woldian-meta-strip strong {
     color: var(--gold);
     font-weight: 600;
+  }
+
+  .woldian-poster-frame {
+    max-width: 440px;
+    margin: 0 auto 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    cursor: zoom-in;
+  }
+
+  .woldian-poster-frame img {
+    width: 100%;
+    display: block;
   }
 
   .woldian-dossier-tabs-wrap {
