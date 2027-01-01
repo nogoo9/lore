@@ -292,7 +292,7 @@ const dromia = defineCollection({
     subtitle: z.string(),
     order: z.number().int(),
     group: z.enum(['stories', 'drafts', 'characters']).default('stories'),
-    kind: z.enum(['PBEM Thread', 'Side Vignette', 'Alternate Draft', 'Character Sheet']).default('PBEM Thread'),
+    kind: z.enum(['PBEM Thread', 'Side Vignette', 'Alternate Draft', 'Character Sheet', 'Character Dossier']).default('PBEM Thread'),
     system: z.string().optional(),
     date: z.string().optional(),
     source: z.string(),

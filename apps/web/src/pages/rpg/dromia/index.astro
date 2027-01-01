@@ -8,7 +8,8 @@ import SectionHead from '../../../components/SectionHead.astro';
 const entries = (await getCollection('dromia')).sort((a, b) => a.data.order - b.data.order);
 const stories = entries.filter((e) => e.data.group === 'stories');
 const drafts = entries.filter((e) => e.data.group === 'drafts');
-const characters = entries.filter((e) => e.data.group === 'characters');
+const pbemCast = entries.filter((e) => e.data.group === 'characters' && e.data.kind === 'Character Dossier');
+const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.data.kind === 'Character Sheet');
 ---
 
 <BaseLayout
@@ -133,10 +134,36 @@ const characters = entries.filter((e) => e.data.group === 'characters');
       <SectionHead
         num="04"
         title="Characters"
-        meta={`${characters.length} D&D 3.5e psionic sheets`}
+        meta={`${pbemCast.length} PBEM dossiers · ${psionicSheets.length} 3.5e sheets`}
       />
+      <p class="dromia-sublabel">1998 PBEM Cast — Reconstructed from the story thread</p>
       <div class="dromia-index-list">
-        {characters.map((entry, idx) => {
+        {pbemCast.map((entry, idx) => {
+          const readMin = estimateReadingMinutes(entry.body ?? '');
+          const words = countWords(entry.body ?? '');
+          return (
+            <a class="dromia-row" href={`/rpg/dromia/${entry.id}/`}>
+              <span class="dromia-row__num">{String(idx + 1).padStart(2, '0')}</span>
+              <div class="dromia-row__main">
+                <div class="dromia-row__title-line">
+                  <span class="dromia-row__title">{entry.data.title}</span>
+                  {entry.data.system && <span class="pill">{entry.data.system}</span>}
+                </div>
+                <p class="dromia-row__sub">{entry.data.subtitle}</p>
+                <p class="dromia-row__desc">{entry.data.summary}</p>
+              </div>
+              <div class="dromia-row__meta">
+                <span>{readMin} min</span>
+                <span class="dromia-row__words">{words.toLocaleString()}w</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
+      <p class="dromia-sublabel" style="margin-top: 1.5rem;">Later D&amp;D 3.5e Psionic Sheets</p>
+      <div class="dromia-index-list">
+        {psionicSheets.map((entry, idx) => {
           const readMin = estimateReadingMinutes(entry.body ?? '');
           const words = countWords(entry.body ?? '');
           return (
@@ -188,6 +215,15 @@ const characters = entries.filter((e) => e.data.group === 'characters');
     font-size: 0.84rem;
     color: var(--muted);
     font-style: italic;
+  }
+
+  .dromia-sublabel {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
 
   .dromia-index-list {
