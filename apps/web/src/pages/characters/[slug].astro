@@ -31,6 +31,7 @@ const parseOrient = (aspect?: string) => {
 };
 const turnarounds = data.conceptArt.filter((s) => (s.kind ?? 'turnaround') === 'turnaround');
 const artworks = data.conceptArt.filter((s) => s.kind === 'artwork');
+const originals = data.conceptArt.filter((s) => s.kind === 'original');
 const wallpapers = data.conceptArt.filter((s) => s.kind === 'wallpaper');
 const sections = [
   { num: 'TURNAROUNDS', heading: 'Turnaround Concepts', items: turnarounds, cols: 2, isWallpapers: false },
@@ -121,7 +122,38 @@ const sections = [
             Lore · {loreTitle(slug)}
           </a>
         ))}
-        {data.featuredFilms.length > 0 && (
+        {originals.length > 0 && (
+    <section class="band" id="original-art" style="margin-top: 3rem;">
+      <SectionHead
+        num="ORIGINALS"
+        title="Original Art"
+        meta={`${originals.length} archival pieces · click any thumbnail to zoom`}
+      />
+      <div class="orig-thumb-grid">
+        {originals.map((sheet) => (
+          <figure
+            class:list={['orig-thumb-card', sheet.fit === 'contain' && 'orig-thumb-card--contain']}
+            data-lightbox-src={resolve(sheet.src)}
+            data-lightbox-title={sheet.label}
+            data-lightbox-caption={sheet.caption ? `${sheet.label} — ${sheet.caption}` : sheet.label}
+          >
+            <div class="orig-thumb-card__img">
+              <img
+                src={resolve(sheet.thumb ?? sheet.src)}
+                alt={sheet.label}
+                style={sheet.objectPosition ? `object-position: ${sheet.objectPosition};` : undefined}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>{sheet.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {data.featuredFilms.length > 0 && (
           <a class="btn btn-sm" href="#featured-films">
             Watch Dual-Track PV ↓
           </a>
@@ -350,6 +382,37 @@ const sections = [
       </div>
     </section>
   ))}
+
+  {originals.length > 0 && (
+    <section class="band" id="original-art" style="margin-top: 3rem;">
+      <SectionHead
+        num="ORIGINALS"
+        title="Original Art"
+        meta={`${originals.length} archival pieces · click any thumbnail to zoom`}
+      />
+      <div class="orig-thumb-grid">
+        {originals.map((sheet) => (
+          <figure
+            class:list={['orig-thumb-card', sheet.fit === 'contain' && 'orig-thumb-card--contain']}
+            data-lightbox-src={resolve(sheet.src)}
+            data-lightbox-title={sheet.label}
+            data-lightbox-caption={sheet.caption ? `${sheet.label} — ${sheet.caption}` : sheet.label}
+          >
+            <div class="orig-thumb-card__img">
+              <img
+                src={resolve(sheet.thumb ?? sheet.src)}
+                alt={sheet.label}
+                style={sheet.objectPosition ? `object-position: ${sheet.objectPosition};` : undefined}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>{sheet.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
 
   {data.featuredFilms.length > 0 && (
     <section class="band" id="featured-films" aria-label="Featured films" style="margin-top: 3rem;">
@@ -599,3 +662,75 @@ const sections = [
     }
   </script>
 </BaseLayout>
+
+<style>
+  .orig-thumb-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .orig-thumb-card {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+
+  .orig-thumb-card:hover,
+  .orig-thumb-card:focus-visible {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .orig-thumb-card__img {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #161412;
+  }
+
+  .orig-thumb-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+  }
+
+  .orig-thumb-card--contain .orig-thumb-card__img {
+    background: #efe6d5;
+    padding: 0.65rem;
+  }
+
+  .orig-thumb-card--contain .orig-thumb-card__img img {
+    object-fit: contain;
+  }
+
+  .orig-thumb-card figcaption {
+    padding: 0.45rem 0.6rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.76rem;
+    line-height: 1.32;
+    color: var(--text-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 900px) {
+    .orig-thumb-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .orig-thumb-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+  }
+</style>

@@ -18,8 +18,10 @@ const conceptArtVariantSchema = z.object({
 });
 
 const conceptArtSchema = pageSchema.extend({
-  kind: z.enum(['turnaround', 'artwork', 'wallpaper']).optional(),
+  kind: z.enum(['turnaround', 'artwork', 'wallpaper', 'original']).optional(),
   aspect: z.string().optional(),
+  objectPosition: z.string().optional(),
+  fit: z.enum(['cover', 'contain']).optional(),
   variants: z.array(conceptArtVariantSchema).optional(),
   variantLayout: z.enum(['compare', 'series']).optional(),
   storyHref: z.string().optional(),
