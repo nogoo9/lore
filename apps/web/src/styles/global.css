@@ -7454,9 +7454,16 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
   color: var(--text-soft);
 }
 
-.campaign-context-card__link {
+.campaign-context-card__links {
   margin-top: auto;
-  padding-top: 0.25rem;
+  padding-top: 0.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+}
+
+.campaign-context-card__link {
   width: fit-content;
   font-size: 0.82rem;
   color: var(--gold);
