@@ -80,7 +80,7 @@ const fiction = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string(),
-    kind: z.enum(['Novella', 'Short Story', 'Flash Fiction']).default('Novella'),
+    kind: z.enum(['Novella', 'Short Story', 'Vignette', 'Flash Fiction']).default('Short Story'),
     year: z.number().int(),
     releaseDate: z.string().optional(),
     originYear: z.number().int().optional(),

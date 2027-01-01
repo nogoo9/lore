@@ -167,14 +167,14 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
       {
         id: 'desires-fool-banners',
         num: '04',
-        title: 'Desire’s Fool — Novella Plates',
-        subtitle: 'Stage vistas and key moments from the companion novella.',
+        title: 'Desire’s Fool — Short Story Plates',
+        subtitle: 'Stage vistas and key moments from the companion short story.',
         cols: 3,
         plates: [
           {
             src: 'fiction/desires-fool/00-empty-stage-banner.webp',
             title: 'The Empty Stage',
-            caption: 'Opening stage view from the Desire’s Fool novella before the players arrive.',
+            caption: 'Opening stage view from the Desire’s Fool short story before the players arrive.',
             meta: '1344×756 · 16:9',
             sourceHref: '/fiction/desires-fool-novella/',
             sourceLabel: 'Desire’s Fool',
@@ -533,9 +533,9 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
         subtitle: 'Clean 3:4 paintings prepared without typography or title lettering.',
         cols: 4,
         plates: [
-          { src: 'fiction/desires-fool-novella-cover.webp', title: 'Desire’s Fool — Novella Cover', caption: 'Text-free 3:4 cover painting for the companion novella.', meta: '3:4', sourceHref: '/fiction/desires-fool-novella/', sourceLabel: 'Novella' },
-          { src: 'fiction/dream-not-alone-cover-v3.webp', title: 'Dream – Not Alone — Cover', caption: 'Eclipse moon and sunrise cover pairing Paz Eterna and sightless Anorien.', meta: '3:4', sourceHref: '/fiction/dream-not-alone/', sourceLabel: 'Short Story' },
-          { src: 'fiction/the-whispering-hand-cover-v2.webp', title: 'The Whispering Hand — Cover', caption: 'Text-free cover for the cemetery shack short story.', meta: '3:4', sourceHref: '/fiction/the-whispering-hand/', sourceLabel: 'Short Story' },
+          { src: 'fiction/desires-fool-novella-cover.webp', title: 'Desire’s Fool — Short Story Cover', caption: 'Text-free 3:4 cover painting for the companion short story.', meta: '3:4', sourceHref: '/fiction/desires-fool-novella/', sourceLabel: 'Short Story' },
+          { src: 'fiction/dream-not-alone-cover-v3.webp', title: 'Dream – Not Alone — Cover', caption: 'Eclipse moon and sunrise cover pairing Paz Eterna and sightless Anorien.', meta: '3:4', sourceHref: '/fiction/dream-not-alone/', sourceLabel: 'Vignette' },
+          { src: 'fiction/the-whispering-hand-cover-v2.webp', title: 'The Whispering Hand — Cover', caption: 'Text-free cover for the cemetery shack vignette.', meta: '3:4', sourceHref: '/fiction/the-whispering-hand/', sourceLabel: 'Vignette' },
           { src: 'fiction/small-little-lake-cover.webp', title: 'Small Little Lake — Cover', caption: 'Full-bleed 3:4 fable cover painting.', meta: '3:4', sourceHref: '/fiction/small-little-lake/', sourceLabel: 'Short Story' },
         ],
       },
@@ -687,9 +687,9 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
         cols: 4,
         aspect: '3 / 4',
         plates: [
-          { src: 'fiction/the-whispering-hand-cover-v2.webp', title: 'The Whispering Hand — Cover', caption: 'Dark polluted steampunk cemetery setting with Paz Eterna and Monday.', meta: '3:4', sourceHref: '/fiction/the-whispering-hand/', sourceLabel: 'Short Story' },
-          { src: 'fiction/dream-not-alone-02-cliffside-walk.webp', title: 'Cliffside Walk', caption: 'Paz Eterna guiding sightless Anorien along a moonlit ridge.', meta: '4:5', sourceHref: '/fiction/dream-not-alone/', sourceLabel: 'Short Story' },
-          { src: 'fiction/desires-fool/04a-puppeteer-descent.webp', title: 'Puppeteer’s Descent', caption: 'Vertical ink illustration from the Desire’s Fool novella.', meta: '3:4', sourceHref: '/fiction/desires-fool-novella/', sourceLabel: 'Desire’s Fool' },
+          { src: 'fiction/the-whispering-hand-cover-v2.webp', title: 'The Whispering Hand — Cover', caption: 'Dark polluted steampunk cemetery setting with Paz Eterna and Monday.', meta: '3:4', sourceHref: '/fiction/the-whispering-hand/', sourceLabel: 'Vignette' },
+          { src: 'fiction/dream-not-alone-02-cliffside-walk.webp', title: 'Cliffside Walk', caption: 'Paz Eterna guiding sightless Anorien along a moonlit ridge.', meta: '4:5', sourceHref: '/fiction/dream-not-alone/', sourceLabel: 'Vignette' },
+          { src: 'fiction/desires-fool/04a-puppeteer-descent.webp', title: 'Puppeteer’s Descent', caption: 'Vertical ink illustration from the Desire’s Fool short story.', meta: '3:4', sourceHref: '/fiction/desires-fool-novella/', sourceLabel: 'Desire’s Fool' },
           { src: 'characters/concept/thelandria-megan-and-lance.webp', title: 'Thelandria — Megan & Lance', caption: 'Priestess Megan with her wolf companion beside Cleric Lance.', meta: '3:4', sourceHref: '/characters/megan/', sourceLabel: 'Megan' },
         ],
       },

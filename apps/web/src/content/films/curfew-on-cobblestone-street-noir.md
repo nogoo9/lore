@@ -25,4 +25,4 @@ featured: true
 order: 14
 ---
 
-Features [**Monday**](/characters/monday/), **Kopi** riding her hat brim, and giant **Horlicks** carrying the detached brass gas lantern. Companion to the illustrated short story [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/) and the earlier `0:21` animated cut [***Curfew on Cobblestone Street***](/films/?film=curfew-on-cobblestone-street).
+Features [**Monday**](/characters/monday/), **Kopi** riding her hat brim, and giant **Horlicks** carrying the detached brass gas lantern. Companion to the illustrated vignette [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/) and the earlier `0:21` animated cut [***Curfew on Cobblestone Street***](/films/?film=curfew-on-cobblestone-street).

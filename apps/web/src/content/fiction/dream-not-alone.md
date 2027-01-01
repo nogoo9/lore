@@ -1,7 +1,7 @@
 ---
 title: "Dream – Not Alone"
 subtitle: "Paz Eterna & Anorien"
-kind: "Short Story"
+kind: "Vignette"
 year: 2026
 originYear: 2003
 summary: "In darkness, a blind ancient elf takes a cold-handed stranger’s hand and walks with him toward one last sunrise."

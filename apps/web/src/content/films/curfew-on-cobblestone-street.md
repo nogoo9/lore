@@ -22,4 +22,4 @@ featured: false
 order: 13
 ---
 
-Features [**Monday**](/characters/monday/), **Kopi** perched on her hat brim, and six-meter **Horlicks** carrying the street lantern for her night blindness. Companion to the illustrated short story [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/).
+Features [**Monday**](/characters/monday/), **Kopi** perched on her hat brim, and six-meter **Horlicks** carrying the street lantern for her night blindness. Companion to the illustrated vignette [***Curfew on Cobblestone Street***](/fiction/curfew-on-cobblestone-street/).

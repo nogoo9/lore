@@ -23,4 +23,4 @@ featured: true
 order: 6
 ---
 
-*Animated adaptation of eterna2’s short story **Dream – Not Alone** (0:41, 1280×720 H.264).*
+*Animated adaptation of eterna2’s vignette **Dream – Not Alone** (0:41, 1280×720 H.264).*

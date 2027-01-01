@@ -15,7 +15,7 @@ companionNovelLabel: "Desire’s Fool"
 companionFictionSlug: "desires-fool-novella"
 companionPoemId: "desires-fool-refrain"
 galleryLinks:
-  - { label: "Novella Plates", href: "/gallery/desktop-wallpapers/#desires-fool-banners" }
+  - { label: "Short Story Plates", href: "/gallery/desktop-wallpapers/#desires-fool-banners" }
   - { label: "Act 0 Vertical Art", href: "/gallery/mobile-wallpapers/#act0-vertical" }
   - { label: "Theater & Roots Art", href: "/gallery/worlds-and-realms/#theater-and-eclipse" }
   - { label: "Puppeteer Sheets", href: "/gallery/model-sheets/#puppeteer-sheets" }

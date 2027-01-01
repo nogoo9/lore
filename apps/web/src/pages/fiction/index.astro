@@ -10,69 +10,73 @@ const thelandriaWords = thelandriaEntries.reduce(
   (sum, e) => sum + (e.body?.trim().split(/\s+/).filter(Boolean).length ?? 0),
   0,
 );
-const novellas = stories.filter((s) => s.data.kind === 'Novella');
-const shortStories = stories.filter((s) => s.data.kind !== 'Novella');
-const portraitShorts = shortStories.filter((s) => s.data.coverAspect !== '16 / 9');
-const wideShorts = shortStories.filter((s) => s.data.coverAspect === '16 / 9');
+const shortStories = stories.filter((s) => s.data.kind === 'Short Story' || s.data.kind === 'Novella');
+const vignettes = stories.filter((s) => s.data.kind === 'Vignette' || s.data.kind === 'Flash Fiction');
+const portraitVignettes = vignettes.filter((s) => s.data.coverAspect !== '16 / 9');
+const wideVignettes = vignettes.filter((s) => s.data.coverAspect === '16 / 9');
 ---
 
-<BaseLayout title="Novella & Short Fiction" description="Dark-fantasy prose fiction by eterna2 with dark and parchment reading modes.">
+<BaseLayout title="Short Fiction & Vignettes" description="Dark-fantasy short stories, vignettes, and tabletop campaign prose by eterna2 with dark and parchment reading modes.">
   <section class="page-hero">
     <p class="eyebrow">02 · Prose Archive</p>
-    <h1>Novella &amp; Short Fiction</h1>
+    <h1>Short Fiction &amp; Vignettes</h1>
     <p>
-      Companion prose with Dark and Parchment themes, adjustable text size, and chapter links.
+      Companion short stories, brief atmospheric vignettes, and the early-2000s Thelandria campaign archive with Dark and Parchment themes.
     </p>
   </section>
 
-  {novellas.length > 0 && (
+  {shortStories.length > 0 && (
     <section class="band" style="padding-top: 0;">
       <div class="section-head">
         <div class="section-head-left">
           <span class="section-num">01</span>
-          <h2>{novellas.length === 1 ? 'Novella' : 'Novellas'}</h2>
+          <h2>Short Stories</h2>
         </div>
+        <span class="section-meta">{shortStories.length} {shortStories.length === 1 ? 'story' : 'stories'} · 1,000–7,500 words</span>
       </div>
-      {novellas.map((story) => (
-        <a class="card feature-novel-card fiction-novella-card" href={`/fiction/${story.id}/`}>
-          <div class="card-cover sheen-cover" style={`aspect-ratio: ${story.data.coverAspect};`}>
-            <img
-              src={resolve(story.data.coverThumb ?? story.data.cover)}
-              alt={story.data.title}
-              loading="eager"
-              decoding="async"
-              style={`object-position: ${story.data.coverPosition};`}
-            />
-          </div>
-          <div class="card-body feature-novel-body">
-            <div class="card-meta">
-              <span>{story.data.kind}</span>
-              <span>{estimateReadingMinutes(story.body ?? '')} min read</span>
+      <div class="grid-2 fiction-shorts-grid">
+        {shortStories.map((story) => (
+          <a class="card" href={`/fiction/${story.id}/`}>
+            <div class="card-cover sheen-cover" style={`aspect-ratio: ${story.data.coverAspect};`}>
+              <img
+                src={resolve(story.data.coverThumb ?? story.data.cover)}
+                alt={story.data.title}
+                loading="eager"
+                decoding="async"
+                style={`object-position: ${story.data.coverPosition};`}
+              />
             </div>
-            <h3 class="feature-card-title">{story.data.title}</h3>
-            <p class="card-subtitle">{story.data.subtitle}</p>
-            <p class="card-summary">{story.data.summary}</p>
-            <div class="card-foot">
-              <span class="feature-cta">Read novella →</span>
-              <span>{story.data.originYear ? `Origin ${story.data.originYear}` : story.data.year}</span>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>{story.data.kind}</span>
+                <span>{estimateReadingMinutes(story.body ?? '')} min read</span>
+              </div>
+              <h3 class="card-title">{story.data.title}</h3>
+              <p class="card-subtitle">{story.data.subtitle}</p>
+              <p class="card-summary">{story.data.summary}</p>
+              <div class="card-foot">
+                <span>Read story →</span>
+                <span>{story.data.originYear ? `Origin ${story.data.originYear}` : story.data.year}</span>
+              </div>
             </div>
-          </div>
-        </a>
-      ))}
+          </a>
+        ))}
+      </div>
     </section>
   )}
 
-  {shortStories.length > 0 && (
+  {vignettes.length > 0 && (
     <section class="band">
       <div class="section-head">
         <div class="section-head-left">
           <span class="section-num">02</span>
-          <h2>Short Stories</h2>
+          <h2>Vignettes</h2>
         </div>
+        <span class="section-meta">{vignettes.length} {vignettes.length === 1 ? 'vignette' : 'vignettes'} · under 1,000 words</span>
       </div>
-      {portraitShorts.length > 0 && (
-        <div class="grid-4 fiction-shorts-grid">
-          {portraitShorts.map((story) => (
+      {portraitVignettes.length > 0 && (
+        <div class="grid-3 fiction-shorts-grid">
+          {portraitVignettes.map((story) => (
             <a class="card" href={`/fiction/${story.id}/`}>
               <div class="card-cover sheen-cover" style={`aspect-ratio: ${story.data.coverAspect};`}>
                 <img
@@ -92,7 +96,7 @@ const wideShorts = shortStories.filter((s) => s.data.coverAspect === '16 / 9');
                 <p class="card-subtitle">{story.data.subtitle}</p>
                 <p class="card-summary">{story.data.summary}</p>
                 <div class="card-foot">
-                  <span>Read story →</span>
+                  <span>Read vignette →</span>
                   <span>{story.data.originYear ? `Origin ${story.data.originYear}` : story.data.year}</span>
                 </div>
               </div>
@@ -100,9 +104,9 @@ const wideShorts = shortStories.filter((s) => s.data.coverAspect === '16 / 9');
           ))}
         </div>
       )}
-      {wideShorts.length > 0 && (
+      {wideVignettes.length > 0 && (
         <div class="fiction-wide-list">
-          {wideShorts.map((story) => (
+          {wideVignettes.map((story) => (
             <a class="card fiction-wide-card" href={`/fiction/${story.id}/`}>
               <div class="card-cover sheen-cover" style={`aspect-ratio: ${story.data.coverAspect};`}>
                 <img
@@ -122,7 +126,7 @@ const wideShorts = shortStories.filter((s) => s.data.coverAspect === '16 / 9');
                 <p class="card-subtitle">{story.data.subtitle}</p>
                 <p class="card-summary">{story.data.summary}</p>
                 <div class="card-foot">
-                  <span>Read story →</span>
+                  <span>Read vignette →</span>
                   <span>{story.data.originYear ? `Origin ${story.data.originYear}` : story.data.year}</span>
                 </div>
               </div>

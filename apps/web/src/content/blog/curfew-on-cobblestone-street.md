@@ -2,7 +2,7 @@
 title: "How a Desktop Wallpaper Turned Into Curfew on Cobblestone Street"
 subtitle: "Ninety minutes, seven agents, and a cat Gemini named Barnaby"
 date: "Dec 27, 2026"
-summary: "Notes from making Monday's curfew wallpaper into a noir short story and film: an ink-line snag, the Barnaby detour, and a garbled voiceover."
+summary: "Notes from making Monday's curfew wallpaper into a noir vignette and film: an ink-line snag, the Barnaby detour, and a garbled voiceover."
 cover: "characters/concept/monday-wallpaper-late-for-curfew-2k.webp"
 coverThumb: "fiction/curfew-on-cobblestone-street-cover-thumb.webp"
 coverAspect: "16 / 9"
@@ -179,7 +179,7 @@ Once *Late for Curfew* existed, I opened Gemini and brainstormed a five-scene, 1
 
 His name is **Horlicks**. Still, the five-beat pulp structure worked, so I kept going in Gemini and generated four sequel plates (`2688×1512`) anchored on those dialogue lines and the first painting: a glowing pocket watch, a back-alley ambush, shattered study doors, and harbor dawn.
 
-When it came time to turn the outline into [the short story](/fiction/curfew-on-cobblestone-street/), I swapped "Barnaby" back to **Horlicks**, trimmed the timestamps and noir filler (*"Another night in the patchwork city..."*), and wrote to what showed up in the paintings:
+When it came time to turn the outline into [the vignette](/fiction/curfew-on-cobblestone-street/), I swapped "Barnaby" back to **Horlicks**, trimmed the timestamps and noir filler (*"Another night in the patchwork city..."*), and wrote to what showed up in the paintings:
 
 - **Scene 3 ambush:** Gemini drew Horlicks breaking his sewn-shut grin open into fangs while gripping the lamp bracket. So the story runs with it: *"ripped his stitched grin open, and showed them what he kept behind the thread."*
 - **Scene 5 harbor quay:** The unspecific "stolen relic" came out as a brass armillary, so the ending names it.
@@ -222,13 +222,13 @@ At 3 a.m., over wet watercolor streets, it works.
 </figure>
 
 <a class="blog-cta" href="/fiction/curfew-on-cobblestone-street/">
-<img src="/media/fiction/curfew-on-cobblestone-street-cover-thumb.webp" alt="Curfew on Cobblestone Street short story cover" loading="lazy" decoding="async" />
+<img src="/media/fiction/curfew-on-cobblestone-street-cover-thumb.webp" alt="Curfew on Cobblestone Street vignette cover" loading="lazy" decoding="async" />
 <span>
-<span class="blog-cta__eyebrow">Short Story</span>
+<span class="blog-cta__eyebrow">Vignette</span>
 <span class="blog-cta__title">Curfew on Cobblestone Street</span>
 <span class="blog-cta__desc">Read the finished five-plate noir story featuring Monday, Horlicks, and Kopi.</span>
 </span>
-<span class="btn btn-primary btn-sm">Read Short Story →</span>
+<span class="btn btn-primary btn-sm">Read Vignette →</span>
 </a>
 
 ## 5. A Short Reflection

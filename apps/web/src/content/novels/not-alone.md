@@ -28,4 +28,4 @@ bonusArt:
   - { src: "novels/not-alone/bonus-02.webp", thumb: "novels/not-alone/bonus-thumb-02.webp", label: "Original Concept Artwork (15 Aug 2004)", caption: "Original signed illustration by eterna2 that seeded the visual design" }
 ---
 
-Adapted from the short story *Dream – Not Alone* and anchored by the August 2004 Anorien sketch. Collects all 6 pages, the special edition plate, the original 2004 drawing, and the 41-second short film.
+Adapted from the vignette *Dream – Not Alone* and anchored by the August 2004 Anorien sketch. Collects all 6 pages, the special edition plate, the original 2004 drawing, and the 41-second short film.
