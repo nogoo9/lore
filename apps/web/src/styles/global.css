@@ -348,6 +348,23 @@ main {
   background: rgba(255, 255, 255, 0.045);
 }
 
+.nav-group__panel a.nav-group__sub {
+  padding-left: 1.35rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.nav-group__panel a.nav-group__sub[aria-current='page'] {
+  color: var(--gold);
+}
+
+.nav-group__panel a.nav-group__divider {
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  margin-bottom: 0.2rem;
+  padding-bottom: 0.52rem;
+}
+
 .nav-toggle {
   display: none;
   background: transparent;

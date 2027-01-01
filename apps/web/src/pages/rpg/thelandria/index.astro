@@ -4,30 +4,106 @@ import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CampaignHero from '../../../components/CampaignHero.astro';
 import SectionHead from '../../../components/SectionHead.astro';
+import ThelandriaWorldNav from '../../../components/ThelandriaWorldNav.astro';
 import { THELANDRIA_ARCS, thelandriaArcMeta } from '../../../lib/thelandria';
 import { resolveMedia as resolve } from '../../../lib/media';
 
 const entries = (await getCollection('thelandria')).sort((a, b) => a.data.order - b.data.order);
 const cast = (await getCollection('thelandriaCast')).sort((a, b) => a.data.order - b.data.order);
-const heroines = cast.filter((c) => c.data.group === 'heroines');
-const otherCast = cast.filter((c) => c.data.group !== 'heroines');
 const dromiaEntries = await getCollection('dromia');
 
-const GLOBAL_LINKED_CAST = [
-  { name: 'Lance', role: 'The Cleric', href: '/characters/lance/', img: 'characters/lance-avatar-card.webp' },
-  { name: 'Paz Eterna', role: 'Tabletop Origin', href: '/characters/paz-eterna/', img: 'characters/paz-eterna-card.webp' },
+interface CastRow {
+  name: string;
+  role: string;
+  summary: string;
+  href: string;
+  face?: string;
+  faceAlt?: string;
+  facePos?: string;
+  badgeClass: string;
+  isFullProfile?: boolean;
+  crossWorld?: { label: string; href: string };
+}
+
+const heroinesRows: CastRow[] = [
+  ...cast
+    .filter((c) => c.data.group === 'heroines')
+    .map((member): CastRow => ({
+      name: member.data.name,
+      role: member.data.role,
+      summary: member.data.summary,
+      href: `/rpg/thelandria/cast/${member.id}/`,
+      face: member.data.face,
+      faceAlt: `${member.data.name} portrait`,
+      badgeClass: 'pill pill-gold',
+    })),
+  {
+    name: 'Megan',
+    role: 'The Priestess · Shiallia',
+    summary: 'Green-robed priestess of Shiallia carrying her wooden staff; accompanied by her grey wolf beside Lance the Cleric.',
+    href: '/characters/megan/',
+    face: 'rpg/thelandria/megan-watercolor-face-v1.webp',
+    faceAlt: 'Megan portrait cropped from The Girls of Thelandria watercolor',
+    badgeClass: 'pill pill-moss',
+    isFullProfile: true,
+  },
 ];
 
-const MEGAN_HEROINE_ENTRY = {
-  name: 'Megan',
-  role: 'The Priestess · Shiallia',
-  href: '/characters/megan/',
-  face: 'rpg/thelandria/megan-watercolor-face-v1.webp',
-  summary: 'Green-robed priestess of Shiallia carrying her wooden staff; accompanied by her grey wolf beside Lance the Cleric.',
-};
+const partyRows: CastRow[] = [
+  {
+    name: 'Lance',
+    role: 'The Cleric',
+    summary: 'Devoted cleric and husband to Megan; featured with full profile notes, artwork, and Sandara chibi.',
+    href: '/characters/lance/',
+    face: 'characters/lance-avatar-card.webp',
+    faceAlt: 'Lance profile portrait',
+    facePos: 'center 15%',
+    badgeClass: 'pill pill-moss',
+    isFullProfile: true,
+  },
+  {
+    name: 'Paz Eterna',
+    role: 'Tabletop Origin',
+    summary: 'Originating from the Thelandria table and later evolving into eterna2’s flagship character profile.',
+    href: '/characters/paz-eterna/',
+    face: 'characters/paz-eterna-card.webp',
+    faceAlt: 'Paz Eterna profile portrait',
+    facePos: 'center 15%',
+    badgeClass: 'pill pill-moss',
+    isFullProfile: true,
+  },
+  ...cast
+    .filter((c) => c.data.group === 'party')
+    .map((member): CastRow => ({
+      name: member.data.name,
+      role: member.data.role,
+      summary: member.data.summary,
+      href: `/rpg/thelandria/cast/${member.id}/`,
+      face: member.data.face,
+      faceAlt: `${member.data.name} portrait`,
+      badgeClass: 'pill',
+      crossWorld: member.id === '08-syn' ? { label: 'Also in Dromia ↗', href: '/rpg/dromia/12-syn/' } : undefined,
+    })),
+];
+
+const supportingRows: CastRow[] = cast
+  .filter((c) => c.data.group === 'supporting')
+  .map((member): CastRow => ({
+    name: member.data.name,
+    role: member.data.role,
+    summary: member.data.summary,
+    href: `/rpg/thelandria/cast/${member.id}/`,
+    face: member.data.face,
+    faceAlt: `${member.data.name} portrait`,
+    badgeClass: 'pill',
+  }));
+
+const totalCastCount = heroinesRows.length + partyRows.length + supportingRows.length;
+const fullProfileCount = [...heroinesRows, ...partyRows].filter((r) => r.isFullProfile).length;
 
 const campaignEntries = entries.filter((e) => e.data.arc !== 'fiap');
 const fiapEntries = entries.filter((e) => e.data.arc === 'fiap');
+const fiapWords = fiapEntries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
 
 const grouped = THELANDRIA_ARCS.map((arc) => ({
   ...arc,
@@ -35,25 +111,27 @@ const grouped = THELANDRIA_ARCS.map((arc) => ({
 })).filter((g) => g.items.length > 0);
 
 const campaignGroups = grouped.filter((g) => g.id !== 'fiap');
-const castSectionNum = campaignGroups.length + (fiapEntries.length > 0 ? 3 : 2);
-const dromiaSectionNum = castSectionNum + 1;
+const castSectionNum = campaignGroups.length + 2;
+const fiapSectionNum = castSectionNum + 1;
+const dromiaSectionNum = fiapSectionNum + 1;
+
 const tocLinks = [
   { href: '#intro', label: '01 Intro' },
   ...campaignGroups.map((g, idx) => ({
     href: `#${g.id}`,
     label: `${String(idx + 2).padStart(2, '0')} ${g.shortLabel}`,
   })),
-  ...(fiapEntries.length > 0
-    ? [{ href: '#fiap', label: `${String(campaignGroups.length + 2).padStart(2, '0')} FIAP` }]
-    : []),
   { href: '#cast', label: `${String(castSectionNum).padStart(2, '0')} Cast` },
+  ...(fiapEntries.length > 0
+    ? [{ href: '#fiap', label: `${String(fiapSectionNum).padStart(2, '0')} FIAP` }]
+    : []),
   { href: '#dromia', label: `${String(dromiaSectionNum).padStart(2, '0')} Dromia` },
 ];
 ---
 
 <BaseLayout
   title="Thelandria Campaign Archive"
-  description="Early-2000s tabletop RPG (D&D) stories written by eterna2 and friends, curated by arc alongside the Chronicles of FIAP side story."
+  description="Early-2000s tabletop RPG (D&D) stories written by eterna2 and friends, curated by arc alongside the Chronicles of FIAP side campaign and Dromia PBEM archive."
 >
   <CampaignHero
     campaignId="thelandria"
@@ -67,8 +145,15 @@ const tocLinks = [
       <line x1="5" y1="14" x2="24" y2="31" stroke="currentColor" stroke-width="1" opacity="0.35" />
       <line x1="43" y1="14" x2="24" y2="31" stroke="currentColor" stroke-width="1" opacity="0.35" />
     </svg>
-    Early-2000s D&amp;D (2e–3.5e) campaign stories written with friends, plus the <em>Chronicles of FIAP</em> side story.
+    Early-2000s D&amp;D (2e–3.5e) tabletop campaign written with friends around Singapore&rsquo;s Peace Centre.
   </CampaignHero>
+
+  <ThelandriaWorldNav
+    active="main"
+    mainCount={campaignEntries.length}
+    fiapLabel="2000"
+    dromiaCount={dromiaEntries.length}
+  />
 
   <nav class="campaign-subnav thelandria-local-nav" aria-label="On this page">
     <div class="campaign-subnav__links thelandria-jump-links">
@@ -82,10 +167,10 @@ const tocLinks = [
     <SectionHead num="01" title="About Thelandria" />
     <div class="info-panel thelandria-intro">
       <p>
-        Inside the Lost Vale, a band of friends rebuilt the frontier town of Polan, traded confessions by the campfire, and stumbled through guild assassins, cursed rings, and a river-tree wedding — alongside an alternate future swallowed by a giant fungus forest and the comedic arena side story <em>Chronicles of FIAP</em>.
+        Inside the Lost Vale, a band of friends rebuilt the frontier town of Polan, traded confessions by the campfire, and stumbled through guild assassins, cursed rings, and a river-tree wedding — alongside an alternate future swallowed by a giant fungus forest.
       </p>
       <p class="thelandria-intro__note">
-        <strong>Author&rsquo;s Note:</strong> These chapters keep the original early-2000s player voices. The play-by-email variant of this same world lives below under <a href="#dromia" style="color: var(--gold);">Dromia (PBEM)</a>.
+        <strong>One World, Three Branches:</strong> Use the switcher above to hop between this main tabletop campaign, the comedic <a href="/rpg/thelandria/fiap/" style="color: var(--gold);">Chronicles of FIAP</a> side campaign, and the <a href="/rpg/dromia/" style="color: #8cb4e8;">Dromia</a> play-by-email variant.
       </p>
     </div>
 
@@ -169,99 +254,11 @@ const tocLinks = [
     </section>
   ))}
 
-  {fiapEntries.length > 0 && (
-    <section class="band thelandria-arc-section" id="fiap" data-arc-section="fiap">
-      <SectionHead
-        num={String(campaignGroups.length + 2).padStart(2, '0')}
-        title="Chronicles of FIAP (Side Story)"
-        meta={`Same world · 2000 · ${fiapEntries.length} chapter compiled`}
-      />
-      <p class="thelandria-arc-desc">
-        A comedic side story set in the same world, featuring players from the original Thelandria campaign.
-      </p>
-
-      <div class="thelandria-fiap-card">
-        {fiapEntries.map((entry) => {
-          const readMin = estimateReadingMinutes(entry.body ?? '');
-          const words = countWords(entry.body ?? '');
-          return (
-            <a class="thelandria-fiap-link" href={`/rpg/thelandria/${entry.id}/`}>
-              <div class="thelandria-fiap-link__body">
-                <div class="thelandria-row__title-line" style="margin-bottom: 0.45rem;">
-                  <span class="pill pill-gold">Side Story · 2000</span>
-                  <span class="pill">Episodes 1–8 + Epilogue</span>
-                </div>
-                <h3 class="feature-card-title" style="margin: 0 0 0.35rem;">{entry.data.title}</h3>
-                <p class="card-summary" style="margin: 0 0 0.65rem;">{entry.data.summary}</p>
-                <p class="thelandria-row__authors" style="margin: 0;">
-                  {entry.data.authors.join(' · ')} &nbsp;·&nbsp; {words.toLocaleString()} words &nbsp;·&nbsp; {readMin} min read
-                </p>
-              </div>
-              <span class="btn btn-primary btn-sm">Read Chapter 1 →</span>
-            </a>
-          );
-        })}
-      </div>
-
-      <div class="fiap-chibi-strip" aria-label="FIAP chibi artwork by Sandara">
-        <div class="fiap-chibi-strip__head">
-          <span>Chibi Art by Sandara</span>
-          <span class="fiap-chibi-strip__hint">4 pieces · click any thumbnail to zoom</span>
-        </div>
-        <div class="fiap-chibi-grid">
-          <figure
-            class="fiap-chibi-card"
-            data-lightbox-src={resolve('rpg/thelandria/chibi-eru-by-sandara-v1.webp')}
-            data-lightbox-title="Eru Nagisa (by Sandara)"
-            data-lightbox-caption="Chibi artwork by Sandara depicting polymorphed griffon sorcerer Eru Nagisa with his star wand."
-          >
-            <div class="fiap-chibi-card__img">
-              <img src={resolve('rpg/thelandria/chibi-eru-by-sandara-v1.webp')} alt="Eru Nagisa chibi art by Sandara" loading="lazy" decoding="async" />
-            </div>
-            <figcaption>Eru Nagisa</figcaption>
-          </figure>
-          <figure
-            class="fiap-chibi-card"
-            data-lightbox-src={resolve('rpg/thelandria/chibi-kamatari-by-sandara-v1.webp')}
-            data-lightbox-title="Kamatari (by Sandara)"
-            data-lightbox-caption="Chibi artwork by Sandara depicting Kamatari with scythe-chain — 'spreading love around the world'."
-          >
-            <div class="fiap-chibi-card__img">
-              <img src={resolve('rpg/thelandria/chibi-kamatari-by-sandara-v1.webp')} alt="Kamatari chibi art by Sandara" loading="lazy" decoding="async" />
-            </div>
-            <figcaption>Kamatari</figcaption>
-          </figure>
-          <figure
-            class="fiap-chibi-card"
-            data-lightbox-src={resolve('rpg/thelandria/chibi-fiap-keep-by-sandara-v1.webp')}
-            data-lightbox-title="FIAP Keep (by Sandara)"
-            data-lightbox-caption="Chibi artwork by Sandara depicting Fang, Viper, Eru, and Kamatari in front of FIAP Keep."
-          >
-            <div class="fiap-chibi-card__img">
-              <img src={resolve('rpg/thelandria/chibi-fiap-keep-by-sandara-v1.webp')} alt="FIAP Keep chibi banner by Sandara" loading="lazy" decoding="async" />
-            </div>
-            <figcaption>FIAP Keep</figcaption>
-          </figure>
-          <figure
-            class="fiap-chibi-card"
-            data-lightbox-src={resolve('rpg/thelandria/chibi-fiap-lineup-by-sandara-v1.webp')}
-            data-lightbox-title="FIAP Party Lineup (by Sandara)"
-            data-lightbox-caption="Chibi lineup by Sandara featuring Eru Nagisa, a spotted cat-folk shaman, Fang, and Viper."
-          >
-            <div class="fiap-chibi-card__img">
-              <img src={resolve('rpg/thelandria/chibi-fiap-lineup-by-sandara-v1.webp')} alt="FIAP party chibi lineup by Sandara" loading="lazy" decoding="async" />
-            </div>
-            <figcaption>Party Lineup</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-  )}
   <section class="band thelandria-arc-section" id="cast">
     <SectionHead
       num={String(castSectionNum).padStart(2, '0')}
       title="Characters & Cast"
-      meta={`${heroines.length + 1 + otherCast.length} cast entries · ${GLOBAL_LINKED_CAST.length + 1} full profiles`}
+      meta={`${totalCastCount} characters · ${cast.length} dossiers + ${fullProfileCount} featured full profiles`}
     />
 
     <div class="thelandria-cast-feature">
@@ -302,109 +299,145 @@ const tocLinks = [
         </figure>
       </div>
 
-      <div class="thelandria-index-list">
-        {heroines.map((member) => (
-          <a class="thelandria-row thelandria-row--with-face" href={`/rpg/thelandria/cast/${member.id}/`}>
-            {member.data.face && (
-              <div class="thelandria-row__face">
-                <img
-                  src={resolve(member.data.face)}
-                  alt={`${member.data.name} portrait`}
-                  loading="lazy"
-                  decoding="async"
-                />
+      <div>
+        <p class="thelandria-cast-subhead">The Heroines · {heroinesRows.length}</p>
+        <div class="thelandria-index-list">
+          {heroinesRows.map((row) => (
+            <a class="thelandria-row thelandria-row--with-face" href={row.href}>
+              {row.face ? (
+                <div class="thelandria-row__face">
+                  <img
+                    src={resolve(row.face)}
+                    alt={row.faceAlt ?? row.name}
+                    style={row.facePos ? `object-position: ${row.facePos};` : undefined}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              ) : (
+                <div class="thelandria-row__monogram" aria-hidden="true">{row.name.slice(0, 1)}</div>
+              )}
+              <div class="thelandria-row__main">
+                <div class="thelandria-row__title-line">
+                  <span class="thelandria-row__title">{row.name}</span>
+                  <span class={row.badgeClass}>{row.role}</span>
+                </div>
+                <p class="thelandria-row__sub">{row.summary}</p>
               </div>
-            )}
-            <div class="thelandria-row__main">
-              <div class="thelandria-row__title-line">
-                <span class="thelandria-row__title">{member.data.name}</span>
-                <span class="pill pill-gold">{member.data.role}</span>
+              <div class="thelandria-row__meta">
+                <span>{row.isFullProfile ? 'Full Profile →' : 'Dossier →'}</span>
               </div>
-              <p class="thelandria-row__sub">{member.data.summary}</p>
-            </div>
-          </a>
-        ))}
-        <a class="thelandria-row thelandria-row--with-face" href={MEGAN_HEROINE_ENTRY.href}>
-          <div class="thelandria-row__face">
-            <img
-              src={resolve(MEGAN_HEROINE_ENTRY.face)}
-              alt="Megan portrait cropped from The Girls of Thelandria watercolor"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div class="thelandria-row__main">
-            <div class="thelandria-row__title-line">
-              <span class="thelandria-row__title">{MEGAN_HEROINE_ENTRY.name}</span>
-              <span class="pill pill-moss">{MEGAN_HEROINE_ENTRY.role}</span>
-            </div>
-            <p class="thelandria-row__sub">{MEGAN_HEROINE_ENTRY.summary} →</p>
-          </div>
-        </a>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
 
-    <div class="thelandria-global-cast">
-      {GLOBAL_LINKED_CAST.map((c) => (
-        <a class="thelandria-global-card" href={c.href}>
-          <img src={resolve(c.img)} alt={`${c.name} profile portrait`} loading="lazy" decoding="async" />
-          <div>
-            <strong>{c.name}</strong>
-            <span>{c.role} · Full Profile →</span>
+    <div class="thelandria-cast-group">
+      <p class="thelandria-cast-subhead">The Party · {partyRows.length}</p>
+      <div class="thelandria-index-list">
+        {partyRows.map((row) => (
+          <div class="thelandria-row-wrap">
+            <a class="thelandria-row thelandria-row--with-face" href={row.href}>
+              {row.face ? (
+                <div class="thelandria-row__face">
+                  <img
+                    src={resolve(row.face)}
+                    alt={row.faceAlt ?? row.name}
+                    style={row.facePos ? `object-position: ${row.facePos};` : undefined}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              ) : (
+                <div class="thelandria-row__monogram" aria-hidden="true">{row.name.slice(0, 1)}</div>
+              )}
+              <div class="thelandria-row__main">
+                <div class="thelandria-row__title-line">
+                  <span class="thelandria-row__title">{row.name}</span>
+                  <span class={row.badgeClass}>{row.role}</span>
+                  {row.crossWorld && <span class="pill pill-blue">{row.crossWorld.label}</span>}
+                </div>
+                <p class="thelandria-row__sub">{row.summary}</p>
+              </div>
+              <div class="thelandria-row__meta">
+                <span>{row.isFullProfile ? 'Full Profile →' : 'Dossier →'}</span>
+              </div>
+            </a>
           </div>
-        </a>
-      ))}
+        ))}
+      </div>
     </div>
 
-    <div class="thelandria-index-list" style="margin-top: 1rem;">
-      {otherCast.map((member, idx) => (
-        <a class:list={['thelandria-row', member.data.face && 'thelandria-row--with-face']} href={`/rpg/thelandria/cast/${member.id}/`}>
-          {member.data.face ? (
-            <div class="thelandria-row__face">
-              <img
-                src={resolve(member.data.face)}
-                alt={`${member.data.name} portrait`}
-                loading="lazy"
-                decoding="async"
-              />
+    <div class="thelandria-cast-group">
+      <p class="thelandria-cast-subhead">Supporting Cast · {supportingRows.length}</p>
+      <div class="thelandria-index-list">
+        {supportingRows.map((row) => (
+          <a class="thelandria-row thelandria-row--with-face" href={row.href}>
+            {row.face ? (
+              <div class="thelandria-row__face">
+                <img src={resolve(row.face)} alt={row.faceAlt ?? row.name} loading="lazy" decoding="async" />
+              </div>
+            ) : (
+              <div class="thelandria-row__monogram" aria-hidden="true">{row.name.slice(0, 1)}</div>
+            )}
+            <div class="thelandria-row__main">
+              <div class="thelandria-row__title-line">
+                <span class="thelandria-row__title">{row.name}</span>
+                <span class={row.badgeClass}>{row.role}</span>
+              </div>
+              <p class="thelandria-row__sub">{row.summary}</p>
             </div>
-          ) : (
-            <span class="thelandria-row__num">{String(idx + 1).padStart(2, '0')}</span>
-          )}
-          <div class="thelandria-row__main">
-            <div class="thelandria-row__title-line">
-              <span class="thelandria-row__title">{member.data.name}</span>
-              <span class="pill">{member.data.role}</span>
+            <div class="thelandria-row__meta">
+              <span>Dossier →</span>
             </div>
-            <p class="thelandria-row__sub">{member.data.summary}</p>
-          </div>
-          <div class="thelandria-row__meta">
-            <span>Dossier →</span>
-          </div>
-        </a>
-      ))}
+          </a>
+        ))}
+      </div>
     </div>
   </section>
+
+  {fiapEntries.length > 0 && (
+    <section class="band thelandria-arc-section" id="fiap" data-arc-section="fiap">
+      <SectionHead
+        num={String(fiapSectionNum).padStart(2, '0')}
+        title="Chronicles of FIAP (Side Campaign)"
+        meta={`Same world · 2000 · ${fiapWords.toLocaleString()} words`}
+      />
+      <div class="thelandria-fiap-card">
+        <a class="thelandria-fiap-link" href="/rpg/thelandria/fiap/">
+          <div class="thelandria-fiap-link__body">
+            <div class="thelandria-row__title-line" style="margin-bottom: 0.45rem;">
+              <span class="pill pill-gold">Dedicated Side Campaign · 2000</span>
+              <span class="pill">Episodes 1–8 + Epilogue</span>
+            </div>
+            <h3 class="feature-card-title" style="margin: 0 0 0.35rem;">Open Chronicles of FIAP</h3>
+            <p class="card-summary" style="margin: 0;">
+              Comedic arena side campaign featuring Eru Nagisa, Kamatari, Viper, and Fang — with episode jump links and 4 Sandara chibi artworks.
+            </p>
+          </div>
+          <span class="btn btn-primary btn-sm">Explore FIAP →</span>
+        </a>
+      </div>
+    </section>
+  )}
 
   <section class="band thelandria-arc-section" id="dromia">
     <SectionHead
       num={String(dromiaSectionNum).padStart(2, '0')}
       title="Dromia — PBEM Variant"
-      meta={`${dromiaEntries.length} archived texts & dossiers`}
+      meta={`${dromiaEntries.length} archived texts & dossiers · 3 runs`}
     />
-    <p class="thelandria-arc-desc">
-      The play-by-email variant of Thelandria — collecting the 1998 main AD&amp;D 2e story thread (plus rewrite draft and 7 cast dossiers), Myra&rsquo;s separate campaign (with 1999 art), and the surviving 3.5e Elan sheets from the lost Yahoo Groups run.
-    </p>
-    <div class="thelandria-fiap-card">
+    <div class="thelandria-fiap-card thelandria-dromia-card">
       <a class="thelandria-fiap-link" href="/rpg/dromia/">
         <div class="thelandria-fiap-link__body">
           <div class="thelandria-row__title-line" style="margin-bottom: 0.45rem;">
-            <span class="pill pill-moss">PBEM Variant · 1998–2005</span>
+            <span class="pill pill-blue">PBEM Variant · 1998–2005</span>
             <span class="pill">3 separate runs</span>
           </div>
           <h3 class="feature-card-title" style="margin: 0 0 0.35rem;">Open Dromia Archive</h3>
           <p class="card-summary" style="margin: 0;">
-            Wong Cai, Dawn, Kenzo, Dew, Ghost, Chloe, Solin, Syn, Myra (Swamp of the Dead), Yen Masuri, and Navitas Soulburn.
+            1998 main AD&amp;D 2e email thread (plus draft &amp; 7 PC dossiers), Myra&rsquo;s separate Swamp of the Dead campaign (1999 art), and surviving 2005 3.5e Elan sheets.
           </p>
         </div>
         <span class="btn btn-primary btn-sm">Explore Dromia →</span>
@@ -413,7 +446,7 @@ const tocLinks = [
   </section>
 
   <p class="thelandria-summary-note">
-    {campaignEntries.length} main/related Thelandria chapters + {fiapEntries.length} side-story compilation + {cast.length} extracted cast dossiers + the Dromia PBEM archive.
+    {campaignEntries.length} main Thelandria chapters + {totalCastCount} characters ({cast.length} dossiers, {fullProfileCount} featured profiles) · linked with Chronicles of FIAP and the Dromia PBEM archive.
   </p>
 </BaseLayout>
 
@@ -463,6 +496,10 @@ const tocLinks = [
     overflow: hidden;
   }
 
+  .thelandria-row-wrap + .thelandria-row-wrap .thelandria-row {
+    border-top: 1px solid var(--border);
+  }
+
   .thelandria-row {
     display: grid;
     grid-template-columns: 2.5rem minmax(0, 1fr) auto;
@@ -485,7 +522,7 @@ const tocLinks = [
   }
 
   .thelandria-row__num {
-    font-family: var(--font-mono, monospace);
+    font-family: var(--font-mono);
     font-size: 0.85rem;
     color: var(--gold);
     padding-top: 0.18rem;
@@ -511,14 +548,15 @@ const tocLinks = [
   .thelandria-row__sub {
     margin: 0.25rem 0 0;
     color: var(--text-soft, var(--muted));
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     line-height: 1.48;
   }
 
   .thelandria-row__authors {
     margin: 0.35rem 0 0;
     color: var(--muted);
-    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
   }
 
   .thelandria-row__meta {
@@ -526,15 +564,15 @@ const tocLinks = [
     flex-direction: column;
     align-items: flex-end;
     gap: 0.15rem;
-    font-size: 0.82rem;
-    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
     white-space: nowrap;
     padding-top: 0.15rem;
   }
 
   .thelandria-row__words {
-    color: var(--muted);
-    font-size: 0.76rem;
+    opacity: 0.72;
   }
 
   .thelandria-fiap-card {
@@ -544,13 +582,17 @@ const tocLinks = [
     background: var(--surface);
   }
 
+  .thelandria-dromia-card {
+    border-left-color: #8cb4e8;
+  }
+
   .thelandria-fiap-link {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1.25rem;
-    padding: 1.35rem 1.45rem;
+    padding: 1.25rem 1.4rem;
     text-decoration: none;
     color: var(--text);
   }
@@ -576,6 +618,19 @@ const tocLinks = [
     grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
     gap: 1.15rem;
     align-items: start;
+  }
+
+  .thelandria-cast-group {
+    margin-top: 1.35rem;
+  }
+
+  .thelandria-cast-subhead {
+    margin: 0 0 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
   }
 
   .thelandria-art-stack {
@@ -616,14 +671,19 @@ const tocLinks = [
   .thelandria-row--with-face {
     grid-template-columns: 60px minmax(0, 1fr) auto;
     padding: 0.8rem 1rem;
+    align-items: center;
   }
 
-  .thelandria-row__face {
+  .thelandria-row__face,
+  .thelandria-row__monogram {
     width: 60px;
     aspect-ratio: 1 / 1;
     border-radius: calc(var(--radius-sm) - 2px);
     overflow: hidden;
     border: 1px solid var(--border);
+  }
+
+  .thelandria-row__face {
     background: #141216;
   }
 
@@ -634,53 +694,20 @@ const tocLinks = [
     display: block;
   }
 
-  .thelandria-global-cast {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-    margin-top: 1rem;
-  }
-
-  .thelandria-global-card {
+  .thelandria-row__monogram {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.65rem 0.8rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    text-decoration: none;
-    color: var(--text);
-    transition: border-color 140ms ease, background-color 140ms ease;
+    justify-content: center;
+    background: color-mix(in srgb, var(--gold) 8%, var(--bg-card));
+    font-family: var(--font-display, serif);
+    font-size: 1.35rem;
+    color: var(--gold);
   }
 
-  .thelandria-global-card:hover,
-  .thelandria-global-card:focus-visible {
-    border-color: var(--gold);
-    background: color-mix(in srgb, var(--gold) 6%, transparent);
-  }
-
-  .thelandria-global-card img {
-    width: 48px;
-    height: 48px;
-    border-radius: 6px;
-    object-fit: cover;
-    object-position: center 15%;
-    border: 1px solid var(--border);
-    flex-shrink: 0;
-  }
-
-  .thelandria-global-card strong {
-    display: block;
-    font-size: 0.94rem;
-  }
-
-  .thelandria-global-card span {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--muted);
-    margin-top: 0.1rem;
+  :global(.pill-blue) {
+    color: #9ec3f5;
+    border-color: rgba(140, 180, 232, 0.45);
+    background: rgba(140, 180, 232, 0.12);
   }
 
   @media (max-width: 860px) {
@@ -694,90 +721,18 @@ const tocLinks = [
     }
   }
 
-  .fiap-chibi-strip {
-    margin-top: 1.15rem;
-  }
-
-  .fiap-chibi-strip__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.65rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-
-  .fiap-chibi-strip__hint {
-    font-size: 0.66rem;
-    letter-spacing: 0.02em;
-    text-transform: none;
-    color: var(--muted);
-  }
-
-  .fiap-chibi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.65rem;
-  }
-
-  .fiap-chibi-card {
-    margin: 0;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--surface);
-    overflow: hidden;
-    cursor: zoom-in;
-    transition: border-color 140ms ease, transform 140ms ease;
-  }
-
-  .fiap-chibi-card:hover,
-  .fiap-chibi-card:focus-visible {
-    border-color: var(--gold);
-    transform: translateY(-2px);
-  }
-
-  .fiap-chibi-card__img {
-    aspect-ratio: 16 / 10;
-    background: #ffffff;
-    padding: 0.35rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .fiap-chibi-card__img img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-
-  .fiap-chibi-card figcaption {
-    padding: 0.35rem 0.5rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.7rem;
-    color: var(--text-soft);
-    text-align: center;
-  }
-
-  @media (max-width: 720px) {
-    .thelandria-global-cast {
-      grid-template-columns: 1fr;
-    }
-
-    .fiap-chibi-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   @media (max-width: 640px) {
     .thelandria-row {
       grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .thelandria-row--with-face {
+      grid-template-columns: 52px minmax(0, 1fr);
+    }
+
+    .thelandria-row__face,
+    .thelandria-row__monogram {
+      width: 52px;
     }
 
     .thelandria-row__meta {

@@ -4,6 +4,7 @@ import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CampaignHero from '../../../components/CampaignHero.astro';
 import SectionHead from '../../../components/SectionHead.astro';
+import ThelandriaWorldNav from '../../../components/ThelandriaWorldNav.astro';
 import { resolveMedia as resolve } from '../../../lib/media';
 
 const FACE_THUMB_BY_ID: Record<string, string> = {
@@ -11,21 +12,28 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
   '06-dawn': 'rpg/dromia/dawn-face-v1.webp',
 };
 
-const entries = (await getCollection('dromia')).sort((a, b) => a.data.order - b.data.order);
-const mainStories = entries.filter((e) => e.data.group === 'stories' && e.data.kind === 'PBEM Thread');
-const separateCampaigns = entries.filter((e) => e.data.group === 'stories' && e.data.kind !== 'PBEM Thread');
-const drafts = entries.filter((e) => e.data.group === 'drafts');
-const pbemCast = entries.filter((e) => e.data.group === 'characters' && e.data.kind === 'Character Dossier');
-const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.data.kind === 'Character Sheet');
+const [entries, thelandriaAll] = await Promise.all([
+  getCollection('dromia').then((list) => list.sort((a, b) => a.data.order - b.data.order)),
+  getCollection('thelandria'),
+]);
+
+const mainThelandriaCount = thelandriaAll.filter((e) => e.data.arc !== 'fiap').length;
+
+// 3 historical runs
+const run1Thread = entries.filter((e) => e.data.group === 'stories' && e.data.kind === 'PBEM Thread');
+const run1Drafts = entries.filter((e) => e.data.group === 'drafts');
+const run1Cast = entries.filter((e) => e.data.group === 'characters' && e.data.kind === 'Character Dossier');
+const run2Myra = entries.filter((e) => e.data.group === 'stories' && e.data.kind !== 'PBEM Thread');
+const run3Lost = entries.filter((e) => e.data.group === 'characters' && e.data.kind === 'Character Sheet');
 ---
 
 <BaseLayout
   title="Dromia — RPG Archive"
-  description="1998 play-by-email stories and later 3.5e psionic character dossiers set in the homebrew world of Dromia."
+  description="Three historical play-by-email runs set in the homebrew world of Dromia (Thelandria PBEM variant): 1998 AD&D 2e thread, Myra (1999), and surviving 2005 3.5e Elan sheets."
 >
   <div class="dromia-page-shell">
     <CampaignHero
-      meta="Thelandria PBEM Variant · AD&D 2e Homebrew"
+      meta="Thelandria PBEM Variant · 1998–2005"
       title="Dromia"
       accentColor="var(--dromia-blue)"
     >
@@ -35,15 +43,22 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
         <circle cx="24" cy="18" r="2.6" fill="currentColor" opacity="0.92" />
         <path d="M8 38c10-4 22-4 32 0" stroke="currentColor" stroke-width="1.15" opacity="0.55" />
       </svg>
-      The play-by-email variant of <a class="campaign-inline-link" href="/rpg/thelandria/">Thelandria</a>, pairing the 1998 AD&amp;D 2e story thread with Myra&rsquo;s separate campaign and later Yahoo Groups 3.5e sheets.
+      Three separate play-by-email runs set in the homebrew PBEM variant of <a class="campaign-inline-link" href="/rpg/thelandria/">Thelandria</a>.
     </CampaignHero>
+
+    <ThelandriaWorldNav
+      active="dromia"
+      mainCount={mainThelandriaCount}
+      fiapLabel="2000"
+      dromiaCount={entries.length}
+    />
 
     <nav class="campaign-subnav dromia-local-nav" aria-label="On this page">
       <div class="campaign-subnav__links">
         <a class="campaign-subnav__pill" href="#intro">01 Intro</a>
-        <a class="campaign-subnav__pill" href="#stories">02 Stories</a>
-        <a class="campaign-subnav__pill" href="#drafts">03 Alternate Draft</a>
-        <a class="campaign-subnav__pill" href="#characters">04 Characters</a>
+        <a class="campaign-subnav__pill" href="#run-1998">02 1998 Main Thread</a>
+        <a class="campaign-subnav__pill" href="#run-myra">03 Myra (1999)</a>
+        <a class="campaign-subnav__pill" href="#run-2005">04 2005 Lost Run</a>
       </div>
     </nav>
 
@@ -51,10 +66,7 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
       <SectionHead num="01" title="About Dromia" />
       <div class="info-panel dromia-intro">
         <p>
-          An innkeeper mourning his wife and searching for a missing daughter. A Kozakuran warrior hiding a curse inside his blood. A shadowy thief who catches an arrow for a stranger who reminds him of home. Written turn by turn by email in 1998, <em>Dromia</em> ran as a brisk ensemble adventure across forest ambushes, tavern reunions, and orc raids.
-        </p>
-        <p class="dromia-intro__note">
-          <strong>Reading Order:</strong> Start with the 1998 main PBEM thread below; the compiled rewrite draft covers the first half of the same plot with chapter headings and one extra framing scene featuring Archmage Dawn. <em>Myra</em> is from a separate Dromia campaign, and the 3.5e Elan sheets survive from a later Yahoo Groups run.
+          Written turn by turn by email, <em>Dromia</em> ran as the play-by-email counterpart to <em>Thelandria</em>. Rather than one continuous story, this archive preserves <strong>three distinct historical runs</strong> — grouped below so each campaign keeps its own reading order and cast.
         </p>
       </div>
 
@@ -62,27 +74,27 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
         <div class="info-panel campaign-context-card">
           <p class="eyebrow">Format · Play-by-Email</p>
           <p>
-            Before web forums and VTTs became standard, <a class="campaign-inline-link" href="https://en.wikipedia.org/wiki/Play-by-mail_game#Play-by-email" target="_blank" rel="noopener noreferrer">play-by-email (PBEM)</a> games stitched together collaborative fiction in plain-text threads. Players answered each DM prompt from their character&rsquo;s point of view, which is why the main story hops between Wong Cai, Dawn, Dew, Ghost, Kenzo, Chloe, Pain, Solin, and Syn.
+            Before web forums and VTTs became standard, <a class="campaign-inline-link" href="https://en.wikipedia.org/wiki/Play-by-mail_game#Play-by-email" target="_blank" rel="noopener noreferrer">play-by-email (PBEM)</a> games stitched together collaborative fiction in plain-text threads. Players answered each DM prompt from their character&rsquo;s point of view.
           </p>
         </div>
         <div class="info-panel campaign-context-card">
-          <p class="eyebrow">System &amp; World · AD&amp;D 2e Homebrew</p>
+          <p class="eyebrow">System &amp; World · AD&amp;D 2e → D&amp;D 3.5e</p>
           <p>
-            Set in the homebrew world of <strong>Dromia</strong>, the 1998 thread borrows familiar <em>Forgotten Realms</em> landmarks and deities (Waterdeep, Khelben, Danilo Thann, the Harpers, Ilmater, Tyr, Sune, and Kozakura). A later <strong>D&amp;D 3.5e</strong> Dromia PBEM ran on Yahoo Groups; those threads were lost without a backup when the platform closed, leaving only Yen Masuri&rsquo;s and Navitas Soulburn&rsquo;s sheets below.
+            The 1998 thread blends homebrew Dromia with familiar <em>Forgotten Realms</em> landmarks and deities (Waterdeep, Harpers, Ilmater, Tyr, Sune, Kozakura). A separate 2005 3.5e run was hosted on Yahoo Groups before the platform closed.
           </p>
         </div>
       </div>
     </section>
 
-    <section class="band" id="stories">
+    <section class="band" id="run-1998">
       <SectionHead
         num="02"
-        title="Stories"
-        meta={`${mainStories.length} main thread · ${separateCampaigns.length} separate campaign`}
+        title="Run 1 · 1998 Main PBEM Thread"
+        meta={`AD&D 2e · ${run1Thread.length} thread · ${run1Drafts.length} rewrite draft · ${run1Cast.length} PC dossiers`}
       />
-      <p class="dromia-sublabel">1998 Main PBEM Thread</p>
+      <p class="dromia-sublabel">Primary Story Thread</p>
       <div class="dromia-index-list">
-        {mainStories.map((entry, idx) => {
+        {run1Thread.map((entry, idx) => {
           const readMin = estimateReadingMinutes(entry.body ?? '');
           const words = countWords(entry.body ?? '');
           return (
@@ -91,7 +103,7 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
               <div class="dromia-row__main">
                 <div class="dromia-row__title-line">
                   <span class="dromia-row__title">{entry.data.title}</span>
-                  <span class="pill">{entry.data.kind}</span>
+                  <span class="pill pill-blue">{entry.data.kind}</span>
                 </div>
                 <p class="dromia-row__sub">{entry.data.subtitle}</p>
                 <p class="dromia-row__desc">{entry.data.summary}</p>
@@ -105,19 +117,93 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
         })}
       </div>
 
-      <p class="dromia-sublabel" style="margin-top: 1.5rem;">Separate Dromia Campaign</p>
+      {run1Drafts.length > 0 && (
+        <div style="margin-top: 1.15rem;">
+          <p class="dromia-sublabel">Paired Alternate Draft · Overlaps First Half of Thread</p>
+          <div class="dromia-index-list">
+            {run1Drafts.map((entry, idx) => {
+              const readMin = estimateReadingMinutes(entry.body ?? '');
+              const words = countWords(entry.body ?? '');
+              return (
+                <a class="dromia-row" href={`/rpg/dromia/${entry.id}/`}>
+                  <span class="dromia-row__num">{String(idx + 1).padStart(2, '0')}</span>
+                  <div class="dromia-row__main">
+                    <div class="dromia-row__title-line">
+                      <span class="dromia-row__title">{entry.data.title}</span>
+                      <span class="pill pill-gold">{entry.data.kind}</span>
+                    </div>
+                    <p class="dromia-row__sub">{entry.data.subtitle}</p>
+                    <p class="dromia-row__desc">{entry.data.summary}</p>
+                  </div>
+                  <div class="dromia-row__meta">
+                    <span>{readMin} min</span>
+                    <span class="dromia-row__words">{words.toLocaleString()}w</span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <div style="margin-top: 1.35rem;">
+        <p class="dromia-sublabel">Reconstructed Cast · {run1Cast.length} Dossiers</p>
+        <div class="dromia-index-list">
+          {run1Cast.map((entry) => {
+            const readMin = estimateReadingMinutes(entry.body ?? '');
+            const words = countWords(entry.body ?? '');
+            const thumb = FACE_THUMB_BY_ID[entry.id];
+            return (
+              <a class="dromia-row dromia-row--with-portrait" href={`/rpg/dromia/${entry.id}/`}>
+                {thumb ? (
+                  <div class="dromia-row__portrait">
+                    <img
+                      src={resolve(thumb)}
+                      alt={`${entry.data.title} facial portrait`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                ) : (
+                  <div class="dromia-row__monogram" aria-hidden="true">{entry.data.title.slice(0, 1)}</div>
+                )}
+                <div class="dromia-row__main">
+                  <div class="dromia-row__title-line">
+                    <span class="dromia-row__title">{entry.data.title}</span>
+                    {entry.data.system && <span class="pill">{entry.data.system}</span>}
+                    {entry.id === '12-syn' && <span class="pill pill-gold">Also in Thelandria</span>}
+                  </div>
+                  <p class="dromia-row__sub">{entry.data.subtitle}</p>
+                  <p class="dromia-row__desc">{entry.data.summary}</p>
+                </div>
+                <div class="dromia-row__meta">
+                  <span>{readMin} min</span>
+                  <span class="dromia-row__words">{words.toLocaleString()}w</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="run-myra">
+      <SectionHead
+        num="03"
+        title="Run 2 · Myra — Swamp of the Dead"
+        meta="Separate campaign · 1998/1999 · 1 surviving scene"
+      />
       <p class="dromia-cast-note">
-        Set in the same world of Dromia but run separately from the main Dawn, Kenzo, Dew, and Ghost storyline. Only this opening scene survives.
+        Set in Dromia but run separately from the main Dawn, Kenzo, Dew, and Ghost storyline. Only this opening scene and its 1999 artwork survive.
       </p>
       <div class="dromia-index-list">
-        {separateCampaigns.map((entry, idx) => {
+        {run2Myra.map((entry) => {
           const readMin = estimateReadingMinutes(entry.body ?? '');
           const words = countWords(entry.body ?? '');
           const thumb = FACE_THUMB_BY_ID[entry.id];
           return (
             <a class:list={['dromia-row', thumb && 'dromia-row--with-portrait']} href={`/rpg/dromia/${entry.id}/`}>
-              <span class="dromia-row__num">{String(idx + 1).padStart(2, '0')}</span>
-              {thumb && (
+              {thumb ? (
                 <div class="dromia-row__portrait">
                   <img
                     src={resolve(thumb)}
@@ -126,6 +212,8 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
                     decoding="async"
                   />
                 </div>
+              ) : (
+                <div class="dromia-row__monogram" aria-hidden="true">{entry.data.title.slice(0, 1)}</div>
               )}
               <div class="dromia-row__main">
                 <div class="dromia-row__title-line">
@@ -145,85 +233,20 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
       </div>
     </section>
 
-    <section class="band" id="drafts">
-      <SectionHead
-        num="03"
-        title="Alternate Draft"
-        meta="Overlaps the opening arc of the main thread"
-      />
-      <div class="dromia-index-list">
-        {drafts.map((entry, idx) => {
-          const readMin = estimateReadingMinutes(entry.body ?? '');
-          const words = countWords(entry.body ?? '');
-          return (
-            <a class="dromia-row" href={`/rpg/dromia/${entry.id}/`}>
-              <span class="dromia-row__num">{String(idx + 1).padStart(2, '0')}</span>
-              <div class="dromia-row__main">
-                <div class="dromia-row__title-line">
-                  <span class="dromia-row__title">{entry.data.title}</span>
-                  <span class="pill pill-gold">{entry.data.kind}</span>
-                </div>
-                <p class="dromia-row__sub">{entry.data.subtitle}</p>
-                <p class="dromia-row__desc">{entry.data.summary}</p>
-              </div>
-              <div class="dromia-row__meta">
-                <span>{readMin} min</span>
-                <span class="dromia-row__words">{words.toLocaleString()}w</span>
-              </div>
-            </a>
-          );
-        })}
-      </div>
-    </section>
-
-    <section class="band" id="characters">
+    <section class="band" id="run-2005">
       <SectionHead
         num="04"
-        title="Characters"
-        meta={`${pbemCast.length} PBEM dossiers · ${psionicSheets.length} 3.5e sheets`}
+        title="Run 3 · 2005 Yahoo Groups PBEM"
+        meta={`D&D 3.5e · Lost threads · ${run3Lost.length} surviving sheets`}
       />
-      <p class="dromia-sublabel">1998 PBEM Cast — Reconstructed from the story thread</p>
+      <aside class="info-panel dromia-lost-box" aria-label="Lost archive notice">
+        <span class="dromia-lost-box__kicker">Lost Archive · Yahoo Groups Shutdown</span>
+        <p>
+          This later D&amp;D 3.5e Dromia PBEM campaign ran on Yahoo Groups. The game threads were lost with no backup when Yahoo Groups closed, leaving only these two surviving Elan psionic character sheets.
+        </p>
+      </aside>
       <div class="dromia-index-list">
-        {pbemCast.map((entry, idx) => {
-          const readMin = estimateReadingMinutes(entry.body ?? '');
-          const words = countWords(entry.body ?? '');
-          const thumb = FACE_THUMB_BY_ID[entry.id];
-          return (
-            <a class:list={['dromia-row', thumb && 'dromia-row--with-portrait']} href={`/rpg/dromia/${entry.id}/`}>
-              <span class="dromia-row__num">{String(idx + 1).padStart(2, '0')}</span>
-              {thumb && (
-                <div class="dromia-row__portrait">
-                  <img
-                    src={resolve(thumb)}
-                    alt={`${entry.data.title} facial portrait`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              )}
-              <div class="dromia-row__main">
-                <div class="dromia-row__title-line">
-                  <span class="dromia-row__title">{entry.data.title}</span>
-                  {entry.data.system && <span class="pill">{entry.data.system}</span>}
-                </div>
-                <p class="dromia-row__sub">{entry.data.subtitle}</p>
-                <p class="dromia-row__desc">{entry.data.summary}</p>
-              </div>
-              <div class="dromia-row__meta">
-                <span>{readMin} min</span>
-                <span class="dromia-row__words">{words.toLocaleString()}w</span>
-              </div>
-            </a>
-          );
-        })}
-      </div>
-
-      <p class="dromia-sublabel" style="margin-top: 1.5rem;">Later D&amp;D 3.5e Psionic Sheets</p>
-      <p class="dromia-cast-note">
-        From a later Dromia PBEM campaign hosted on Yahoo Groups. The game threads were lost with no backup when Yahoo Groups closed, leaving only these surviving sheets.
-      </p>
-      <div class="dromia-index-list">
-        {psionicSheets.map((entry, idx) => {
+        {run3Lost.map((entry, idx) => {
           const readMin = estimateReadingMinutes(entry.body ?? '');
           const words = countWords(entry.body ?? '');
           return (
@@ -271,27 +294,45 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
     line-height: 1.65;
   }
 
-  .dromia-intro__note {
-    font-size: 0.84rem;
-    color: var(--muted);
-    font-style: italic;
-  }
-
   .dromia-sublabel {
-    margin: 0 0 0.65rem;
+    margin: 0 0 0.6rem;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--dromia-blue);
   }
 
   .dromia-cast-note {
-    margin: -0.35rem 0 0.75rem;
+    margin: -0.45rem 0 0.85rem;
     max-width: 72ch;
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     line-height: 1.55;
     color: var(--muted);
+  }
+
+  .dromia-lost-box {
+    margin-bottom: 0.9rem;
+    padding: 0.95rem 1.15rem;
+    border-left: 3px solid #9f7fa8;
+    background: rgba(140, 110, 160, 0.08);
+  }
+
+  .dromia-lost-box__kicker {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #c8acd4;
+  }
+
+  .dromia-lost-box p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-soft);
   }
 
   .dromia-index-list {
@@ -321,15 +362,21 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
   }
 
   .dromia-row--with-portrait {
-    grid-template-columns: 2.2rem 72px minmax(0, 1fr) auto;
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0.85rem 1.05rem;
   }
 
-  .dromia-row__portrait {
+  .dromia-row__portrait,
+  .dromia-row__monogram {
     aspect-ratio: 1 / 1;
-    width: 72px;
+    width: 60px;
     border-radius: calc(var(--radius-sm) - 2px);
     overflow: hidden;
     border: 1px solid var(--border);
+  }
+
+  .dromia-row__portrait {
     background: #141216;
   }
 
@@ -339,6 +386,16 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
     object-fit: cover;
     object-position: center center;
     display: block;
+  }
+
+  .dromia-row__monogram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(140, 180, 232, 0.1);
+    font-family: var(--font-display, serif);
+    font-size: 1.35rem;
+    color: var(--dromia-blue);
   }
 
   .dromia-row:last-child {
@@ -397,9 +454,24 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
     opacity: 0.72;
   }
 
+  :global(.pill-blue) {
+    color: #9ec3f5;
+    border-color: rgba(140, 180, 232, 0.45);
+    background: rgba(140, 180, 232, 0.12);
+  }
+
   @media (max-width: 640px) {
     .dromia-row {
       grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .dromia-row--with-portrait {
+      grid-template-columns: 52px minmax(0, 1fr);
+    }
+
+    .dromia-row__portrait,
+    .dromia-row__monogram {
+      width: 52px;
     }
 
     .dromia-row__meta {
@@ -407,18 +479,6 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
       flex-direction: row;
       gap: 0.7rem;
       align-items: center;
-    }
-
-    .dromia-row--with-portrait {
-      grid-template-columns: 2rem 58px minmax(0, 1fr);
-    }
-
-    .dromia-row__portrait {
-      width: 58px;
-    }
-
-    .dromia-row--with-portrait .dromia-row__meta {
-      grid-column: 3;
     }
   }
 </style>

@@ -2,10 +2,18 @@
 import { SITE_META } from '@lore/shared';
 import { CAMPAIGNS } from '../lib/campaigns';
 
-type NavLink = { href: string; label: string };
+type NavLink = { href: string; label: string; exact?: boolean; sub?: boolean; dividerAfter?: boolean };
 type NavItem = NavLink | { label: string; children: NavLink[] };
 
 const pathname = Astro.url.pathname;
+const campaignLinks: NavLink[] = [
+  { href: '/rpg/', label: 'All Campaigns', exact: true, dividerAfter: true },
+  ...CAMPAIGNS.flatMap((c): NavLink[] => [
+    { href: c.href, label: c.label },
+    ...(c.subLinks ?? []).map((s): NavLink => ({ href: s.href, label: s.label, sub: true })),
+  ]),
+];
+
 const items: NavItem[] = [
   {
     label: 'Read',
@@ -25,13 +33,20 @@ const items: NavItem[] = [
   },
   {
     label: 'Campaigns',
-    children: CAMPAIGNS.map(({ href, label }) => ({ href, label })),
+    children: campaignLinks,
   },
   { href: '/films/', label: 'Films' },
   { href: '/gallery/', label: 'Gallery' },
   { href: '/blog/', label: 'Blog' },
 ];
-const isActive = (href: string) => pathname === href || pathname.startsWith(href);
+const isActive = (href: string, exact = false) =>
+  exact ? pathname === href || pathname === href.replace(/\/$/, '') : pathname === href || pathname.startsWith(href);
+const isNavLinkActive = (child: NavLink) => {
+  if (child.exact) return isActive(child.href, true);
+  // Don't highlight parent Thelandria when viewing dedicated /rpg/thelandria/fiap/
+  if (child.href === '/rpg/thelandria/' && pathname.startsWith('/rpg/thelandria/fiap')) return false;
+  return isActive(child.href);
+};
 ---
 
 <header class="site-header" id="site-header">
@@ -55,15 +70,19 @@ const isActive = (href: string) => pathname === href || pathname.startsWith(href
           <details class="nav-group">
             <summary
               class="nav-group__trigger"
-              data-active={item.children.some((c) => isActive(c.href)) ? 'true' : undefined}
+              data-active={item.children.some((c) => isActive(c.href, c.exact)) ? 'true' : undefined}
             >
               <span>{item.label}</span>
               <span class="nav-group__chevron" aria-hidden="true">▾</span>
             </summary>
             <div class="nav-group__panel">
               {item.children.map((child) => (
-                <a href={child.href} aria-current={isActive(child.href) ? 'page' : undefined}>
-                  {child.label}
+                <a
+                  href={child.href}
+                  class:list={[child.sub && 'nav-group__sub', child.dividerAfter && 'nav-group__divider']}
+                  aria-current={isNavLinkActive(child) ? 'page' : undefined}
+                >
+                  {child.sub ? `↳ ${child.label}` : child.label}
                 </a>
               ))}
             </div>

@@ -10,14 +10,22 @@ import { thelandriaArcLabel, thelandriaArcMeta } from '../../../lib/thelandria';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('thelandria')).sort((a, b) => a.data.order - b.data.order);
-  return entries.map((entry, idx) => ({
-    params: { slug: entry.id },
-    props: {
-      entry,
-      prev: idx > 0 ? entries[idx - 1] : null,
-      next: idx < entries.length - 1 ? entries[idx + 1] : null,
-    },
-  }));
+  const mainEntries = entries.filter((e) => e.data.arc !== 'fiap');
+  return entries.map((entry) => {
+    const isFiap = entry.data.arc === 'fiap';
+    if (isFiap) {
+      return { params: { slug: entry.id }, props: { entry, prev: null, next: null } };
+    }
+    const idx = mainEntries.findIndex((e) => e.id === entry.id);
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        prev: idx > 0 ? mainEntries[idx - 1] : null,
+        next: idx < mainEntries.length - 1 ? mainEntries[idx + 1] : null,
+      },
+    };
+  });
 }
 
 const { entry, prev, next } = Astro.props;
@@ -25,6 +33,7 @@ const { Content, headings } = await render(entry);
 const readMinutes = estimateReadingMinutes(entry.body ?? '');
 const wordCount = countWords(entry.body ?? '');
 const toc = buildMarginToc(headings, { autoNumber: true });
+const isFiap = entry.data.arc === 'fiap';
 const arcLabel = thelandriaArcLabel(entry.data.arc);
 const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
 
@@ -34,12 +43,19 @@ const prevPrefix = prevCrossArc ? `${thelandriaArcMeta(prev.data.arc)?.shortLabe
 const nextPrefix = nextCrossArc ? `${thelandriaArcMeta(next.data.arc)?.shortLabel ?? 'Next'}: ` : '';
 ---
 
-<BaseLayout title={`${entry.data.title} — Thelandria`} description={entry.data.summary}>
+<BaseLayout title={`${entry.data.title} — ${isFiap ? 'Chronicles of FIAP' : 'Thelandria'}`} description={entry.data.summary}>
   <section class="page-hero" id="top">
     <p class="eyebrow">
-      <span>Campaigns · </span>
-      <a href={`/rpg/thelandria/#${entry.data.arc}`} style="color: var(--gold);">Thelandria</a>
-      <span> · {arcLabel} · {readMinutes} min read ({wordCount.toLocaleString()} words)</span>
+      <a href="/rpg/" style="color: var(--muted);">Campaigns</a>
+      <span> · </span>
+      <a href="/rpg/thelandria/" style="color: var(--gold);">Thelandria</a>
+      <span> · </span>
+      {isFiap ? (
+        <a href="/rpg/thelandria/fiap/" style="color: var(--gold);">FIAP (Side Campaign)</a>
+      ) : (
+        <a href={`/rpg/thelandria/#${entry.data.arc}`} style="color: var(--muted);">{arcLabel}</a>
+      )}
+      <span> · {readMinutes} min read ({wordCount.toLocaleString()} words)</span>
     </p>
     <h1>{entry.data.title}</h1>
     <p>{entry.data.subtitle}</p>
@@ -73,9 +89,13 @@ const nextPrefix = nextCrossArc ? `${thelandriaArcMeta(next.data.arc)?.shortLabe
   </ReaderShell>
 
   <EntryPager
-    ariaLabel="Thelandria chapter navigation"
+    ariaLabel={isFiap ? 'FIAP navigation' : 'Thelandria chapter navigation'}
     prev={prev ? { href: `/rpg/thelandria/${prev.id}/`, label: `${prevPrefix}${prev.data.title}` } : null}
-    center={{ href: '/rpg/thelandria/', label: 'All Thelandria Chapters' }}
+    center={
+      isFiap
+        ? { href: '/rpg/thelandria/fiap/', label: 'Back to FIAP' }
+        : { href: '/rpg/thelandria/', label: 'All Thelandria Chapters' }
+    }
     next={next ? { href: `/rpg/thelandria/${next.id}/`, label: `${nextPrefix}${next.data.title}` } : null}
   />
 </BaseLayout>

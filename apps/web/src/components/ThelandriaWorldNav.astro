@@ -1,0 +1,151 @@
+---
+interface Props {
+  active: 'main' | 'fiap' | 'dromia';
+  mainCount?: number;
+  fiapLabel?: string;
+  dromiaCount?: number;
+}
+
+const { active, mainCount = 14, fiapLabel = '2000', dromiaCount = 12 } = Astro.props;
+
+const branches = [
+  {
+    id: 'main' as const,
+    href: '/rpg/thelandria/',
+    kicker: 'Main Tabletop',
+    label: 'Thelandria',
+    meta: `${mainCount} chapters · 2000–2002`,
+    accent: 'var(--gold)',
+  },
+  {
+    id: 'fiap' as const,
+    href: '/rpg/thelandria/fiap/',
+    kicker: 'Side Campaign',
+    label: 'Chronicles of FIAP',
+    meta: `Ep. 1–8 + Epilogue · ${fiapLabel}`,
+    accent: 'var(--gold)',
+  },
+  {
+    id: 'dromia' as const,
+    href: '/rpg/dromia/',
+    kicker: 'PBEM Variant',
+    label: 'Dromia',
+    meta: `${dromiaCount} files · 3 runs · 1998–2005`,
+    accent: '#8cb4e8',
+  },
+];
+---
+
+<nav class="world-switcher" aria-label="Thelandria world campaigns">
+  <div class="world-switcher__head">
+    <span>Thelandria Universe</span>
+    <a href="/rpg/">All Campaigns →</a>
+  </div>
+  <div class="world-switcher__grid">
+    {branches.map((branch) => {
+      const isActive = active === branch.id;
+      return (
+        <a
+          class:list={['world-switcher__item', isActive && 'is-active']}
+          href={branch.href}
+          aria-current={isActive ? 'page' : undefined}
+          style={`--branch-accent: ${branch.accent};`}
+        >
+          <span class="world-switcher__kicker">{branch.kicker}</span>
+          <strong>{branch.label}</strong>
+          <span class="world-switcher__meta">{branch.meta}</span>
+        </a>
+      );
+    })}
+  </div>
+</nav>
+
+<style>
+  .world-switcher {
+    margin: 0 0 1.25rem;
+    padding: 0.7rem 0.8rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .world-switcher__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .world-switcher__head a {
+    color: var(--gold);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .world-switcher__head a:hover,
+  .world-switcher__head a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .world-switcher__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .world-switcher__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 4px);
+    background: rgba(255, 255, 255, 0.015);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .world-switcher__item:hover,
+  .world-switcher__item:focus-visible {
+    border-color: color-mix(in srgb, var(--branch-accent) 65%, var(--border));
+    background: color-mix(in srgb, var(--branch-accent) 7%, transparent);
+  }
+
+  .world-switcher__item.is-active {
+    border-color: var(--branch-accent);
+    background: color-mix(in srgb, var(--branch-accent) 12%, transparent);
+    box-shadow: inset 3px 0 0 var(--branch-accent);
+  }
+
+  .world-switcher__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--branch-accent);
+  }
+
+  .world-switcher__item strong {
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+
+  .world-switcher__meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 720px) {
+    .world-switcher__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
