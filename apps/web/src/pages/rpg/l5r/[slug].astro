@@ -323,4 +323,18 @@ const [overviewHtml, statsHtml] = hasStatsTab
     cursor: pointer;
     font: inherit;
   }
+
+  :global(.l5r-footnote) {
+    margin: 1.5rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  :global(.prose-shell[data-theme='parchment'] .l5r-footnote) {
+    border-top-color: var(--parchment-border);
+    color: var(--parchment-muted);
+  }
 </style>

@@ -22,6 +22,18 @@ coverAlt: "Aged-parchment ink-and-watercolor portrait of Bayushii Kanashii, Scor
 - **Insight / Glory / Honor:** 140 · Glory 1 · Honor 1.5 *(recorded as `1 | 5`)*
 - **Signature Arms:** No-dachi (`3k3`) &amp; Katana (`3k2`) · Light Armor (`+5`, TN 20)
 
+## Description<sup>†</sup>
+
+A lean, dark Scorpion *bushi* clad in a blood-red kimono lined with black over light armor, wearing a lacquered *menpo* half-mask and carrying his glistening steel *no-dachi* alongside a *katana*. Guarded and quick to defend his honor among rival clans, yet unmistakably direct and earnest in bearing for a member of the Scorpion Clan.
+
+## Goals<sup>†</sup>
+
+Fulfill his lord's orders without dishonoring the Scorpion Clan — even at the cost of his own life — and walk the path of *bushido* despite his clan's reputation (*Higher purpose*). Driven by an implacable hatred of Shadowlands creatures, he sets out alone to bring back the head of the dark warrior who kidnapped Lady Kachiko.
+
+## Background<sup>†</sup>
+
+Raised in House Bayushii and trained at the Bayushii Bushi School (Rank 2, Insight 140), Bayushii Kanashii descends from **Bayushii Tangen** — a bloodline that hastens his advancement while leaving him unable to tell a convincing lie, and haunted daily by Tangen's spirit. Known as a *junshin* ("pure of heart"), he crossed paths with the other young Great Clan contestants at the Crane inn on the eve of the Topaz Championship before later serving on the mission to recover **Lady Kachiko**. Upon discovering the shattering truth — that Lady Kachiko is his mother and her kidnapper is his father — he refuses to break his vow, entrusting her safe return to Mirumoto Mairu and his companions before walking alone into the Shadowlands with his *no-dachi*.
+
 ## Defining Hooks
 
 - **Junshin (Pure of Heart)** — A Scorpion who truly walks *bushido*, unable to play the usual games of courtly deceit.
@@ -34,6 +46,8 @@ coverAlt: "Aged-parchment ink-and-watercolor portrait of Bayushii Kanashii, Scor
 
 - [**Topaz Championship**](/rpg/l5r/01-topaz-championship/) — Stands in the shadows of the Crane inn in a blood-red kimono lined with black on the eve of his *gempukku*, trading barbed introductions with Isawa Hitsuko and Daidoji Uri.
 - [**The Scorpion Junshin and the Ambitious Shugenja**](/rpg/l5r/03-scorpion-junshin/) — After assuring his companions that Lady Kachiko will be returned safely, walks alone into the Shadowlands with his glistening no-dachi to carry out his lord's impossible order — even knowing the dark secret of his own parentage.
+
+<p class="l5r-footnote"><sup>†</sup> <em>Later addition:</em> Description, Goals, and Background were compiled from the original July 2000 messageboard stories and tabletop character sheet to match Tamori Dudigong&rsquo;s dossier format; they were not part of the original PDF sheet.</p>
 
 <!-- tab:stats -->
 

@@ -23,6 +23,18 @@ coverAlt: "Aged-parchment ink-and-watercolor portrait of Mirumoto Mairu, unarmor
 - **Insight / Glory / Honor:** 132 · Glory 1 · Honor 2.5 *(recorded as `2 | 5`)*
 - **Signature Arms:** Wakizashi (`2k2`) &amp; Tanto (`1k2`) · No Armor (TN 15)
 
+## Description<sup>†</sup>
+
+Slight in stature and unarmored, clad in plain dark robes worn by a Dragon Clan *shugenja* rather than heavy *bushi* plate. He carries only a single *wakizashi* and *tanto* — marking his lower tier as a *shugenja* awaiting his *katana* — yet moves with practiced *kenjutsu* readiness and commands Fire magic directly through sheer innate affinity (*The Fire from within*). Behind his composed mask lie grief-lined eyes and the quiet weight of his great-grandfather's watching spirit.
+
+## Goals<sup>†</sup>
+
+Avenge **Agasha Hiko** by answering the cowardice of **Iuchi Kamitsu** in blood, and purge Rokugan of the Shadowlands taint (*Driven*: kill all Shadowlands creatures on sight). Secretly, he also burns with martial ambition (*Higher purpose*): to earn enough glory in battle to be granted a *katana*, complete his *daisho*, and don *bushi* armor on equal footing with warriors of the Dragon Clan.
+
+## Background<sup>†</sup>
+
+Sent by his daimyo to train at the **Agasha Shugenja School**, Mirumoto Mairu excelled in Fire and Earth — earning his sensei's quiet approval — and fell in love with **Agasha Hiko**, orphaned daughter of an honored samurai raised by her grandparents Moto and Hikki. During a spring afternoon in the school garden, Shadowlands *bakemono* attacked; while Mairu incinerated the first goblin, Hiko drew the second away and fled toward the Unicorn *shugenja* **Iuchi Kamitsu**, who shoved her back toward the monster to save himself. Mairu's fire slew the second *bakemono* an instant too late, and Hiko's grandfather Moto later confessed she had carried a curse to die young. Haunted by grief and the tormenting voice of his great-grandfather — who lost his own wife to a Shadowlands ogre decades earlier — Mairu now serves as *yoriki* to magistrate **Agasha Matasumi**, escorting **Lady Kachiko** toward the Scorpion stronghold while waiting for his debt of honor to come due.
+
 ## Defining Hooks
 
 - **Innate ability: The Fire from within** — Don't need scroll, or get a free raise (paired with Agasha School's `1 Free Raise for all Fire Spells`).
@@ -37,6 +49,8 @@ coverAlt: "Aged-parchment ink-and-watercolor portrait of Mirumoto Mairu, unarmor
 - [**Love and Curse**](/rpg/l5r/02-love-and-curse/) — *Mairu's Reminiscences*: recalls meeting Agasha Hiko, the rainy garden *bakemono* ambush, confronting Iuchi Kamitsu before his daimyo, and falling asleep on the veranda beneath the full moon beside an untouched sake cup.
 - [**The Scorpion Junshin and the Ambitious Shugenja**](/rpg/l5r/03-scorpion-junshin/) — Serves as *yoriki* escorting Lady Kachiko back to the Scorpion stronghold, saluting Bayushii Kanashii's lonely walk into the Shadowlands while quietly hoping to earn his *katana* and bushi armor.
 - [**Companion Poem: My Love, My Curse**](/poems/my-love-my-curse/) — Original 13 July 2000 verse paralleling the closing poem of *Love and Curse*.
+
+<p class="l5r-footnote"><sup>†</sup> <em>Later addition:</em> Description, Goals, and Background were compiled from the original July 2000 messageboard stories and tabletop character sheet to match Tamori Dudigong&rsquo;s dossier format; they were not part of the original PDF sheet.</p>
 
 <!-- tab:stats -->
 
