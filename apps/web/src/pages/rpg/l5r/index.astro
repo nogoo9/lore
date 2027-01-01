@@ -56,7 +56,7 @@ const ownedEditions = [
 
 <BaseLayout
   title="Legend of the Five Rings — RPG Archive"
-  description="Introduction to Legend of the Five Rings (Rokugan), early messageboard RPG stories, and character sheets for Tamori Dudigong, Bayushii Kanashii, and Mirumoto Mairu."
+  description="Introduction to Legend of the Five Rings (Rokugan), backstory short stories and vignettes from July 2000, and character sheets for Tamori Dudigong, Bayushii Kanashii, and Mirumoto Mairu."
 >
   <section class="page-hero">
     <p class="eyebrow">
@@ -65,9 +65,10 @@ const ownedEditions = [
     </p>
     <h1>Legend of the Five Rings</h1>
     <p>
-      Online messageboard roleplaying stories from July 2000 set in the Emerald Empire of Rokugan,
-      with character dossiers for <strong>Tamori Dudigong</strong>,
-      <strong>Bayushii Kanashii</strong>, and <strong>Mirumoto Mairu</strong>.
+      Backstory short stories and vignettes written alongside a July 2000 Legend of the Five
+      Rings campaign in the Emerald Empire of Rokugan, with character dossiers for
+      <strong>Tamori Dudigong</strong>, <strong>Bayushii Kanashii</strong>, and
+      <strong>Mirumoto Mairu</strong>.
     </p>
   </section>
 
@@ -88,7 +89,7 @@ const ownedEditions = [
         <a href="#intro">01 Intro</a>
         <a href="#stories">02 Stories</a>
         <a href="#sheets">03 Sheets</a>
-        <a href="#concept-art">04 Concept Art</a>
+        <a href="#concept-art">04 Artwork</a>
         <a href="#shelf">05 Shelf</a>
       </div>
     </div>
@@ -112,6 +113,12 @@ const ownedEditions = [
         popular early-2000s D&amp;D 3rd Edition crossover via <em>Oriental Adventures</em> and
         <em>Rokugan</em> (d20).
       </p>
+      <p class="l5r-intro__note">
+        <strong>Author&rsquo;s Note:</strong> These pieces are not logs of the messageboard play
+        itself — that original online board is long gone, with no records left. What survives here
+        are the standalone short stories, vignettes, and character sheets written as backstories
+        around the campaign.
+      </p>
     </div>
   </section>
 
@@ -119,8 +126,8 @@ const ownedEditions = [
     <section class="band" id="stories">
       <SectionHead
         num="02"
-        title="Messageboard Stories"
-        meta={`${stories.length} ${stories.length === 1 ? 'story' : 'stories'} · July 2000`}
+        title="Short Stories & Vignettes"
+        meta={`${stories.length} backstory pieces · July 2000`}
       />
       <div class="l5r-index-list">
         {stories.map((entry) => {
@@ -207,9 +214,10 @@ const ownedEditions = [
   <section class="band" id="concept-art">
     <SectionHead
       num="04"
-      title="Character Concept Art"
-      meta="4 posters · 1 animation sheet"
+      title="Artwork"
+      meta="4 posters · 1 model sheet · 4 story plates"
     />
+    <p class="eyebrow l5r-art-subhead">Character Concept Art</p>
     <div class="grid-4 l5r-art-grid">
       <figure
         class="l5r-art-card"
@@ -283,6 +291,74 @@ const ownedEditions = [
         <a href="/gallery/model-sheets/" style="color: var(--gold);">Model Sheets Gallery →</a>
       </figcaption>
     </figure>
+
+    <p class="eyebrow l5r-art-subhead" style="margin-top: 1.85rem;">Story Scene Plates</p>
+    <div class="l5r-scene-grid">
+      <figure
+        class="l5r-art-card"
+        data-lightbox-src={resolve('rpg/l5r/01-topaz-inn-gathering-v3.webp')}
+        data-lightbox-title="Topaz Championship — Crane Inn Gathering"
+        data-lightbox-caption="Warm lantern-lit Crane inn on the eve of the Topaz Championship as Bayushii Kanashii turns toward Phoenix maiden Isawa Hitsuko while Great Clan samurai mingle behind them."
+      >
+        <div class="l5r-art-card__img l5r-art-card__img--wide">
+          <img src={resolve('rpg/l5r/01-topaz-inn-gathering-v3-thumb.webp')} alt="Crane inn on the night before the Topaz Championship" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Topaz Inn Gathering</strong>
+          <span>
+            16:9 Plate · <a href="/rpg/l5r/01-topaz-championship/" style="color: var(--gold);">Topaz Championship →</a>
+          </span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card"
+        data-lightbox-src={resolve('rpg/l5r/02-love-and-curse-garden-v3.webp')}
+        data-lightbox-title="Love and Curse — Spring Garden Ambush"
+        data-lightbox-caption="Mirumoto Mairu hurling fire magic from an open scroll at Shadowlands bakemono across a rainy cherry-blossom shugenja courtyard while Hiko flees past a stone lantern."
+      >
+        <div class="l5r-art-card__img l5r-art-card__img--wide">
+          <img src={resolve('rpg/l5r/02-love-and-curse-garden-v3-thumb.webp')} alt="Mirumoto Mairu fighting bakemono in a rainy cherry-blossom courtyard" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Spring Garden Ambush</strong>
+          <span>
+            16:9 Plate · <a href="/rpg/l5r/02-love-and-curse/" style="color: var(--gold);">Love and Curse →</a>
+          </span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card"
+        data-lightbox-src={resolve('rpg/l5r/02-love-and-curse-moonlight-v3.webp')}
+        data-lightbox-title="Love and Curse — Moonlight & Untouched Sake"
+        data-lightbox-caption="Mirumoto Mairu sits alone on the engawa beneath the full moon beside an untouched sake cup, visited by Hiko's spirit and watched by his great-grandfather in the bamboo shadows."
+      >
+        <div class="l5r-art-card__img l5r-art-card__img--wide">
+          <img src={resolve('rpg/l5r/02-love-and-curse-moonlight-v3-thumb.webp')} alt="Mirumoto Mairu seated on a wooden veranda under a full moon with Hiko's spirit" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Moonlight &amp; Untouched Sake</strong>
+          <span>
+            16:9 Plate · <a href="/rpg/l5r/02-love-and-curse/" style="color: var(--gold);">Love and Curse →</a>
+          </span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card"
+        data-lightbox-src={resolve('rpg/l5r/03-scorpion-junshin-shadowlands-v3.webp')}
+        data-lightbox-title="The Scorpion Junshin — Into the Shadowlands"
+        data-lightbox-caption="Bayushii Kanashii carrying his no-dachi alone into the smoking obsidian crags of the Shadowlands while Mirumoto Mairu salutes from the mossy ridge beside Lady Kachiko's carriage."
+      >
+        <div class="l5r-art-card__img l5r-art-card__img--wide">
+          <img src={resolve('rpg/l5r/03-scorpion-junshin-shadowlands-v3-thumb.webp')} alt="Bayushii Kanashii walking into the Shadowlands while companions salute from a ridge" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Into the Shadowlands</strong>
+          <span>
+            16:9 Plate · <a href="/rpg/l5r/03-scorpion-junshin/" style="color: var(--gold);">Scorpion Junshin →</a>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="band" id="shelf">
@@ -506,9 +582,27 @@ const ownedEditions = [
     opacity: 0.72;
   }
 
+  .l5r-art-subhead {
+    margin: 0 0 0.75rem;
+  }
+
   .l5r-art-grid {
     gap: 1.15rem;
     margin-bottom: 1.15rem;
+  }
+
+  .l5r-scene-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .l5r-art-card__img--wide {
+    aspect-ratio: 16 / 9;
+  }
+
+  .l5r-art-card__img--wide img {
+    object-position: center center;
   }
 
   .l5r-art-card {
@@ -652,7 +746,8 @@ const ownedEditions = [
   }
 
   @media (max-width: 820px) {
-    .l5r-shelf-grid {
+    .l5r-shelf-grid,
+    .l5r-scene-grid {
       grid-template-columns: 1fr;
     }
   }

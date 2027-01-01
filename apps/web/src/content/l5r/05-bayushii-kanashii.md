@@ -8,7 +8,7 @@ year: 2000
 clan: "Scorpion Clan · Bayushii"
 source: "Bayushii Kan character sheet PDF"
 summary: "A Scorpion Clan bushi of the Bayushii school who is paradoxically Junshin (Pure of Heart), unable to lie well, driven by hatred of Shadowlands creatures, and haunted daily by the spirit of Bayushii Tangen."
-note: "Original L5R tabletop character sheet transcribed verbatim (page 2 of the source PDF is a blank Spell table, left unused because he is a Bushi). Named 'Bayushii Kan' on the sheet and 'Bayushii Kanashii' in the July 2000 messageboard stories."
+note: "Original L5R tabletop character sheet transcribed verbatim (page 2 of the source PDF is a blank Spell table, left unused because he is a Bushi). Named 'Bayushii Kan' on the sheet and 'Bayushii Kanashii' in the July 2000 backstory stories."
 cover: "rpg/l5r/bayushii-kanashii-poster-v3.webp"
 coverAlt: "Aged-parchment ink-and-watercolor portrait of Bayushii Kanashii, Scorpion Clan junshin in blood-red and black kimono with lacquered menpo half-mask and long steel no-dachi overlooking the Shadowlands"
 ---
@@ -47,7 +47,7 @@ Raised in House Bayushii and trained at the Bayushii Bushi School (Rank 2, Insig
 - [**Topaz Championship**](/rpg/l5r/01-topaz-championship/) — Stands in the shadows of the Crane inn in a blood-red kimono lined with black on the eve of his *gempukku*, trading barbed introductions with Isawa Hitsuko and Daidoji Uri.
 - [**The Scorpion Junshin and the Ambitious Shugenja**](/rpg/l5r/03-scorpion-junshin/) — After assuring his companions that Lady Kachiko will be returned safely, walks alone into the Shadowlands with his glistening no-dachi to carry out his lord's impossible order — even knowing the dark secret of his own parentage.
 
-<p class="l5r-footnote"><sup>†</sup> <em>Later addition:</em> Description, Goals, and Background were compiled from the original July 2000 messageboard stories and tabletop character sheet to match Tamori Dudigong&rsquo;s dossier format; they were not part of the original PDF sheet.</p>
+<p class="l5r-footnote"><sup>†</sup> <em>Later addition:</em> Description, Goals, and Background were compiled from the original July 2000 backstory short stories and tabletop character sheet to match Tamori Dudigong&rsquo;s dossier format; they were not part of the original PDF sheet.</p>
 
 <!-- tab:stats -->
 

@@ -50,7 +50,7 @@ Sent by his daimyo to train at the **Agasha Shugenja School**, Mirumoto Mairu ex
 - [**The Scorpion Junshin and the Ambitious Shugenja**](/rpg/l5r/03-scorpion-junshin/) — Serves as *yoriki* escorting Lady Kachiko back to the Scorpion stronghold, saluting Bayushii Kanashii's lonely walk into the Shadowlands while quietly hoping to earn his *katana* and bushi armor.
 - [**Companion Poem: My Love, My Curse**](/poems/my-love-my-curse/) — Original 13 July 2000 verse paralleling the closing poem of *Love and Curse*.
 
-<p class="l5r-footnote"><sup>†</sup> <em>Later addition:</em> Description, Goals, and Background were compiled from the original July 2000 messageboard stories and tabletop character sheet to match Tamori Dudigong&rsquo;s dossier format; they were not part of the original PDF sheet.</p>
+<p class="l5r-footnote"><sup>†</sup> <em>Later addition:</em> Description, Goals, and Background were compiled from the original July 2000 backstory short stories and tabletop character sheet to match Tamori Dudigong&rsquo;s dossier format; they were not part of the original PDF sheet.</p>
 
 <!-- tab:stats -->
 
