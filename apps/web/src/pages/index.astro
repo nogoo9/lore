@@ -352,7 +352,6 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
           <p class="card-summary">{featuredNovel.data.summary}</p>
           <div class="card-foot">
             <span class="feature-cta">Read Graphic Novel →</span>
-            {featuredNovel.data.epubKey && <span>EPUB 3 included</span>}
           </div>
         </div>
       </a>
@@ -384,7 +383,6 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
             <p class="card-summary">{novel.data.summary}</p>
             <div class="card-foot">
               <span>Read online →</span>
-              {novel.data.epubKey && <span>EPUB 3</span>}
             </div>
           </div>
         </a>

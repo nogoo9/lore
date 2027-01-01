@@ -11,7 +11,7 @@ coverAspect: "3 / 4"
 companionNovelSlug: "desires-fool"
 characterSlugs: ["desires-puppeteer", "anorien", "forest-weaver", "paz-eterna"]
 loreSlugs: ["the-ancient-theater", "architecture-of-hunger", "first-spark-and-lantern-watch", "the-timberline-and-root-rigging"]
-note: "Originally compiled as the bonus short story inside Desires-Fool_eterna2.epub."
+note: "Originally written as a bonus short story accompanying Desire’s Fool."
 featured: true
 order: 1
 bonusEnding:

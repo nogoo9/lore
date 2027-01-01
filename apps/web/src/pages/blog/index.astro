@@ -6,12 +6,9 @@ import SectionHead from '../../components/SectionHead.astro';
 import { resolveMedia as resolve } from '../../lib/media';
 
 const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order);
-const epubNovels = (await getCollection('novels'))
-  .filter((n) => n.data.epubKey)
-  .sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Blog & About" description="About eterna2, making-of notes and drafts from the Lore archive, EPUB 3 editions, and sharing terms.">
+<BaseLayout title="Blog & About" description="About eterna2, making-of notes and drafts from the Lore archive, and sharing terms.">
   <section class="page-hero about-hero">
     <div class="about-hero__copy">
       <p class="eyebrow">08 · Blog &amp; About · eterna2</p>
@@ -95,10 +92,10 @@ const epubNovels = (await getCollection('novels'))
   </section>
 
   <section class="band" id="about">
-    <SectionHead num="02" title="EPUB 3 Downloads & Sharing Terms" />
+    <SectionHead num="02" title="Sharing Terms" />
     <div class="info-panel" style="display: flex; flex-direction: column; gap: 0.75rem;">
       <p style="margin: 0;">
-        All original artwork, graphic novels, prose, poems, character designs, world lore, EPUBs,
+        All original artwork, graphic novels, prose, poems, character designs, world lore,
         and short films on this site are by <strong>eterna2</strong> and shared under{' '}
         <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer" style="color: var(--gold);">
           CC BY-NC-ND 4.0
@@ -112,15 +109,6 @@ const epubNovels = (await getCollection('novels'))
     </div>
 
     <div class="cross-links" style="margin-top: 1.5rem;">
-      {epubNovels.map((novel, idx) => (
-        <a
-          class:list={['btn btn-sm', idx === 0 && 'btn-primary']}
-          href={resolve(novel.data.epubKey!)}
-          download
-        >
-          Download {novel.data.title} (EPUB 3)
-        </a>
-      ))}
       <a class="btn btn-sm" href="https://github.com/nogoo9/lore" target="_blank" rel="noopener noreferrer">
         Source &amp; License on GitHub ↗
       </a>

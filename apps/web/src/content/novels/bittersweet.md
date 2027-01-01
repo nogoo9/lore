@@ -7,8 +7,6 @@ releaseDate: "2026-12-23"
 summary: "In a sunlit forest, Paz Eterna, Anorien, and the three Tree Sprites gather over wax-sealed letters, counting years and mourning a love overgrown by roots."
 cover: "novels/bittersweet/page-01.webp"
 coverThumb: "novels/bittersweet/thumb-01.webp"
-epubKey: "epubs/Bittersweet_eterna2.epub"
-epubSizeLabel: "1.8 MB"
 characterSlugs: ["paz-eterna", "anorien", "forest-weaver"]
 loreSlugs: ["the-timberline-and-root-rigging"]
 tags: ["complete", "poem", "musical", "forest", "letters"]

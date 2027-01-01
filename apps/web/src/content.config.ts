@@ -63,8 +63,6 @@ const novels = defineCollection({
     summary: z.string(),
     cover: z.string(),
     coverThumb: z.string().optional(),
-    epubKey: z.string().optional(),
-    epubSizeLabel: z.string().optional(),
     companionFictionSlug: z.string().optional(),
     characterSlugs: z.array(z.string()).default([]),
     loreSlugs: z.array(z.string()).default([]),

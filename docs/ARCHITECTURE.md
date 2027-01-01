@@ -8,7 +8,7 @@ All content is validated at build time with Zod schemas in `apps/web/src/content
 
 | Collection | Route | Purpose |
 | :--- | :--- | :--- |
-| `novels/` | `/novels/`, `/novels/[slug]/` | Full comic readers (Paged / Scroll modes, scrubber, keyboard nav, `<dialog>` lightbox, bonus art, EPUB 3 download). |
+| `novels/` | `/novels/`, `/novels/[slug]/` | Full comic readers (Paged / Scroll modes, scrubber, keyboard nav, `<dialog>` lightbox, bonus art). |
 | `fiction/` | `/fiction/`, `/fiction/[slug]/` | Long-form prose reading room (chapter TOC, Dark / Parchment toggle persisted in `localStorage`, font sizing). |
 | `poems/` | `/poems/`, `/poems/[slug]/`, `/poems/haiku/` | Hub-and-spoke anthology with era-filtered plate grid/index, individual reading rooms (bilingual CJK support), and standalone Haiku chapbook. |
 | `characters/` | `/characters/`, `/characters/[slug]/` | Dramatis Personae cards (art-only portrait crops) and full dossiers (complete plate, bindings, currency, cues, archival studies). |
@@ -24,7 +24,7 @@ Heavy binaries are **never committed to Git** (`.gitignore` excludes `sources/`,
    - Optional sibling archival study: `../eterna2/assets/061227_eterna_pencil2.jpg` (2006 Paz Eterna pencil illustration).
 2. **Web Derivative Generator (`scripts/prepare-media.py`):**
    - Invoked via `bun run prepare:media` (Python + Pillow + ffmpeg).
-   - Emits optimized WebP pages/thumbnails, full character plates + art-only `*-card.webp` crops, MP4 copies + extracted WebP video posters, EPUB 3 downloads, and `media-manifest.json` into `apps/web/public/media/`.
+   - Emits optimized WebP pages/thumbnails, full character plates + art-only `*-card.webp` crops, MP4 copies + extracted WebP video posters, and `media-manifest.json` into `apps/web/public/media/`.
 3. **Single-Variable Runtime Switch (`packages/shared/src/index.ts`):**
    - `mediaUrl(key, baseUrl)` resolves `/media/<key>` locally when `PUBLIC_MEDIA_BASE_URL` is unset (offline mode), or `${PUBLIC_MEDIA_BASE_URL}/${key}` when configured for Cloudflare R2.
    - See `apps/web/.env.example`.
