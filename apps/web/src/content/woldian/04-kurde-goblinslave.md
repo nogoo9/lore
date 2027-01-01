@@ -6,14 +6,14 @@ group: "other"
 campaign: "Woldian (D&D 3.5e)"
 system: "D&D 3.5e"
 kind: "Character Sheet"
-source: "Kurde Goblinslave.gsheet & 3.5e_kurde_goblinslave.gsheet"
+source: "Woldian D&D 3.5e Character Sheet"
 summary: "A 49-year-old albino dwarf barbarian/fighter armed with a Dwarven Waraxe +1, Darkwood Shield +1, and Mighty IV Composite Longbow."
-note: "No written backstory was saved inside either spreadsheet; both the level-5 sheet and the earlier level-1 draft are summarized in Game Stats."
+note: "No written backstory was saved with this character; key stats reflect the level-5 build."
 ---
 
 ## Overview
 
-**Kurde Goblinslave** was a Chaotic Good male albino dwarf (`49`, `4'5"`, `145–146 lbs`, ivory hair, pale pink eyes) built for front-line dwarven combat in D&D 3.5e — starting as a **Barbarian 1** (`3.5e_kurde_goblinslave.gsheet`) and advancing into **Barbarian 1 / Fighter 4** (`Kurde Goblinslave.gsheet`) with `10,000 XP`.
+**Kurde Goblinslave** was a Chaotic Good male albino dwarf (`49`, `4'5"`, `145–146 lbs`, ivory hair, pale pink eyes) built for front-line dwarven combat in D&D 3.5e — starting as a **Barbarian 1** and advancing into **Barbarian 1 / Fighter 4** with `10,000 XP`.
 
 No prose backstory or logbook survived inside either spreadsheet.
 

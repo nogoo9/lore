@@ -7,9 +7,9 @@ campaign: "Uncharted Lands"
 system: "D&D 3.5e → Pathfinder"
 kind: "Character Sheet"
 date: "2008–2014"
-source: "Uncharted_Lands_Eterna.gdoc & The Uncharted Heroes - Anrete Barbarian.gsheet"
+source: "Uncharted Lands Character Dossiers"
 summary: "A scarred street orphan and former pit fighter who rode Copper across the Uncharted Lands for the Stonehelm Mining & Exploration Company — wielding 'Pazzy' in 'Iron Shirt' plate."
-note: "Original email addresses stripped from the exported Google Doc and Sheet headers. Original phrasing kept verbatim across appearance, personality, history, and logbook."
+note: "Original phrasing kept verbatim across appearance, personality, history, and logbook."
 ---
 
 ## Appearance
@@ -93,7 +93,7 @@ Slipping the ring into his ring finger, then slinging the haversack over his sho
 
 | Field | Value |
 | --- | --- |
-| Sheet | `The Uncharted Heroes - Anrete Barbarian.gsheet` |
+| Build | Pathfinder Rebuild |
 | Race / Class | Human · Barbarian 11 |
 | Alignment | Chaotic Good |
 | XP / HP / Hero Pts | 199,500 / 220,000 · 130 HP · 3 Hero Points |

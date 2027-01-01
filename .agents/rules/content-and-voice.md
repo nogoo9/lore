@@ -26,7 +26,7 @@ Before finishing any text change, cross-reference this 14-point checklist and re
    - Resolve human-readable titles/names on cross-link buttons instead of rendering raw lowercase slugs.
    - Keep canonical character names consistent across all entries (e.g. *The Elder Sentinel*, *Echoes*).
    - Keep counts (`README.md`, `AGENTS.md`, `/about/` download buttons) synced with collections.
-   - Never expose local Windows paths (`H:\My Drive\...`) on public pages.
+   - Never expose local Windows paths (`C:\...`, `H:\My Drive\...`), raw export filenames (`.gsheet`, `.gdoc`, `.xlsx`, `.docx`), internal "Archive Notes" sections, Google Drive export bookkeeping, or skipped/non-content file logs (blank templates, Apache logs, email-stripping notes) on public pages. Keep file inventories strictly in local archive folders or private docs.
 10. **Over-formatted headers & bold lead-ins:** Do not format every bullet as `**Bold Label:**` followed by 1 to 2 uniform medium-length sentences, separated by `---` horizontal rules between every section. Vary structure, keep raw fragments where they fit, and hold a single cohesive voice.
 11. **Generic "quirky indie" humor:** Cut Tumblr-era dry-humor templates (burnt coffee counts, unsanctioned taxidermy at potlucks, damp-sock insults). Ground any humor in details specific to the character and setting.
 12. **Prompt-echo telling instead of showing:** Do not repeat a prompt requirement back with inflated adjectives (e.g. *"Beyond a normal fondness, X has a genuinely unhealthy, all-consuming love for cats"*). Show concrete behavior or an observable detail once.
@@ -34,7 +34,7 @@ Before finishing any text change, cross-reference this 14-point checklist and re
 14. **Over-polished essay-bow endings:** Stop tying every paragraph or section back to an earlier trait with a neat callback line. End notes plainly once the fact is down.
 
 ### Quick Pre-Finish Check
-Search edited files for `—`, `not .* but `, `neither .* nor`, `less .* than`, `unlike traditional`, `to everyone else`, `\b(quiet|quietly|softly|gently|tenderly|silently|fiercely|irreversibly|blissfully|deeply|morbidly|genuinely|all-consuming|unbothered)\b`, stock words above, and `H:\\My Drive` before opening a PR. Also scan character sheets manually for uniform `**Bold Label:**` + `---` formatting, generic indie jokes, prompt-echo lines, cross-section contradictions, and callback-bow endings. Confirm any remaining hit is intentional (verbatim poem/dialogue, title label, or technical metadata).
+Search edited files for `—`, `not .* but `, `neither .* nor`, `less .* than`, `unlike traditional`, `to everyone else`, `\b(quiet|quietly|softly|gently|tenderly|silently|fiercely|irreversibly|blissfully|deeply|morbidly|genuinely|all-consuming|unbothered)\b`, stock words above, `C:\\`, `H:\\My Drive`, `Archive Notes`, and `\.(gsheet|gdoc|xlsx|docx)` before opening a PR. Also scan character sheets manually for uniform `**Bold Label:**` + `---` formatting, generic indie jokes, prompt-echo lines, cross-section contradictions, and callback-bow endings. Confirm any remaining hit is intentional (verbatim poem/dialogue, title label, or technical metadata).
 
 ## 2. Characters & World Codex Sync on New Content
 

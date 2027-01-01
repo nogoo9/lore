@@ -7,9 +7,9 @@ campaign: "The Silk Tapestry"
 system: "D&D 3.5e"
 kind: "Character Sheet"
 date: "2008"
-source: "Eater_of_the_Nuts.gdoc & 3.5e_Eater_of_the_Nuts.gsheet"
+source: "The Silk Tapestry Character Dossier"
 summary: "A ten-foot-tall albino minotaur monk with pale fur and pinkish eyes who avoids crowds, carries a fossilized log, and saved George while defeating eight hobgoblins."
-note: "Original email address stripped. Original wording kept verbatim from the March–September 2008 Google Doc."
+note: "Original wording kept verbatim from the March–September 2008 character sheet."
 ---
 
 ## Appearance

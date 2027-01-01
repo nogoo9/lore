@@ -6,16 +6,16 @@ group: "other"
 campaign: "Crescent Moons"
 system: "Pathfinder"
 kind: "Character Sheet"
-source: "Crescent Moons - Zai.gsheet"
-summary: "A Chaotic Good human barbarian from Crescent Moons wielding 'Pazzy' (Adamantine Greatsword +2) in Mithral Full Plate +3 — built off Anrete's spreadsheet template."
-note: "Original email address stripped. The Descriptions tab inside this spreadsheet still holds Anrete's appearance/personality text from the template copy; a scratch Sheet12 also lists Witcher Signs (Aard, Axii, Igni, Quen, Yrden)."
+source: "Crescent Moons Character Sheet"
+summary: "A Chaotic Good human barbarian from Crescent Moons wielding 'Pazzy' (Adamantine Greatsword +2) in Mithral Full Plate +3 — built off Anrete's character sheet template."
+note: "This character sheet reused Anrete's description text as a placeholder; no separate written backstory survived."
 ---
 
 ## Overview
 
-**Zai** appears in `Crescent Moons - Zai.gsheet` as a Chaotic Good human barbarian (`20`, `5'7"`, `122 lbs`) armed with *"Pazzy"* (an Adamantine Greatsword +2), Mithral Full Plate +3, and a Dusty Rose Prism Ioun Stone.
+**Zai** was a Chaotic Good human barbarian (`20`, `5'7"`, `122 lbs`) in *Crescent Moons*, armed with *"Pazzy"* (an Adamantine Greatsword +2), Mithral Full Plate +3, and a Dusty Rose Prism Ioun Stone.
 
-The sheet appears to have been forked directly from Anrete's Pathfinder spreadsheet — its `Descriptions` tab still carries Anrete's text verbatim, and a spare `Sheet12` tab lists reference notes for Witcher Signs (*Aard, Axii, Igni, Quen, Yrden*).
+The sheet appears to have been forked directly from Anrete's Pathfinder build, carrying over Anrete's description text as a placeholder.
 
 <!-- tab:stats -->
 
