@@ -246,6 +246,21 @@ const thelandria = defineCollection({
   }),
 });
 
+const thelandriaCast = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/thelandria-cast' }),
+  schema: z.object({
+    name: z.string(),
+    subtitle: z.string(),
+    order: z.number().int(),
+    role: z.string(),
+    group: z.enum(['heroines', 'party', 'supporting']).default('party'),
+    face: z.string().optional(),
+    summary: z.string(),
+    chapters: z.array(z.string()).default([]),
+    note: z.string().optional(),
+  }),
+});
+
 const l5r = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/l5r' }),
   schema: z.object({
@@ -374,4 +389,4 @@ const scripts = defineCollection({
   }),
 });
 
-export const collections = { novels, fiction, thelandria, l5r, woldian, dromia, poems, characters, lore, films, blog, scripts };
+export const collections = { novels, fiction, thelandria, thelandriaCast, l5r, woldian, dromia, poems, characters, lore, films, blog, scripts };

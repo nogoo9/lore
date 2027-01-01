@@ -1,0 +1,151 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import EntryPager from '../../../../components/EntryPager.astro';
+import ReaderShell from '../../../../components/ReaderShell.astro';
+import { resolveMedia as resolve } from '../../../../lib/media';
+
+export async function getStaticPaths() {
+  const cast = (await getCollection('thelandriaCast')).sort((a, b) => a.data.order - b.data.order);
+  const allChapters = await getCollection('thelandria');
+  const chapterById = new Map(allChapters.map((c) => [c.id, c]));
+
+  return cast.map((member, idx) => ({
+    params: { slug: member.id },
+    props: {
+      member,
+      prev: idx > 0 ? cast[idx - 1] : null,
+      next: idx < cast.length - 1 ? cast[idx + 1] : null,
+      resolvedChapters: member.data.chapters
+        .map((id) => chapterById.get(id))
+        .filter((c): c is NonNullable<typeof c> => Boolean(c)),
+    },
+  }));
+}
+
+const { member, prev, next, resolvedChapters } = Astro.props;
+const { Content } = await render(member);
+---
+
+<BaseLayout title={`${member.data.name} — Thelandria Cast`} description={member.data.summary}>
+  <section class="page-hero" id="top">
+    <p class="eyebrow">
+      <span>Campaigns · </span>
+      <a href="/rpg/thelandria/" style="color: var(--gold);">Thelandria</a>
+      <span> · Cast Dossier · {member.data.role}</span>
+    </p>
+    <h1>{member.data.name}</h1>
+    <p>{member.data.subtitle}</p>
+  </section>
+
+  {member.data.note && (
+    <aside class="info-panel cast-note" aria-label="Editor note">
+      <span class="cast-note__kicker">Note</span>
+      <p>{member.data.note}</p>
+    </aside>
+  )}
+
+  {member.data.face && (
+    <figure
+      class="cast-portrait-frame"
+      data-lightbox-src={resolve('rpg/thelandria/girls-of-thelandria-v1.webp')}
+      data-lightbox-title="The Girls of Thelandria"
+      data-lightbox-caption="Original ink-and-watercolor group illustration by eterna2 featuring Rainee, Soril, Iris, Sandara, Britney Speare, and Kasumi."
+    >
+      <img
+        src={resolve(member.data.face)}
+        alt={`${member.data.name} portrait cropped from The Girls of Thelandria watercolor`}
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption>From <em>The Girls of Thelandria</em> (click to view full painting)</figcaption>
+    </figure>
+  )}
+
+  <ReaderShell toc={[]} showToc={false} showProgress={false} fontBase={1.06} fontMin={0.92} fontMax={1.4}>
+    <Content />
+
+    {resolvedChapters.length > 0 && (
+      <section class="cast-chapters">
+        <h2>Appears In</h2>
+        <div class="cast-chapter-links">
+          {resolvedChapters.map((ch) => (
+            <a class="btn btn-sm" href={`/rpg/thelandria/${ch.id}/`}>
+              {String(ch.data.order).padStart(2, '0')} · {ch.data.title} →
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </ReaderShell>
+
+  <EntryPager
+    ariaLabel="Thelandria cast navigation"
+    prev={prev ? { href: `/rpg/thelandria/cast/${prev.id}/`, label: prev.data.name } : null}
+    center={{ href: '/rpg/thelandria/#cast', label: 'Back to Thelandria Cast' }}
+    next={next ? { href: `/rpg/thelandria/cast/${next.id}/`, label: next.data.name } : null}
+  />
+</BaseLayout>
+
+<style>
+  .cast-note {
+    max-width: 780px;
+    margin: 0 auto 1.5rem;
+    border-left: 3px solid var(--gold);
+    font-size: 0.88rem;
+  }
+
+  .cast-note__kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+  }
+
+  .cast-note p {
+    margin: 0;
+    color: var(--text-soft);
+    line-height: 1.55;
+  }
+
+  .cast-portrait-frame {
+    max-width: 220px;
+    margin: 0 auto 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    cursor: zoom-in;
+    text-align: center;
+  }
+
+  .cast-portrait-frame img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cast-portrait-frame figcaption {
+    padding: 0.45rem 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  .cast-chapters {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .cast-chapter-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>
