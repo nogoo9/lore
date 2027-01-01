@@ -10,8 +10,8 @@ date: "2008–2014"
 source: "Uncharted Lands Character Dossiers"
 summary: "A scarred street orphan and former pit fighter who rode Copper across the Uncharted Lands for the Stonehelm Mining & Exploration Company — wielding 'Pazzy' in 'Iron Shirt' plate."
 note: "Original phrasing kept verbatim across appearance, personality, history, and logbook."
-cover: "rpg/woldian/anrete-nanoc-poster-v6.webp"
-coverAlt: "Anrete Nanoc — 3/4 pencil and washed-out watercolor rerender with dark iron skulls and wide halo-arcing dual-headed spiked chain"
+cover: "rpg/woldian/anrete-nanoc-poster-v9.webp"
+coverAlt: "Anrete Nanoc — final 3/4 pencil and washed-out watercolor rerender of the 2008 sketch with unbroken dual-headed spiky chain"
 ---
 
 ## Appearance
