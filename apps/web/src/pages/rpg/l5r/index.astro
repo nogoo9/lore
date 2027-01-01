@@ -17,7 +17,6 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
 const entries = [...l5rEntries].sort((a, b) => a.data.order - b.data.order);
 const stories = entries.filter((e) => e.data.kind === 'Short Story');
 const sheets = entries.filter((e) => e.data.kind === 'Character Sheet');
-const totalWords = entries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
 
 const clanWarBooks = [
   { num: '01', title: 'The Scorpion', author: 'Stephen D. Sullivan', year: '2000' },
@@ -70,7 +69,7 @@ const ownedEditions = [
 
   <div class="l5r-page-shell">
   <CampaignHero
-    meta={`Rokugan · ${entries.length} Entries · ~${Math.round(totalWords / 1000)}k words`}
+    meta="L5R RPG / D&D 3e · Canon Rokugan"
     title="Legend of the Five Rings"
     accentColor="var(--l5r-gold)"
   >

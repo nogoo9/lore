@@ -12,9 +12,6 @@ const entries = (await getCollection('thelandria')).sort((a, b) => a.data.order 
 const campaignEntries = entries.filter((e) => e.data.arc !== 'fiap');
 const fiapEntries = entries.filter((e) => e.data.arc === 'fiap');
 
-const totalWords = entries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
-const totalMinutes = entries.reduce((sum, e) => sum + estimateReadingMinutes(e.body ?? ''), 0);
-
 const grouped = THELANDRIA_ARCS.map((arc) => ({
   ...arc,
   items: entries.filter((e) => e.data.arc === arc.id).sort((a, b) => a.data.order - b.data.order),
@@ -33,7 +30,7 @@ const chipItems = grouped.map((g) => ({
   description="Early-2000s tabletop RPG (D&D) stories written by eterna2 and friends, curated by arc alongside the Chronicles of FIAP side story."
 >
   <CampaignHero
-    meta={`D&D 2e–3.5e · ${entries.length} Chapters · ~${Math.round(totalWords / 1000)}k words · ~${totalMinutes} min read`}
+    meta="D&D 2e–3.5e · Homebrew World"
     title="Thelandria"
   >
     <svg slot="emblem" viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true">
