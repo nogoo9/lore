@@ -55,8 +55,8 @@ IP-, character-, and platform-agnostic style library for designing fight scenes,
 - **Camera & Lens:** Steady `24–35mm` wide/medium-wide parallel tracking shots holding **both attacker AND defender inside one frame**; `0°` level default so limb geometry and doorway/corridor hazards read instantly. Zero deceptive shaky-cam obfuscation.
 - **Tempo & *Ma*:** **Musical beat-counting** (jazz syncopation or percussive cadence): clean unbroken multi-hit chains (`1.8–4.0s` takes), occasional **double-hit overlap cuts** (repeat the final `2–3f` of a blow from a tighter angle to amplify impact weight!).
 - **Transitions:** Rhythm-locked match cuts on music downbeats, doorway/corner wipes turning room geometry into weapons, flow-state handoffs (block → joint lock → sweep → throw).
-- **FX & Impact Signature:** Prop/furniture interactions (chairs, tables, railings, glass shards), crisp body recoil, dust bursts on wall slams, minimal abstract energy.
-- **Previs & AI Notes:** Block exact room clearance (hallway walls, props, floor friction) inside the `.blend` before shooting — wide framing exposes bad contact immediately.
+- **FX & Impact Signature:** Prop/furniture interactions (chairs, tables, railings, glass shards), crisp body recoil, `0.15m` ground-level foot-plant torque inserts right before strikes, dust bursts on wall slams, minimal abstract energy — or, paired with `#1`/`#6`, **hue-flooded elemental impact frames** (attacker's locked VFX color + white-rimmed target silhouette + flaring eyes).
+- **Previs & AI Notes:** Block exact room clearance (hallway walls, props, floor friction) inside the `.blend` before shooting — wide framing exposes bad contact immediately. Lock patterned/asymmetric trousers & armor bulk across wide kicks and close-ups.
 
 ### 5. 3D Aerial Omni-Directional / Spatial Dogfight
 - **Craft Refs:** *Attack on Titan* ODM gear (Arifumi Imai), *Macross* / *Itano Circus* (Ichiro Itano).
@@ -134,3 +134,4 @@ IP-, character-, and platform-agnostic style library for designing fight scenes,
 3. **Dead-static cameras during high-torque combat:** Add subtle physical camera inertia (crane rise, lateral dolly, orbital push-in, whip-tilt dive) — static cameras belong to deliberate `Hold` standoffs and `85mm` *ma*.
 4. **Flattening aerial flips with steep top-down bird's-eye shots:** Overhead shots hide height and kill moon/sky silhouettes; shoot signature aerial apexes from **low `3/4` looking up (`+12°–22°`)** *(reserve `90°` top-down strictly for brief `0.6–1.2s` grounded duel spacing resets over contrasting leaves/stone!)*.
 5. **Wrong screen-axis hiding the hero's dominant weapon arm:** Place cameras on the side facing the hero's primary weapon/wand/gauntlet arm *and* preserving consistent hero-travel (`L→R`) vs threat (`R→L`) flow.
+6. **Unbridged multi-biome color/axis jumps & secondary-costume drift:** Hopping sets without `2–3f` dust/pillar wipes or a **single master atmosphere grade + two locked complementary VFX hues** breaks film cohesion; explicitly lock asymmetric leg panels & armor bulk so wide kicks and tight close-ups stay on-model.

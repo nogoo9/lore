@@ -265,8 +265,22 @@ Distilled from stylized crossover duels (*Sekiro × Bloodborne* courtyard-to-tem
   | 8. **Monochrome *Genga* Cleave** | `BURST` | **`2–3f` raw off-white graphite sketch impact frame** | Thick cedar trunk/pillar cleanly **severed horizontally**, upper half drifting off w/ splinters |
   | 9. **Profile Clinch Hold** | `HOLD` | Tight side profile (`1.5–3.0s`) | Exhausted blade/forearm press holding tension to hard cut |
 
-- **Sword-Fight Camera & Continuity Checklist:**
+- **Sequence 5C — `Elemental Martial-Arts × Blade Multi-Biome Duel` (Single-Palette Glue → Torque → Hue Impact → Disarm Proof → Coda):**
+
+  | Step | Mode | Camera View / Lens | Visual / Combat Beat |
+  | --- | --- | --- | --- |
+  | 1. **Low Charge & Canopy Vortex** | `BURST` | Ground-skim → **`90°` straight-up worm's-eye** | Turns wild spinning attacks into a concentric wind vortex ringed by vertical foliage/leaves |
+  | 2. **Foot-Plant Torque → Hue Impact** | `BURST` | `0.15m` skid macro → point-blank CU | Weight-transfer insert (`setup → torque`) smashing into **saturated attacker-hue impact flood** + white-rimmed target & flaring eyes |
+  | 3. **Split-Plane FG Weapon Drag** | `BURST` | Low wide w/ giant FG blade diagonal | Sparking tip fills near plane while unarmed defender skids small in midground against geometric grid (`shoji`/pillars) |
+  | 4. **Radial-Blur Sprint Transition** | `BURST` | Behind-back corridor chase | Dual glowing trailing streaks + directional ground blur pulling straight toward next arena landmark (`gate`/`arch`) |
+  | 5. **Embedded-Weapon Disarm Proof** | `HOLD` | High-angle aftermath | Opponent's blade **physically wedged into stone wall/ground** — instant wordless loss cue |
+  | 6. **Hairline-Miss Dual-Hue Profile** | `HOLD` | Extreme tight side profile | Warm attacker glow veins across brow while cool enemy beam/blade slices inches overhead (dual-hue horizontal split) |
+  | 7. **God's-Eye Crater Scale Reveal** | `HOLD` | `90°` overhead wide | Massive radial impact crater framed by vibrant foliage/roofs, lone tiny figure dead-center |
+  | 8. **Unclenched-Hand Tactile Coda** | `HOLD` | Macro CU (`≥4.0s`) | Victor's relaxed open hand in warm rim-light — echoes and releases the clenched violence of Step 2 |
+
+- **Sword-Fight & Multi-Biome Camera / Continuity Checklist:**
+  - **Single-palette multi-biome glue:** Across `3–5` sets (even indoors through slatted doors), hold **one master atmosphere grade** (e.g., golden-hour haze + backlit dust) plus **two locked complementary VFX signatures** (warm vs. cool) — and bridge every arena hop with a `2–3f` occlusion/dust wipe.
   - **Steel needs dark backing:** Frame vertical blade-locks against dark timber/lattice/shadowed foliage so edges razor-read without neon glows.
-  - **Reserve `90°` top-down** strictly for crisp `0.6–1.2s` **grounded spacing resets** on pale stone/leaves — never for aerial flips.
+  - **Reserve `90°` top-down** strictly for crisp `0.6–1.2s` **grounded spacing resets** on pale stone/leaves (or final **crater consequence reveals**) — never for aerial flips.
   - **Earn close-quarters surprises inside the same axis:** Shoot `blade-lock → off-hand pistol/dagger` as an OTS reveal without flipping left/right screen sides.
-  - **Guard AI sword-duel failure modes:** Lock **prosthetic/sidearm arm ownership (`L` vs `R`)** explicitly on every wide reset and profile clinch (prevents swapped arms & fused forearm-to-chin tangles), and insert a wide reset or surface cut between bare-palm shoves and drawn-blade grips.
+  - **Guard AI duel failure modes:** Lock **prosthetic/sidearm arm ownership (`L` vs `R`)**, **asymmetric trouser/leg panels**, and **armor bulk** explicitly on every wide kick, reset, and profile clinch (prevents swapped arms, leg color drift, bulkier CU armor, & fused forearm-to-chin tangles), and insert a wide reset or surface cut between bare-palm shoves and drawn-blade grips.
