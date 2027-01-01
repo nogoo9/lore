@@ -24,7 +24,7 @@ IP-, character-, and platform-agnostic style library for designing fight scenes,
 
 ---
 
-## The 10 Action Styles (Craft Breakdown)
+## The 11 Action Styles (Craft Breakdown)
 
 ### 1. Shonen Hyper-Kinetic Impact Brawl
 - **Craft Refs:** *Dragon Ball Z / Super / Broly* (Naotoshi Shida, Yuya Takahashi), *My Hero Academia* / *One-Punch Man* (Yutaka Nakamura).
@@ -43,20 +43,20 @@ IP-, character-, and platform-agnostic style library for designing fight scenes,
 - **Previs & AI Notes:** Ground **every** pillar with plinths, pointed arches, parapet, and continuous flagstones (`z=0.0m` up!) — floating bars in black void ruin gothic framing immediately.
 
 ### 3. Grounded Lethal Swordsmanship / Tactical Duel
-- **Craft Refs:** *Sword of the Stranger* (Yutaka Nakamura final duel), *Vinland Saga* (WIT / MAPPA — Shuhei Yabuta, Takahiko Abiru), *Samurai Champloo* (Shinichiro Watanabe).
-- **Camera & Lens:** `24–35mm` ground-hugging tracking arcs keeping feet, horizon, and distance readable; `50–85mm` tight standoff breathing beats. Low roll discipline (`0°–8°` max) — gravity and balance always feel sacred.
-- **Tempo & *Ma*:** Classic three-phase rhythm: tense standoff (`2.5–5.0s` foot shifts, fogged breath, tightening grip) → compact lethal burst (**hold `2–4` consecutive clashes per cut** so viewers verify *parry → counter → stagger*!) → exhausted aftermath (`2.0–3.5s` heavy breathing, recoil).
-- **Transitions:** Cut strictly on physical weight transfer (foot plant, shoulder twist, blade deflection), audio J-cuts of footsteps/unsheathing, hard cut from clash silence to aftermath wind.
-- **FX & Impact Signature:** Zero cartoon glows — stark steel sparks, kicked snow/mud/grit following true parabolic gravity, fabric shear, breath plumes, tactile steel-on-steel foley.
-- **Previs & AI Notes:** Always lock ground contact (`ankle_z ≈ 0.00–0.03m`), true center-of-mass counter-leans, and rigid straight weapon cylinders (`no chain, no whip`).
+- **Craft Refs:** *Sword of the Stranger* (Yutaka Nakamura final duel), *Vinland Saga* (WIT / MAPPA — Shuhei Yabuta, Takahiko Abiru), *Samurai Champloo* (Shinichiro Watanabe), *Sekiro* / *Bloodborne* crossover duels.
+- **Camera & Lens:** `24–35mm` ground-hugging tracking arcs keeping feet, horizon, and distance readable; `50–85mm` tight standoff breathing beats & blood-draw pauses; **face-level overhead parry ECU** (steel sparks inches from eyes); **brief `90°` top-down spacing map** (`0.6–1.2s`, pale stone/leaves — *only* for grounded sword spacing resets, never aerial flips!); tight OTS concealed off-hand threat shots (`blade-lock → point-blank pistol/tool switch`). Low roll discipline (`0°–8°` max, except brief steep Dutch dives `~15–22°` on ambush entries) — gravity and balance always feel sacred.
+- **Tempo & *Ma*:** Classic three-phase rhythm (plus micro-consequence holds): tense standoff (`2.5–5.0s` foot shifts, fogged breath, tightening grip) → compact lethal burst (**hold `2–4` consecutive clashes per cut** so viewers verify *parry → counter → stagger*!) → **earned micro-pause** (`0.8–1.5s` eyes-closed exhale w/ fresh cheek cut or mid-air gunsmoke hanging in sunbeams) → escalation (projectile whip → low OTS overhead X-lock → severed landmark) → exhausted aftermath / **grounded micro-prop coda** (`2.5–4.0s` rolling bead, dropped hilt, or resting clinch).
+- **Transitions:** Cut strictly on physical weight transfer (foot plant, shoulder twist, blade deflection), audio J-cuts of footsteps/unsheathing, **full-height architectural pillar occlusion wipes** (moving bright exterior → dark interior seamlessly with drifting flecks), **`45°` diagonal foreground blade rack-focus dividers** revealing the next threat/observer, and hard cut from clash silence to aftermath wind.
+- **FX & Impact Signature:** Zero cartoon glows — stark steel sparks, kicked snow/mud/grit following true parabolic gravity, **radial fabric-tension folds on open-palm shoves**, lingering suspended smoke puffs inside backlit interiors, spinning projectile smears (`shuriken`/knives), **clean `2–3f` raw off-white monochrome graphite *genga* impact frames showing severed environment** (e.g., thick cedar trunk slicing cleanly off diagonally amid flying splinters!), tactile steel-on-steel foley.
+- **Previs & AI Notes:** Always lock ground contact (`ankle_z ≈ 0.00–0.03m`), true center-of-mass counter-leans, dark backing behind bright steel edges during blade-locks, and rigid straight weapon cylinders (`no chain, no whip`). **Verified AI duel pitfalls:** sidearm/prosthetic chirality swaps during wide OTS resets and overlapping forearm/chin clinches — explicitly lock L/R arm ownership on every clinch and projectile cut, and separate palm shoves from sword grips with a reset shot.
 
 ### 4. Wide-Frame CQC & Environmental Rhythm
 - **Craft Refs:** Jackie Chan (*Every Frame a Painting* action-editing rules), *The Raid* (Gareth Evans), *John Wick* (Chad Stahelski), *Cowboy Bebop*.
 - **Camera & Lens:** Steady `24–35mm` wide/medium-wide parallel tracking shots holding **both attacker AND defender inside one frame**; `0°` level default so limb geometry and doorway/corridor hazards read instantly. Zero deceptive shaky-cam obfuscation.
 - **Tempo & *Ma*:** **Musical beat-counting** (jazz syncopation or percussive cadence): clean unbroken multi-hit chains (`1.8–4.0s` takes), occasional **double-hit overlap cuts** (repeat the final `2–3f` of a blow from a tighter angle to amplify impact weight!).
 - **Transitions:** Rhythm-locked match cuts on music downbeats, doorway/corner wipes turning room geometry into weapons, flow-state handoffs (block → joint lock → sweep → throw).
-- **FX & Impact Signature:** Prop/furniture interactions (chairs, tables, railings, glass shards), crisp body recoil, dust bursts on wall slams, minimal abstract energy.
-- **Previs & AI Notes:** Block exact room clearance (hallway walls, props, floor friction) inside the `.blend` before shooting — wide framing exposes bad contact immediately.
+- **FX & Impact Signature:** Prop/furniture interactions (chairs, tables, railings, glass shards), crisp body recoil, `0.15m` ground-level foot-plant torque inserts right before strikes, dust bursts on wall slams, minimal abstract energy — or, paired with `#1`/`#6`, **hue-flooded elemental impact frames** (attacker's locked VFX color + white-rimmed target silhouette + flaring eyes).
+- **Previs & AI Notes:** Block exact room clearance (hallway walls, props, floor friction) inside the `.blend` before shooting — wide framing exposes bad contact immediately. Lock patterned/asymmetric trousers & armor bulk across wide kicks and close-ups.
 
 ### 5. 3D Aerial Omni-Directional / Spatial Dogfight
 - **Craft Refs:** *Attack on Titan* ODM gear (Arifumi Imai), *Macross* / *Itano Circus* (Ichiro Itano).
@@ -132,5 +132,6 @@ IP-, character-, and platform-agnostic style library for designing fight scenes,
 1. **Unmotivated zig-zag Dutch tilts (`+18° → -14° → +22°` on static tripods):** Feels seasick, not kinetic. Tie rolls strictly to torque/impact/centripetal bank, and return to **`0°`** for poise, pure horizontal speed, vertical triumph, and plumb-line drops.
 2. **Mixing `Hold` and `Burst` inside one shot/clip:** Breaks pacing control and forces AI video gen to morph mid-fall directly into settled smoke.
 3. **Dead-static cameras during high-torque combat:** Add subtle physical camera inertia (crane rise, lateral dolly, orbital push-in, whip-tilt dive) — static cameras belong to deliberate `Hold` standoffs and `85mm` *ma*.
-4. **Flattening aerial flips with steep top-down bird's-eye shots:** Overhead shots hide height and kill moon/sky silhouettes; shoot signature aerial apexes from **low `3/4` looking up (`+12°–22°`)**.
+4. **Flattening aerial flips with steep top-down bird's-eye shots:** Overhead shots hide height and kill moon/sky silhouettes; shoot signature aerial apexes from **low `3/4` looking up (`+12°–22°`)** *(reserve `90°` top-down strictly for brief `0.6–1.2s` grounded duel spacing resets over contrasting leaves/stone!)*.
 5. **Wrong screen-axis hiding the hero's dominant weapon arm:** Place cameras on the side facing the hero's primary weapon/wand/gauntlet arm *and* preserving consistent hero-travel (`L→R`) vs threat (`R→L`) flow.
+6. **Unbridged multi-biome color/axis jumps & secondary-costume drift:** Hopping sets without `2–3f` dust/pillar wipes or a **single master atmosphere grade + two locked complementary VFX hues** breaks film cohesion; explicitly lock asymmetric leg panels & armor bulk so wide kicks and tight close-ups stay on-model.

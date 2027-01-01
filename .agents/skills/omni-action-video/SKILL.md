@@ -27,6 +27,7 @@ Production rules for clean, pose-locked, drift-free anime combat on `gemini-omni
 6. **Single composite scale plate for `4×–6×` fights:** Never feed two equal-sized `1:1` character sheets into a wide 2-shot; keep solo face ECUs separate from wide scale cuts.
 7. **Don't hijack rotated keyframe cameras with flat stage plates:** Omit fixed-angle biome plates when painting `14–24mm` worm's-eye, `-32°` high, or Dutch keyframes (attach biome plate in video V2V stage *after* rotated keyframes exist).
 8. **Go straight `VACE → 720p` (or `360p` proof → fresh `720p`):** Avoid double-chaining `360p → 720p` if it inherits opening stance holds.
+9. **Lock patterned leg panels, armor bulk & arm-hang chirality:** Explicitly name asymmetric trouser colors/panels and limb bulk on wide kicks and tight close-ups so legs/armor don't flip mid-cut. On macro hand/weapon inserts, verify thumb side with the arm in its **actual hang orientation** (a *hanging* right arm facing `→` with palm turned outward puts the thumb `viewer-LEFT` toward the rear/weapon tip — opposite of an upright raised hand!).
 
 ## Hard Pre-Spend Gate
 

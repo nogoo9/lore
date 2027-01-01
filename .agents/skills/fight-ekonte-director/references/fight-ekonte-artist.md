@@ -30,7 +30,7 @@ Rules: Always inspect real media/files directly; never guess or hype. Keep feedb
 
 Before handing a blueprint to Blender/3D blocking (or writing `build_*.py`), lock ALL 9 parameters:
 
-1. **Style Lock:** Primary style (`#1–#10`) + optional secondary accent + 2–3 named anime/film craft refs.
+1. **Style Lock:** Primary style (`#1–#11`) + optional secondary accent + 2–3 named anime/film craft refs.
 2. **Axis, Handedness & Camera Side:**
    - Decide hero travel direction (default **`L → R`**) and incoming threat direction (**`R → L`**).
    - **Check dominant weapon-arm side!** Put primary cameras on the side facing the hero's **weapon/wand/gauntlet arm** (`+Y` vs `-Y` in Blender!) so it reads clearly in foreground instead of hiding behind the torso.
@@ -234,3 +234,53 @@ Distilled from tactical artillery duels (*Magical Girl Lyrical Nanoha* S1) and m
     3. *Vertical Beacon / Residual Harvest Cast (finisher):* Raise focus **straight overhead** like a lightning rod while a distant tilted halo **pulls scattered residual mana** from earlier clashes into a new core orb — visually earns why the climax dwarfs earlier hits!
   - **Trigger & Readability Cues:** Combine **core inscription / device shift** + **eye flare reflection** + **glare-first face wash on the target** before release.
 - **Anti-Patterns for Mage Fights:** Never drop flat glowing additive beams with zero ground/face/cloth bounce light; never confuse spell roles with identical VFX shapes; never stand motionless charging a long finisher against a melee brute without a **bind-ring / barrier / distraction** window first; and never put coaxial ring cannons in flat `90°` profile (hides ring depth).
+
+### G. Sword-Fight, Blade-Lock & Multi-Biome Duel Playbook
+Distilled from stylized crossover duels (*Sekiro × Bloodborne* courtyard-to-temple staging) and kinetic seinen-ink blade exchanges (*SHINOBI* forest duel):
+
+- **Sequence 5A — `Exterior → Interior Crossover Duel` (Spacing → Blade-Lock Twist → Biome Wipe → Coda):**
+
+  | Step | Mode | Camera View / Transition | Visual / Combat Beat |
+  | --- | --- | --- | --- |
+  | 1. **Airborne Hook** | `BURST` | Steep worm's-eye vertical/wide | Taller attacker enters overhead (flaring coat framing sky) vs. low braced defender |
+  | 2. **Clash + Top-Down Reset** | `HOLD` | Spark burst → **`90°` top-down pale ground** (`0.6–1.2s`) | Instant spacing map across leaves/petals reading exact blade-tip reach |
+  | 3. **Flat Profile Blade-Lock** | `HOLD` | Level `0°` medium profile (bright steel vs. dark lattice) | Perpendicular parry locking katana vs. heavy curved/serrated weapon |
+  | 4. **Concealed Off-Hand Switch** | `BURST` | **Tight OTS behind attacker** (same `180°` axis!) | Free hand draws surprise point-blank pistol/tool past defender's temple out of the lock |
+  | 5. **Architectural Occlusion Wipe** | `BURST` | Full-height vertical pillar wipe + floating wood flecks | Seamless cut from bright daylight exterior → shadowed backlit interior |
+  | 6. **Interior Rush → Micro-Plant** | `BURST` / `HOLD` | Low Dutch interior track → `0.5–0.8s` foot-plant CU | Slat-lit shoji backlight + lingering smoke puff hovering above crouched landing |
+  | 7. **Diagonal Blade Reveal** | `HOLD` | **`45°` foreground blade divider** + rack focus | Crimson/lit blade splits frame foreground while next threat prays/waits in bokeh behind |
+  | 8. **Micro-Prop Coda** | `HOLD` | Ground-level macro (`2.5–4.0s`) | Single rolling bead / dropped charm / quivering hilt across sunlit dust motes |
+
+- **Sequence 5B — `Kinetic Ronin / Forest Duel` (Macro Hook → Escalating Exchanges → Graphite Cleave):**
+
+  | Step | Mode | Camera View / Lens | Visual / Combat Beat |
+  | --- | --- | --- | --- |
+  | 1. **Eye Hook + Kinetic Blur** | `HOLD` → `BURST` | `85–135mm` eyes + terse line → tight jaw-line blur | Sets lethality & distance before cutting straight into steel contact |
+  | 2. **Face-Level Overhead Parry** | `BURST` | Tight face-level ECU (`50–85mm`) | Vertical guard deflecting horizontal blade w/ incandescent sparks inches from nose |
+  | 3. **Elevation Vault Drop** | `BURST` | Dutch dive → elevated mossy root/ledge drop | Heavy secondary weapon slam (axe/hammer/cleaver) shifting tempo downward |
+  | 4. **First-Blood Micro-Pause** | `HOLD` | Calm CU (`0.8–1.4s`, eyes closed) | Fresh cheek cut + exhale against grey mist (*consequence pause*, NOT a dead reset!) |
+  | 5. **Open-Palm Shove + Standoff** | `BURST` → `HOLD` | Macro palm-on-chest → wide OTS tree-trunk reset | Radial fabric tension folds blast opponent back to readable dual-wield stance |
+  | 6. **Airborne Clash → Projectile** | `BURST` | Side wide leap w/ embers → **diagonal tracking spin** | Tucked-knee slash cuts straight into spinning `shuriken`/kunai through bokeh |
+  | 7. **Low OTS Overhead X-Lock** | `BURST` | Low hero OTS (`24–28mm`) | Dual-blade cross-parry silhouette showering embers in clear mid-frame air |
+  | 8. **Monochrome *Genga* Cleave** | `BURST` | **`2–3f` raw off-white graphite sketch impact frame** | Thick cedar trunk/pillar cleanly **severed horizontally**, upper half drifting off w/ splinters |
+  | 9. **Profile Clinch Hold** | `HOLD` | Tight side profile (`1.5–3.0s`) | Exhausted blade/forearm press holding tension to hard cut |
+
+- **Sequence 5C — `Elemental Martial-Arts × Blade Multi-Biome Duel` (Single-Palette Glue → Torque → Hue Impact → Disarm Proof → Coda):**
+
+  | Step | Mode | Camera View / Lens | Visual / Combat Beat |
+  | --- | --- | --- | --- |
+  | 1. **Low Charge & Canopy Vortex** | `BURST` | Ground-skim → **`90°` straight-up worm's-eye** | Turns wild spinning attacks into a concentric wind vortex ringed by vertical foliage/leaves |
+  | 2. **Foot-Plant Torque → Hue Impact** | `BURST` | `0.15m` skid macro → point-blank CU | Weight-transfer insert (`setup → torque`) smashing into **saturated attacker-hue impact flood** + white-rimmed target & flaring eyes |
+  | 3. **Split-Plane FG Weapon Drag** | `BURST` | Low wide w/ giant FG blade diagonal | Sparking tip fills near plane while unarmed defender skids small in midground against geometric grid (`shoji`/pillars) |
+  | 4. **Radial-Blur Sprint Transition** | `BURST` | Behind-back corridor chase | Dual glowing trailing streaks + directional ground blur pulling straight toward next arena landmark (`gate`/`arch`) |
+  | 5. **Embedded-Weapon Disarm Proof** | `HOLD` | High-angle aftermath | Opponent's blade **physically wedged into stone wall/ground** — instant wordless loss cue |
+  | 6. **Hairline-Miss Dual-Hue Profile** | `HOLD` | Extreme tight side profile | Warm attacker glow veins across brow while cool enemy beam/blade slices inches overhead (dual-hue horizontal split) |
+  | 7. **God's-Eye Crater Scale Reveal** | `HOLD` | `90°` overhead wide | Massive radial impact crater framed by vibrant foliage/roofs, lone tiny figure dead-center |
+  | 8. **Unclenched-Hand Tactile Coda** | `HOLD` | Macro CU (`≥4.0s`) | Victor's relaxed open hand in warm rim-light — echoes and releases the clenched violence of Step 2 |
+
+- **Sword-Fight & Multi-Biome Camera / Continuity Checklist:**
+  - **Single-palette multi-biome glue:** Across `3–5` sets (even indoors through slatted doors), hold **one master atmosphere grade** (e.g., golden-hour haze + backlit dust) plus **two locked complementary VFX signatures** (warm vs. cool) — and bridge every arena hop with a `2–3f` occlusion/dust wipe.
+  - **Steel needs dark backing:** Frame vertical blade-locks against dark timber/lattice/shadowed foliage so edges razor-read without neon glows.
+  - **Reserve `90°` top-down** strictly for crisp `0.6–1.2s` **grounded spacing resets** on pale stone/leaves (or final **crater consequence reveals**) — never for aerial flips.
+  - **Earn close-quarters surprises inside the same axis:** Shoot `blade-lock → off-hand pistol/dagger` as an OTS reveal without flipping left/right screen sides.
+  - **Guard AI duel failure modes:** Lock **prosthetic/sidearm arm ownership (`L` vs `R`)**, **asymmetric trouser/leg panels**, and **armor bulk** explicitly on every wide kick, reset, and profile clinch (prevents swapped arms, leg color drift, bulkier CU armor, & fused forearm-to-chin tangles), and insert a wide reset or surface cut between bare-palm shoves and drawn-blade grips.
