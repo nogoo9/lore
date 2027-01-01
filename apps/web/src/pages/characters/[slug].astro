@@ -32,6 +32,16 @@ const parseOrient = (aspect?: string) => {
 const turnarounds = data.conceptArt.filter((s) => (s.kind ?? 'turnaround') === 'turnaround');
 const artworks = data.conceptArt.filter((s) => s.kind === 'artwork');
 const originals = data.conceptArt.filter((s) => s.kind === 'original');
+const originalGroups = (() => {
+  const map = new Map<string, typeof originals>();
+  for (const item of originals) {
+    const key = item.group ?? '';
+    const list = map.get(key);
+    if (list) list.push(item);
+    else map.set(key, [item]);
+  }
+  return Array.from(map.entries()).map(([label, items]) => ({ label, items }));
+})();
 const wallpapers = data.conceptArt.filter((s) => s.kind === 'wallpaper');
 const sections = [
   { num: 'TURNAROUNDS', heading: 'Turnaround Concepts', items: turnarounds, cols: 2, isWallpapers: false },
@@ -122,38 +132,7 @@ const sections = [
             Lore · {loreTitle(slug)}
           </a>
         ))}
-        {originals.length > 0 && (
-    <section class="band" id="original-art" style="margin-top: 3rem;">
-      <SectionHead
-        num="ORIGINALS"
-        title="Original Art"
-        meta={`${originals.length} archival pieces · click any thumbnail to zoom`}
-      />
-      <div class="orig-thumb-grid">
-        {originals.map((sheet) => (
-          <figure
-            class:list={['orig-thumb-card', sheet.fit === 'contain' && 'orig-thumb-card--contain']}
-            data-lightbox-src={resolve(sheet.src)}
-            data-lightbox-title={sheet.label}
-            data-lightbox-caption={sheet.caption ? `${sheet.label} — ${sheet.caption}` : sheet.label}
-          >
-            <div class="orig-thumb-card__img">
-              <img
-                src={resolve(sheet.thumb ?? sheet.src)}
-                alt={sheet.label}
-                style={sheet.objectPosition ? `object-position: ${sheet.objectPosition};` : undefined}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <figcaption>{sheet.label}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  )}
-
-  {data.featuredFilms.length > 0 && (
+        {data.featuredFilms.length > 0 && (
           <a class="btn btn-sm" href="#featured-films">
             Watch Dual-Track PV ↓
           </a>
@@ -390,27 +369,37 @@ const sections = [
         title="Original Art"
         meta={`${originals.length} archival pieces · click any thumbnail to zoom`}
       />
-      <div class="orig-thumb-grid">
-        {originals.map((sheet) => (
-          <figure
-            class:list={['orig-thumb-card', sheet.fit === 'contain' && 'orig-thumb-card--contain']}
-            data-lightbox-src={resolve(sheet.src)}
-            data-lightbox-title={sheet.label}
-            data-lightbox-caption={sheet.caption ? `${sheet.label} — ${sheet.caption}` : sheet.label}
-          >
-            <div class="orig-thumb-card__img">
-              <img
-                src={resolve(sheet.thumb ?? sheet.src)}
-                alt={sheet.label}
-                style={sheet.objectPosition ? `object-position: ${sheet.objectPosition};` : undefined}
-                loading="lazy"
-                decoding="async"
-              />
+      {originalGroups.map((grp) => (
+        <div class="orig-group">
+          {grp.label && (
+            <div class="orig-group__head">
+              <h3>{grp.label}</h3>
+              <span>{grp.items.length}</span>
             </div>
-            <figcaption>{sheet.label}</figcaption>
-          </figure>
-        ))}
-      </div>
+          )}
+          <div class="orig-thumb-grid">
+            {grp.items.map((sheet) => (
+              <figure
+                class:list={['orig-thumb-card', sheet.fit === 'contain' && 'orig-thumb-card--contain']}
+                data-lightbox-src={resolve(sheet.src)}
+                data-lightbox-title={sheet.label}
+                data-lightbox-caption={sheet.caption ? `${sheet.label} — ${sheet.caption}` : sheet.label}
+              >
+                <div class="orig-thumb-card__img">
+                  <img
+                    src={resolve(sheet.thumb ?? sheet.src)}
+                    alt={sheet.label}
+                    style={sheet.objectPosition ? `object-position: ${sheet.objectPosition};` : undefined}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption>{sheet.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
   )}
 
@@ -664,6 +653,36 @@ const sections = [
 </BaseLayout>
 
 <style>
+  .orig-group + .orig-group {
+    margin-top: 1.9rem;
+  }
+
+  .orig-group__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.45rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .orig-group__head h3 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .orig-group__head span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
   .orig-thumb-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
