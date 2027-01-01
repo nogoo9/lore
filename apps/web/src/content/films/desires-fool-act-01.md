@@ -12,7 +12,7 @@ posterKey: "films/desires-fool-act-01-poster.webp"
 summary: "Under frost-choked chains and the shadow of Desire’s Puppeteer, the Ancient Theater waits. A blind cartographer maps the way to the First Spark for Anorien, while The Forest Weaver finds silver wires braided into the forest roots before both meet at the hollow."
 companionNovelSlug: "desires-fool"
 companionNovelLabel: "Desire’s Fool"
-companionFictionSlug: "desires-fool-novella"
+companionFictionSlug: "desires-fool-short-story"
 companionPoemId: "desires-fool-refrain"
 galleryLinks:
   - { label: "Short Story Plates", href: "/gallery/desktop-wallpapers/#desires-fool-banners" }

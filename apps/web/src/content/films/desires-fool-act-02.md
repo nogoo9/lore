@@ -12,7 +12,7 @@ posterKey: "films/desires-fool-act-02-poster.webp"
 summary: "Inside the theater, Desire’s Puppeteer offers Anorien a smokeless flame and The Forest Weaver an undying sapling. The second they reach out, silver threads drop from the rafters and trap both as sleeping puppets, until Paz Eterna steps into the footlights as a lone clap echoes in the dark."
 companionNovelSlug: "desires-fool"
 companionNovelLabel: "Desire’s Fool"
-companionFictionSlug: "desires-fool-novella"
+companionFictionSlug: "desires-fool-short-story"
 companionPoemId: "desires-fool-refrain"
 galleryLinks:
   - { label: "Short Story Plates", href: "/gallery/desktop-wallpapers/#desires-fool-banners" }

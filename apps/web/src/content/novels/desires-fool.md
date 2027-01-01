@@ -9,7 +9,7 @@ cover: "novels/desires-fool/page-01.webp"
 coverThumb: "novels/desires-fool/thumb-01.webp"
 epubKey: "epubs/Desires-Fool_eterna2.epub"
 epubSizeLabel: "111 MB · EPUB 3"
-companionFictionSlug: "desires-fool-novella"
+companionFictionSlug: "desires-fool-short-story"
 characterSlugs: ["desires-puppeteer", "anorien", "forest-weaver", "paz-eterna"]
 loreSlugs: ["the-ancient-theater", "architecture-of-hunger", "first-spark-and-lantern-watch", "the-timberline-and-root-rigging"]
 tags: ["graphic-novel", "dark-fantasy", "ancient-theater", "epub"]
