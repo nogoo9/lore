@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
 import ShowcaseCard from '../../components/ShowcaseCard.astro';
 import {
   POEM_STYLES,
@@ -347,15 +348,11 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
   </nav>
 
   <section class="poem-recent-shelf" id="poem-recent-shelf" aria-labelledby="poem-recent-heading" data-batch-size={String(RECENT_BATCH)}>
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">01</span>
-        <h2 id="poem-recent-heading">Recent Poems</h2>
-      </div>
+    <SectionHead num="01" title="Recent Poems" headingId="poem-recent-heading">
       <span class="section-link poem-recent-status" id="poem-recent-status" aria-live="polite">
         {initialRecent.length} of {recentPoems.length} · newest first
       </span>
-    </div>
+    </SectionHead>
 
     <div class="poem-recent-rail-wrap">
       <button
@@ -424,12 +421,7 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
   </section>
 
   <section class="poem-theme-shelf" id="poem-theme-shelf" aria-labelledby="poem-theme-shelf-heading">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">02</span>
-        <h2 id="poem-theme-shelf-heading">Browse by Theme</h2>
-      </div>
-    </div>
+    <SectionHead num="02" title="Browse by Theme" headingId="poem-theme-shelf-heading" />
     <div class="grid-4 poem-theme-grid">
       {themeCards.map((item, idx) => (
         <ShowcaseCard
@@ -468,13 +460,10 @@ const initialRecent = recentPoems.slice(0, RECENT_BATCH);
   </section>
 
   <section class="poem-theme-gallery" id="poem-theme-gallery" aria-labelledby="poem-theme-gallery-heading" hidden>
-    <div class="section-head">
-      <div class="section-head-left">
-        <button type="button" class="btn btn-sm" id="poem-theme-back">← All Themes</button>
-        <h2 id="poem-theme-gallery-heading"></h2>
-      </div>
+    <SectionHead headingId="poem-theme-gallery-heading">
+      <button slot="lead" type="button" class="btn btn-sm" id="poem-theme-back">← All Themes</button>
       <span class="section-link" id="poem-theme-gallery-count" aria-live="polite"></span>
-    </div>
+    </SectionHead>
     <div class="poem-index-grid" id="poem-theme-gallery-grid"></div>
   </section>
 

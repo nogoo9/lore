@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
 import { resolveMedia as resolve } from '../../lib/media';
 import { lookupTitle } from '../../lib/lore';
 
@@ -200,12 +201,7 @@ const firstBonusIndex = data.pages.length;
 
   {(data.characterSlugs.length > 0 || data.loreSlugs.length > 0) && (
     <section class="band">
-      <div class="section-head">
-        <div class="section-head-left">
-          <span class="section-num">INDEX</span>
-          <h2>Connected Characters &amp; World Lore</h2>
-        </div>
-      </div>
+      <SectionHead num="INDEX" title="Connected Characters & World Lore" />
       <div class="cross-links">
         {data.characterSlugs.map((slug) => (
           <a class="pill pill-gold" href={`/characters/${slug}/`}>Character · {charName(slug)}</a>

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
 import { resolveMedia as resolve } from '../../lib/media';
 
 const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order);
@@ -57,12 +58,7 @@ const epubNovels = (await getCollection('novels'))
   </section>
 
   <section class="band" style="padding-top: 0;">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">01</span>
-        <h2>Studio Notes</h2>
-      </div>
-    </div>
+    <SectionHead num="01" title="Studio Notes" />
     <div class="blog-grid">
       {posts.map((post) => (
         <a class="card blog-card" href={`/blog/${post.id}/`}>
@@ -99,12 +95,7 @@ const epubNovels = (await getCollection('novels'))
   </section>
 
   <section class="band" id="about">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">02</span>
-        <h2>EPUB 3 Downloads &amp; Sharing Terms</h2>
-      </div>
-    </div>
+    <SectionHead num="02" title="EPUB 3 Downloads & Sharing Terms" />
     <div class="info-panel" style="display: flex; flex-direction: column; gap: 0.75rem;">
       <p style="margin: 0;">
         All original artwork, graphic novels, prose, poems, character designs, world lore, EPUBs,

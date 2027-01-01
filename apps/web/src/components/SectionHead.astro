@@ -1,0 +1,44 @@
+---
+interface Props {
+  num?: string;
+  title?: string;
+  subtitle?: string;
+  headingId?: string;
+  meta?: string;
+  linkHref?: string;
+  linkLabel?: string;
+}
+
+const {
+  num,
+  title,
+  subtitle,
+  headingId,
+  meta,
+  linkHref,
+  linkLabel,
+} = Astro.props;
+const renderHeading = title !== undefined || headingId !== undefined;
+---
+
+<div class="section-head">
+  <div class="section-head-left">
+    {num && <span class="section-num">{num}</span>}
+    <slot name="lead" />
+    {subtitle ? (
+      <div>
+        {renderHeading && <h2 id={headingId}>{title}</h2>}
+        <p class="gallery-section-sub">{subtitle}</p>
+      </div>
+    ) : (
+      renderHeading && <h2 id={headingId}>{title}</h2>
+    )}
+  </div>
+  {linkHref && linkLabel ? (
+    <a class="section-link" href={linkHref}>{linkLabel}</a>
+  ) : meta ? (
+    <span class="section-meta">{meta}</span>
+  ) : (
+    <slot />
+  )}
+</div>

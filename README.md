@@ -140,7 +140,7 @@ lore/
 │   ├── public/.assetsignore   # Excludes media/ from Workers Static Assets bundle
 │   └── src/
 │       ├── content/           # Typed collections (novels, fiction, thelandria, poems, characters, lore, films, blog, scripts)
-│       ├── components/        # Nav, Lightbox, FilterChips, ReaderShell, ShowcaseCard, EntryPager, YouTubeEmbed
+│       ├── components/        # Nav, Lightbox, FilterChips, ReaderShell, ShowcaseCard, EntryPager, SectionHead, YouTubeEmbed
 │       ├── layouts/           # BaseLayout
 │       ├── pages/             # Static routes (incl. /poems/[slug]/ and /poems/haiku/)
 │       └── styles/            # Design tokens & responsive CSS
