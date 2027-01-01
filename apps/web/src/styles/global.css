@@ -6206,6 +6206,7 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
     gap: 0.45rem;
   }
 
+  .filter-chip,
   .anthology-filters .filter-chip,
   .anthology-filters--secondary .filter-chip {
     min-height: 36px;

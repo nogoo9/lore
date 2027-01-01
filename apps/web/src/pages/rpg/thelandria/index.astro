@@ -7,7 +7,6 @@ import FilterChips from '../../../components/FilterChips.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import { THELANDRIA_ARCS, thelandriaArcMeta } from '../../../lib/thelandria';
 
-const l5rEntries = await getCollection('l5r');
 const entries = (await getCollection('thelandria')).sort((a, b) => a.data.order - b.data.order);
 
 const campaignEntries = entries.filter((e) => e.data.arc !== 'fiap');
@@ -48,26 +47,14 @@ const chipItems = grouped.map((g) => ({
     played with friends, preserved in their original player voices alongside the <em>Chronicles of FIAP</em> side story.
   </CampaignHero>
 
-  <nav class="anthology-nav-bar" aria-label="RPG sections and arc filters">
-    <div class="anthology-bar-top">
-      <div class="anthology-tabs" role="tablist" aria-label="Campaign collections">
-        <a class="anthology-tab is-active" href="/rpg/thelandria/" aria-current="page">
-          Thelandria <span>{entries.length}</span>
-        </a>
-        <a class="anthology-tab" href="/rpg/l5r/">
-          Legend of the Five Rings <span>{l5rEntries.length}</span>
-        </a>
-      </div>
-    </div>
-    <div class="filter-bar-wrap" style="margin-top: 0.9rem;">
-      <FilterChips
-        label="Filter Thelandria chapters by arc"
-        total={entries.length}
-        items={chipItems}
-        dataAttr="data-arc-filter"
-      />
-    </div>
-  </nav>
+  <div class="anthology-nav-bar thelandria-filter-bar">
+    <FilterChips
+      label="Filter Thelandria chapters by arc"
+      total={entries.length}
+      items={chipItems}
+      dataAttr="data-arc-filter"
+    />
+  </div>
 
   <section class="band" id="intro" style="padding-top: 0;">
     <SectionHead num="01" title="What is Dungeons & Dragons?" />
@@ -182,6 +169,13 @@ const chipItems = grouped.map((g) => ({
 </BaseLayout>
 
 <style>
+  .thelandria-filter-bar :global(.filter-bar) {
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border-bottom: none;
+  }
+
   .thelandria-intro {
     display: flex;
     flex-direction: column;
@@ -216,7 +210,7 @@ const chipItems = grouped.map((g) => ({
     flex-direction: column;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: var(--bg-card);
+    background: var(--surface);
     overflow: hidden;
   }
 
@@ -298,7 +292,7 @@ const chipItems = grouped.map((g) => ({
     border: 1px solid var(--border);
     border-left: 3px solid var(--gold);
     border-radius: var(--radius);
-    background: var(--bg-card);
+    background: var(--surface);
   }
 
   .thelandria-fiap-link {

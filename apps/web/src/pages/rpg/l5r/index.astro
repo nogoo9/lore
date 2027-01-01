@@ -6,10 +6,7 @@ import CampaignHero from '../../../components/CampaignHero.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import { resolveMedia as resolve } from '../../../lib/media';
 
-const [thelandriaEntries, l5rEntries] = await Promise.all([
-  getCollection('thelandria'),
-  getCollection('l5r'),
-]);
+const l5rEntries = await getCollection('l5r');
 
 const FACE_THUMB_BY_ID: Record<string, string> = {
   '04-tamori-dudigong': 'rpg/l5r/tamori-dudigong-face-v1.webp',
@@ -88,23 +85,13 @@ const ownedEditions = [
     Rings campaign in the Emerald Empire of Rokugan, with character dossiers for <strong>Tamori Dudigong</strong>, <strong>Bayushii Kanashii</strong>, and <strong>Mirumoto Mairu</strong>.
   </CampaignHero>
 
-  <nav class="anthology-nav-bar" aria-label="RPG archives">
-    <div class="anthology-bar-top">
-      <div class="anthology-tabs" role="tablist" aria-label="Campaign collections">
-        <a class="anthology-tab" href="/rpg/thelandria/">
-          Thelandria <span>{thelandriaEntries.length}</span>
-        </a>
-        <a class="anthology-tab is-active" href="/rpg/l5r/" aria-current="page">
-          Legend of the Five Rings <span>{entries.length}</span>
-        </a>
-      </div>
-      <div class="l5r-jump-links" aria-label="Jump to section">
-        <a href="#intro">01 Intro</a>
-        <a href="#stories">02 Stories</a>
-        <a href="#sheets">03 Sheets</a>
-        <a href="#concept-art">04 Artwork</a>
-        <a href="#shelf">05 Shelf</a>
-      </div>
+  <nav class="anthology-nav-bar l5r-local-nav" aria-label="On this page">
+    <div class="l5r-jump-links">
+      <a href="#intro">01 Intro</a>
+      <a href="#stories">02 Stories</a>
+      <a href="#sheets">03 Sheets</a>
+      <a href="#concept-art">04 Artwork</a>
+      <a href="#shelf">05 Shelf</a>
     </div>
   </nav>
 
@@ -525,25 +512,31 @@ const ownedEditions = [
     color: #fff6df;
   }
 
+  .l5r-local-nav {
+    padding: 0.65rem 1rem;
+  }
+
   .l5r-jump-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 0.85rem;
+    justify-content: center;
+    gap: 0.35rem 1.05rem;
     align-items: center;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     letter-spacing: 0.04em;
   }
 
   .l5r-jump-links a {
     color: var(--muted);
     white-space: nowrap;
+    padding-block: 0.2rem;
     transition: color 140ms ease;
   }
 
   .l5r-jump-links a:hover,
   .l5r-jump-links a:focus-visible {
-    color: var(--gold);
+    color: var(--l5r-gold);
   }
 
   .l5r-intro {
@@ -636,7 +629,7 @@ const ownedEditions = [
   .l5r-row__num {
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    color: var(--gold);
+    color: var(--l5r-gold);
     font-variant-numeric: tabular-nums;
   }
 
@@ -813,7 +806,7 @@ const ownedEditions = [
 
   .l5r-edition-link:hover,
   .l5r-edition-link:focus-visible {
-    color: var(--gold);
+    color: var(--l5r-gold);
   }
 
   @media (max-width: 960px) {

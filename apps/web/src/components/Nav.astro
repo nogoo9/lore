@@ -1,5 +1,6 @@
 ---
 import { SITE_META } from '@lore/shared';
+import { CAMPAIGNS } from '../lib/campaigns';
 
 type NavLink = { href: string; label: string };
 type NavItem = NavLink | { label: string; children: NavLink[] };
@@ -24,10 +25,7 @@ const items: NavItem[] = [
   },
   {
     label: 'Campaigns',
-    children: [
-      { href: '/rpg/thelandria/', label: 'Thelandria' },
-      { href: '/rpg/l5r/', label: 'Legend of the Five Rings' },
-    ],
+    children: CAMPAIGNS.map(({ href, label }) => ({ href, label })),
   },
   { href: '/films/', label: 'Films' },
   { href: '/gallery/', label: 'Gallery' },

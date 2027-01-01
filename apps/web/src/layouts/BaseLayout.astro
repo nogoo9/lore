@@ -3,6 +3,7 @@ import { SITE_META, isRemoteMedia } from '@lore/shared';
 import Nav from '../components/Nav.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { MEDIA_BASE_URL } from '../lib/media';
+import { CAMPAIGNS } from '../lib/campaigns';
 import '../styles/global.css';
 
 interface Props {
@@ -65,8 +66,9 @@ const modeLabel = isRemoteMedia(MEDIA_BASE_URL) ? 'Cloudflare R2' : 'Local Archi
           <a href="/poems/">Poems</a>
           <a href="/characters/">Characters</a>
           <a href="/world/">World Lore</a>
-          <a href="/rpg/thelandria/">Thelandria</a>
-          <a href="/rpg/l5r/">L5R</a>
+          {CAMPAIGNS.map((c) => (
+            <a href={c.href}>{c.shortLabel}</a>
+          ))}
           <a href="/films/">Short Films</a>
           <a href="/gallery/">Gallery</a>
           <a href="/blog/">Blog &amp; About</a>
