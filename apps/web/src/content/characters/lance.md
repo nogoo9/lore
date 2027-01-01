@@ -18,6 +18,12 @@ conceptArt:
     caption: "Key illustration showing Lance wearing his flanged mace beside Megan and her wolf companion."
     kind: "artwork"
     aspect: "3 / 4"
+  - src: "rpg/thelandria/chibi-lance-by-sandara-v1.webp"
+    label: "Chibi Lance (by Sandara)"
+    caption: "Chibi artwork by Sandara depicting Lance in a green hat and green-and-yellow tunic."
+    kind: "original"
+    group: "Chibi Art by Sandara"
+    fit: "contain"
 accent: "gold"
 order: 8
 featured: false

@@ -5,6 +5,11 @@ order: 3
 role: "Thief / Rogue"
 group: "heroines"
 face: "rpg/thelandria/kasumi-face-v1.webp"
+originals:
+  - src: "rpg/thelandria/chibi-kasumi-by-sandara-v1.webp"
+    label: "Chibi Kasumi (by Sandara)"
+    caption: "Chibi artwork by Sandara depicting Kasumi in her blue hood and cloak holding a dagger."
+    fit: "contain"
 summary: "A sly, nimble rogue trained by her clan who moves unseen through shadows, fights with daggers and longsword, and later faces the Mold Queen."
 chapters: ["02-the-settlement-of-polan", "03-shadows-on-the-road", "07-wedding-of-lance-and-megan", "12-chronicles-of-the-mold-queen", "13-reunion", "14-lnm"]
 note: "Extracted from the early-2000s Thelandria campaign chapters. Original tabletop stat blocks are not preserved."

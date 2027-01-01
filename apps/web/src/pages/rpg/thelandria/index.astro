@@ -202,6 +202,59 @@ const tocLinks = [
           );
         })}
       </div>
+
+      <div class="fiap-chibi-strip" aria-label="FIAP chibi artwork by Sandara">
+        <div class="fiap-chibi-strip__head">
+          <span>Chibi Art by Sandara</span>
+          <span class="fiap-chibi-strip__hint">4 pieces · click any thumbnail to zoom</span>
+        </div>
+        <div class="fiap-chibi-grid">
+          <figure
+            class="fiap-chibi-card"
+            data-lightbox-src={resolve('rpg/thelandria/chibi-eru-by-sandara-v1.webp')}
+            data-lightbox-title="Eru Nagisa (by Sandara)"
+            data-lightbox-caption="Chibi artwork by Sandara depicting polymorphed griffon sorcerer Eru Nagisa with his star wand."
+          >
+            <div class="fiap-chibi-card__img">
+              <img src={resolve('rpg/thelandria/chibi-eru-by-sandara-v1.webp')} alt="Eru Nagisa chibi art by Sandara" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>Eru Nagisa</figcaption>
+          </figure>
+          <figure
+            class="fiap-chibi-card"
+            data-lightbox-src={resolve('rpg/thelandria/chibi-kamatari-by-sandara-v1.webp')}
+            data-lightbox-title="Kamatari (by Sandara)"
+            data-lightbox-caption="Chibi artwork by Sandara depicting Kamatari with scythe-chain — 'spreading love around the world'."
+          >
+            <div class="fiap-chibi-card__img">
+              <img src={resolve('rpg/thelandria/chibi-kamatari-by-sandara-v1.webp')} alt="Kamatari chibi art by Sandara" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>Kamatari</figcaption>
+          </figure>
+          <figure
+            class="fiap-chibi-card"
+            data-lightbox-src={resolve('rpg/thelandria/chibi-fiap-keep-by-sandara-v1.webp')}
+            data-lightbox-title="FIAP Keep (by Sandara)"
+            data-lightbox-caption="Chibi artwork by Sandara depicting Fang, Viper, Eru, and Kamatari in front of FIAP Keep."
+          >
+            <div class="fiap-chibi-card__img">
+              <img src={resolve('rpg/thelandria/chibi-fiap-keep-by-sandara-v1.webp')} alt="FIAP Keep chibi banner by Sandara" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>FIAP Keep</figcaption>
+          </figure>
+          <figure
+            class="fiap-chibi-card"
+            data-lightbox-src={resolve('rpg/thelandria/chibi-fiap-lineup-by-sandara-v1.webp')}
+            data-lightbox-title="FIAP Party Lineup (by Sandara)"
+            data-lightbox-caption="Chibi lineup by Sandara featuring Eru Nagisa, a spotted cat-folk shaman, Fang, and Viper."
+          >
+            <div class="fiap-chibi-card__img">
+              <img src={resolve('rpg/thelandria/chibi-fiap-lineup-by-sandara-v1.webp')} alt="FIAP party chibi lineup by Sandara" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>Party Lineup</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
   )}
   <section class="band thelandria-arc-section" id="cast">
@@ -641,9 +694,84 @@ const tocLinks = [
     }
   }
 
+  .fiap-chibi-strip {
+    margin-top: 1.15rem;
+  }
+
+  .fiap-chibi-strip__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .fiap-chibi-strip__hint {
+    font-size: 0.66rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--muted);
+  }
+
+  .fiap-chibi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .fiap-chibi-card {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+
+  .fiap-chibi-card:hover,
+  .fiap-chibi-card:focus-visible {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .fiap-chibi-card__img {
+    aspect-ratio: 16 / 10;
+    background: #ffffff;
+    padding: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fiap-chibi-card__img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .fiap-chibi-card figcaption {
+    padding: 0.35rem 0.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.7rem;
+    color: var(--text-soft);
+    text-align: center;
+  }
+
   @media (max-width: 720px) {
     .thelandria-global-cast {
       grid-template-columns: 1fr;
+    }
+
+    .fiap-chibi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
