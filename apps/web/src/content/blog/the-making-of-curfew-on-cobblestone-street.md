@@ -79,7 +79,7 @@ The other surprise was how negative phrasing backfires. Writing "no snarling" or
 
 ## 3. Building the Shots and Skipping the Brawl
 
-Rather than asking one clip to juggle multiple scenes, I generated each shot separately and cut them together like a conventional short film. Three paintings from the [short story](/fiction/curfew-on-cobblestone-street/) came straight into the film (`S1`, `S3a`, and `S6`), and the rest were painted to fill the gaps between them.
+Rather than asking one clip to juggle multiple scenes, I generated each shot separately and cut them together like a conventional short film. Three paintings from the [vignette](/fiction/curfew-on-cobblestone-street/) came straight into the film (`S1`, `S3a`, and `S6`), and the rest were painted to fill the gaps between them.
 
 <div class="blog-stage-grid">
   <figure data-lightbox-src="/media/characters/concept/monday-wallpaper-late-for-curfew-2k.webp" data-lightbox-title="Scene 1 · Cemetery Gate" data-lightbox-desc="Opening shot reusing the Late for Curfew wallpaper: Horlicks lifts the lantern straight off the iron post.">
@@ -221,7 +221,7 @@ When I dropped the new attic clip back into the finished edit, I also loosened t
 <span class="btn btn-primary btn-sm">Read Production Notes →</span>
 </a>
 
-You can also browse every still and impact panel in the [Film Stills gallery](/gallery/film-stills/), read the [short story](/fiction/curfew-on-cobblestone-street/), check [Monday's Film &amp; Voice Resources](/characters/monday/#production-resources), or jump back to [the wallpaper post](/blog/curfew-on-cobblestone-street/) to see where Barnaby started.
+You can also browse every still and impact panel in the [Film Stills gallery](/gallery/film-stills/), read the [vignette](/fiction/curfew-on-cobblestone-street/), check [Monday's Film &amp; Voice Resources](/characters/monday/#production-resources), or jump back to [the wallpaper post](/blog/curfew-on-cobblestone-street/) to see where Barnaby started.
 
 The next short will probably break in a new way. Writing this one down just makes it easier to remember what worked six months from now.
 

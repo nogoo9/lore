@@ -20,7 +20,7 @@
 | Section | Route | Count | Highlights |
 | :--- | :--- | :---: | :--- |
 | **Graphic Novels** | `/novels/` | 8 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, bonus art, and 3 W3C EPUBCheck 3.4 verified EPUB 3 downloads. |
-| **Fiction** | `/fiction/` | 6 | Illustrated *Desire’s Fool* novella, *Dream – Not Alone*, *The Whispering Hand*, *Small Little Lake*, *Curfew on Cobblestone Street*, and *Nothing of Life* with Dark/Parchment themes and spoiler-safe bonus panels. |
+| **Fiction** | `/fiction/` | 6 + 15 | Short stories (*Desire’s Fool*, *Small Little Lake*), vignettes (*Dream – Not Alone*, *The Whispering Hand*, *Curfew on Cobblestone Street*, *Nothing of Life*), and the *Thelandria* D&D campaign archive (`/fiction/thelandria/`) with Dark/Parchment themes. |
 | **Poems & Inscriptions** | `/poems/` | 170 (+ 23 haiku) | Hub-and-spoke anthology: era-filtered plate gallery (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK support, and standalone Haiku chapbook (`/poems/haiku/`). |
 | **Characters** | `/characters/` | 12 | Dramatis Personae cards, turnaround studies, and dossiers. |
 | **World Lore** | `/world/` | 9 | Cross-linked places, concepts, artifacts, and realms. |

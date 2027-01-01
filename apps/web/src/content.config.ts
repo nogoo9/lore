@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
+import { THELANDRIA_ARC_IDS } from './lib/thelandria';
 
 const pageSchema = z.object({
   src: z.string(),
@@ -80,7 +81,7 @@ const fiction = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string(),
-    kind: z.enum(['Novella', 'Short Story', 'Flash Fiction']).default('Novella'),
+    kind: z.enum(['Novella', 'Short Story', 'Vignette', 'Flash Fiction']).default('Short Story'),
     year: z.number().int(),
     releaseDate: z.string().optional(),
     originYear: z.number().int().optional(),
@@ -225,6 +226,28 @@ const lore = defineCollection({
   }),
 });
 
+const thelandria = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/thelandria' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    arc: z.enum(THELANDRIA_ARC_IDS),
+    arcOrder: z.number().int(),
+    order: z.number().int(),
+    authors: z.array(z.string()).default([]),
+    era: z.string().optional(),
+    source: z.string(),
+    summary: z.string(),
+    kind: z
+      .enum(['Lore', 'Campaign Chronicle', 'Character Origin', 'Alternate Timeline', 'Post-Campaign', 'Side Story', 'Interlude'])
+      .default('Campaign Chronicle'),
+    year: z.number().int().optional(),
+    note: z.string().optional(),
+    cover: z.string().optional(),
+    coverAlt: z.string().default(''),
+  }),
+});
+
 const films = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/films' }),
   schema: z.object({
@@ -296,4 +319,4 @@ const scripts = defineCollection({
   }),
 });
 
-export const collections = { novels, fiction, poems, characters, lore, films, blog, scripts };
+export const collections = { novels, fiction, thelandria, poems, characters, lore, films, blog, scripts };

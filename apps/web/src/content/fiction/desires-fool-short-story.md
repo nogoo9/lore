@@ -1,17 +1,17 @@
 ---
 title: "Desire’s Fool"
 subtitle: "Desire’s Puppeteer, Anorien, Forest Weaver & Paz Eterna"
-kind: "Novella"
+kind: "Short Story"
 year: 2026
 summary: "Prologue, Chapters I–V, and Epilogue (The Necromancer’s Cue), written alongside the Desire’s Fool graphic novel."
-cover: "fiction/desires-fool-novella-cover.webp"
-coverThumb: "fiction/desires-fool-novella-cover-thumb.webp"
+cover: "fiction/desires-fool-short-story-cover.webp"
+coverThumb: "fiction/desires-fool-short-story-cover-thumb.webp"
 coverPosition: "center center"
 coverAspect: "3 / 4"
 companionNovelSlug: "desires-fool"
 characterSlugs: ["desires-puppeteer", "anorien", "forest-weaver", "paz-eterna"]
 loreSlugs: ["the-ancient-theater", "architecture-of-hunger", "first-spark-and-lantern-watch", "the-timberline-and-root-rigging"]
-note: "Originally compiled as the bonus novella inside Desires-Fool_eterna2.epub."
+note: "Originally compiled as the bonus short story inside Desires-Fool_eterna2.epub."
 featured: true
 order: 1
 bonusEnding:

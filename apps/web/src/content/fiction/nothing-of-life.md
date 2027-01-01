@@ -1,7 +1,7 @@
 ---
 title: "Nothing of Life"
-subtitle: "Standalone Story"
-kind: "Short Story"
+subtitle: "Standalone Vignette"
+kind: "Vignette"
 year: 2026
 originYear: 2005
 summary: "A man clings to an ice-crusted cliff above a waiting figure, loses his grip, and looks up toward the sun before letting go."

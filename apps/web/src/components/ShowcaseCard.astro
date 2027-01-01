@@ -11,9 +11,11 @@ interface Props {
   metaLeftClass?: string;
   metaRight?: string;
   title: string;
+  subtitle?: string;
   headingTag?: 'h2' | 'h3';
   summary: string;
   cta?: string;
+  footRight?: string;
   className?: string;
   dataAttrs?: Record<string, string>;
 }
@@ -30,9 +32,11 @@ const {
   metaLeftClass,
   metaRight,
   title,
+  subtitle,
   headingTag = 'h2',
   summary,
   cta,
+  footRight,
   className,
   dataAttrs = {},
 } = Astro.props;
@@ -63,10 +67,12 @@ const Heading = headingTag;
       </div>
     )}
     <Heading class="card-title">{title}</Heading>
+    {subtitle && <p class="card-subtitle">{subtitle}</p>}
     <p class="card-summary">{summary}</p>
-    {cta && (
+    {(cta || footRight) && (
       <div class="card-foot">
-        <span>{cta}</span>
+        {cta && <span>{cta}</span>}
+        {footRight && <span>{footRight}</span>}
       </div>
     )}
   </div>

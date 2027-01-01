@@ -1,0 +1,104 @@
+---
+import { getCollection, render } from 'astro:content';
+import { countWords, estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ReaderShell from '../../../components/ReaderShell.astro';
+import { rewriteMediaUrls } from '../../../lib/media';
+import { buildMarginToc } from '../../../lib/margin-toc';
+import { thelandriaArcLabel, thelandriaArcMeta } from '../../../lib/thelandria';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('thelandria')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, idx) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      prev: idx > 0 ? entries[idx - 1] : null,
+      next: idx < entries.length - 1 ? entries[idx + 1] : null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const readMinutes = estimateReadingMinutes(entry.body ?? '');
+const wordCount = countWords(entry.body ?? '');
+const toc = buildMarginToc(headings);
+const arcLabel = thelandriaArcLabel(entry.data.arc);
+const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
+
+const prevCrossArc = prev && prev.data.arc !== entry.data.arc;
+const nextCrossArc = next && next.data.arc !== entry.data.arc;
+const prevPrefix = prevCrossArc ? `${thelandriaArcMeta(prev.data.arc)?.shortLabel ?? 'Previous'}: ` : '';
+const nextPrefix = nextCrossArc ? `${thelandriaArcMeta(next.data.arc)?.shortLabel ?? 'Next'}: ` : '';
+---
+
+<BaseLayout title={`${entry.data.title} — Thelandria`} description={entry.data.summary}>
+  <section class="page-hero">
+    <p class="eyebrow">
+      <a href="/fiction/" style="color: var(--gold);">Fiction</a>
+      <span> · </span>
+      <a href={`/fiction/thelandria/#${entry.data.arc}`} style="color: var(--gold);">Thelandria</a>
+      <span> · {arcLabel} · {readMinutes} min read ({wordCount.toLocaleString()} words)</span>
+    </p>
+    <h1>{entry.data.title}</h1>
+    <p>{entry.data.subtitle}</p>
+    <div class="thelandria-meta-strip">
+      {entry.data.era && <span><strong>Arc / Era:</strong> {entry.data.era}</span>}
+      {entry.data.authors.length > 0 && (
+        <span><strong>Players / Authors:</strong> {entry.data.authors.join(', ')}</span>
+      )}
+      <span><strong>Source:</strong> {entry.data.source}</span>
+    </div>
+  </section>
+
+  <ReaderShell toc={toc} tocLabel="Sections" fontBase={1.08} fontMin={0.92} fontMax={1.45}>
+    {renderedHtml ? <Fragment set:html={renderedHtml} /> : <Content />}
+  </ReaderShell>
+
+  {entry.data.note && (
+    <p class="reading-note">{entry.data.note}</p>
+  )}
+
+  <nav class="thelandria-pager" aria-label="Thelandria chapter navigation">
+    {prev ? (
+      <a class="btn btn-sm" href={`/fiction/thelandria/${prev.id}/`}>← {prevPrefix}{prev.data.title}</a>
+    ) : (
+      <span />
+    )}
+    <a class="btn btn-sm" href="/fiction/thelandria/">All Thelandria Chapters</a>
+    {next ? (
+      <a class="btn btn-sm" href={`/fiction/thelandria/${next.id}/`}>{nextPrefix}{next.data.title} →</a>
+    ) : (
+      <span />
+    )}
+  </nav>
+</BaseLayout>
+
+<style>
+  .thelandria-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.4rem;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .thelandria-meta-strip strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .thelandria-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 960px;
+    margin: 2.5rem auto 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+</style>

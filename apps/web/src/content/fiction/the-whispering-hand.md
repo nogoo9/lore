@@ -1,7 +1,7 @@
 ---
 title: "The Whispering Hand"
 subtitle: "Paz Eterna & Monday"
-kind: "Short Story"
+kind: "Vignette"
 year: 2026
 summary: "Told by Paz Eterna in a soot-stained cemetery shack: Monday watches from her rare patch of sunlight with a crowd of stray cats before replacing his shaking right arm with brass-hinged ivory."
 cover: "fiction/the-whispering-hand-cover-v2.webp"

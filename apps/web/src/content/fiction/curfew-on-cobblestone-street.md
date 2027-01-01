@@ -1,7 +1,7 @@
 ---
 title: "Curfew on Cobblestone Street"
 subtitle: "Monday, Horlicks & Kopi"
-kind: "Short Story"
+kind: "Vignette"
 year: 2026
 summary: "Hired to recover a stolen brass relic after dark, Monday steps past the cathedral curfew gates with Kopi on her brim and six-meter Horlicks swinging a lantern overhead."
 cover: "fiction/curfew-on-cobblestone-street-cover.webp"
