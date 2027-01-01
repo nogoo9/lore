@@ -246,6 +246,26 @@ const thelandria = defineCollection({
   }),
 });
 
+const l5r = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/l5r' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    order: z.number().int(),
+    kind: z.enum(['Short Story', 'Character Sheet']).default('Short Story'),
+    authors: z.array(z.string()).default([]),
+    date: z.string().optional(),
+    year: z.number().int().optional(),
+    clan: z.string().optional(),
+    source: z.string(),
+    summary: z.string(),
+    note: z.string().optional(),
+    relatedPoemSlug: z.string().optional(),
+    cover: z.string().optional(),
+    coverAlt: z.string().default(''),
+  }),
+});
+
 const films = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/films' }),
   schema: z.object({
@@ -317,4 +337,4 @@ const scripts = defineCollection({
   }),
 });
 
-export const collections = { novels, fiction, thelandria, poems, characters, lore, films, blog, scripts };
+export const collections = { novels, fiction, thelandria, l5r, poems, characters, lore, films, blog, scripts };

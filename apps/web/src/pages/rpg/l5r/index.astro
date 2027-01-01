@@ -1,0 +1,262 @@
+---
+import { getCollection } from 'astro:content';
+import { countWords, estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+
+const [thelandriaEntries, l5rEntries] = await Promise.all([
+  getCollection('thelandria'),
+  getCollection('l5r'),
+]);
+
+const entries = [...l5rEntries].sort((a, b) => a.data.order - b.data.order);
+const stories = entries.filter((e) => e.data.kind === 'Short Story');
+const sheets = entries.filter((e) => e.data.kind === 'Character Sheet');
+const totalWords = entries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
+---
+
+<BaseLayout
+  title="Legend of the Five Rings — RPG Archive"
+  description="Introduction to Legend of the Five Rings (Rokugan), early messageboard RPG stories featuring Mirumoto Mairu, and the Tamori Dudigong character sheet."
+>
+  <section class="page-hero">
+    <p class="eyebrow">
+      <a href="/rpg/" style="color: var(--gold);">RPG Archives</a>
+      <span> · Rokugan · {entries.length} Entries · ~{Math.round(totalWords / 1000)}k words</span>
+    </p>
+    <h1>Legend of the Five Rings</h1>
+    <p>
+      Online messageboard roleplaying stories from July 2000 set in the Emerald Empire of Rokugan,
+      featuring <strong>Mirumoto Mairu</strong> and the Dragon Clan character sheet for
+      <strong>Tamori Dudigong</strong>.
+    </p>
+  </section>
+
+  <nav class="anthology-nav-bar" aria-label="RPG archives">
+    <div class="anthology-bar-top">
+      <div class="anthology-tabs" role="tablist" aria-label="RPG collections">
+        <a class="anthology-tab" href="/rpg/">
+          All RPGs <span>2</span>
+        </a>
+        <a class="anthology-tab" href="/rpg/thelandria/">
+          Thelandria <span>{thelandriaEntries.length}</span>
+        </a>
+        <a class="anthology-tab is-active" href="/rpg/l5r/" aria-current="page">
+          Legend of the Five Rings <span>{entries.length}</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="band" style="padding-top: 0;">
+    <SectionHead num="01" title="What is Legend of the Five Rings?" />
+    <div class="info-panel l5r-intro">
+      <p>
+        Created in 1995 by Alderac Entertainment Group (AEG), <strong>Legend of the Five Rings</strong>
+        (L5R) began as a story-driven Collectible Card Game where tournament results shaped the
+        canon timeline of <strong>Rokugan</strong> — the Emerald Empire, a fantasy world inspired by
+        feudal Japan and East Asian mythology.
+      </p>
+      <p>
+        Seven Great Clans (Crab, Crane, Dragon, Lion, Phoenix, Scorpion, and Unicorn) balance
+        <em>bushido</em>, courtly honor, and ancestral rivalries while holding the line against the
+        corrupted <strong>Shadowlands</strong>. Magic is practiced by <strong>shugenja</strong> who
+        speak to elemental <em>kami</em> (Earth, Air, Fire, Water, and Void). Beyond the CCG, L5R
+        grew into a long-running tabletop RPG (classic <em>Roll &amp; Keep</em> editions) and a
+        popular early-2000s D&amp;D 3rd Edition crossover via <em>Oriental Adventures</em> and
+        <em>Rokugan</em> (d20).
+      </p>
+      <p class="l5r-intro__note">
+        Curated editions, tabletop books, and recommended novel series from eterna2&rsquo;s own
+        shelf will be listed here once confirmed.
+      </p>
+    </div>
+  </section>
+
+  {stories.length > 0 && (
+    <section class="band">
+      <SectionHead
+        num="02"
+        title="Messageboard Stories"
+        meta={`${stories.length} ${stories.length === 1 ? 'story' : 'stories'} · July 2000`}
+      />
+      <div class="l5r-index-list">
+        {stories.map((entry) => {
+          const readMin = estimateReadingMinutes(entry.body ?? '');
+          const words = countWords(entry.body ?? '');
+          return (
+            <a class="l5r-row" href={`/rpg/l5r/${entry.id}/`}>
+              <span class="l5r-row__num">{String(entry.data.order).padStart(2, '0')}</span>
+              <div class="l5r-row__main">
+                <div class="l5r-row__title-line">
+                  <span class="l5r-row__title">{entry.data.title}</span>
+                  <span class="pill pill-crimson">{entry.data.kind}</span>
+                  {entry.data.clan && <span class="pill">{entry.data.clan}</span>}
+                </div>
+                <p class="l5r-row__sub">{entry.data.subtitle}</p>
+                {entry.data.authors.length > 0 && (
+                  <p class="l5r-row__authors">
+                    {entry.data.authors.join(' · ')}{entry.data.date ? ` · ${entry.data.date}` : ''}
+                  </p>
+                )}
+              </div>
+              <div class="l5r-row__meta">
+                <span>{readMin} min</span>
+                <span class="l5r-row__words">{words.toLocaleString()}w</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  {sheets.length > 0 && (
+    <section class="band">
+      <SectionHead
+        num="03"
+        title="Characters & Dossiers"
+        meta={`${sheets.length} ${sheets.length === 1 ? 'sheet' : 'sheets'} · Concept art in progress`}
+      />
+      <div class="l5r-index-list">
+        {sheets.map((entry) => {
+          const words = countWords(entry.body ?? '');
+          return (
+            <a class="l5r-row" href={`/rpg/l5r/${entry.id}/`}>
+              <span class="l5r-row__num">{String(entry.data.order).padStart(2, '0')}</span>
+              <div class="l5r-row__main">
+                <div class="l5r-row__title-line">
+                  <span class="l5r-row__title">{entry.data.title}</span>
+                  <span class="pill pill-gold">{entry.data.kind}</span>
+                  {entry.data.clan && <span class="pill">{entry.data.clan}</span>}
+                </div>
+                <p class="l5r-row__sub">{entry.data.subtitle}</p>
+                <p class="l5r-row__authors">Art pending collaborative character design</p>
+              </div>
+              <div class="l5r-row__meta">
+                <span>Dossier</span>
+                <span class="l5r-row__words">{words.toLocaleString()}w</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .l5r-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-left-color: var(--crimson);
+  }
+
+  .l5r-intro p {
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .l5r-intro__note {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .l5r-index-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    overflow: hidden;
+  }
+
+  .l5r-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+
+  .l5r-row:last-child {
+    border-bottom: none;
+  }
+
+  .l5r-row:hover,
+  .l5r-row:focus-visible {
+    background: var(--surface-hover);
+  }
+
+  .l5r-row__num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .l5r-row__main {
+    min-width: 0;
+  }
+
+  .l5r-row__title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.55rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .l5r-row__title {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .l5r-row__sub {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-soft);
+    line-height: 1.45;
+  }
+
+  .l5r-row__authors {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .l5r-row__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .l5r-row__words {
+    opacity: 0.72;
+  }
+
+  @media (max-width: 640px) {
+    .l5r-row {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .l5r-row__meta {
+      grid-column: 2;
+      flex-direction: row;
+      gap: 0.75rem;
+      align-items: center;
+    }
+  }
+</style>

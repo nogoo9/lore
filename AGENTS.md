@@ -6,7 +6,8 @@ Canonical instructions for **Antigravity** and **Claude Code** agents working in
 
 **Lore** is a static-first dark-fantasy portfolio monorepo by **eterna2** showcasing:
 - **Graphic Novels** (`novels/` — 8 titles, comic reader + bonus art)
-- **Short Fiction & Vignettes** (`fiction/` — 2 short stories, 4 vignettes; `thelandria/` — 15 tabletop RPG chapters under `/fiction/thelandria/`, Dark/Parchment reading room)
+- **Short Fiction & Vignettes** (`fiction/` — 2 short stories, 4 vignettes)
+- **RPG Archives** (`thelandria/` — 15 D&D chapters under `/rpg/thelandria/`; `l5r/` — 3 Rokugan stories + Tamori Dudigong sheet under `/rpg/l5r/`)
 - **Poems & Inscriptions** (`poems/` — 172 illustrated poems + 23 haiku across `/poems/`, `/poems/[slug]/`, and `/poems/haiku/`)
 - **Character Designs** (`characters/` — 12 Dramatis Personae dossiers & turnaround studies)
 - **World Lore Codex** (`lore/` — 12 cross-linked places, concepts, artifacts, realms)

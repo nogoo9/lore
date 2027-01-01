@@ -1,0 +1,147 @@
+---
+import { getCollection } from 'astro:content';
+import { countWords } from '@lore/shared';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { resolveMedia as resolve } from '../../lib/media';
+
+const [thelandriaEntries, l5rEntries] = await Promise.all([
+  getCollection('thelandria'),
+  getCollection('l5r'),
+]);
+
+const thelandriaWords = thelandriaEntries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
+const l5rWords = l5rEntries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
+const l5rStories = l5rEntries.filter((e) => e.data.kind === 'Short Story').length;
+const l5rSheets = l5rEntries.filter((e) => e.data.kind === 'Character Sheet').length;
+---
+
+<BaseLayout
+  title="RPG Archives"
+  description="Early-2000s tabletop and play-by-post RPG archives by eterna2 and friends: Thelandria (D&D) and Legend of the Five Rings (Rokugan)."
+>
+  <section class="page-hero">
+    <p class="eyebrow">Tabletop &amp; Messageboard RPGs · Early 2000s</p>
+    <h1>RPG Archives</h1>
+    <p>
+      Collaborative tabletop campaigns and online messageboard roleplaying stories preserved in
+      their original player voices, alongside character sheets and world notes.
+    </p>
+  </section>
+
+  <nav class="anthology-nav-bar" aria-label="RPG archives">
+    <div class="anthology-bar-top">
+      <div class="anthology-tabs" role="tablist" aria-label="RPG collections">
+        <a class="anthology-tab is-active" href="/rpg/" aria-current="page">
+          All RPGs <span>2</span>
+        </a>
+        <a class="anthology-tab" href="/rpg/thelandria/">
+          Thelandria <span>{thelandriaEntries.length}</span>
+        </a>
+        <a class="anthology-tab" href="/rpg/l5r/">
+          Legend of the Five Rings <span>{l5rEntries.length}</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="band" style="padding-top: 0;">
+    <SectionHead
+      num="01"
+      title="Thelandria — D&D Campaign Archive"
+      meta={`${thelandriaEntries.length} chapters · ~${Math.round(thelandriaWords / 1000)}k words`}
+    />
+    <div class="gallery-companion-strip rpg-companion">
+      <a class="rpg-companion__thumb sheen-cover" href="/rpg/thelandria/">
+        <img
+          src={resolve('characters/concept/thelandria-megan-and-lance.webp')}
+          alt="Megan and Lance in Thelandria"
+          loading="eager"
+          decoding="async"
+        />
+      </a>
+      <div class="rpg-companion__body">
+        <p class="eyebrow" style="margin-bottom: 0.35rem;">Play-by-Post D&amp;D · Early 2000s · 6 Arcs</p>
+        <h3 class="feature-card-title" style="margin: 0 0 0.45rem;">Thelandria &amp; The Chronicles of FIAP</h3>
+        <p class="card-summary" style="margin: 0 0 0.9rem;">
+          Collaborative D&amp;D chronicles written with friends: the Lost Vale creation myth, Polan,
+          Halfling&rsquo;s Peak, Paz Eterna&rsquo;s origins, the Fungus Forest alternate timeline,
+          <em>Reunion</em> &amp; <em>LnM</em>, and the same-world <em>Chronicles of FIAP</em> side story.
+        </p>
+        <div class="cross-links">
+          <a class="btn btn-primary btn-sm" href="/rpg/thelandria/">Browse Thelandria ({thelandriaEntries.length}) →</a>
+          <a class="btn btn-sm" href="/rpg/thelandria/?arc=fiap">Chronicles of FIAP →</a>
+          <a class="btn btn-sm" href="/characters/megan/">Megan</a>
+          <a class="btn btn-sm" href="/characters/lance/">Lance</a>
+          <a class="btn btn-sm" href="/characters/paz-eterna/">Paz Eterna</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <SectionHead
+      num="02"
+      title="Legend of the Five Rings — Rokugan"
+      meta={`${l5rStories} stories · ${l5rSheets} character sheet · ~${Math.round(l5rWords / 1000)}k words`}
+    />
+    <div class="info-panel rpg-l5r-card">
+      <div class="rpg-l5r-card__body">
+        <p class="eyebrow" style="margin-bottom: 0.35rem;">Messageboard RPG · July 2000 · Emerald Empire</p>
+        <h3 class="feature-card-title" style="margin: 0 0 0.45rem;">Chronicles of the Dragon Clan</h3>
+        <p class="card-summary" style="margin: 0 0 0.9rem;">
+          Samurai-fantasy roleplaying set in Rokugan: the eve of the Topaz Championship,
+          <strong>Mirumoto Mairu</strong>&rsquo;s reminiscences at the Agasha Shugenja School and
+          escorting Lady Kachiko, and the character dossier for <strong>Tamori Dudigong</strong>
+          (a kami-raised militant shugenja and his mountain tortoise, Tamu).
+        </p>
+        <div class="cross-links">
+          <a class="btn btn-primary btn-sm" href="/rpg/l5r/">Open L5R Archive ({l5rEntries.length}) →</a>
+          <a class="btn btn-sm" href="/rpg/l5r/04-tamori-dudigong/">Tamori Dudigong Sheet →</a>
+          <a class="btn btn-sm" href="/poems/my-love-my-curse/">Companion Poem: My Love, My Curse</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rpg-companion {
+    display: grid;
+    grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.15rem;
+    border: 1px solid var(--border);
+    border-top: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+  }
+
+  .rpg-companion__thumb {
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: calc(var(--radius) - 4px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .rpg-companion__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+  }
+
+  .rpg-l5r-card {
+    padding: 1.35rem 1.5rem;
+    border-left-color: var(--crimson);
+  }
+
+  @media (max-width: 720px) {
+    .rpg-companion {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

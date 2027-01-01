@@ -98,7 +98,7 @@ describe('film metadata integrity', () => {
 });
 
 describe('content integrity', () => {
-  const collectionNames = ['novels', 'fiction', 'thelandria', 'poems', 'characters', 'lore', 'films', 'blog', 'scripts'] as const;
+  const collectionNames = ['novels', 'fiction', 'thelandria', 'l5r', 'poems', 'characters', 'lore', 'films', 'blog', 'scripts'] as const;
   const loaded = Object.fromEntries(
     collectionNames.map((name) => {
       const dir = join(contentDir, name);

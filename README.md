@@ -20,7 +20,8 @@
 | Section | Route | Count | Highlights |
 | :--- | :--- | :---: | :--- |
 | **Graphic Novels** | `/novels/` | 8 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, and bonus art. |
-| **Fiction** | `/fiction/` | 6 + 15 | Short stories (*Desire’s Fool*, *Small Little Lake*), vignettes (*Dream – Not Alone*, *The Whispering Hand*, *Curfew on Cobblestone Street*, *Nothing of Life*), and the *Thelandria* D&D campaign archive (`/fiction/thelandria/`) with Dark/Parchment themes. |
+| **Fiction** | `/fiction/` | 6 | Short stories (*Desire’s Fool*, *Small Little Lake*) and vignettes (*Dream – Not Alone*, *The Whispering Hand*, *Curfew on Cobblestone Street*, *Nothing of Life*) with Dark/Parchment themes. |
+| **RPG Archives** | `/rpg/` | 15 + 4 | *Thelandria* D&D campaign archive (`/rpg/thelandria/`) and *Legend of the Five Rings* Rokugan stories & *Tamori Dudigong* character sheet (`/rpg/l5r/`). |
 | **Poems & Inscriptions** | `/poems/` | 172 (+ 23 haiku) | Hub-and-spoke anthology: era strip plot, theme/style/language filters (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK & MP3 audio support, and standalone Haiku chapbook (`/poems/haiku/`). |
 | **Characters** | `/characters/` | 12 | Dramatis Personae cards, turnaround studies, and dossiers. |
 | **World Lore** | `/world/` | 12 | Cross-linked places, concepts, artifacts, and realms. |
@@ -139,7 +140,7 @@ lore/
 ├── apps/web/                  # Astro 7 static portfolio (@lore/web) & wrangler.jsonc
 │   ├── public/.assetsignore   # Excludes media/ from Workers Static Assets bundle
 │   └── src/
-│       ├── content/           # Typed collections (novels, fiction, thelandria, poems, characters, lore, films, blog, scripts)
+│       ├── content/           # Typed collections (novels, fiction, thelandria, l5r, poems, characters, lore, films, blog, scripts)
 │       ├── components/        # Nav, Lightbox, FilterChips, ReaderShell, ShowcaseCard, EntryPager, SectionHead, YouTubeEmbed
 │       ├── layouts/           # BaseLayout
 │       ├── pages/             # Static routes (incl. /poems/[slug]/ and /poems/haiku/)

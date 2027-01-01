@@ -6,10 +6,9 @@ import EntryPager from '../../../components/EntryPager.astro';
 import ReaderShell from '../../../components/ReaderShell.astro';
 import { rewriteMediaUrls } from '../../../lib/media';
 import { buildMarginToc } from '../../../lib/margin-toc';
-import { thelandriaArcLabel, thelandriaArcMeta } from '../../../lib/thelandria';
 
 export async function getStaticPaths() {
-  const entries = (await getCollection('thelandria')).sort((a, b) => a.data.order - b.data.order);
+  const entries = (await getCollection('l5r')).sort((a, b) => a.data.order - b.data.order);
   return entries.map((entry, idx) => ({
     params: { slug: entry.id },
     props: {
@@ -25,32 +24,34 @@ const { Content, headings } = await render(entry);
 const readMinutes = estimateReadingMinutes(entry.body ?? '');
 const wordCount = countWords(entry.body ?? '');
 const toc = buildMarginToc(headings, { autoNumber: true });
-const arcLabel = thelandriaArcLabel(entry.data.arc);
 const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
-
-const prevCrossArc = prev && prev.data.arc !== entry.data.arc;
-const nextCrossArc = next && next.data.arc !== entry.data.arc;
-const prevPrefix = prevCrossArc ? `${thelandriaArcMeta(prev.data.arc)?.shortLabel ?? 'Previous'}: ` : '';
-const nextPrefix = nextCrossArc ? `${thelandriaArcMeta(next.data.arc)?.shortLabel ?? 'Next'}: ` : '';
 ---
 
-<BaseLayout title={`${entry.data.title} — Thelandria`} description={entry.data.summary}>
+<BaseLayout title={`${entry.data.title} — Legend of the Five Rings`} description={entry.data.summary}>
   <section class="page-hero" id="top">
     <p class="eyebrow">
-      <a href="/fiction/" style="color: var(--gold);">Fiction</a>
+      <a href="/rpg/" style="color: var(--gold);">RPG Archives</a>
       <span> · </span>
-      <a href={`/fiction/thelandria/#${entry.data.arc}`} style="color: var(--gold);">Thelandria</a>
-      <span> · {arcLabel} · {readMinutes} min read ({wordCount.toLocaleString()} words)</span>
+      <a href="/rpg/l5r/" style="color: var(--gold);">Legend of the Five Rings</a>
+      <span> · {entry.data.kind} · {readMinutes} min read ({wordCount.toLocaleString()} words)</span>
     </p>
     <h1>{entry.data.title}</h1>
     <p>{entry.data.subtitle}</p>
-    <div class="thelandria-meta-strip">
-      {entry.data.era && <span><strong>Arc / Era:</strong> {entry.data.era}</span>}
+    <div class="l5r-meta-strip">
+      {entry.data.clan && <span><strong>Clan:</strong> {entry.data.clan}</span>}
       {entry.data.authors.length > 0 && (
-        <span><strong>Players / Authors:</strong> {entry.data.authors.join(', ')}</span>
+        <span><strong>Author:</strong> {entry.data.authors.join(', ')}</span>
       )}
+      {entry.data.date && <span><strong>Date:</strong> {entry.data.date}</span>}
       <span><strong>Source:</strong> {entry.data.source}</span>
     </div>
+    {entry.data.relatedPoemSlug && (
+      <div class="cross-links" style="margin-top: 1rem;">
+        <a class="btn btn-sm" href={`/poems/${entry.data.relatedPoemSlug}/`}>
+          Read Companion Poem: My Love, My Curse →
+        </a>
+      </div>
+    )}
   </section>
 
   {entry.data.note && (
@@ -74,15 +75,15 @@ const nextPrefix = nextCrossArc ? `${thelandriaArcMeta(next.data.arc)?.shortLabe
   </ReaderShell>
 
   <EntryPager
-    ariaLabel="Thelandria chapter navigation"
-    prev={prev ? { href: `/fiction/thelandria/${prev.id}/`, label: `${prevPrefix}${prev.data.title}` } : null}
-    center={{ href: '/fiction/thelandria/', label: 'All Thelandria Chapters' }}
-    next={next ? { href: `/fiction/thelandria/${next.id}/`, label: `${nextPrefix}${next.data.title}` } : null}
+    ariaLabel="L5R entry navigation"
+    prev={prev ? { href: `/rpg/l5r/${prev.id}/`, label: prev.data.title } : null}
+    center={{ href: '/rpg/l5r/', label: 'All L5R Entries' }}
+    next={next ? { href: `/rpg/l5r/${next.id}/`, label: next.data.title } : null}
   />
 </BaseLayout>
 
 <style>
-  .thelandria-meta-strip {
+  .l5r-meta-strip {
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem 1.4rem;
@@ -91,7 +92,7 @@ const nextPrefix = nextCrossArc ? `${thelandriaArcMeta(next.data.arc)?.shortLabe
     color: var(--muted);
   }
 
-  .thelandria-meta-strip strong {
+  .l5r-meta-strip strong {
     color: var(--text);
     font-weight: 600;
   }

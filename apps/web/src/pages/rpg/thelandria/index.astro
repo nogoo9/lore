@@ -6,7 +6,7 @@ import FilterChips from '../../../components/FilterChips.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import { THELANDRIA_ARCS, thelandriaArcMeta } from '../../../lib/thelandria';
 
-const fictionEntries = await getCollection('fiction');
+const l5rEntries = await getCollection('l5r');
 const entries = (await getCollection('thelandria')).sort((a, b) => a.data.order - b.data.order);
 
 const campaignEntries = entries.filter((e) => e.data.arc !== 'fiap');
@@ -34,7 +34,7 @@ const chipItems = grouped.map((g) => ({
 >
   <section class="page-hero">
     <p class="eyebrow">
-      <a href="/fiction/" style="color: var(--gold);">Fiction</a>
+      <a href="/rpg/" style="color: var(--gold);">RPG Archives</a>
       <span> · Tabletop Campaign Archive · {entries.length} Chapters · ~{Math.round(totalWords / 1000)}k words · ~{totalMinutes} min read</span>
     </p>
     <h1>Thelandria</h1>
@@ -45,14 +45,17 @@ const chipItems = grouped.map((g) => ({
     </p>
   </section>
 
-  <nav class="anthology-nav-bar" aria-label="Fiction sections and arc filters">
+  <nav class="anthology-nav-bar" aria-label="RPG sections and arc filters">
     <div class="anthology-bar-top">
-      <div class="anthology-tabs" role="tablist" aria-label="Fiction collection">
-        <a class="anthology-tab" href="/fiction/">
-          Short Fiction <span>{fictionEntries.length}</span>
+      <div class="anthology-tabs" role="tablist" aria-label="RPG collections">
+        <a class="anthology-tab" href="/rpg/">
+          All RPGs <span>2</span>
         </a>
-        <a class="anthology-tab is-active" href="/fiction/thelandria/" aria-current="page">
-          Thelandria Archive <span>{entries.length}</span>
+        <a class="anthology-tab is-active" href="/rpg/thelandria/" aria-current="page">
+          Thelandria <span>{entries.length}</span>
+        </a>
+        <a class="anthology-tab" href="/rpg/l5r/">
+          Legend of the Five Rings <span>{l5rEntries.length}</span>
         </a>
       </div>
     </div>
@@ -82,7 +85,7 @@ const chipItems = grouped.map((g) => ({
           const arcMeta = thelandriaArcMeta(entry.data.arc);
           const isLong = words >= 7000;
           return (
-            <a class="thelandria-row" href={`/fiction/thelandria/${entry.id}/`} data-arc={entry.data.arc}>
+            <a class="thelandria-row" href={`/rpg/thelandria/${entry.id}/`} data-arc={entry.data.arc}>
               <span class="thelandria-row__num">{String(entry.data.order).padStart(2, '0')}</span>
               <div class="thelandria-row__main">
                 <div class="thelandria-row__title-line">
@@ -122,7 +125,7 @@ const chipItems = grouped.map((g) => ({
           const readMin = estimateReadingMinutes(entry.body ?? '');
           const words = countWords(entry.body ?? '');
           return (
-            <a class="thelandria-fiap-link" href={`/fiction/thelandria/${entry.id}/`}>
+            <a class="thelandria-fiap-link" href={`/rpg/thelandria/${entry.id}/`}>
               <div class="thelandria-fiap-link__body">
                 <div class="thelandria-row__title-line" style="margin-bottom: 0.45rem;">
                   <span class="pill pill-gold">Side Story · 2000</span>
