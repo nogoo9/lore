@@ -8,7 +8,7 @@ system: "D&D 3.5e"
 date: "2005"
 source: "Dromia Character Dossier"
 summary: "An albino Elan kineticist reborn after a century of meditation near Karri, drawn down from the mountains toward the third verse of Harmony."
-note: "Original profile and stats sheet kept verbatim."
+note: "From a later Dromia PBEM campaign on Yahoo Groups; the game threads were lost without a backup when Yahoo Groups closed. Original profile and stats sheet kept verbatim."
 ---
 
 ## Appearance

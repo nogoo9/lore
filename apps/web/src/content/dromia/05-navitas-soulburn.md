@@ -8,7 +8,7 @@ system: "D&D 3.5e"
 date: "2005"
 source: "Dromia Character Sheet"
 summary: "A 27-year-old Elan psychic warrior carrying a wooden holy symbol of Zagyg, darkwood crossbow, and cold iron shortspear."
-note: "Original stats sheet formatted for reading."
+note: "Surviving D&D 3.5e Elan sheet filed alongside Yen Masuri under Dromia. Original stats sheet formatted for reading."
 ---
 
 ## Character Details (D&D 3.5e)

@@ -62,7 +62,7 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
         <div class="info-panel campaign-context-card">
           <p class="eyebrow">System &amp; World · AD&amp;D 2e Homebrew</p>
           <p>
-            Set in the homebrew world of <strong>Dromia</strong>, the 1998 thread borrows familiar <em>Forgotten Realms</em> landmarks and deities (Waterdeep, Khelben, Danilo Thann, the Harpers, Ilmater, Tyr, Sune, and Kozakura). Two later <strong>D&amp;D 3.5e</strong> Elan psionic characters, Yen Masuri and Navitas Soulburn, sit under Characters below.
+            Set in the homebrew world of <strong>Dromia</strong>, the 1998 thread borrows familiar <em>Forgotten Realms</em> landmarks and deities (Waterdeep, Khelben, Danilo Thann, the Harpers, Ilmater, Tyr, Sune, and Kozakura). A later <strong>D&amp;D 3.5e</strong> Dromia PBEM ran on Yahoo Groups; those threads were lost without a backup when the platform closed, leaving only Yen Masuri&rsquo;s and Navitas Soulburn&rsquo;s sheets below.
           </p>
         </div>
       </div>
@@ -162,6 +162,9 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
       </div>
 
       <p class="dromia-sublabel" style="margin-top: 1.5rem;">Later D&amp;D 3.5e Psionic Sheets</p>
+      <p class="dromia-cast-note">
+        From a later Dromia PBEM campaign hosted on Yahoo Groups. The game threads were lost with no backup when Yahoo Groups closed, leaving only these surviving sheets.
+      </p>
       <div class="dromia-index-list">
         {psionicSheets.map((entry, idx) => {
           const readMin = estimateReadingMinutes(entry.body ?? '');
@@ -223,6 +226,14 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
     font-size: 0.72rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .dromia-cast-note {
+    margin: -0.35rem 0 0.75rem;
+    max-width: 72ch;
+    font-size: 0.86rem;
+    line-height: 1.55;
     color: var(--muted);
   }
 
