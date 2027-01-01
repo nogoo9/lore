@@ -685,14 +685,14 @@ const sections = [
 
   .orig-thumb-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.85rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.65rem;
   }
 
   .orig-thumb-card {
     margin: 0;
     border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
+    border-radius: 6px;
     background: var(--surface);
     overflow: hidden;
     cursor: zoom-in;
@@ -721,7 +721,7 @@ const sections = [
 
   .orig-thumb-card--contain .orig-thumb-card__img {
     background: #efe6d5;
-    padding: 0.65rem;
+    padding: 0.45rem;
   }
 
   .orig-thumb-card--contain .orig-thumb-card__img img {
@@ -729,10 +729,10 @@ const sections = [
   }
 
   .orig-thumb-card figcaption {
-    padding: 0.45rem 0.6rem;
+    padding: 0.35rem 0.48rem;
     border-top: 1px solid var(--border);
-    font-size: 0.76rem;
-    line-height: 1.32;
+    font-size: 0.69rem;
+    line-height: 1.28;
     color: var(--text-soft);
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -740,16 +740,22 @@ const sections = [
     overflow: hidden;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .orig-thumb-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 620px) {
+    .orig-thumb-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+  }
+
+  @media (max-width: 420px) {
     .orig-thumb-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
     }
   }
 </style>
