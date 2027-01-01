@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CampaignHero from '../../../components/CampaignHero.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import { resolveMedia as resolve } from '../../../lib/media';
 
@@ -71,24 +72,21 @@ const ownedEditions = [
   ></div>
 
   <div class="l5r-page-shell">
-  <section class="page-hero l5r-hero">
-    <svg class="l5r-five-rings" viewBox="0 0 120 42" width="96" height="34" fill="none" aria-hidden="true">
+  <CampaignHero
+    meta={`Rokugan · ${entries.length} Entries · ~${Math.round(totalWords / 1000)}k words`}
+    title="Legend of the Five Rings"
+    accentColor="var(--l5r-gold)"
+  >
+    <svg slot="emblem" viewBox="0 0 120 42" width="96" height="34" fill="none" aria-hidden="true">
       <circle cx="24" cy="18" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.85" />
       <circle cx="44" cy="24" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.72" />
       <circle cx="60" cy="15" r="12" stroke="currentColor" stroke-width="1.8" opacity="0.95" />
       <circle cx="76" cy="24" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.72" />
       <circle cx="96" cy="18" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.85" />
     </svg>
-    <p class="eyebrow">
-      <span style="color: var(--l5r-gold);">Campaigns</span>
-      <span> · Rokugan · {entries.length} Entries · ~{Math.round(totalWords / 1000)}k words</span>
-    </p>
-    <h1>Legend of the Five Rings</h1>
-    <p>
-      Backstory short stories and vignettes written alongside a July 2000 Legend of the Five
-      Rings campaign in the Emerald Empire of Rokugan, with character dossiers for <strong>Tamori Dudigong</strong>, <strong>Bayushii Kanashii</strong>, and <strong>Mirumoto Mairu</strong>.
-    </p>
-  </section>
+    Backstory short stories and vignettes written alongside a July 2000 Legend of the Five
+    Rings campaign in the Emerald Empire of Rokugan, with character dossiers for <strong>Tamori Dudigong</strong>, <strong>Bayushii Kanashii</strong>, and <strong>Mirumoto Mairu</strong>.
+  </CampaignHero>
 
   <nav class="anthology-nav-bar" aria-label="RPG archives">
     <div class="anthology-bar-top">
@@ -481,26 +479,9 @@ const ownedEditions = [
     z-index: 2;
   }
 
-  .l5r-hero {
-    text-align: center;
-    padding-bottom: 1.5rem;
-  }
-
-  .l5r-hero p {
-    margin-inline: auto;
-  }
-
-  .l5r-hero h1 {
+  .l5r-page-shell :global(.campaign-hero h1) {
     color: #f4ebd4;
     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65), 0 0 1px rgba(223, 191, 99, 0.45);
-    letter-spacing: 0.02em;
-  }
-
-  .l5r-five-rings {
-    display: block;
-    margin: 0 auto 0.65rem;
-    color: var(--l5r-gold);
-    filter: drop-shadow(0 0 10px rgba(223, 191, 99, 0.25));
   }
 
   .l5r-page-shell :global(.anthology-nav-bar) {

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CampaignHero from '../../../components/CampaignHero.astro';
 import FilterChips from '../../../components/FilterChips.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import { THELANDRIA_ARCS, thelandriaArcMeta } from '../../../lib/thelandria';
@@ -32,17 +33,20 @@ const chipItems = grouped.map((g) => ({
   title="Thelandria Campaign Archive"
   description="Early-2000s tabletop RPG (D&D) stories written by eterna2 and friends, curated by arc alongside the Chronicles of FIAP side story."
 >
-  <section class="page-hero">
-    <p class="eyebrow">
-      <span>Campaigns · {entries.length} Chapters · ~{Math.round(totalWords / 1000)}k words · ~{totalMinutes} min read</span>
-    </p>
-    <h1>Thelandria</h1>
-    <p>
-      Collaborative stories crafted from the early-2000s tabletop RPG (D&amp;D) campaign played with friends,
-      preserved in their original player voices alongside the <em>Chronicles of FIAP</em> side story.
-      Character portraits and reference artwork will be added later.
-    </p>
-  </section>
+  <CampaignHero
+    meta={`D&D 2e–3.5e · ${entries.length} Chapters · ~${Math.round(totalWords / 1000)}k words · ~${totalMinutes} min read`}
+    title="Thelandria"
+  >
+    <svg slot="emblem" viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true">
+      <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" stroke="currentColor" stroke-width="1.6" opacity="0.9" />
+      <polygon points="24,3 41,31 7,31" stroke="currentColor" stroke-width="1.35" opacity="0.72" />
+      <line x1="24" y1="3" x2="24" y2="45" stroke="currentColor" stroke-width="1" opacity="0.35" />
+      <line x1="5" y1="14" x2="24" y2="31" stroke="currentColor" stroke-width="1" opacity="0.35" />
+      <line x1="43" y1="14" x2="24" y2="31" stroke="currentColor" stroke-width="1" opacity="0.35" />
+    </svg>
+    Collaborative stories crafted from the early-2000s tabletop RPG (D&amp;D 2e–3.5e) campaign
+    played with friends, preserved in their original player voices alongside the <em>Chronicles of FIAP</em> side story.
+  </CampaignHero>
 
   <nav class="anthology-nav-bar" aria-label="RPG sections and arc filters">
     <div class="anthology-bar-top">
@@ -65,10 +69,43 @@ const chipItems = grouped.map((g) => ({
     </div>
   </nav>
 
-  {campaignGroups.map((group) => (
+  <section class="band" id="intro" style="padding-top: 0;">
+    <SectionHead num="01" title="What is Dungeons & Dragons?" />
+    <div class="info-panel thelandria-intro">
+      <p>
+        First published in 1974 by TSR (and later Wizards of the Coast), <strong>Dungeons &amp; Dragons</strong> (D&amp;D)
+        pioneered the modern tabletop roleplaying game — gathering players around dice, character
+        sheets, and a Dungeon Master to tell collaborative stories of swords, sorcery, and high
+        adventure.
+      </p>
+      <p>
+        <strong>Thelandria</strong> ran across D&amp;D&rsquo;s classic turn-of-the-millennium
+        transition: beginning under <strong>AD&amp;D 2nd Edition</strong> before migrating into
+        <strong>3rd Edition and 3.5 Edition</strong> (the d20 system), which unified core rolls,
+        feats, and prestige classes while reshaping long-running campaigns of that era.
+      </p>
+      <p class="thelandria-intro__note">
+        <strong>Author&rsquo;s Note:</strong> These chapters preserve the original early-2000s
+        player voices alongside the same-world <em>Chronicles of FIAP</em> side story. Reference
+        portraits and artwork will be added later.
+      </p>
+      <div class="cross-links" style="margin-top: 0.35rem;">
+        <a
+          class="btn btn-sm"
+          href="https://www.dungeonsanddragons.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Official Dungeons &amp; Dragons Website ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {campaignGroups.map((group, idx) => (
     <section class="band thelandria-arc-section" id={group.id} data-arc-section={group.id}>
       <SectionHead
-        num={group.num}
+        num={String(idx + 2).padStart(2, '0')}
         title={group.title}
         meta={`${group.items.length} ${group.items.length === 1 ? 'chapter' : 'chapters'}`}
       />
@@ -108,7 +145,7 @@ const chipItems = grouped.map((g) => ({
   {fiapEntries.length > 0 && (
     <section class="band thelandria-arc-section" id="fiap" data-arc-section="fiap">
       <SectionHead
-        num="06"
+        num={String(campaignGroups.length + 2).padStart(2, '0')}
         title="Chronicles of FIAP (Side Story)"
         meta={`Same world · 2000 · ${fiapEntries.length} chapter compiled`}
       />
@@ -146,6 +183,24 @@ const chipItems = grouped.map((g) => ({
 </BaseLayout>
 
 <style>
+  .thelandria-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .thelandria-intro p {
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .thelandria-intro__note {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
   .thelandria-arc-section {
     padding-top: 1.5rem;
   }

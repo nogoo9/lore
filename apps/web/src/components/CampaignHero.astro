@@ -1,0 +1,45 @@
+---
+interface Props {
+  meta: string;
+  title: string;
+  accentColor?: string;
+}
+
+const { meta, title, accentColor = 'var(--gold)' } = Astro.props;
+---
+
+<section class="page-hero campaign-hero">
+  <div class="campaign-hero__emblem" style={`color: ${accentColor};`} aria-hidden="true">
+    <slot name="emblem" />
+  </div>
+  <p class="eyebrow">
+    <span style={`color: ${accentColor};`}>Campaigns</span>
+    <span> · {meta}</span>
+  </p>
+  <h1>{title}</h1>
+  <p class="campaign-hero__desc">
+    <slot />
+  </p>
+</section>
+
+<style>
+  .campaign-hero {
+    text-align: center;
+    padding-bottom: 1.5rem;
+  }
+
+  .campaign-hero__emblem {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 0.65rem;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, currentColor 28%, transparent));
+  }
+
+  .campaign-hero h1 {
+    letter-spacing: 0.02em;
+  }
+
+  .campaign-hero__desc {
+    margin-inline: auto;
+  }
+</style>
