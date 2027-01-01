@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import ShowcaseCard from '../../components/ShowcaseCard.astro';
 import { resolveMedia as resolve } from '../../lib/media';
+import { CAMPAIGNS } from '../../lib/campaigns';
 
 const stories = (await getCollection('fiction')).sort((a, b) => a.data.order - b.data.order);
 const thelandriaEntries = await getCollection('thelandria');
@@ -30,13 +31,15 @@ const yearLabel = (story: (typeof stories)[number]) =>
 
   <nav class="anthology-nav-bar" aria-label="Fiction sections">
     <div class="anthology-bar-top">
-      <div class="anthology-tabs" role="tablist" aria-label="Fiction collection">
+      <div class="anthology-tabs" aria-label="Fiction and campaigns">
         <a class="anthology-tab is-active" href="/fiction/" aria-current="page">
           Short Fiction <span>{stories.length}</span>
         </a>
-        <a class="anthology-tab" href="/fiction/thelandria/">
-          Thelandria Archive <span>{thelandriaEntries.length}</span>
-        </a>
+        {CAMPAIGNS.map((c) => (
+          <a class="anthology-tab" href={c.href}>
+            {c.shortLabel} <span>→</span>
+          </a>
+        ))}
       </div>
     </div>
   </nav>
@@ -130,11 +133,11 @@ const yearLabel = (story: (typeof stories)[number]) =>
     <section class="band">
       <SectionHead
         num="03"
-        title="Thelandria — D&D Campaign Archive"
-        meta={`${thelandriaEntries.length} chapters · ~${Math.round(thelandriaWords / 1000)}k words`}
+        title="RPG Archives — Thelandria & Legend of the Five Rings"
+        meta={`${thelandriaEntries.length} Thelandria chapters · ~${Math.round(thelandriaWords / 1000)}k words`}
       />
       <div class="gallery-companion-strip thelandria-companion">
-        <a class="thelandria-companion__thumb sheen-cover" href="/fiction/thelandria/">
+        <a class="thelandria-companion__thumb sheen-cover" href="/rpg/thelandria/">
           <img
             src={resolve('characters/concept/thelandria-megan-and-lance.webp')}
             alt="Megan and Lance in Thelandria"
@@ -143,19 +146,17 @@ const yearLabel = (story: (typeof stories)[number]) =>
           />
         </a>
         <div class="thelandria-companion__body">
-          <p class="eyebrow" style="margin-bottom: 0.35rem;">Tabletop RPG · Early 2000s · 6 Sub-Sections</p>
-          <h3 class="feature-card-title" style="margin: 0 0 0.45rem;">Thelandria &amp; The Chronicles of FIAP</h3>
+          <p class="eyebrow" style="margin-bottom: 0.35rem;">Tabletop &amp; Messageboard RPGs · Early 2000s</p>
+          <h3 class="feature-card-title" style="margin: 0 0 0.45rem;">Thelandria &amp; Legend of the Five Rings</h3>
           <p class="card-summary" style="margin: 0 0 0.9rem;">
-            Collaborative play-by-post D&amp;D chronicles written with friends: the Lost Vale creation myth,
-            Polan, Halfling&rsquo;s Peak, Paz Eterna&rsquo;s origins, the Fungus Forest alternate timeline,
-            <em>Reunion</em> &amp; <em>LnM</em>, and the same-world <em>Chronicles of FIAP</em> side story.
+            Collaborative tabletop and play-by-post RPG archives now live in their own dedicated
+            <strong>RPG Archives</strong> section: the 15-chapter <em>Thelandria</em> D&amp;D campaign
+            and <em>Chronicles of FIAP</em>, alongside the July 2000 <em>Legend of the Five Rings</em>
+            Rokugan stories and <em>Tamori Dudigong</em> dossier.
           </p>
           <div class="cross-links">
-            <a class="btn btn-primary btn-sm" href="/fiction/thelandria/">Browse Archive ({thelandriaEntries.length}) →</a>
-            <a class="btn btn-sm" href="/fiction/thelandria/?arc=fiap">Chronicles of FIAP →</a>
-            <a class="btn btn-sm" href="/characters/megan/">Megan</a>
-            <a class="btn btn-sm" href="/characters/lance/">Lance</a>
-            <a class="btn btn-sm" href="/characters/paz-eterna/">Paz Eterna</a>
+            <a class="btn btn-primary btn-sm" href="/rpg/thelandria/">Thelandria ({thelandriaEntries.length}) →</a>
+            <a class="btn btn-sm" href="/rpg/l5r/">L5R · Rokugan →</a>
           </div>
         </div>
       </div>

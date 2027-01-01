@@ -1,0 +1,5 @@
+/fiction/thelandria /rpg/thelandria/ 301
+/fiction/thelandria/ /rpg/thelandria/ 301
+/fiction/thelandria/* /rpg/thelandria/:splat 301
+/rpg /rpg/thelandria/ 301
+/rpg/ /rpg/thelandria/ 301

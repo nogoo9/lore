@@ -1,0 +1,925 @@
+---
+import { getCollection } from 'astro:content';
+import { countWords, estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CampaignHero from '../../../components/CampaignHero.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import { resolveMedia as resolve } from '../../../lib/media';
+
+const l5rEntries = await getCollection('l5r');
+
+const FACE_THUMB_BY_ID: Record<string, string> = {
+  '04-tamori-dudigong': 'rpg/l5r/tamori-dudigong-face-v1.webp',
+  '05-bayushii-kanashii': 'rpg/l5r/bayushii-kanashii-face-v1.webp',
+  '06-mirumoto-mairu': 'rpg/l5r/mirumoto-mairu-face-v1.webp',
+};
+
+const entries = [...l5rEntries].sort((a, b) => a.data.order - b.data.order);
+const stories = entries.filter((e) => e.data.kind === 'Short Story');
+const sheets = entries.filter((e) => e.data.kind === 'Character Sheet');
+
+const clanWarBooks = [
+  { num: '01', title: 'The Scorpion', author: 'Stephen D. Sullivan', year: '2000' },
+  { num: '02', title: 'The Unicorn', author: 'Allison Lassieur', year: '2000' },
+  { num: '03', title: 'The Crane', author: 'Ree Soesbee', year: '2000' },
+  { num: '04', title: 'The Phoenix', author: 'Stephen D. Sullivan', year: '2001' },
+  { num: '05', title: 'The Crab', author: 'Stan Brown', year: '2001' },
+  { num: '06', title: 'The Dragon', author: 'Ree Soesbee', year: '2001' },
+  { num: '07', title: 'The Lion', author: 'Stephen D. Sullivan', year: '2001' },
+];
+
+const fourWindsBooks = [
+  { num: '01', title: 'Wind of Honor', author: 'Ree Soesbee', year: '2002' },
+  { num: '02', title: 'Wind of War', author: 'Jess Lebow & Ree Soesbee', year: '2002' },
+  { num: '03', title: 'Wind of Justice', author: 'Rich Wulf', year: '2003' },
+  { num: '04', title: 'Wind of Truth', author: 'Ree Soesbee', year: '2003' },
+];
+
+const ownedEditions = [
+  {
+    kind: 'D&D 3e',
+    title: 'Oriental Adventures',
+    detail: 'Wizards of the Coast · Rokugan d20 campaign setting',
+    href: 'https://en.wikipedia.org/wiki/Oriental_Adventures',
+  },
+  {
+    kind: 'RPG',
+    title: 'Legend of the Five Rings RPG (2e / 3e / 4e)',
+    detail: 'AEG Roll & Keep tabletop editions',
+    href: 'https://en.wikipedia.org/wiki/Legend_of_the_Five_Rings_Roleplaying_Game',
+  },
+  {
+    kind: 'CCG',
+    title: 'Classic AEG Collectible Card Game',
+    detail: 'The original story-driven L5R card game',
+    href: 'https://en.wikipedia.org/wiki/Legend_of_the_Five_Rings_(collectible_card_game)',
+  },
+];
+---
+
+<BaseLayout
+  title="Legend of the Five Rings — RPG Archive"
+  description="Introduction to Legend of the Five Rings (Rokugan), backstory short stories and vignettes from July 2000, and character sheets for Tamori Dudigong, Bayushii Kanashii, and Mirumoto Mairu."
+>
+  <div
+    class="l5r-theme-backdrop"
+    aria-hidden="true"
+    style={`background-image: linear-gradient(180deg, rgba(8, 13, 11, 0.28) 0%, rgba(10, 17, 14, 0.42) 55%, rgba(8, 13, 11, 0.56) 100%), url('${resolve('rpg/l5r/rokugan-backdrop-v1.webp')}');`}
+  ></div>
+
+  <div class="l5r-page-shell">
+  <CampaignHero
+    campaignId="l5r"
+    meta="L5R RPG · Canon Rokugan"
+    title="Legend of the Five Rings"
+    accentColor="var(--l5r-gold)"
+  >
+    <svg slot="emblem" viewBox="0 0 120 42" width="96" height="34" fill="none" aria-hidden="true">
+      <circle cx="24" cy="18" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.85" />
+      <circle cx="44" cy="24" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.72" />
+      <circle cx="60" cy="15" r="12" stroke="currentColor" stroke-width="1.8" opacity="0.95" />
+      <circle cx="76" cy="24" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.72" />
+      <circle cx="96" cy="18" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.85" />
+    </svg>
+    Backstory short stories, vignettes, and character sheets from a July 2000 Rokugan campaign.
+  </CampaignHero>
+
+  <nav class="campaign-subnav l5r-local-nav" aria-label="On this page">
+    <div class="campaign-subnav__links l5r-jump-links">
+      <a class="campaign-subnav__pill" href="#intro">01 Intro</a>
+      <a class="campaign-subnav__pill" href="#stories">02 Stories</a>
+      <a class="campaign-subnav__pill" href="#sheets">03 Sheets</a>
+      <a class="campaign-subnav__pill" href="#concept-art">04 Artwork</a>
+      <a class="campaign-subnav__pill" href="#shelf">05 Shelf</a>
+    </div>
+  </nav>
+
+  <section class="band" id="intro" style="padding-top: 0;">
+    <SectionHead num="01" title="About Legend of the Five Rings" />
+    <div class="info-panel l5r-intro">
+      <p>
+        A crowded Crane inn on the eve of the Topaz Championship, a cherry-blossom ambush haunted by broken vows, and a Scorpion walking alone into the Shadowlands — alongside three character sheets caught between duty, family, and old ghosts (one with a mountain tortoise).
+      </p>
+      <p class="l5r-intro__note">
+        <strong>Author&rsquo;s Note:</strong> The campaign setting and live chat logs are long lost. Played in July 2000 on embedded Java chat boards, what survives here are the backstory short stories, vignettes, and character sheets written around it.
+      </p>
+    </div>
+
+    <div class="campaign-context-grid">
+      <div class="info-panel campaign-context-card l5r-context-card">
+        <p class="eyebrow">About the Game · L5R</p>
+        <p>
+          Launched by Alderac Entertainment Group (AEG) in 1995 as a collectible card game set in Rokugan — a samurai-fantasy empire inspired by feudal Japan, China, Mongolia, and Korea — followed by the L5R RPG in 1997 with its <em>Roll &amp; Keep</em> system (roll a pool of d10s, keep the best subset).
+        </p>
+        <p>
+          Unlike most card games, major tournament winners wrote the canon storyline: victories at events like Gen Con steered which clans rose or fell, and fan polls in <em>The Imperial Herald</em> even shaped character fates leading up to 1997&rsquo;s Day of Thunder.
+        </p>
+        <div class="campaign-context-card__links">
+          <a
+            class="btn btn-sm l5r-official-btn"
+            href="https://www.legendofthefiverings.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official L5R Website ↗
+          </a>
+          <a
+            class="campaign-context-card__link"
+            href="https://en.wikipedia.org/wiki/Legend_of_the_Five_Rings"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="color: var(--l5r-gold);"
+          >
+            L5R Overview (Wikipedia) ↗
+          </a>
+        </div>
+      </div>
+      <div class="info-panel campaign-context-card l5r-context-card">
+        <p class="eyebrow">How It Was Played · Embedded Java Chat</p>
+        <p>
+          Before Discord or modern virtual tabletops, late-1990s and 2000 online RPG groups gathered in browser-embedded Java chat boards (alongside sibling <a class="campaign-inline-link" href="https://en.wikipedia.org/wiki/Internet_Relay_Chat" target="_blank" rel="noopener noreferrer">IRC channels</a> and MUSHes).
+        </p>
+        <p>
+          Scenes ran in real-time text with <code>/me</code> or asterisk emotes (<code>*bows low*</code>), out-of-character notes in parentheses, and scripted dice bots (<code>!roll 4k3</code> for Roll &amp; Keep). Most logs disappeared once early free hosts and browser Java applets retired.
+        </p>
+        <p style="font-size: 0.84rem; color: var(--muted); font-style: italic;">
+          I cannot remember for sure, but I think the game was hosted at <a class="campaign-inline-link" href="https://web.archive.org/web/20061026075539/http://www.l5r-rpg.com/game.htm" target="_blank" rel="noopener noreferrer">l5r-rpg.com</a> (Wayback Machine snapshot, Oct 2006).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {stories.length > 0 && (
+    <section class="band" id="stories">
+      <SectionHead
+        num="02"
+        title="Short Stories & Vignettes"
+        meta={`${stories.length} backstory pieces · July 2000`}
+      />
+      <div class="l5r-index-list">
+        {stories.map((entry) => {
+          const readMin = estimateReadingMinutes(entry.body ?? '');
+          const words = countWords(entry.body ?? '');
+          const thumb = entry.data.cover?.replace(/\.webp$/, '-thumb.webp');
+          return (
+            <a class:list={['l5r-row', thumb && 'l5r-row--with-thumb']} href={`/rpg/l5r/${entry.id}/`}>
+              <span class="l5r-row__num">{String(entry.data.order).padStart(2, '0')}</span>
+              {thumb && (
+                <div class="l5r-row__thumb">
+                  <img src={resolve(thumb)} alt={entry.data.coverAlt || entry.data.title} loading="lazy" decoding="async" />
+                </div>
+              )}
+              <div class="l5r-row__main">
+                <div class="l5r-row__title-line">
+                  <span class="l5r-row__title">{entry.data.title}</span>
+                  <span class="pill pill-crimson">{entry.data.kind}</span>
+                  {entry.data.clan && <span class="pill">{entry.data.clan}</span>}
+                </div>
+                <p class="l5r-row__sub">{entry.data.subtitle}</p>
+                {entry.data.authors.length > 0 && (
+                  <p class="l5r-row__authors">
+                    {entry.data.authors.join(' · ')}{entry.data.date ? ` · ${entry.data.date}` : ''}
+                  </p>
+                )}
+              </div>
+              <div class="l5r-row__meta">
+                <span>{readMin} min</span>
+                <span class="l5r-row__words">{words.toLocaleString()}w</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  {sheets.length > 0 && (
+    <section class="band" id="sheets">
+      <SectionHead
+        num="03"
+        title="Character Sheets"
+        meta={`${sheets.length} dossiers · Dragon & Scorpion`}
+      />
+      <div class="l5r-index-list">
+        {sheets.map((entry) => {
+          const words = countWords(entry.body ?? '');
+          const thumb = FACE_THUMB_BY_ID[entry.id] ?? entry.data.cover?.replace(/\.webp$/, '-thumb.webp');
+          return (
+            <a class:list={['l5r-row', thumb && 'l5r-row--with-portrait']} href={`/rpg/l5r/${entry.id}/`}>
+              <span class="l5r-row__num">{String(entry.data.order).padStart(2, '0')}</span>
+              {thumb && (
+                <div class="l5r-row__portrait">
+                  <img src={resolve(thumb)} alt={`${entry.data.title} facial portrait`} loading="lazy" decoding="async" />
+                </div>
+              )}
+              <div class="l5r-row__main">
+                <div class="l5r-row__title-line">
+                  <span class="l5r-row__title">{entry.data.title}</span>
+                  <span class="pill pill-gold">{entry.data.kind}</span>
+                  {entry.data.clan && <span class="pill">{entry.data.clan}</span>}
+                </div>
+                <p class="l5r-row__sub">{entry.data.subtitle}</p>
+                <p class="l5r-row__authors">
+                  {entry.id === '04-tamori-dudigong'
+                    ? 'Overview, turnaround sheet & backstory · Equipment & spells tab'
+                    : entry.id === '05-bayushii-kanashii'
+                      ? 'Overview, hooks & story appearances · Game stats tab'
+                      : 'Overview, hooks & story appearances · Game stats & spell slots tab'}
+                </p>
+              </div>
+              <div class="l5r-row__meta">
+                <span>Dossier</span>
+                <span class="l5r-row__words">{words.toLocaleString()}w</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <section class="band" id="concept-art">
+    <SectionHead
+      num="04"
+      title="Artwork"
+      meta="5 character studies · 4 story plates · uniform 1:1 tiles"
+    />
+    <p class="eyebrow l5r-art-subhead">Character Concept Art</p>
+    <div class="l5r-poster-row">
+      <figure
+        class="l5r-art-card l5r-art-card--portrait"
+        data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-poster-v3.webp')}
+        data-lightbox-title="Tamori Dudigong — Character Poster"
+        data-lightbox-caption="Kami-raised Dragon Clan militant shugenja in aged-parchment ink & watercolor wash, with pale yellow eyes under his steel jingasa, dragon tattoos, father's daisho, and tortoise Tamu."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/tamori-dudigong-poster-v3-thumb.webp')} alt="Tamori Dudigong character poster" style="object-position: 50% 10%;" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Tamori Dudigong</strong>
+          <span>Concept Poster</span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card l5r-art-card--portrait"
+        data-lightbox-src={resolve('rpg/l5r/mirumoto-mairu-poster-v3.webp')}
+        data-lightbox-title="Mirumoto Mairu — Character Poster"
+        data-lightbox-caption="Unarmored Dragon Clan shugenja wearing a single wakizashi in a rainy moonlit courtyard, holding a fire scroll with his great-grandfather's spirit behind him."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/mirumoto-mairu-poster-v3-thumb.webp')} alt="Mirumoto Mairu character poster" style="object-position: 50% 10%;" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Mirumoto Mairu</strong>
+          <span>Concept Poster</span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card l5r-art-card--portrait"
+        data-lightbox-src={resolve('rpg/l5r/bayushii-kanashii-poster-v3.webp')}
+        data-lightbox-title="Bayushii Kanashii — Character Poster"
+        data-lightbox-caption="Scorpion Clan junshin in blood-red and black kimono with lacquered menpo half-mask and long steel no-dachi overlooking the Shadowlands."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/bayushii-kanashii-poster-v3-thumb.webp')} alt="Bayushii Kanashii character poster" style="object-position: 50% 10%;" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Bayushii Kanashii</strong>
+          <span>Concept Poster</span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card l5r-art-card--portrait"
+        data-lightbox-src={resolve('rpg/l5r/shadowlands-samurai-poster-v9.webp')}
+        data-lightbox-title="Shadowlands Samurai — 2027 Rerender"
+        data-lightbox-caption="Faithful aged-parchment ink-and-watercolor rerender of eterna2's standalone 11 Jan 2005 dark samurai concept sketch."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/shadowlands-samurai-poster-v9-thumb.webp')} alt="Rerendered Shadowlands samurai character poster" style="object-position: 50% 10%;" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Shadowlands Samurai</strong>
+          <span>
+            <a href="/gallery/archival-originals/" style="color: var(--l5r-gold);">2005 Sketch →</a>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <figure
+      class="l5r-art-card l5r-model-sheet-card"
+      data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2.webp')}
+      data-lightbox-title="Tamori Dudigong — Animation Turnaround Sheet"
+      data-lightbox-caption="Aligned front, 3/4 side, and back views with pale yellow eyes close-up and Tamu the mountain tortoise."
+    >
+      <div class="l5r-art-card__img">
+        <img src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2.webp')} alt="Tamori Dudigong 16:9 anime turnaround model sheet" loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="l5r-model-sheet-card__meta">
+        <span class="l5r-model-sheet-card__kicker">Turnaround Sheet · 16:9</span>
+        <strong>Tamori Dudigong — Model Sheet</strong>
+        <p>Aligned front, 3/4 side, and back views with pale yellow eyes close-up and Tamu the mountain tortoise.</p>
+        <span>
+          <a href="/gallery/model-sheets/" style="color: var(--l5r-gold);">View Model Sheets →</a>
+        </span>
+      </figcaption>
+    </figure>
+
+    <p class="eyebrow l5r-art-subhead" style="margin-top: 1.75rem;">Story Scene Plates</p>
+    <div class="l5r-plate-grid">
+      <figure
+        class="l5r-art-card l5r-art-card--plate"
+        data-lightbox-src={resolve('rpg/l5r/01-topaz-inn-gathering-v3.webp')}
+        data-lightbox-title="Topaz Championship — Crane Inn Gathering"
+        data-lightbox-caption="Warm lantern-lit Crane inn on the eve of the Topaz Championship as Bayushii Kanashii turns toward Phoenix maiden Isawa Hitsuko while Great Clan samurai mingle behind them."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/01-topaz-inn-gathering-v3-thumb.webp')} alt="Crane inn on the night before the Topaz Championship" style="object-position: 24% 35%;" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Topaz Inn Gathering</strong>
+          <span>
+            <a href="/rpg/l5r/01-topaz-championship/" style="color: var(--l5r-gold);">Topaz Championship →</a>
+          </span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card l5r-art-card--plate"
+        data-lightbox-src={resolve('rpg/l5r/02-love-and-curse-garden-v3.webp')}
+        data-lightbox-title="Love and Curse — Spring Garden Ambush"
+        data-lightbox-caption="Mirumoto Mairu hurling fire magic from an open scroll at Shadowlands bakemono across a rainy cherry-blossom shugenja courtyard while Hiko flees past a stone lantern."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/02-love-and-curse-garden-v3-thumb.webp')} alt="Mirumoto Mairu fighting bakemono in a rainy cherry-blossom courtyard" style="object-position: 26% 42%;" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Spring Garden Ambush</strong>
+          <span>
+            <a href="/rpg/l5r/02-love-and-curse/" style="color: var(--l5r-gold);">Love and Curse →</a>
+          </span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card l5r-art-card--plate"
+        data-lightbox-src={resolve('rpg/l5r/02-love-and-curse-moonlight-v3.webp')}
+        data-lightbox-title="Love and Curse — Moonlight & Untouched Sake"
+        data-lightbox-caption="Mirumoto Mairu sits alone on the engawa beneath the full moon beside an untouched sake cup, visited by Hiko's spirit and watched by his great-grandfather in the bamboo shadows."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/02-love-and-curse-moonlight-v3-thumb.webp')} alt="Mirumoto Mairu seated on a wooden veranda under a full moon with Hiko's spirit" style="object-position: 45% 46%;" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Moonlight &amp; Untouched Sake</strong>
+          <span>
+            <a href="/rpg/l5r/02-love-and-curse/" style="color: var(--l5r-gold);">Love and Curse →</a>
+          </span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card l5r-art-card--plate"
+        data-lightbox-src={resolve('rpg/l5r/03-scorpion-junshin-shadowlands-v3.webp')}
+        data-lightbox-title="The Scorpion Junshin — Into the Shadowlands"
+        data-lightbox-caption="Bayushii Kanashii carrying his no-dachi alone into the smoking obsidian crags of the Shadowlands while Mirumoto Mairu salutes from the mossy ridge beside Lady Kachiko's carriage."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/03-scorpion-junshin-shadowlands-v3-thumb.webp')} alt="Bayushii Kanashii walking into the Shadowlands while companions salute from a ridge" style="object-position: 46% 42%;" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Into the Shadowlands</strong>
+          <span>
+            <a href="/rpg/l5r/03-scorpion-junshin/" style="color: var(--l5r-gold);">Scorpion Junshin →</a>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="shelf">
+    <SectionHead
+      num="05"
+      title="On My Shelf — Books, Tabletop RPGs & CCG"
+      meta="11 novels · 3 game lines"
+    />
+    <div class="l5r-shelf-grid">
+      <div class="info-panel l5r-shelf-card">
+        <p class="eyebrow" style="margin-bottom: 0.45rem;">The Clan War Series · 2000–2001 · AEG / WotC</p>
+        <ol class="l5r-book-list">
+          {clanWarBooks.map((b) => (
+            <li>
+              <span class="l5r-book-num">{b.num}</span>
+              <span class="l5r-book-title"><em>{b.title}</em> — {b.author}</span>
+              <span class="l5r-book-year">{b.year}</span>
+            </li>
+          ))}
+        </ol>
+        <div class="cross-links" style="margin-top: 1rem;">
+          <a class="btn btn-sm" href="https://en.wikipedia.org/wiki/Legend_of_the_Five_Rings#Novels" target="_blank" rel="noopener noreferrer">
+            L5R Novels Overview ↗
+          </a>
+        </div>
+      </div>
+      <div class="info-panel l5r-shelf-card">
+        <p class="eyebrow" style="margin-bottom: 0.45rem;">The Four Winds Saga · 2002–2003</p>
+        <ol class="l5r-book-list">
+          {fourWindsBooks.map((b) => (
+            <li>
+              <span class="l5r-book-num">{b.num}</span>
+              <span class="l5r-book-title"><em>{b.title}</em> — {b.author}</span>
+              <span class="l5r-book-year">{b.year}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="eyebrow" style="margin: 1.25rem 0 0.45rem;">Tabletop RPGs &amp; Card Game</p>
+        <ul class="l5r-edition-list">
+          {ownedEditions.map((ed) => (
+            <li>
+              <span class="pill">{ed.kind}</span>
+              <div>
+                <a class="l5r-edition-link" href={ed.href} target="_blank" rel="noopener noreferrer">
+                  <strong>{ed.title}</strong> ↗
+                </a>
+                <span>{ed.detail}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="cross-links" style="margin-top: 0.9rem;">
+          <a class="btn btn-sm" href="https://en.wikipedia.org/wiki/List_of_Legend_of_the_Five_Rings_sets" target="_blank" rel="noopener noreferrer">
+            CCG Card Sets List ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+</BaseLayout>
+
+<style>
+  :global(body:has(.l5r-theme-backdrop)) {
+    background: transparent;
+  }
+
+  .l5r-theme-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #0b1210;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .l5r-page-shell {
+    --l5r-jade: #2f7d62;
+    --l5r-emerald: #1b4d3e;
+    --l5r-crimson: #b23333;
+    --l5r-gold: #dfbf63;
+    --l5r-lacquer: rgba(12, 20, 17, 0.80);
+    --l5r-border: rgba(47, 125, 98, 0.42);
+    position: relative;
+    z-index: 1;
+  }
+
+  .l5r-page-shell :global(.campaign-hero h1) {
+    color: #f4ebd4;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65), 0 0 1px rgba(223, 191, 99, 0.45);
+  }
+
+  .l5r-page-shell :global(.anthology-nav-bar) {
+    border-color: var(--l5r-border);
+    background: var(--l5r-lacquer);
+    backdrop-filter: blur(6px);
+  }
+
+  .l5r-page-shell :global(.anthology-tab.is-active) {
+    border-color: var(--l5r-gold);
+    color: #f7eed6;
+    background: linear-gradient(180deg, rgba(27, 77, 62, 0.72), rgba(16, 38, 30, 0.86));
+  }
+
+  .l5r-page-shell :global(.section-head) {
+    border-bottom-color: rgba(223, 191, 99, 0.26);
+  }
+
+  .l5r-page-shell :global(.section-num) {
+    color: var(--l5r-gold);
+  }
+
+  .l5r-page-shell :global(.info-panel) {
+    background: var(--l5r-lacquer);
+    border-color: var(--l5r-border);
+    border-top: 1px solid rgba(223, 191, 99, 0.35);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  }
+
+  .l5r-official-btn {
+    border-color: rgba(223, 191, 99, 0.52);
+    color: #f6ecd2;
+    background: linear-gradient(180deg, rgba(27, 77, 62, 0.68), rgba(16, 40, 32, 0.88));
+  }
+
+  .l5r-official-btn:hover,
+  .l5r-official-btn:focus-visible {
+    border-color: var(--l5r-gold);
+    background: linear-gradient(180deg, rgba(165, 42, 42, 0.72), rgba(112, 24, 24, 0.9));
+    color: #fff6df;
+  }
+
+  .l5r-local-nav {
+    --campaign-subnav-bg: var(--l5r-lacquer);
+    --campaign-subnav-border: var(--l5r-border);
+    backdrop-filter: blur(6px);
+  }
+
+  .l5r-jump-links a:hover,
+  .l5r-jump-links a:focus-visible {
+    border-color: var(--l5r-gold);
+    color: #f7eed6;
+    background: linear-gradient(180deg, rgba(27, 77, 62, 0.56), rgba(16, 38, 30, 0.78));
+  }
+
+  .l5r-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-left: 3px solid var(--l5r-crimson);
+  }
+
+  .l5r-intro p {
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .l5r-intro__note {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .l5r-index-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--l5r-border);
+    border-top: 1px solid rgba(223, 191, 99, 0.35);
+    border-radius: var(--radius);
+    background: var(--l5r-lacquer);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+  }
+
+  .l5r-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+
+  .l5r-row:last-child {
+    border-bottom: none;
+  }
+
+  .l5r-row:hover,
+  .l5r-row:focus-visible {
+    background: rgba(27, 77, 62, 0.28);
+  }
+
+  .l5r-row--with-thumb {
+    grid-template-columns: 2.2rem 136px minmax(0, 1fr) auto;
+  }
+
+  .l5r-row--with-portrait {
+    grid-template-columns: 2.2rem 72px minmax(0, 1fr) auto;
+  }
+
+  .l5r-row__portrait {
+    aspect-ratio: 1 / 1;
+    border-radius: calc(var(--radius-sm) - 2px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #141216;
+  }
+
+  .l5r-row__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+  }
+
+  .l5r-row__thumb {
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius-sm) - 2px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #141216;
+  }
+
+  .l5r-row__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .l5r-row__num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--l5r-gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .l5r-row__main {
+    min-width: 0;
+  }
+
+  .l5r-row__title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.55rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .l5r-row__title {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .l5r-row__sub {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-soft);
+    line-height: 1.45;
+  }
+
+  .l5r-row__authors {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .l5r-row__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .l5r-row__words {
+    opacity: 0.72;
+  }
+
+  .l5r-art-subhead {
+    margin: 0 0 0.75rem;
+    color: var(--l5r-gold);
+  }
+
+  .l5r-poster-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .l5r-plate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .l5r-art-card {
+    margin: 0;
+    border: 1px solid var(--l5r-border);
+    border-top: 1px solid rgba(223, 191, 99, 0.32);
+    border-radius: var(--radius);
+    background: var(--l5r-lacquer);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+  }
+
+  .l5r-art-card:hover {
+    border-color: var(--l5r-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .l5r-art-card__img {
+    overflow: hidden;
+    background: #101714;
+  }
+
+  .l5r-art-card--portrait .l5r-art-card__img {
+    aspect-ratio: 3 / 4;
+  }
+
+  .l5r-art-card--plate .l5r-art-card__img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .l5r-model-sheet-card {
+    display: grid;
+    grid-template-columns: minmax(0, 2.15fr) minmax(240px, 1fr);
+    align-items: stretch;
+    margin-top: 1rem;
+  }
+
+  .l5r-model-sheet-card .l5r-art-card__img {
+    aspect-ratio: 16 / 9;
+    background: #ece3d2;
+  }
+
+  .l5r-model-sheet-card .l5r-art-card__img img {
+    object-fit: contain;
+  }
+
+  .l5r-art-card figcaption.l5r-model-sheet-card__meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 1.25rem 1.4rem;
+    border-left: 1px solid var(--l5r-border);
+  }
+
+  .l5r-art-card figcaption span.l5r-model-sheet-card__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--l5r-gold);
+  }
+
+  .l5r-model-sheet-card__meta strong {
+    font-size: 1rem;
+  }
+
+  .l5r-model-sheet-card__meta p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .l5r-art-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .l5r-art-card figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .l5r-art-card figcaption span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .l5r-shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .l5r-shelf-card {
+    border-left: 3px solid var(--l5r-crimson);
+  }
+
+  .l5r-book-list,
+  .l5r-edition-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .l5r-book-list li {
+    display: grid;
+    grid-template-columns: 1.9rem minmax(0, 1fr) auto;
+    gap: 0.65rem;
+    align-items: baseline;
+    font-size: 0.9rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px dotted var(--border);
+  }
+
+  .l5r-book-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .l5r-book-num,
+  .l5r-book-year {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .l5r-edition-list li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: start;
+    font-size: 0.88rem;
+  }
+
+  .l5r-edition-list li div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .l5r-edition-list li span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .l5r-edition-link {
+    color: var(--text);
+    transition: color 140ms ease;
+  }
+
+  .l5r-edition-link:hover,
+  .l5r-edition-link:focus-visible {
+    color: var(--l5r-gold);
+  }
+
+  @media (max-width: 820px) {
+    .l5r-shelf-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .l5r-model-sheet-card {
+      grid-template-columns: 1fr;
+    }
+
+    .l5r-art-card figcaption.l5r-model-sheet-card__meta {
+      border-left: none;
+      border-top: 1px solid var(--l5r-border);
+      padding: 0.9rem 1rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .l5r-poster-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .l5r-plate-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .l5r-row--with-thumb {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .l5r-row--with-thumb .l5r-row__thumb {
+      grid-column: 1 / -1;
+      max-width: 240px;
+    }
+
+    .l5r-row--with-portrait {
+      grid-template-columns: 2rem 54px minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .l5r-row {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .l5r-row__meta {
+      grid-column: 2;
+      flex-direction: row;
+      gap: 0.75rem;
+      align-items: center;
+    }
+  }
+</style>

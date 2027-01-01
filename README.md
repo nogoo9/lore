@@ -20,7 +20,8 @@
 | Section | Route | Count | Highlights |
 | :--- | :--- | :---: | :--- |
 | **Graphic Novels** | `/novels/` | 8 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, and bonus art. |
-| **Fiction** | `/fiction/` | 6 + 15 | Short stories (*Desire’s Fool*, *Small Little Lake*), vignettes (*Dream – Not Alone*, *The Whispering Hand*, *Curfew on Cobblestone Street*, *Nothing of Life*), and the *Thelandria* D&D campaign archive (`/fiction/thelandria/`) with Dark/Parchment themes. |
+| **Fiction** | `/fiction/` | 6 | Short stories (*Desire’s Fool*, *Small Little Lake*) and vignettes (*Dream – Not Alone*, *The Whispering Hand*, *Curfew on Cobblestone Street*, *Nothing of Life*) with Dark/Parchment themes. |
+| **RPG Archives** | `/rpg/` | 15 + 4 | *Thelandria* D&D campaign archive (`/rpg/thelandria/`) and *Legend of the Five Rings* Rokugan stories & *Tamori Dudigong* character sheet (`/rpg/l5r/`). |
 | **Poems & Inscriptions** | `/poems/` | 172 (+ 23 haiku) | Hub-and-spoke anthology: era strip plot, theme/style/language filters (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK & MP3 audio support, and standalone Haiku chapbook (`/poems/haiku/`). |
 | **Characters** | `/characters/` | 12 | Dramatis Personae cards, turnaround studies, and dossiers. |
 | **World Lore** | `/world/` | 12 | Cross-linked places, concepts, artifacts, and realms. |
@@ -36,7 +37,7 @@
 ```mermaid
 flowchart LR
   M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
-  P -->|"869 non-video files (213.05 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
+  P -->|"939 non-video files (223.36 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
   M -->|"20 MP4 films"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
   C["apps/web/src/ (Astro 7 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
   R2 -.->|"Images, posters, audio"| W
@@ -88,7 +89,7 @@ moon run web:dev
 `scripts/upload-media.ts` reads `apps/web/public/media/media-manifest.json`, skips `.mp4`/`.webm` files by default (hosted on YouTube), sets `Cache-Control: public, max-age=86400`, and adds `Content-Disposition: attachment` on downloadable wallpaper JPEGs (because browsers ignore cross-origin `<a download>`):
 
 ```bash
-# Preview upload (869 objects, zero writes)
+# Preview upload (939 objects, zero writes)
 bun run upload:media -- --sync-dir apps/web/public/media --bucket lore-media --dry-run
 
 # Sync to R2
@@ -139,7 +140,7 @@ lore/
 ├── apps/web/                  # Astro 7 static portfolio (@lore/web) & wrangler.jsonc
 │   ├── public/.assetsignore   # Excludes media/ from Workers Static Assets bundle
 │   └── src/
-│       ├── content/           # Typed collections (novels, fiction, thelandria, poems, characters, lore, films, blog, scripts)
+│       ├── content/           # Typed collections (novels, fiction, thelandria, l5r, poems, characters, lore, films, blog, scripts)
 │       ├── components/        # Nav, Lightbox, FilterChips, ReaderShell, ShowcaseCard, EntryPager, SectionHead, YouTubeEmbed
 │       ├── layouts/           # BaseLayout
 │       ├── pages/             # Static routes (incl. /poems/[slug]/ and /poems/haiku/)

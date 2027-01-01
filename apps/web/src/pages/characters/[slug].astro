@@ -31,16 +31,41 @@ const parseOrient = (aspect?: string) => {
 };
 const turnarounds = data.conceptArt.filter((s) => (s.kind ?? 'turnaround') === 'turnaround');
 const artworks = data.conceptArt.filter((s) => s.kind === 'artwork');
+const artworkThumbs = artworks.flatMap((sheet) =>
+  sheet.variants && sheet.variants.length > 1
+    ? sheet.variants.map((variant) => ({
+        src: variant.src,
+        thumb: undefined as string | undefined,
+        label: `${sheet.label} (${variant.label})`,
+        caption: variant.caption ?? sheet.caption,
+        objectPosition: sheet.objectPosition,
+        fit: sheet.fit,
+      }))
+    : [
+        {
+          src: sheet.src,
+          thumb: sheet.thumb,
+          label: sheet.label,
+          caption: sheet.caption,
+          objectPosition: sheet.objectPosition,
+          fit: sheet.fit,
+        },
+      ],
+);
+const originals = data.conceptArt.filter((s) => s.kind === 'original');
+const originalGroups = (() => {
+  const map = new Map<string, typeof originals>();
+  for (const item of originals) {
+    const key = item.group ?? '';
+    const list = map.get(key);
+    if (list) list.push(item);
+    else map.set(key, [item]);
+  }
+  return Array.from(map.entries()).map(([label, items]) => ({ label, items }));
+})();
 const wallpapers = data.conceptArt.filter((s) => s.kind === 'wallpaper');
 const sections = [
   { num: 'TURNAROUNDS', heading: 'Turnaround Concepts', items: turnarounds, cols: 2, isWallpapers: false },
-  {
-    num: 'ARTWORKS',
-    heading: 'Artworks & Profiles',
-    items: artworks,
-    cols: artworks.length >= 3 ? 3 : 2,
-    isWallpapers: false,
-  },
   {
     num: 'WALLPAPERS',
     heading: 'Wallpapers & Key Scenes',
@@ -351,6 +376,78 @@ const sections = [
     </section>
   ))}
 
+  {artworkThumbs.length > 0 && (
+    <section class="band" id="artworks-and-profiles" style="margin-top: 3rem;">
+      <SectionHead
+        num="ARTWORKS"
+        title="Artworks & Profiles"
+        meta={`${artworkThumbs.length} ${artworkThumbs.length === 1 ? 'piece' : 'pieces'} · click any thumbnail to zoom`}
+      />
+      <div class="orig-thumb-grid">
+        {artworkThumbs.map((sheet) => (
+          <figure
+            class:list={['orig-thumb-card', sheet.fit === 'contain' && 'orig-thumb-card--contain']}
+            data-lightbox-src={resolve(sheet.src)}
+            data-lightbox-title={sheet.label}
+            data-lightbox-caption={sheet.caption ? `${sheet.label} — ${sheet.caption}` : sheet.label}
+          >
+            <div class="orig-thumb-card__img">
+              <img
+                src={resolve(sheet.thumb ?? sheet.src)}
+                alt={sheet.label}
+                style={sheet.objectPosition ? `object-position: ${sheet.objectPosition};` : undefined}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>{sheet.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {originals.length > 0 && (
+    <section class="band" id="original-art" style="margin-top: 3rem;">
+      <SectionHead
+        num="ORIGINALS"
+        title="Original Art"
+        meta={`${originals.length} archival pieces · click any thumbnail to zoom`}
+      />
+      {originalGroups.map((grp) => (
+        <div class="orig-group">
+          {grp.label && (
+            <div class="orig-group__head">
+              <h3>{grp.label}</h3>
+              <span>{grp.items.length}</span>
+            </div>
+          )}
+          <div class="orig-thumb-grid">
+            {grp.items.map((sheet) => (
+              <figure
+                class:list={['orig-thumb-card', sheet.fit === 'contain' && 'orig-thumb-card--contain']}
+                data-lightbox-src={resolve(sheet.src)}
+                data-lightbox-title={sheet.label}
+                data-lightbox-caption={sheet.caption ? `${sheet.label} — ${sheet.caption}` : sheet.label}
+              >
+                <div class="orig-thumb-card__img">
+                  <img
+                    src={resolve(sheet.thumb ?? sheet.src)}
+                    alt={sheet.label}
+                    style={sheet.objectPosition ? `object-position: ${sheet.objectPosition};` : undefined}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption>{sheet.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  )}
+
   {data.featuredFilms.length > 0 && (
     <section class="band" id="featured-films" aria-label="Featured films" style="margin-top: 3rem;">
       <SectionHead num="DUAL TRACK" title="Featured Film Showcase" />
@@ -599,3 +696,111 @@ const sections = [
     }
   </script>
 </BaseLayout>
+
+<style>
+  .orig-group + .orig-group {
+    margin-top: 1.9rem;
+  }
+
+  .orig-group__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.45rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .orig-group__head h3 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .orig-group__head span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .orig-thumb-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .orig-thumb-card {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+
+  .orig-thumb-card:hover,
+  .orig-thumb-card:focus-visible {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .orig-thumb-card__img {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #161412;
+  }
+
+  .orig-thumb-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+  }
+
+  .orig-thumb-card--contain .orig-thumb-card__img {
+    background: #efe6d5;
+    padding: 0.45rem;
+  }
+
+  .orig-thumb-card--contain .orig-thumb-card__img img {
+    object-fit: contain;
+  }
+
+  .orig-thumb-card figcaption {
+    padding: 0.35rem 0.48rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.69rem;
+    line-height: 1.28;
+    color: var(--text-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 960px) {
+    .orig-thumb-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .orig-thumb-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .orig-thumb-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

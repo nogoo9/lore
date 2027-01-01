@@ -1,0 +1,339 @@
+---
+import { getCollection, render } from 'astro:content';
+import { countWords, estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EntryPager from '../../../components/EntryPager.astro';
+import ReaderShell from '../../../components/ReaderShell.astro';
+import { rewriteMediaUrls, resolveMedia as resolve } from '../../../lib/media';
+import { buildMarginToc } from '../../../lib/margin-toc';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('l5r')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, idx) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      prev: idx > 0 ? entries[idx - 1] : null,
+      next: idx < entries.length - 1 ? entries[idx + 1] : null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const readMinutes = estimateReadingMinutes(entry.body ?? '');
+const wordCount = countWords(entry.body ?? '');
+const toc = buildMarginToc(headings, { autoNumber: true });
+const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
+const TAB_MARKER = '<!-- tab:stats -->';
+const hasStatsTab = renderedHtml.includes(TAB_MARKER);
+const [overviewHtml, statsHtml] = hasStatsTab
+  ? renderedHtml.split(TAB_MARKER, 2)
+  : [renderedHtml, ''];
+---
+
+<BaseLayout title={`${entry.data.title} — Legend of the Five Rings`} description={entry.data.summary}>
+  <section class="page-hero" id="top">
+    <p class="eyebrow">
+      <span>Campaigns · </span>
+      <a href="/rpg/l5r/" style="color: var(--gold);">Legend of the Five Rings</a>
+      <span> · {entry.data.kind} · {readMinutes} min read ({wordCount.toLocaleString()} words)</span>
+    </p>
+    <h1>{entry.data.title}</h1>
+    <p>{entry.data.subtitle}</p>
+    <div class="l5r-meta-strip">
+      {entry.data.clan && <span><strong>Clan:</strong> {entry.data.clan}</span>}
+      {entry.data.authors.length > 0 && (
+        <span><strong>Author:</strong> {entry.data.authors.join(', ')}</span>
+      )}
+      {entry.data.date && <span><strong>Date:</strong> {entry.data.date}</span>}
+      <span><strong>Source:</strong> {entry.data.source}</span>
+    </div>
+    {entry.data.relatedPoemSlug && (
+      <div class="cross-links" style="margin-top: 1rem;">
+        <a class="btn btn-sm" href={`/poems/${entry.data.relatedPoemSlug}/`}>
+          Read Companion Poem: My Love, My Curse →
+        </a>
+      </div>
+    )}
+  </section>
+
+  {entry.data.note && (
+    <aside class="info-panel archival-note" aria-label="Archival note">
+      <span class="archival-note__kicker">Archival Note</span>
+      <p>{entry.data.note}</p>
+    </aside>
+  )}
+
+  {entry.data.cover && (
+    <figure
+      class:list={['l5r-poster-frame', entry.data.kind === 'Short Story' && 'l5r-poster-frame--wide']}
+      data-lightbox-src={resolve(entry.data.cover)}
+      data-lightbox-title={entry.data.title}
+      data-lightbox-caption={entry.data.coverAlt || entry.data.subtitle}
+    >
+      <img
+        src={resolve(entry.data.cover)}
+        alt={entry.data.coverAlt || entry.data.title}
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  )}
+
+  {hasStatsTab && (
+    <div class="l5r-dossier-tabs-wrap">
+      <div class="anthology-tabs l5r-dossier-tabs" role="tablist" aria-label={`${entry.data.title} dossier views`}>
+        <button
+          type="button"
+          class="anthology-tab is-active"
+          id="l5r-tab-overview"
+          role="tab"
+          aria-selected="true"
+          aria-controls="l5r-panel-overview"
+          data-l5r-tab="overview"
+        >
+          Overview &amp; Background
+        </button>
+        <button
+          type="button"
+          class="anthology-tab"
+          id="l5r-tab-stats"
+          role="tab"
+          aria-selected="false"
+          aria-controls="l5r-panel-stats"
+          data-l5r-tab="stats"
+        >
+          Game Stats
+        </button>
+      </div>
+    </div>
+  )}
+
+  <ReaderShell
+    toc={toc}
+    tocLabel="Sections"
+    tocCountLabel="sections"
+    showToc={!hasStatsTab && toc.length >= 2}
+    showProgress={true}
+    fontBase={1.08}
+    fontMin={0.92}
+    fontMax={1.45}
+  >
+    {hasStatsTab ? (
+      <>
+        <div
+          id="l5r-panel-overview"
+          role="tabpanel"
+          aria-labelledby="l5r-tab-overview"
+          data-l5r-panel="overview"
+        >
+          <Fragment set:html={overviewHtml} />
+        </div>
+        <div
+          id="l5r-panel-stats"
+          role="tabpanel"
+          aria-labelledby="l5r-tab-stats"
+          data-l5r-panel="stats"
+          hidden
+        >
+          <Fragment set:html={statsHtml} />
+        </div>
+      </>
+    ) : renderedHtml ? (
+      <Fragment set:html={renderedHtml} />
+    ) : (
+      <Content />
+    )}
+  </ReaderShell>
+
+  {hasStatsTab && (
+    <script>
+      const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-l5r-tab]'));
+      const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-l5r-panel]'));
+
+      function setActiveTab(name: string, updateHash = true) {
+        tabs.forEach((btn) => {
+          const active = btn.dataset.l5rTab === name;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+          btn.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.l5rPanel !== name;
+        });
+        if (updateHash) {
+          const nextHash = name === 'stats' ? '#stats' : '';
+          history.replaceState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+        }
+      }
+
+      if (tabs.length > 0 && panels.length > 0) {
+        setActiveTab(window.location.hash === '#stats' ? 'stats' : 'overview', false);
+        tabs.forEach((btn, idx) => {
+          btn.addEventListener('click', () => setActiveTab(btn.dataset.l5rTab ?? 'overview'));
+          btn.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+              next.focus();
+              setActiveTab(next.dataset.l5rTab ?? 'overview');
+            }
+          });
+        });
+        window.addEventListener('hashchange', () => {
+          setActiveTab(window.location.hash === '#stats' ? 'stats' : 'overview', false);
+        });
+      }
+    </script>
+  )}
+
+  <EntryPager
+    ariaLabel="L5R entry navigation"
+    prev={prev ? { href: `/rpg/l5r/${prev.id}/`, label: prev.data.title } : null}
+    center={{ href: '/rpg/l5r/', label: 'All L5R Entries' }}
+    next={next ? { href: `/rpg/l5r/${next.id}/`, label: next.data.title } : null}
+  />
+</BaseLayout>
+
+<style>
+  .l5r-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.4rem;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .l5r-meta-strip strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .l5r-poster-frame {
+    max-width: 440px;
+    margin: 0 auto 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    cursor: zoom-in;
+  }
+
+  .l5r-poster-frame--wide {
+    max-width: 960px;
+  }
+
+  .l5r-poster-frame img {
+    width: 100%;
+    display: block;
+  }
+
+  :global(.l5r-inline-sheet) {
+    margin: 0 0 1.65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  :global(.l5r-inline-sheet img) {
+    width: 100%;
+    display: block;
+  }
+
+  :global(.l5r-inline-sheet figcaption) {
+    padding: 0.45rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid var(--border);
+  }
+
+  :global(.prose-shell[data-theme='parchment'] .l5r-inline-sheet) {
+    border-color: var(--parchment-border);
+  }
+
+  :global(.prose-shell[data-theme='parchment'] .l5r-inline-sheet figcaption) {
+    background: rgba(91, 83, 73, 0.06);
+    border-top-color: var(--parchment-border);
+    color: var(--parchment-muted);
+  }
+
+  :global(.prose-shell table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0 1.5rem;
+    font-size: 0.92rem;
+    border: 1px solid var(--border);
+  }
+
+  :global(.prose-shell th),
+  :global(.prose-shell td) {
+    padding: 0.5rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  :global(.prose-shell thead th) {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border));
+  }
+
+  :global(.prose-shell tbody tr:last-child td) {
+    border-bottom: none;
+  }
+
+  :global(.prose-shell[data-theme='parchment'] table),
+  :global(.prose-shell[data-theme='parchment'] th),
+  :global(.prose-shell[data-theme='parchment'] td) {
+    border-color: var(--parchment-border);
+  }
+
+  :global(.prose-shell[data-theme='parchment'] thead th) {
+    color: var(--crimson);
+    background: rgba(91, 83, 73, 0.07);
+    border-bottom-color: color-mix(in srgb, var(--crimson) 35%, var(--parchment-border));
+  }
+
+  .l5r-dossier-tabs-wrap {
+    max-width: 780px;
+    margin: 0 auto 1.1rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .l5r-dossier-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .l5r-dossier-tabs .anthology-tab {
+    cursor: pointer;
+    font: inherit;
+  }
+
+  :global(.l5r-footnote) {
+    margin: 1.5rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  :global(.prose-shell[data-theme='parchment'] .l5r-footnote) {
+    border-top-color: var(--parchment-border);
+    color: var(--parchment-muted);
+  }
+</style>

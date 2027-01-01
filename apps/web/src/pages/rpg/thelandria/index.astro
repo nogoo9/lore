@@ -1,0 +1,791 @@
+---
+import { getCollection } from 'astro:content';
+import { countWords, estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CampaignHero from '../../../components/CampaignHero.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import { THELANDRIA_ARCS, thelandriaArcMeta } from '../../../lib/thelandria';
+import { resolveMedia as resolve } from '../../../lib/media';
+
+const entries = (await getCollection('thelandria')).sort((a, b) => a.data.order - b.data.order);
+const cast = (await getCollection('thelandriaCast')).sort((a, b) => a.data.order - b.data.order);
+const heroines = cast.filter((c) => c.data.group === 'heroines');
+const otherCast = cast.filter((c) => c.data.group !== 'heroines');
+const dromiaEntries = await getCollection('dromia');
+
+const GLOBAL_LINKED_CAST = [
+  { name: 'Lance', role: 'The Cleric', href: '/characters/lance/', img: 'characters/lance-avatar-card.webp' },
+  { name: 'Paz Eterna', role: 'Tabletop Origin', href: '/characters/paz-eterna/', img: 'characters/paz-eterna-card.webp' },
+];
+
+const MEGAN_HEROINE_ENTRY = {
+  name: 'Megan',
+  role: 'The Priestess · Shiallia',
+  href: '/characters/megan/',
+  face: 'rpg/thelandria/megan-watercolor-face-v1.webp',
+  summary: 'Green-robed priestess of Shiallia carrying her wooden staff; accompanied by her grey wolf beside Lance the Cleric.',
+};
+
+const campaignEntries = entries.filter((e) => e.data.arc !== 'fiap');
+const fiapEntries = entries.filter((e) => e.data.arc === 'fiap');
+
+const grouped = THELANDRIA_ARCS.map((arc) => ({
+  ...arc,
+  items: entries.filter((e) => e.data.arc === arc.id).sort((a, b) => a.data.order - b.data.order),
+})).filter((g) => g.items.length > 0);
+
+const campaignGroups = grouped.filter((g) => g.id !== 'fiap');
+const castSectionNum = campaignGroups.length + (fiapEntries.length > 0 ? 3 : 2);
+const dromiaSectionNum = castSectionNum + 1;
+const tocLinks = [
+  { href: '#intro', label: '01 Intro' },
+  ...campaignGroups.map((g, idx) => ({
+    href: `#${g.id}`,
+    label: `${String(idx + 2).padStart(2, '0')} ${g.shortLabel}`,
+  })),
+  ...(fiapEntries.length > 0
+    ? [{ href: '#fiap', label: `${String(campaignGroups.length + 2).padStart(2, '0')} FIAP` }]
+    : []),
+  { href: '#cast', label: `${String(castSectionNum).padStart(2, '0')} Cast` },
+  { href: '#dromia', label: `${String(dromiaSectionNum).padStart(2, '0')} Dromia` },
+];
+---
+
+<BaseLayout
+  title="Thelandria Campaign Archive"
+  description="Early-2000s tabletop RPG (D&D) stories written by eterna2 and friends, curated by arc alongside the Chronicles of FIAP side story."
+>
+  <CampaignHero
+    campaignId="thelandria"
+    meta="D&D 2e–3.5e · Homebrew World"
+    title="Thelandria"
+  >
+    <svg slot="emblem" viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true">
+      <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" stroke="currentColor" stroke-width="1.6" opacity="0.9" />
+      <polygon points="24,3 41,31 7,31" stroke="currentColor" stroke-width="1.35" opacity="0.72" />
+      <line x1="24" y1="3" x2="24" y2="45" stroke="currentColor" stroke-width="1" opacity="0.35" />
+      <line x1="5" y1="14" x2="24" y2="31" stroke="currentColor" stroke-width="1" opacity="0.35" />
+      <line x1="43" y1="14" x2="24" y2="31" stroke="currentColor" stroke-width="1" opacity="0.35" />
+    </svg>
+    Early-2000s D&amp;D (2e–3.5e) campaign stories written with friends, plus the <em>Chronicles of FIAP</em> side story.
+  </CampaignHero>
+
+  <nav class="campaign-subnav thelandria-local-nav" aria-label="On this page">
+    <div class="campaign-subnav__links thelandria-jump-links">
+      {tocLinks.map((link) => (
+        <a class="campaign-subnav__pill" href={link.href}>{link.label}</a>
+      ))}
+    </div>
+  </nav>
+
+  <section class="band" id="intro" style="padding-top: 0;">
+    <SectionHead num="01" title="About Thelandria" />
+    <div class="info-panel thelandria-intro">
+      <p>
+        Inside the Lost Vale, a band of friends rebuilt the frontier town of Polan, traded confessions by the campfire, and stumbled through guild assassins, cursed rings, and a river-tree wedding — alongside an alternate future swallowed by a giant fungus forest and the comedic arena side story <em>Chronicles of FIAP</em>.
+      </p>
+      <p class="thelandria-intro__note">
+        <strong>Author&rsquo;s Note:</strong> These chapters keep the original early-2000s player voices. The play-by-email variant of this same world lives below under <a href="#dromia" style="color: var(--gold);">Dromia (PBEM)</a>.
+      </p>
+    </div>
+
+    <div class="campaign-context-grid">
+      <div class="info-panel campaign-context-card">
+        <p class="eyebrow">About the Game · D&amp;D</p>
+        <p>
+          Created by Gary Gygax and Dave Arneson in 1974 (published by TSR), <em>Dungeons &amp; Dragons</em> grew out of medieval miniature wargames by shrinking an army down to a single adventurer exploring a dungeon.
+        </p>
+        <p>
+          This campaign spanned the shift from AD&amp;D 2nd Edition (1989) — known for sprawling worlds like <em>Forgotten Realms</em> and <em>Planescape</em> — into Wizards of the Coast&rsquo;s 3rd Edition (2000) and 3.5e (2003), which retired &ldquo;Advanced,&rdquo; unified checks onto the d20 system, and introduced the Open Game License.
+        </p>
+        <div class="campaign-context-card__links">
+          <a
+            class="btn btn-sm"
+            href="https://www.dungeonsanddragons.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official D&amp;D Website ↗
+          </a>
+          <a
+            class="campaign-context-card__link"
+            href="https://en.wikipedia.org/wiki/Editions_of_Dungeons_%26_Dragons"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            D&amp;D Editions (Wikipedia) ↗
+          </a>
+        </div>
+      </div>
+      <div class="info-panel campaign-context-card">
+        <p class="eyebrow">Where It Was Played · Peace Centre</p>
+        <p>
+          Unlike our online L5R sessions, <em>Thelandria</em> was pure real-life tabletop — dice, character sheets, and long afternoons around a table with friends at Singapore&rsquo;s <a class="campaign-inline-link" href="https://www.channelnewsasia.com/singapore/peace-centre-closure-farewell-final-day-party-5594726" target="_blank" rel="noopener noreferrer">Peace Centre</a>.
+        </p>
+        <p>
+          After 47 years, the iconic mall officially closed its doors on 28 January 2024 ahead of redevelopment, going out with a final farewell weekend.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {campaignGroups.map((group, idx) => (
+    <section class="band thelandria-arc-section" id={group.id} data-arc-section={group.id}>
+      <SectionHead
+        num={String(idx + 2).padStart(2, '0')}
+        title={group.title}
+        meta={`${group.items.length} ${group.items.length === 1 ? 'chapter' : 'chapters'}`}
+      />
+      {group.subtitle && <p class="thelandria-arc-desc">{group.subtitle}</p>}
+
+      <div class="thelandria-index-list">
+        {group.items.map((entry) => {
+          const readMin = estimateReadingMinutes(entry.body ?? '');
+          const words = countWords(entry.body ?? '');
+          const arcMeta = thelandriaArcMeta(entry.data.arc);
+          const isLong = words >= 7000;
+          return (
+            <a class="thelandria-row" href={`/rpg/thelandria/${entry.id}/`} data-arc={entry.data.arc}>
+              <span class="thelandria-row__num">{String(entry.data.order).padStart(2, '0')}</span>
+              <div class="thelandria-row__main">
+                <div class="thelandria-row__title-line">
+                  <span class="thelandria-row__title">{entry.data.title}</span>
+                  <span class={arcMeta?.pillClass ?? 'pill'}>{entry.data.kind}</span>
+                  {isLong && <span class="pill">Long read</span>}
+                </div>
+                <p class="thelandria-row__sub">{entry.data.subtitle}</p>
+                {entry.data.authors.length > 0 && (
+                  <p class="thelandria-row__authors">{entry.data.authors.join(' · ')}</p>
+                )}
+              </div>
+              <div class="thelandria-row__meta">
+                <span>{readMin} min</span>
+                <span class="thelandria-row__words">{words.toLocaleString()}w</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  {fiapEntries.length > 0 && (
+    <section class="band thelandria-arc-section" id="fiap" data-arc-section="fiap">
+      <SectionHead
+        num={String(campaignGroups.length + 2).padStart(2, '0')}
+        title="Chronicles of FIAP (Side Story)"
+        meta={`Same world · 2000 · ${fiapEntries.length} chapter compiled`}
+      />
+      <p class="thelandria-arc-desc">
+        A comedic side story set in the same world, featuring players from the original Thelandria campaign.
+      </p>
+
+      <div class="thelandria-fiap-card">
+        {fiapEntries.map((entry) => {
+          const readMin = estimateReadingMinutes(entry.body ?? '');
+          const words = countWords(entry.body ?? '');
+          return (
+            <a class="thelandria-fiap-link" href={`/rpg/thelandria/${entry.id}/`}>
+              <div class="thelandria-fiap-link__body">
+                <div class="thelandria-row__title-line" style="margin-bottom: 0.45rem;">
+                  <span class="pill pill-gold">Side Story · 2000</span>
+                  <span class="pill">Episodes 1–8 + Epilogue</span>
+                </div>
+                <h3 class="feature-card-title" style="margin: 0 0 0.35rem;">{entry.data.title}</h3>
+                <p class="card-summary" style="margin: 0 0 0.65rem;">{entry.data.summary}</p>
+                <p class="thelandria-row__authors" style="margin: 0;">
+                  {entry.data.authors.join(' · ')} &nbsp;·&nbsp; {words.toLocaleString()} words &nbsp;·&nbsp; {readMin} min read
+                </p>
+              </div>
+              <span class="btn btn-primary btn-sm">Read Chapter 1 →</span>
+            </a>
+          );
+        })}
+      </div>
+
+      <div class="fiap-chibi-strip" aria-label="FIAP chibi artwork by Sandara">
+        <div class="fiap-chibi-strip__head">
+          <span>Chibi Art by Sandara</span>
+          <span class="fiap-chibi-strip__hint">4 pieces · click any thumbnail to zoom</span>
+        </div>
+        <div class="fiap-chibi-grid">
+          <figure
+            class="fiap-chibi-card"
+            data-lightbox-src={resolve('rpg/thelandria/chibi-eru-by-sandara-v1.webp')}
+            data-lightbox-title="Eru Nagisa (by Sandara)"
+            data-lightbox-caption="Chibi artwork by Sandara depicting polymorphed griffon sorcerer Eru Nagisa with his star wand."
+          >
+            <div class="fiap-chibi-card__img">
+              <img src={resolve('rpg/thelandria/chibi-eru-by-sandara-v1.webp')} alt="Eru Nagisa chibi art by Sandara" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>Eru Nagisa</figcaption>
+          </figure>
+          <figure
+            class="fiap-chibi-card"
+            data-lightbox-src={resolve('rpg/thelandria/chibi-kamatari-by-sandara-v1.webp')}
+            data-lightbox-title="Kamatari (by Sandara)"
+            data-lightbox-caption="Chibi artwork by Sandara depicting Kamatari with scythe-chain — 'spreading love around the world'."
+          >
+            <div class="fiap-chibi-card__img">
+              <img src={resolve('rpg/thelandria/chibi-kamatari-by-sandara-v1.webp')} alt="Kamatari chibi art by Sandara" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>Kamatari</figcaption>
+          </figure>
+          <figure
+            class="fiap-chibi-card"
+            data-lightbox-src={resolve('rpg/thelandria/chibi-fiap-keep-by-sandara-v1.webp')}
+            data-lightbox-title="FIAP Keep (by Sandara)"
+            data-lightbox-caption="Chibi artwork by Sandara depicting Fang, Viper, Eru, and Kamatari in front of FIAP Keep."
+          >
+            <div class="fiap-chibi-card__img">
+              <img src={resolve('rpg/thelandria/chibi-fiap-keep-by-sandara-v1.webp')} alt="FIAP Keep chibi banner by Sandara" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>FIAP Keep</figcaption>
+          </figure>
+          <figure
+            class="fiap-chibi-card"
+            data-lightbox-src={resolve('rpg/thelandria/chibi-fiap-lineup-by-sandara-v1.webp')}
+            data-lightbox-title="FIAP Party Lineup (by Sandara)"
+            data-lightbox-caption="Chibi lineup by Sandara featuring Eru Nagisa, a spotted cat-folk shaman, Fang, and Viper."
+          >
+            <div class="fiap-chibi-card__img">
+              <img src={resolve('rpg/thelandria/chibi-fiap-lineup-by-sandara-v1.webp')} alt="FIAP party chibi lineup by Sandara" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>Party Lineup</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  )}
+  <section class="band thelandria-arc-section" id="cast">
+    <SectionHead
+      num={String(castSectionNum).padStart(2, '0')}
+      title="Characters & Cast"
+      meta={`${heroines.length + 1 + otherCast.length} cast entries · ${GLOBAL_LINKED_CAST.length + 1} full profiles`}
+    />
+
+    <div class="thelandria-cast-feature">
+      <div class="thelandria-art-stack">
+        <figure
+          class="thelandria-group-art"
+          data-lightbox-src={resolve('rpg/thelandria/girls-of-thelandria-v1.webp')}
+          data-lightbox-title="The Girls of Thelandria"
+          data-lightbox-caption="Original ink-and-watercolor illustration by eterna2 featuring Rainee (top, winged), Soril (blonde elf), Sandara (center, red flame hand), Megan (right, green robes & staff), Britney Speare (red hair & mace), and Kasumi (crouching rogue)."
+        >
+          <img
+            src={resolve('rpg/thelandria/girls-of-thelandria-v1-thumb.webp')}
+            alt="The Girls of Thelandria watercolor group artwork"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <strong>The Girls of Thelandria</strong>
+            <span>Original watercolor · click to zoom</span>
+          </figcaption>
+        </figure>
+        <figure
+          class="thelandria-group-art"
+          data-lightbox-src={resolve('rpg/thelandria/eric-eterna-dawn-v1.webp')}
+          data-lightbox-title="Eric, Eterna & Dawn"
+          data-lightbox-caption="Original ink-and-watercolor trio by William Teo featuring Eric (Erik Harvestwell), Eterna (early Paz Eterna), and Dawn (also in Dromia)."
+        >
+          <img
+            src={resolve('rpg/thelandria/eric-eterna-dawn-v1-thumb.webp')}
+            alt="Eric, Eterna, and Dawn original ink-and-watercolor illustration"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <strong>Eric, Eterna &amp; Dawn</strong>
+            <span>Original watercolor · click to zoom</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="thelandria-index-list">
+        {heroines.map((member) => (
+          <a class="thelandria-row thelandria-row--with-face" href={`/rpg/thelandria/cast/${member.id}/`}>
+            {member.data.face && (
+              <div class="thelandria-row__face">
+                <img
+                  src={resolve(member.data.face)}
+                  alt={`${member.data.name} portrait`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+            <div class="thelandria-row__main">
+              <div class="thelandria-row__title-line">
+                <span class="thelandria-row__title">{member.data.name}</span>
+                <span class="pill pill-gold">{member.data.role}</span>
+              </div>
+              <p class="thelandria-row__sub">{member.data.summary}</p>
+            </div>
+          </a>
+        ))}
+        <a class="thelandria-row thelandria-row--with-face" href={MEGAN_HEROINE_ENTRY.href}>
+          <div class="thelandria-row__face">
+            <img
+              src={resolve(MEGAN_HEROINE_ENTRY.face)}
+              alt="Megan portrait cropped from The Girls of Thelandria watercolor"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="thelandria-row__main">
+            <div class="thelandria-row__title-line">
+              <span class="thelandria-row__title">{MEGAN_HEROINE_ENTRY.name}</span>
+              <span class="pill pill-moss">{MEGAN_HEROINE_ENTRY.role}</span>
+            </div>
+            <p class="thelandria-row__sub">{MEGAN_HEROINE_ENTRY.summary} →</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="thelandria-global-cast">
+      {GLOBAL_LINKED_CAST.map((c) => (
+        <a class="thelandria-global-card" href={c.href}>
+          <img src={resolve(c.img)} alt={`${c.name} profile portrait`} loading="lazy" decoding="async" />
+          <div>
+            <strong>{c.name}</strong>
+            <span>{c.role} · Full Profile →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="thelandria-index-list" style="margin-top: 1rem;">
+      {otherCast.map((member, idx) => (
+        <a class:list={['thelandria-row', member.data.face && 'thelandria-row--with-face']} href={`/rpg/thelandria/cast/${member.id}/`}>
+          {member.data.face ? (
+            <div class="thelandria-row__face">
+              <img
+                src={resolve(member.data.face)}
+                alt={`${member.data.name} portrait`}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ) : (
+            <span class="thelandria-row__num">{String(idx + 1).padStart(2, '0')}</span>
+          )}
+          <div class="thelandria-row__main">
+            <div class="thelandria-row__title-line">
+              <span class="thelandria-row__title">{member.data.name}</span>
+              <span class="pill">{member.data.role}</span>
+            </div>
+            <p class="thelandria-row__sub">{member.data.summary}</p>
+          </div>
+          <div class="thelandria-row__meta">
+            <span>Dossier →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="band thelandria-arc-section" id="dromia">
+    <SectionHead
+      num={String(dromiaSectionNum).padStart(2, '0')}
+      title="Dromia — PBEM Variant"
+      meta={`${dromiaEntries.length} archived texts & dossiers`}
+    />
+    <p class="thelandria-arc-desc">
+      The play-by-email variant of Thelandria — collecting the 1998 main AD&amp;D 2e story thread (plus rewrite draft and 7 cast dossiers), Myra&rsquo;s separate campaign (with 1999 art), and the surviving 3.5e Elan sheets from the lost Yahoo Groups run.
+    </p>
+    <div class="thelandria-fiap-card">
+      <a class="thelandria-fiap-link" href="/rpg/dromia/">
+        <div class="thelandria-fiap-link__body">
+          <div class="thelandria-row__title-line" style="margin-bottom: 0.45rem;">
+            <span class="pill pill-moss">PBEM Variant · 1998–2005</span>
+            <span class="pill">3 separate runs</span>
+          </div>
+          <h3 class="feature-card-title" style="margin: 0 0 0.35rem;">Open Dromia Archive</h3>
+          <p class="card-summary" style="margin: 0;">
+            Wong Cai, Dawn, Kenzo, Dew, Ghost, Chloe, Solin, Syn, Myra (Swamp of the Dead), Yen Masuri, and Navitas Soulburn.
+          </p>
+        </div>
+        <span class="btn btn-primary btn-sm">Explore Dromia →</span>
+      </a>
+    </div>
+  </section>
+
+  <p class="thelandria-summary-note">
+    {campaignEntries.length} main/related Thelandria chapters + {fiapEntries.length} side-story compilation + {cast.length} extracted cast dossiers + the Dromia PBEM archive.
+  </p>
+</BaseLayout>
+
+<style>
+  .thelandria-jump-links a:hover,
+  .thelandria-jump-links a:focus-visible {
+    border-color: var(--gold);
+    color: var(--text);
+    background: var(--gold-soft);
+  }
+
+  .thelandria-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .thelandria-intro p {
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .thelandria-intro__note {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .thelandria-arc-section {
+    padding-top: 1.5rem;
+  }
+
+  .thelandria-arc-desc {
+    color: var(--muted);
+    max-width: 68ch;
+    margin: -0.6rem 0 1rem;
+    line-height: 1.6;
+  }
+
+  .thelandria-index-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .thelandria-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: 0.75rem 1.15rem;
+    align-items: start;
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    transition: background-color 140ms ease;
+  }
+
+  .thelandria-row:last-child {
+    border-bottom: 0;
+  }
+
+  .thelandria-row:hover,
+  .thelandria-row:focus-visible {
+    background: color-mix(in srgb, var(--gold) 7%, transparent);
+  }
+
+  .thelandria-row__num {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
+    color: var(--gold);
+    padding-top: 0.18rem;
+  }
+
+  .thelandria-row__main {
+    min-width: 0;
+  }
+
+  .thelandria-row__title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .thelandria-row__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .thelandria-row__sub {
+    margin: 0.25rem 0 0;
+    color: var(--text-soft, var(--muted));
+    font-size: 0.92rem;
+    line-height: 1.48;
+  }
+
+  .thelandria-row__authors {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .thelandria-row__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    font-size: 0.82rem;
+    color: var(--text);
+    white-space: nowrap;
+    padding-top: 0.15rem;
+  }
+
+  .thelandria-row__words {
+    color: var(--muted);
+    font-size: 0.76rem;
+  }
+
+  .thelandria-fiap-card {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .thelandria-fiap-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.35rem 1.45rem;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .thelandria-fiap-link__body {
+    flex: 1 1 360px;
+    min-width: 0;
+  }
+
+  .thelandria-fiap-link:hover,
+  .thelandria-fiap-link:focus-visible {
+    background: color-mix(in srgb, var(--gold) 6%, transparent);
+  }
+
+  .thelandria-summary-note {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .thelandria-cast-feature {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: start;
+  }
+
+  .thelandria-art-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .thelandria-group-art {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  .thelandria-group-art img {
+    width: 100%;
+    display: block;
+  }
+
+  .thelandria-group-art figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding: 0.65rem 0.85rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.86rem;
+  }
+
+  .thelandria-group-art figcaption span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .thelandria-row--with-face {
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    padding: 0.8rem 1rem;
+  }
+
+  .thelandria-row__face {
+    width: 60px;
+    aspect-ratio: 1 / 1;
+    border-radius: calc(var(--radius-sm) - 2px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #141216;
+  }
+
+  .thelandria-row__face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .thelandria-global-cast {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 1rem;
+  }
+
+  .thelandria-global-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .thelandria-global-card:hover,
+  .thelandria-global-card:focus-visible {
+    border-color: var(--gold);
+    background: color-mix(in srgb, var(--gold) 6%, transparent);
+  }
+
+  .thelandria-global-card img {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    object-position: center 15%;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .thelandria-global-card strong {
+    display: block;
+    font-size: 0.94rem;
+  }
+
+  .thelandria-global-card span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 0.1rem;
+  }
+
+  @media (max-width: 860px) {
+    .thelandria-cast-feature {
+      grid-template-columns: 1fr;
+    }
+
+    .thelandria-group-art {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+
+  .fiap-chibi-strip {
+    margin-top: 1.15rem;
+  }
+
+  .fiap-chibi-strip__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .fiap-chibi-strip__hint {
+    font-size: 0.66rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--muted);
+  }
+
+  .fiap-chibi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .fiap-chibi-card {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+
+  .fiap-chibi-card:hover,
+  .fiap-chibi-card:focus-visible {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .fiap-chibi-card__img {
+    aspect-ratio: 16 / 10;
+    background: #ffffff;
+    padding: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fiap-chibi-card__img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .fiap-chibi-card figcaption {
+    padding: 0.35rem 0.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.7rem;
+    color: var(--text-soft);
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    .thelandria-global-cast {
+      grid-template-columns: 1fr;
+    }
+
+    .fiap-chibi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .thelandria-row {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .thelandria-row__meta {
+      grid-column: 2;
+      flex-direction: row;
+      gap: 0.65rem;
+      align-items: center;
+      margin-top: -0.25rem;
+    }
+  }
+</style>

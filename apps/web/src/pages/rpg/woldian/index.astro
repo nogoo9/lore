@@ -1,0 +1,643 @@
+---
+import { getCollection } from 'astro:content';
+import { countWords, estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CampaignHero from '../../../components/CampaignHero.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import { resolveMedia as resolve } from '../../../lib/media';
+
+const entries = (await getCollection('woldian')).sort((a, b) => a.data.order - b.data.order);
+const uncharted = entries.filter((e) => e.data.group === 'uncharted');
+const otherWold = entries.filter((e) => e.data.group === 'other');
+
+const FACE_THUMB_BY_ID: Record<string, string> = {
+  '01-anrete-nanoc': 'rpg/woldian/anrete-nanoc-face-v10.webp',
+  '02-eater-of-the-nuts': 'rpg/woldian/eater-of-the-nuts-face-v2.webp',
+  '03-broom': 'rpg/woldian/broom-face-v2.webp',
+};
+---
+
+<BaseLayout
+  title="Woldian Games — RPG Archive"
+  description="Mid-2000s to early-2010s play-by-post characters and stories from Woldian Games (The Wold), led by Anrete Nanoc in the Uncharted Lands."
+>
+  <div
+    class="wold-theme-backdrop"
+    aria-hidden="true"
+    style={`background-image: linear-gradient(180deg, rgba(16, 12, 9, 0.34) 0%, rgba(20, 15, 11, 0.44) 52%, rgba(15, 11, 8, 0.62) 100%), url('${resolve('rpg/woldian/wold-backdrop-v1.webp')}');`}
+  ></div>
+
+  <div class="wold-page-shell">
+  <CampaignHero
+    campaignId="woldian"
+    meta="D&D 3.5e / Pathfinder · The Wold"
+    title="Woldian Games"
+    accentColor="var(--wold-amber)"
+  >
+    <svg slot="emblem" viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="1.35" opacity="0.6" />
+      <polygon points="24,4 28,20 44,24 28,28 24,44 20,28 4,24 20,20" stroke="currentColor" stroke-width="1.45" opacity="0.92" />
+      <circle cx="24" cy="24" r="3" fill="currentColor" opacity="0.9" />
+    </svg>
+    Play-by-post characters and backstories from the mid-2000s to early-2010s — led by Anrete Nanoc in the <em>Uncharted Lands</em>.
+  </CampaignHero>
+
+  <nav class="campaign-subnav woldian-local-nav" aria-label="On this page">
+    <div class="campaign-subnav__links woldian-jump-links">
+      <a class="campaign-subnav__pill" href="#intro">01 Intro</a>
+      <a class="campaign-subnav__pill" href="#uncharted">02 Uncharted Lands</a>
+      <a class="campaign-subnav__pill" href="#other">03 Other Campaigns</a>
+      <a class="campaign-subnav__pill" href="#concept-art">04 Artwork</a>
+      <a class="campaign-subnav__pill" href="#maps">05 Maps</a>
+    </div>
+  </nav>
+
+  <section class="band" id="intro" style="padding-top: 0;">
+    <SectionHead num="01" title="About Woldian Games" />
+    <div class="info-panel woldian-intro">
+      <p>
+        From a scarred street orphan riding a stolen steppe pony named Copper across the <em>Uncharted Lands</em>, to a ten-foot albino minotaur monk hauling a fossilised log through <em>The Silk Tapestry</em>, to a shy dwarf librarian swatting giant rats with his tattered broom in <em>Crescent Trading</em> — these sheets capture years of characters built across Woldian play-by-post campaigns, alongside runs in <em>Cinnamon Valley</em>.
+      </p>
+      <p class="woldian-intro__note">
+        <strong>Author&rsquo;s Note:</strong> Played on and off from the mid-2000s to the early 2010s. Original character sheets and backstories are preserved as written.
+      </p>
+    </div>
+
+    <div class="campaign-context-grid">
+      <div class="info-panel campaign-context-card">
+        <p class="eyebrow">About the Club · The Wold</p>
+        <p>
+          <em>The Wold</em> began in 1985 as a homegrown Texas D&amp;D campaign by Jerry Phelps (<em>Gericko</em>) and moved online in 1996–1997, growing into one of the longest-running <a class="campaign-inline-link" href="https://en.wikipedia.org/wiki/Play-by-post_role-playing_game" target="_blank" rel="noopener noreferrer">play-by-post</a> communities on the web.
+        </p>
+        <p>
+          Built around a shared setting wiki (<em>Woldipedia</em>) and family-friendly Good-aligned play, it transitioned from D&amp;D 3.5e to Pathfinder in 2011 and later modern D&amp;D — running multi-year <em>Career Games</em> alongside shorter <em>Tapestry</em> adventures.
+        </p>
+        <div class="campaign-context-card__links">
+          <a
+            class="btn btn-sm wold-official-btn"
+            href="https://www.woldiangames.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official Woldian Games Website ↗
+          </a>
+        </div>
+      </div>
+      <div class="info-panel campaign-context-card">
+        <p class="eyebrow">Main Campaign · Uncharted Lands</p>
+        <p>
+          Launching in April 2008 from Floating City&rsquo;s Fence Level docks under Co-DMs <strong>Bob &amp; Carla Watt</strong>, <strong>Anrete Nanoc</strong> signed on with The Stonehelm Mining Corp. to settle <strong>Bryn Baraz</strong> on the forbidden Continent of Yrth.
+        </p>
+        <p>
+          Starting party alongside Anrete: <strong>Jet</strong> (Buzz White), <strong>Mikal</strong> (Codi), <strong>Alexi</strong> (Jonathan Tarry), <strong>Caelnin</strong> (Josh Borja), <strong>Beren</strong> (Lyle Allred), and <strong>Fatine</strong> (Matthew Carucci).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="uncharted">
+    <SectionHead
+      num="02"
+      title="Uncharted Lands"
+      meta="Primary campaign · D&D 3.5e → Pathfinder"
+    />
+    <div class="woldian-index-list">
+      {uncharted.map((entry, idx) => {
+        const readMin = estimateReadingMinutes(entry.body ?? '');
+        const words = countWords(entry.body ?? '');
+        const thumb = FACE_THUMB_BY_ID[entry.id] ?? entry.data.cover?.replace(/\.webp$/, '-thumb.webp');
+        return (
+          <a class:list={['woldian-row', thumb && 'woldian-row--with-portrait']} href={`/rpg/woldian/${entry.id}/`}>
+            <span class="woldian-row__num">{String(idx + 1).padStart(2, '0')}</span>
+            {thumb && (
+              <div class="woldian-row__portrait">
+                <img
+                  src={resolve(thumb)}
+                  alt={`${entry.data.title} facial portrait`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+            <div class="woldian-row__main">
+              <div class="woldian-row__title-line">
+                <span class="woldian-row__title">{entry.data.title}</span>
+                <span class="pill pill-gold">{entry.data.system}</span>
+              </div>
+              <p class="woldian-row__sub">{entry.data.subtitle}</p>
+              <p class="woldian-row__desc">{entry.data.summary}</p>
+            </div>
+            <div class="woldian-row__meta">
+              <span>{readMin} min</span>
+              <span class="woldian-row__words">{words.toLocaleString()}w</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="band" id="other">
+    <SectionHead
+      num="03"
+      title="Other Woldian Campaigns"
+      meta={`${otherWold.length} character dossiers`}
+    />
+    <div class="woldian-index-list">
+      {otherWold.map((entry, idx) => {
+        const readMin = estimateReadingMinutes(entry.body ?? '');
+        const words = countWords(entry.body ?? '');
+        const thumb = FACE_THUMB_BY_ID[entry.id] ?? entry.data.cover?.replace(/\.webp$/, '-thumb.webp');
+        return (
+          <a class:list={['woldian-row', thumb && 'woldian-row--with-portrait']} href={`/rpg/woldian/${entry.id}/`}>
+            <span class="woldian-row__num">{String(idx + 1).padStart(2, '0')}</span>
+            {thumb && (
+              <div class="woldian-row__portrait">
+                <img
+                  src={resolve(thumb)}
+                  alt={`${entry.data.title} facial portrait`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+            <div class="woldian-row__main">
+              <div class="woldian-row__title-line">
+                <span class="woldian-row__title">{entry.data.title}</span>
+                <span class="pill">{entry.data.campaign}</span>
+                <span class="pill pill-moss">{entry.data.system}</span>
+              </div>
+              <p class="woldian-row__sub">{entry.data.subtitle}</p>
+              <p class="woldian-row__desc">{entry.data.summary}</p>
+            </div>
+            <div class="woldian-row__meta">
+              <span>{readMin} min</span>
+              <span class="woldian-row__words">{words.toLocaleString()}w</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+    <p class="woldian-section-note" style="margin-top: 0.9rem; margin-bottom: 0;">
+      <strong>Cinnamon Valley (Game 9 · DMs Bob &amp; Carla Watt):</strong> A farming valley in the Windborne Hills near Magpie Crossing and Strongwind Castle, where <strong>Villemus Bralfah</strong> joined the party in April 2005 alongside arcs touching the Dread lands. Regional and combat maps sit in <a href="#maps" style="color: var(--wold-amber);">Maps</a> below.
+    </p>
+  </section>
+
+  <section class="band" id="concept-art">
+    <SectionHead
+      num="04"
+      title="Artwork"
+      meta="3 character posters · aged-parchment ink & watercolor"
+    />
+    <div class="woldian-poster-row">
+      <figure
+        class="woldian-art-card"
+        data-lightbox-src={resolve('rpg/woldian/anrete-nanoc-poster-v10.webp')}
+        data-lightbox-title="Anrete Nanoc — Character Poster"
+        data-lightbox-caption="Final 3/4 pencil and washed-out watercolor poster based on eterna2's 19 July 2008 concept sketch — spiked circlet, scarred 3/4 gaze, billowing sandy-ochre leopard-fur cloak, original craggy skull belt buckle in weathered dark iron, 3 javelins, and a sweeping dual-headed spiky chain (horned iron skull flail with forward snout spike to upward diamond spear-blade) against the windswept steppes, Bryn Baraz smoke haze, and archaic burial mound ruins."
+      >
+        <div class="woldian-art-card__img">
+          <img
+            src={resolve('rpg/woldian/anrete-nanoc-poster-v10-thumb.webp')}
+            alt="Anrete Nanoc final character poster"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>
+          <strong>Anrete Nanoc</strong>
+          <span>
+            <a href="/gallery/archival-originals/" style="color: var(--gold);">2008 Sketch →</a>
+          </span>
+        </figcaption>
+      </figure>
+      <figure
+        class="woldian-art-card"
+        data-lightbox-src={resolve('rpg/woldian/eater-of-the-nuts-poster-v2.webp')}
+        data-lightbox-title="Eater of the Nuts — Character Poster"
+        data-lightbox-caption="Gaunt 10-foot albino minotaur monk of The Silk Tapestry in graphite and light washed-out watercolor — pale ivory fur, pinkish eyes, feather-and-bone adornments, flint javelins, bare cloven hooves, and clean-ended fossilized log atop a misty crag."
+      >
+        <div class="woldian-art-card__img">
+          <img
+            src={resolve('rpg/woldian/eater-of-the-nuts-poster-v2-thumb.webp')}
+            alt="Eater of the Nuts albino minotaur monk character poster"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>
+          <strong>Eater of the Nuts</strong>
+          <span>
+            <a href="/rpg/woldian/02-eater-of-the-nuts/" style="color: var(--gold);">Dossier →</a>
+          </span>
+        </figcaption>
+      </figure>
+      <figure
+        class="woldian-art-card"
+        data-lightbox-src={resolve('rpg/woldian/broom-poster-v2.webp')}
+        data-lightbox-title="Broom — Character Poster"
+        data-lightbox-caption="Quiet, bookish dwarf monk and librarian of Crescent Trading in raw pencil and washed-out watercolor — curly dark hair, sparse wispy whiskers, humble belted tunic, coiled leather sling, and his rat-gnawed broom in a misty cobblestone alley."
+      >
+        <div class="woldian-art-card__img">
+          <img
+            src={resolve('rpg/woldian/broom-poster-v2-thumb.webp')}
+            alt="Broom dwarf monk librarian character poster"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>
+          <strong>Broom</strong>
+          <span>
+            <a href="/rpg/woldian/03-broom/" style="color: var(--gold);">Story &amp; Sheet →</a>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="maps">
+    <SectionHead
+      num="05"
+      title="Cinnamon Valley Maps"
+      meta="2 maps · regional geography & tactical combat grid"
+    />
+    <div class="woldian-map-row">
+      <figure
+        class="woldian-art-card"
+        data-lightbox-src={resolve('rpg/woldian/cinnamon-valley-map-v1.webp')}
+        data-lightbox-title="Cinnamon Valley — Regional Map"
+        data-lightbox-caption="Regional overview of Cinnamon Valley in the Windborne Hills showing Witchspawn, Jarlwolf, Pillar of Cnut, Menydale, Magpie Crossing, Strongwind Castle, Culverwood, and the border of The Dread."
+      >
+        <div class="woldian-map-card__img">
+          <img
+            src={resolve('rpg/woldian/cinnamon-valley-map-v1-thumb.webp')}
+            alt="Regional map of Cinnamon Valley showing Strongwind Castle, Magpie Crossing, and Culverwood"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>
+          <strong>Cinnamon Valley</strong>
+          <span>Regional Map</span>
+        </figcaption>
+      </figure>
+      <figure
+        class="woldian-art-card"
+        data-lightbox-src={resolve('rpg/woldian/cinnamon-valley-dark-prophecy-v1.webp')}
+        data-lightbox-title="Dark Prophecy — Combat Grid"
+        data-lightbox-caption="Cinnamon Valley tactical encounter grid featuring Ashira, Buskins, Belkior, Corrin, Flea, Grymash, Toros, and Villemus along the riverbank."
+      >
+        <div class="woldian-map-card__img woldian-map-card__img--grid">
+          <img
+            src={resolve('rpg/woldian/cinnamon-valley-dark-prophecy-v1-thumb.webp')}
+            alt="Dark Prophecy tactical combat grid for Cinnamon Valley featuring Villemus and party"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>
+          <strong>Dark Prophecy</strong>
+          <span>Combat Grid</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  </div>
+</BaseLayout>
+
+<style>
+  :global(body:has(.wold-theme-backdrop)) {
+    background: transparent;
+  }
+
+  .wold-theme-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #14100d;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .wold-page-shell {
+    --wold-amber: #e2a246;
+    --wold-crimson: #a23228;
+    --wold-steel: #929ca6;
+    --wold-oak: rgba(20, 15, 12, 0.80);
+    --wold-border: rgba(226, 162, 70, 0.34);
+    position: relative;
+    z-index: 1;
+  }
+
+  .wold-page-shell :global(.campaign-hero h1) {
+    color: #f6e9d5;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.68), 0 0 1px rgba(226, 162, 70, 0.45);
+  }
+
+  .wold-page-shell :global(.section-head) {
+    border-bottom-color: rgba(226, 162, 70, 0.28);
+  }
+
+  .wold-page-shell :global(.section-num) {
+    color: var(--wold-amber);
+  }
+
+  .wold-page-shell :global(.info-panel) {
+    background: var(--wold-oak);
+    border-color: var(--wold-border);
+    border-top: 1px solid rgba(226, 162, 70, 0.42);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  }
+
+  .wold-official-btn {
+    border-color: rgba(226, 162, 70, 0.56);
+    color: #f8ebd6;
+    background: linear-gradient(180deg, rgba(162, 50, 40, 0.68), rgba(108, 30, 24, 0.88));
+  }
+
+  .wold-official-btn:hover,
+  .wold-official-btn:focus-visible {
+    border-color: var(--wold-amber);
+    color: #fff6e6;
+    background: linear-gradient(180deg, rgba(196, 118, 36, 0.72), rgba(138, 66, 20, 0.90));
+  }
+
+  .wold-page-shell .woldian-local-nav {
+    --campaign-subnav-bg: var(--wold-oak);
+    --campaign-subnav-border: var(--wold-border);
+    backdrop-filter: blur(6px);
+  }
+
+  .woldian-jump-links a:hover,
+  .woldian-jump-links a:focus-visible {
+    border-color: var(--wold-amber);
+    color: #f8ebd6;
+    background: linear-gradient(180deg, rgba(162, 50, 40, 0.50), rgba(92, 28, 22, 0.72));
+  }
+
+  .woldian-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-left: 3px solid var(--wold-crimson);
+  }
+
+  .woldian-intro p {
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .woldian-intro__note {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .woldian-index-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--wold-border);
+    border-top: 1px solid rgba(226, 162, 70, 0.42);
+    border-radius: var(--radius);
+    background: var(--wold-oak);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+    overflow: hidden;
+  }
+
+  .woldian-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: 0.75rem 1.15rem;
+    align-items: start;
+    padding: 1.05rem 1.25rem;
+    text-decoration: none;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    transition: background-color 140ms ease;
+  }
+
+  .woldian-row:hover,
+  .woldian-row:focus-visible {
+    background: rgba(162, 50, 40, 0.22);
+  }
+
+  .woldian-row--with-portrait {
+    grid-template-columns: 2.2rem 72px minmax(0, 1fr) auto;
+  }
+
+  .woldian-row__portrait {
+    aspect-ratio: 1 / 1;
+    width: 72px;
+    border-radius: calc(var(--radius-sm) - 2px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #141216;
+  }
+
+  .woldian-row__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+  }
+
+  .woldian-row:last-child {
+    border-bottom: 0;
+  }
+
+  .woldian-row__num {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--wold-amber);
+    padding-top: 0.16rem;
+  }
+
+  .woldian-row__main {
+    min-width: 0;
+  }
+
+  .woldian-row__title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .woldian-row__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .woldian-row__sub {
+    margin: 0.22rem 0 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .woldian-row__desc {
+    margin: 0.35rem 0 0;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .woldian-row__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .woldian-row__words {
+    opacity: 0.72;
+  }
+
+  .woldian-section-note {
+    margin: -0.5rem 0 1rem;
+    max-width: 70ch;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .woldian-poster-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .woldian-map-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .woldian-map-card__img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #171411;
+  }
+
+  .woldian-map-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .woldian-map-card__img--grid {
+    background: #f8f6f2;
+  }
+
+  .woldian-map-card__img--grid img {
+    object-fit: contain;
+    padding: 0.4rem;
+  }
+
+  .woldian-art-card {
+    margin: 0;
+    border: 1px solid var(--wold-border);
+    border-top: 1px solid rgba(226, 162, 70, 0.42);
+    border-radius: var(--radius);
+    background: var(--wold-oak);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+
+  .woldian-art-card:hover,
+  .woldian-art-card:focus-visible {
+    border-color: var(--wold-amber);
+    transform: translateY(-2px);
+  }
+
+  .woldian-art-card__img {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #171411;
+  }
+
+  .woldian-art-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    display: block;
+  }
+
+  .woldian-art-card figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.85rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+
+  .woldian-art-card figcaption span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .woldian-art-card figcaption a {
+    text-decoration: none;
+  }
+
+  .woldian-art-card figcaption a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 760px) {
+    .woldian-poster-row,
+    .woldian-map-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .woldian-row {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .woldian-row--with-portrait {
+      grid-template-columns: 2rem 58px minmax(0, 1fr);
+    }
+
+    .woldian-row__portrait {
+      width: 58px;
+    }
+
+    .woldian-row__meta {
+      grid-column: 2;
+      flex-direction: row;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .woldian-row--with-portrait .woldian-row__meta {
+      grid-column: 3;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .woldian-poster-row,
+    .woldian-map-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -18,8 +18,11 @@ const conceptArtVariantSchema = z.object({
 });
 
 const conceptArtSchema = pageSchema.extend({
-  kind: z.enum(['turnaround', 'artwork', 'wallpaper']).optional(),
+  kind: z.enum(['turnaround', 'artwork', 'wallpaper', 'original']).optional(),
+  group: z.string().optional(),
   aspect: z.string().optional(),
+  objectPosition: z.string().optional(),
+  fit: z.enum(['cover', 'contain']).optional(),
   variants: z.array(conceptArtVariantSchema).optional(),
   variantLayout: z.enum(['compare', 'series']).optional(),
   storyHref: z.string().optional(),
@@ -246,6 +249,92 @@ const thelandria = defineCollection({
   }),
 });
 
+const thelandriaCast = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/thelandria-cast' }),
+  schema: z.object({
+    name: z.string(),
+    subtitle: z.string(),
+    order: z.number().int(),
+    role: z.string(),
+    group: z.enum(['heroines', 'party', 'supporting']).default('party'),
+    face: z.string().optional(),
+    poster: z.string().optional(),
+    posterThumb: z.string().optional(),
+    posterAlt: z.string().optional(),
+    originals: z
+      .array(
+        z.object({
+          src: z.string(),
+          label: z.string(),
+          caption: z.string().optional(),
+          objectPosition: z.string().optional(),
+          fit: z.enum(['cover', 'contain']).optional(),
+        }),
+      )
+      .default([]),
+    summary: z.string(),
+    chapters: z.array(z.string()).default([]),
+    note: z.string().optional(),
+  }),
+});
+
+const l5r = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/l5r' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    order: z.number().int(),
+    kind: z.enum(['Short Story', 'Character Sheet']).default('Short Story'),
+    authors: z.array(z.string()).default([]),
+    date: z.string().optional(),
+    year: z.number().int().optional(),
+    clan: z.string().optional(),
+    source: z.string(),
+    summary: z.string(),
+    note: z.string().optional(),
+    relatedPoemSlug: z.string().optional(),
+    cover: z.string().optional(),
+    coverAlt: z.string().default(''),
+  }),
+});
+
+const woldian = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/woldian' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    order: z.number().int(),
+    group: z.enum(['uncharted', 'other']).default('other'),
+    campaign: z.string(),
+    system: z.string(),
+    kind: z.enum(['Character Sheet', 'Story & Sheet', 'Campaign Notes']).default('Character Sheet'),
+    date: z.string().optional(),
+    source: z.string(),
+    summary: z.string(),
+    note: z.string().optional(),
+    cover: z.string().optional(),
+    coverAlt: z.string().default(''),
+  }),
+});
+
+const dromia = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/dromia' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    order: z.number().int(),
+    group: z.enum(['stories', 'drafts', 'characters']).default('stories'),
+    kind: z.enum(['PBEM Thread', 'Side Vignette', 'Alternate Draft', 'Character Sheet', 'Character Dossier']).default('PBEM Thread'),
+    system: z.string().optional(),
+    date: z.string().optional(),
+    source: z.string(),
+    summary: z.string(),
+    note: z.string().optional(),
+    cover: z.string().optional(),
+    coverAlt: z.string().default(''),
+  }),
+});
+
 const films = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/films' }),
   schema: z.object({
@@ -317,4 +406,4 @@ const scripts = defineCollection({
   }),
 });
 
-export const collections = { novels, fiction, thelandria, poems, characters, lore, films, blog, scripts };
+export const collections = { novels, fiction, thelandria, thelandriaCast, l5r, woldian, dromia, poems, characters, lore, films, blog, scripts };

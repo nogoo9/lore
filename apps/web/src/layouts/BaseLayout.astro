@@ -3,6 +3,7 @@ import { SITE_META, isRemoteMedia } from '@lore/shared';
 import Nav from '../components/Nav.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { MEDIA_BASE_URL } from '../lib/media';
+import { CAMPAIGNS } from '../lib/campaigns';
 import '../styles/global.css';
 
 interface Props {
@@ -43,32 +44,73 @@ const modeLabel = isRemoteMedia(MEDIA_BASE_URL) ? 'Cloudflare R2' : 'Local Archi
     </main>
     <footer class="site-footer">
       <div class="footer-inner">
-        <div>
-          <strong style="font-family: var(--font-serif); letter-spacing: 0.08em; color: var(--text);">
-            {SITE_META.title.toUpperCase()}
-          </strong>
-          <span>
-            {' '}· {SITE_META.author} · Art &amp; lore:{' '}
-            <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer" style="color: var(--gold);">
-              CC BY-NC-ND 4.0
-            </a>
-            {' '}· Code:{' '}
-            <a href="https://github.com/nogoo9/lore/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
-              MIT
-            </a>
-            {' '}· {modeLabel}
-          </span>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-brand__mark" href="/">{SITE_META.title}</a>
+            <p class="footer-brand__tagline">{SITE_META.tagline}</p>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer">
+            <div class="footer-col">
+              <h2 class="footer-col__heading">Read</h2>
+              <a href="/novels/">Novels</a>
+              <a href="/fiction/">Fiction</a>
+              <a href="/poems/">Poems</a>
+            </div>
+
+            <div class="footer-col">
+              <h2 class="footer-col__heading">World</h2>
+              <a href="/characters/">Characters</a>
+              <a href="/world/">World Codex</a>
+              <a href="/lab/">3D Lab</a>
+            </div>
+
+            <div class="footer-col">
+              <h2 class="footer-col__heading">Campaigns</h2>
+              {CAMPAIGNS.map((c) => (
+                <a href={c.href} aria-label={c.shortLabel !== c.label ? c.label : undefined}>
+                  {c.shortLabel}
+                </a>
+              ))}
+            </div>
+
+            <div class="footer-col">
+              <h2 class="footer-col__heading">Explore</h2>
+              <a href="/films/">Films</a>
+              <a href="https://www.youtube.com/channel/UCqRfWyUUi3erIbMPmhg7_0g" target="_blank" rel="noopener noreferrer" aria-label="YouTube — TechnicallyArt">
+                YouTube ↗
+              </a>
+              <a href="/gallery/">Gallery</a>
+              <a href="/blog/">Blog</a>
+              <a href="https://discord.com/users/494843755728207873" target="_blank" rel="noopener noreferrer">
+                Discord ↗
+              </a>
+            </div>
+          </nav>
         </div>
-        <div class="footer-links">
-          <a href="/novels/">Graphic Novels</a>
-          <a href="/fiction/">Fiction</a>
-          <a href="/poems/">Poems</a>
-          <a href="/characters/">Characters</a>
-          <a href="/world/">World Lore</a>
-          <a href="/films/">Short Films</a>
-          <a href="/gallery/">Gallery</a>
-          <a href="/blog/">Blog &amp; About</a>
-          <a href="/lab/">3D Lab</a>
+
+        <div class="footer-colophon">
+          <p class="footer-colophon__legal">
+            <span>© {SITE_META.author}</span>
+            <span>
+              Art &amp; lore:{' '}
+              <a
+                href="https://creativecommons.org/licenses/by-nc-nd/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-link--accent"
+              >
+                CC BY-NC-ND 4.0
+              </a>
+            </span>
+            <span>
+              Code:{' '}
+              <a href="https://github.com/nogoo9/lore/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
+                MIT
+              </a>
+            </span>
+          </p>
+          <span class="footer-colophon__mode">{modeLabel}</span>
         </div>
       </div>
     </footer>

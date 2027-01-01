@@ -1,0 +1,385 @@
+---
+import { CAMPAIGNS } from '../lib/campaigns';
+
+interface Props {
+  meta: string;
+  title: string;
+  accentColor?: string;
+  campaignId?: string;
+  bannerSrc?: string;
+  bannerAlt?: string;
+}
+
+const {
+  meta,
+  title,
+  accentColor = 'var(--gold)',
+  campaignId,
+  bannerSrc,
+  bannerAlt = '',
+} = Astro.props;
+
+const idx = campaignId ? CAMPAIGNS.findIndex((c) => c.id === campaignId) : -1;
+const hasSiblings = idx >= 0 && CAMPAIGNS.length > 1;
+const prevCampaign = hasSiblings ? CAMPAIGNS[(idx - 1 + CAMPAIGNS.length) % CAMPAIGNS.length] : null;
+const nextCampaign = hasSiblings ? CAMPAIGNS[(idx + 1) % CAMPAIGNS.length] : null;
+---
+
+<section
+  class:list={[
+    'page-hero',
+    'campaign-hero',
+    !hasSiblings && 'campaign-hero--solo',
+    bannerSrc ? 'campaign-hero--has-banner' : 'campaign-hero--vignette',
+  ]}
+  style={`--campaign-accent: ${accentColor};`}
+>
+  {bannerSrc && (
+    <img
+      class="campaign-hero__banner"
+      src={bannerSrc}
+      alt={bannerAlt}
+      aria-hidden={bannerAlt ? undefined : 'true'}
+      loading="eager"
+      decoding="async"
+    />
+  )}
+
+  {prevCampaign && (
+    <a
+      class="campaign-hero__edge campaign-hero__edge--prev"
+      href={prevCampaign.href}
+      rel="prev"
+      data-campaign-nav-dir="prev"
+      aria-label={`Previous campaign: ${prevCampaign.label}`}
+      title={`Previous: ${prevCampaign.label}`}
+    >
+      <span class="campaign-hero__chevron" aria-hidden="true">‹</span>
+      <span class="campaign-hero__edge-label" aria-hidden="true">{prevCampaign.shortLabel}</span>
+    </a>
+  )}
+
+  <div class="campaign-hero__body">
+    <div class="campaign-hero__emblem" style={`color: ${accentColor};`} aria-hidden="true">
+      <slot name="emblem" />
+    </div>
+    <p class="eyebrow">
+      <span style={`color: ${accentColor};`}>Campaigns</span>
+      <span> · {meta}</span>
+    </p>
+    <h1>{title}</h1>
+    <p class="campaign-hero__desc">
+      <slot />
+    </p>
+  </div>
+
+  {nextCampaign && (
+    <a
+      class="campaign-hero__edge campaign-hero__edge--next"
+      href={nextCampaign.href}
+      rel="next"
+      data-campaign-nav-dir="next"
+      aria-label={`Next campaign: ${nextCampaign.label}`}
+      title={`Next: ${nextCampaign.label}`}
+    >
+      <span class="campaign-hero__edge-label" aria-hidden="true">{nextCampaign.shortLabel}</span>
+      <span class="campaign-hero__chevron" aria-hidden="true">›</span>
+    </a>
+  )}
+</section>
+
+<script>
+  const DIR_KEY = 'lore-campaign-nav-dir';
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-campaign-nav-dir]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const dir = link.dataset.campaignNavDir;
+      if (dir === 'prev' || dir === 'next') {
+        try {
+          sessionStorage.setItem(DIR_KEY, dir);
+        } catch {
+          // ignore storage errors in restricted contexts
+        }
+      }
+    });
+  });
+
+  type ViewTransitionLike = { types?: { add: (name: string) => void } };
+
+  window.addEventListener('pageswap', (event) => {
+    const vt = (event as Event & { viewTransition?: ViewTransitionLike }).viewTransition;
+    if (!vt?.types) return;
+    try {
+      const dir = sessionStorage.getItem(DIR_KEY);
+      if (dir === 'prev' || dir === 'next') {
+        vt.types.add(`campaign-${dir}`);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  });
+
+  window.addEventListener('pagereveal', (event) => {
+    const vt = (event as Event & { viewTransition?: ViewTransitionLike }).viewTransition;
+    let dir: string | null = null;
+    try {
+      dir = sessionStorage.getItem(DIR_KEY);
+      sessionStorage.removeItem(DIR_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    if (vt?.types && (dir === 'prev' || dir === 'next')) {
+      vt.types.add(`campaign-${dir}`);
+    }
+  });
+</script>
+
+<style>
+  .campaign-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(8rem, 12.5vw, 11rem) minmax(0, 1fr) clamp(8rem, 12.5vw, 11rem);
+    align-items: stretch;
+    min-height: 212px;
+    padding: 0;
+    margin-bottom: 1.25rem;
+    text-align: center;
+    overflow: hidden;
+    view-transition-name: campaign-hero;
+  }
+
+  .campaign-hero--solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .campaign-hero--vignette::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 70% 85% at 50% 48%,
+      rgba(8, 12, 11, 0.24) 0%,
+      transparent 74%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .campaign-hero--has-banner {
+    border: 1px solid color-mix(in srgb, var(--campaign-accent) 26%, var(--border));
+    border-radius: var(--radius);
+    background: #0c1012;
+  }
+
+  .campaign-hero--has-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 11, 14, 0.56) 0%,
+      rgba(8, 11, 14, 0.68) 55%,
+      rgba(8, 11, 14, 0.78) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .campaign-hero__banner {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .campaign-hero__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem 1.85rem;
+    min-width: 0;
+  }
+
+  .campaign-hero__emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    margin: 0 auto 0.65rem;
+    filter: drop-shadow(0 0 10px color-mix(in srgb, currentColor 28%, transparent));
+  }
+
+  .campaign-hero h1 {
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+
+  .campaign-hero__desc {
+    margin: 0.65rem auto 0;
+  }
+
+  .campaign-hero__edge {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 0.85rem;
+    color: color-mix(in srgb, var(--campaign-accent) 62%, var(--text));
+    opacity: 0.72;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    transition: opacity 160ms ease, color 160ms ease, background 180ms ease;
+  }
+
+  .campaign-hero__edge--prev {
+    justify-content: flex-start;
+    background: linear-gradient(90deg, transparent, transparent);
+  }
+
+  .campaign-hero__edge--next {
+    justify-content: flex-end;
+    background: linear-gradient(270deg, transparent, transparent);
+  }
+
+  .campaign-hero__chevron {
+    font-size: 2rem;
+    line-height: 1;
+    transform: translateY(-0.08rem);
+    transition: transform 160ms ease;
+  }
+
+  .campaign-hero__edge-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  .campaign-hero__edge:hover,
+  .campaign-hero__edge:focus-visible {
+    opacity: 1;
+    color: var(--campaign-accent);
+    outline: none;
+  }
+
+  .campaign-hero__edge--prev:hover,
+  .campaign-hero__edge--prev:focus-visible {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--campaign-accent) 12%, transparent) 0%,
+      transparent 100%
+    );
+  }
+
+  .campaign-hero__edge--next:hover,
+  .campaign-hero__edge--next:focus-visible {
+    background: linear-gradient(
+      270deg,
+      color-mix(in srgb, var(--campaign-accent) 12%, transparent) 0%,
+      transparent 100%
+    );
+  }
+
+  .campaign-hero__edge:focus-visible {
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--campaign-accent) 65%, transparent);
+  }
+
+  .campaign-hero__edge:hover .campaign-hero__edge-label,
+  .campaign-hero__edge:focus-visible .campaign-hero__edge-label {
+    opacity: 0.9;
+  }
+
+  .campaign-hero__edge--prev:hover .campaign-hero__chevron,
+  .campaign-hero__edge--prev:focus-visible .campaign-hero__chevron {
+    transform: translate(-4px, -0.08rem);
+  }
+
+  .campaign-hero__edge--next:hover .campaign-hero__chevron,
+  .campaign-hero__edge--next:focus-visible .campaign-hero__chevron {
+    transform: translate(4px, -0.08rem);
+  }
+
+  .campaign-hero__edge--prev:active .campaign-hero__chevron {
+    transform: translate(-7px, -0.08rem);
+  }
+
+  .campaign-hero__edge--next:active .campaign-hero__chevron {
+    transform: translate(7px, -0.08rem);
+  }
+
+  /* Tablet: narrower chevron-only wings */
+  @media (max-width: 900px) {
+    .campaign-hero {
+      grid-template-columns: clamp(3.25rem, 8vw, 5rem) minmax(0, 1fr) clamp(3.25rem, 8vw, 5rem);
+    }
+
+    .campaign-hero__edge {
+      justify-content: center;
+      padding: 0 0.5rem;
+    }
+
+    .campaign-hero__edge-label {
+      display: none;
+    }
+  }
+
+  /* Mobile: full-width hero + 50/50 bottom tap bar */
+  @media (max-width: 600px) {
+    .campaign-hero {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .campaign-hero__body {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      padding: 1.75rem 0.5rem 1.35rem;
+    }
+
+    .campaign-hero__edge {
+      grid-row: 2;
+      min-height: 46px;
+      padding: 0.65rem 0.85rem;
+      border-top: 1px solid color-mix(in srgb, var(--campaign-accent) 18%, var(--border));
+      opacity: 0.9;
+    }
+
+    .campaign-hero__edge--prev {
+      grid-column: 1;
+      justify-content: flex-start;
+      border-right: 1px solid color-mix(in srgb, var(--campaign-accent) 14%, var(--border));
+    }
+
+    .campaign-hero__edge--next {
+      grid-column: 2;
+      justify-content: flex-end;
+    }
+
+    .campaign-hero__chevron {
+      font-size: 1.35rem;
+      transform: translateY(-0.06rem);
+    }
+
+    .campaign-hero__edge-label {
+      display: inline;
+      opacity: 0.85;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .campaign-hero__edge,
+    .campaign-hero__chevron,
+    .campaign-hero__edge-label {
+      transition: none;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import { SITE_META } from '@lore/shared';
+import { CAMPAIGNS } from '../lib/campaigns';
 
 type NavLink = { href: string; label: string };
 type NavItem = NavLink | { label: string; children: NavLink[] };
@@ -21,6 +22,10 @@ const items: NavItem[] = [
       { href: '/world/', label: 'World Codex' },
       { href: '/lab/', label: '3D Lab' },
     ],
+  },
+  {
+    label: 'Campaigns',
+    children: CAMPAIGNS.map(({ href, label }) => ({ href, label })),
   },
   { href: '/films/', label: 'Films' },
   { href: '/gallery/', label: 'Gallery' },
