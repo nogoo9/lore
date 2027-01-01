@@ -1,14 +1,22 @@
 ---
+import { CAMPAIGNS } from '../lib/campaigns';
+
 interface Props {
   meta: string;
   title: string;
   accentColor?: string;
+  campaignId?: string;
 }
 
-const { meta, title, accentColor = 'var(--gold)' } = Astro.props;
+const { meta, title, accentColor = 'var(--gold)', campaignId } = Astro.props;
+
+const idx = campaignId ? CAMPAIGNS.findIndex((c) => c.id === campaignId) : -1;
+const hasSiblings = idx >= 0 && CAMPAIGNS.length > 1;
+const prevCampaign = hasSiblings ? CAMPAIGNS[(idx - 1 + CAMPAIGNS.length) % CAMPAIGNS.length] : null;
+const nextCampaign = hasSiblings ? CAMPAIGNS[(idx + 1) % CAMPAIGNS.length] : null;
 ---
 
-<section class="page-hero campaign-hero">
+<section class="page-hero campaign-hero" style={`--campaign-accent: ${accentColor};`}>
   <div class="campaign-hero__emblem" style={`color: ${accentColor};`} aria-hidden="true">
     <slot name="emblem" />
   </div>
@@ -16,7 +24,33 @@ const { meta, title, accentColor = 'var(--gold)' } = Astro.props;
     <span style={`color: ${accentColor};`}>Campaigns</span>
     <span> · {meta}</span>
   </p>
-  <h1>{title}</h1>
+  <div class="campaign-hero__title-row">
+    {prevCampaign ? (
+      <a
+        class="campaign-hero__arrow campaign-hero__arrow--prev"
+        href={prevCampaign.href}
+        aria-label={`Previous campaign: ${prevCampaign.label}`}
+        title={`Previous: ${prevCampaign.label}`}
+      >
+        <span aria-hidden="true">‹</span>
+      </a>
+    ) : hasSiblings ? (
+      <span class="campaign-hero__spacer" aria-hidden="true"></span>
+    ) : null}
+    <h1>{title}</h1>
+    {nextCampaign ? (
+      <a
+        class="campaign-hero__arrow campaign-hero__arrow--next"
+        href={nextCampaign.href}
+        aria-label={`Next campaign: ${nextCampaign.label}`}
+        title={`Next: ${nextCampaign.label}`}
+      >
+        <span aria-hidden="true">›</span>
+      </a>
+    ) : hasSiblings ? (
+      <span class="campaign-hero__spacer" aria-hidden="true"></span>
+    ) : null}
+  </div>
   <p class="campaign-hero__desc">
     <slot />
   </p>
@@ -35,11 +69,72 @@ const { meta, title, accentColor = 'var(--gold)' } = Astro.props;
     filter: drop-shadow(0 0 10px color-mix(in srgb, currentColor 28%, transparent));
   }
 
+  .campaign-hero__title-row {
+    display: inline-grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.9rem;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
   .campaign-hero h1 {
+    margin: 0;
     letter-spacing: 0.02em;
+  }
+
+  .campaign-hero__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--campaign-accent) 32%, transparent);
+    background: rgba(12, 14, 14, 0.35);
+    color: color-mix(in srgb, var(--campaign-accent) 82%, var(--text));
+    font-size: 1.55rem;
+    line-height: 1;
+    padding-bottom: 0.14rem;
+    transition: border-color 150ms ease, color 150ms ease, background 150ms ease, transform 150ms ease;
+  }
+
+  .campaign-hero__arrow:hover,
+  .campaign-hero__arrow:focus-visible {
+    border-color: var(--campaign-accent);
+    color: var(--campaign-accent);
+    background: color-mix(in srgb, var(--campaign-accent) 14%, transparent);
+  }
+
+  .campaign-hero__arrow--prev:hover,
+  .campaign-hero__arrow--prev:focus-visible {
+    transform: translateX(-2px);
+  }
+
+  .campaign-hero__arrow--next:hover,
+  .campaign-hero__arrow--next:focus-visible {
+    transform: translateX(2px);
+  }
+
+  .campaign-hero__spacer {
+    width: 2.35rem;
+    height: 2.35rem;
   }
 
   .campaign-hero__desc {
     margin-inline: auto;
+    margin-top: 0.65rem;
+  }
+
+  @media (max-width: 600px) {
+    .campaign-hero__title-row {
+      gap: 0.55rem;
+    }
+
+    .campaign-hero__arrow {
+      width: 2.5rem;
+      height: 2.5rem;
+      font-size: 1.45rem;
+    }
   }
 </style>
