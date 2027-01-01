@@ -119,9 +119,15 @@ const ownedEditions = [
         {stories.map((entry) => {
           const readMin = estimateReadingMinutes(entry.body ?? '');
           const words = countWords(entry.body ?? '');
+          const thumb = entry.data.cover?.replace(/\.webp$/, '-thumb.webp');
           return (
-            <a class="l5r-row" href={`/rpg/l5r/${entry.id}/`}>
+            <a class:list={['l5r-row', thumb && 'l5r-row--with-thumb']} href={`/rpg/l5r/${entry.id}/`}>
               <span class="l5r-row__num">{String(entry.data.order).padStart(2, '0')}</span>
+              {thumb && (
+                <div class="l5r-row__thumb">
+                  <img src={resolve(thumb)} alt={entry.data.coverAlt || entry.data.title} loading="lazy" decoding="async" />
+                </div>
+              )}
               <div class="l5r-row__main">
                 <div class="l5r-row__title-line">
                   <span class="l5r-row__title">{entry.data.title}</span>
@@ -150,10 +156,10 @@ const ownedEditions = [
     <section class="band">
       <SectionHead
         num="03"
-        title="Characters & Artwork"
-        meta={`${sheets.length} dossier · 3 posters & concept scan · 1 model sheet`}
+        title="Character Cast & Concept Studies"
+        meta="4 posters · 1 animation sheet · 1 original 2005 scan"
       />
-      <div class="grid-3 l5r-art-grid">
+      <div class="grid-4 l5r-art-grid">
         <figure
           class="l5r-art-card"
           data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-poster-v1.webp')}
@@ -165,7 +171,7 @@ const ownedEditions = [
           </div>
           <figcaption>
             <strong>Tamori Dudigong</strong>
-            <span>Character Poster · Dragon Clan</span>
+            <span>Dragon Clan · Shugenja</span>
           </figcaption>
         </figure>
         <figure
@@ -179,37 +185,65 @@ const ownedEditions = [
           </div>
           <figcaption>
             <strong>Mirumoto Mairu</strong>
-            <span>Character Poster · Agasha School</span>
+            <span>Agasha School · Shugenja</span>
           </figcaption>
         </figure>
         <figure
           class="l5r-art-card"
-          data-lightbox-src={resolve('gallery/archival-originals/shadowlands-samurai-2005.webp')}
-          data-lightbox-title="Shadowlands Samurai — Original Concept (11 Jan 2005)"
-          data-lightbox-caption="Standalone hand-drawn graphite-and-ink dark samurai study signed 11.01.05 ETERNA2."
+          data-lightbox-src={resolve('rpg/l5r/bayushii-kanashii-poster-v1.webp')}
+          data-lightbox-title="Bayushii Kanashii — Character Poster"
+          data-lightbox-caption="Scorpion Clan junshin in blood-red and black kimono with lacquered menpo half-mask and long steel no-dachi overlooking the Shadowlands."
         >
           <div class="l5r-art-card__img">
-            <img src={resolve('gallery/archival-originals/shadowlands-samurai-2005-thumb.webp')} alt="Original 2005 Shadowlands samurai concept drawing by eterna2" loading="lazy" decoding="async" />
+            <img src={resolve('rpg/l5r/bayushii-kanashii-poster-v1-thumb.webp')} alt="Bayushii Kanashii character poster" loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <strong>Bayushii Kanashii</strong>
+            <span>Scorpion Clan · Junshin</span>
+          </figcaption>
+        </figure>
+        <figure
+          class="l5r-art-card"
+          data-lightbox-src={resolve('rpg/l5r/shadowlands-samurai-poster-v1.webp')}
+          data-lightbox-title="Shadowlands Samurai — 2027 Rerender"
+          data-lightbox-caption="Faithful aged-parchment ink-and-watercolor rerender of eterna2's standalone 11 Jan 2005 dark samurai concept sketch."
+        >
+          <div class="l5r-art-card__img">
+            <img src={resolve('rpg/l5r/shadowlands-samurai-poster-v1-thumb.webp')} alt="Rerendered Shadowlands samurai character poster" loading="lazy" decoding="async" />
           </div>
           <figcaption>
             <strong>Shadowlands Samurai</strong>
-            <span>Original Scan · 11 Jan 2005</span>
+            <span>Concept Rerender · 2005 → 2027</span>
           </figcaption>
         </figure>
       </div>
 
-      <figure
-        class="l5r-sheet-banner"
-        data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v1.webp')}
-        data-lightbox-title="Tamori Dudigong — Animation Turnaround Sheet"
-        data-lightbox-caption="Aligned front, 3/4 side, and back views with pale yellow eyes close-up and Tamu the mountain tortoise."
-      >
-        <img src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v1-thumb.webp')} alt="Tamori Dudigong 16:9 anime turnaround model sheet" loading="lazy" decoding="async" />
-        <figcaption>
-          <span><strong>Tamori Dudigong — Animation Model Sheet</strong> · Front / 3/4 / Back + Tamu &amp; eyes studies (16:9)</span>
-          <a href="/gallery/model-sheets/" style="color: var(--gold);">Model Sheets Gallery →</a>
-        </figcaption>
-      </figure>
+      <div class="l5r-study-row">
+        <figure
+          class="l5r-sheet-banner"
+          data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v1.webp')}
+          data-lightbox-title="Tamori Dudigong — Animation Turnaround Sheet"
+          data-lightbox-caption="Aligned front, 3/4 side, and back views with pale yellow eyes close-up and Tamu the mountain tortoise."
+        >
+          <img src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v1-thumb.webp')} alt="Tamori Dudigong 16:9 anime turnaround model sheet" loading="lazy" decoding="async" />
+          <figcaption>
+            <span><strong>Tamori Dudigong — Animation Model Sheet</strong> · 16:9</span>
+            <a href="/gallery/model-sheets/" style="color: var(--gold);">Model Sheets →</a>
+          </figcaption>
+        </figure>
+        <figure
+          class="l5r-sheet-banner l5r-sheet-banner--orig"
+          data-lightbox-src={resolve('gallery/archival-originals/shadowlands-samurai-2005.webp')}
+          data-lightbox-title="Shadowlands Samurai — Original Scan (11 Jan 2005)"
+          data-lightbox-caption="Standalone hand-drawn graphite-and-ink dark samurai study signed 11.01.05 ETERNA2."
+        >
+          <img src={resolve('gallery/archival-originals/shadowlands-samurai-2005-thumb.webp')} alt="Original 2005 Shadowlands samurai concept drawing by eterna2" loading="lazy" decoding="async" />
+          <figcaption>
+            <span><strong>Original Sketch</strong> · 11 Jan 2005</span>
+            <a href="/gallery/archival-originals/" style="color: var(--gold);">Archives →</a>
+          </figcaption>
+        </figure>
+      </div>
 
       <div class="l5r-index-list" style="margin-top: 1.25rem;">
         {sheets.map((entry) => {
@@ -343,6 +377,25 @@ const ownedEditions = [
     background: var(--surface-hover);
   }
 
+  .l5r-row--with-thumb {
+    grid-template-columns: 2.2rem 136px minmax(0, 1fr) auto;
+  }
+
+  .l5r-row__thumb {
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius-sm) - 2px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #141216;
+  }
+
+  .l5r-row__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
   .l5r-row__num {
     font-family: var(--font-mono);
     font-size: 0.78rem;
@@ -446,7 +499,16 @@ const ownedEditions = [
     color: var(--muted);
   }
 
+  .l5r-study-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2.35fr) minmax(200px, 1fr);
+    gap: 1.15rem;
+    align-items: stretch;
+  }
+
   .l5r-sheet-banner {
+    display: flex;
+    flex-direction: column;
     margin: 0;
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -457,6 +519,9 @@ const ownedEditions = [
 
   .l5r-sheet-banner img {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
     display: block;
   }
 
@@ -544,8 +609,20 @@ const ownedEditions = [
   }
 
   @media (max-width: 820px) {
-    .l5r-shelf-grid {
+    .l5r-shelf-grid,
+    .l5r-study-row {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .l5r-row--with-thumb {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .l5r-row--with-thumb .l5r-row__thumb {
+      grid-column: 1 / -1;
+      max-width: 240px;
     }
   }
 

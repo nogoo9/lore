@@ -9,6 +9,8 @@ clan: "Great Clans"
 source: "LegendoftheFiveRings.txt"
 summary: "On the night before the Topaz Championship, Bayushi Kanashii, Isawa Hitsuko, Daidoji Uri, Otaku Shiko, Mirumoto Susuki, and Matsu Shorisuro cross paths at the crowded Crane inn."
 note: "Early messageboard RPG opening post preserved verbatim. Credited to Forgotten in LegendoftheFiveRings.txt (listed as Unknown in the compiled PDF)."
+cover: "rpg/l5r/01-topaz-inn-gathering-v1.webp"
+coverAlt: "Warm lantern-lit Crane inn on the night before the Topaz Championship as Bayushii Kanashii turns toward Phoenix maiden Isawa Hitsuko while Great Clan samurai mingle behind them"
 ---
 
 The inn was crowded this night as was custom the night before the prestigious Topaz Championship. The contest, which pitted the finest young samurai against one another, were open only to the finest young men and women of each clan. Every year the clans sent their finst to participate in this event, which doubled as their gempukku ceremony (Coming of age).

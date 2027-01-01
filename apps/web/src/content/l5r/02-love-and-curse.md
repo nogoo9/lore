@@ -11,8 +11,8 @@ source: "LegendoftheFiveRings.txt"
 summary: "Mirumoto Mairu recalls the bakemono attack that took his fiancée Hiko, the cowardice of Iuchi Kamitsu, and the vengeful ghost of his great-grandfather."
 note: "Original 14 July 2000 post preserved verbatim (control-character encoding cleaned: 'fianc¨¦e' → 'fiancée'). The closing verse is an alternate version of eterna2's poem My Love, My Curse (13 Jul 2000)."
 relatedPoemSlug: "my-love-my-curse"
-cover: "rpg/l5r/mirumoto-mairu-poster-v1.webp"
-coverAlt: "Aged-parchment ink-and-watercolor portrait of Mirumoto Mairu, unarmored Dragon Clan shugenja with a single wakizashi and glowing ember flame in a rainy moonlit courtyard"
+cover: "rpg/l5r/02-love-and-curse-garden-v1.webp"
+coverAlt: "Mirumoto Mairu hurling fire magic from an open scroll at Shadowlands bakemono across a rainy cherry-blossom shugenja courtyard while Hiko flees past a stone lantern"
 ---
 
 "Sumimasen Mairu-san, you are back. How was today's training?"
@@ -131,6 +131,11 @@ His voice fainted away as the spirit left me to my peace.
 I glazed at the moon that I had shared with Hiko many nights ago. Tomorrow is going to be an extraordinary day, I can feel it in my bones. Isn't it, Hiko-san? I gently squeezed her ghostly hand as she nodded and fell asleep within my arms... I smiled as the moon bathed us in her gentle light.
 
 And soon I too fell asleep, the sake beside me untouched ...
+
+<figure class="l5r-inline-sheet" data-lightbox-src="/media/rpg/l5r/02-love-and-curse-moonlight-v1.webp" data-lightbox-title="Love and Curse — Moonlight & Untouched Sake" data-lightbox-caption="Mirumoto Mairu sits alone on the engawa beneath the full moon beside an untouched sake cup, visited by Hiko's spirit and watched by his great-grandfather in the bamboo shadows.">
+  <img src="/media/rpg/l5r/02-love-and-curse-moonlight-v1.webp" alt="Mirumoto Mairu seated on a wooden veranda under a full moon beside an untouched sake flask and cup, with Hiko's translucent spirit beside his shoulder and an armored ancestor among the bamboo" loading="lazy" decoding="async" />
+  <figcaption>Moonlight &amp; untouched sake · click to enlarge</figcaption>
+</figure>
 
 > *A love forlorn, a love was lost,*  
 > *A moment cowardice, my love it cost.*

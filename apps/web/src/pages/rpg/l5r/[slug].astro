@@ -63,7 +63,7 @@ const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
 
   {entry.data.cover && (
     <figure
-      class="l5r-poster-frame"
+      class:list={['l5r-poster-frame', entry.data.kind === 'Short Story' && 'l5r-poster-frame--wide']}
       data-lightbox-src={resolve(entry.data.cover)}
       data-lightbox-title={entry.data.title}
       data-lightbox-caption={entry.data.coverAlt || entry.data.subtitle}
@@ -121,6 +121,10 @@ const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
     overflow: hidden;
     background: var(--bg-card);
     cursor: zoom-in;
+  }
+
+  .l5r-poster-frame--wide {
+    max-width: 960px;
   }
 
   .l5r-poster-frame img {
