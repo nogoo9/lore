@@ -17,25 +17,40 @@ const totalWords = entries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0)
 
 const clanWarBooks = [
   { num: '01', title: 'The Scorpion', author: 'Stephen D. Sullivan', year: '2000' },
-  { num: '02', title: 'The Unicorn', author: 'Sean Holland', year: '2000' },
+  { num: '02', title: 'The Unicorn', author: 'Allison Lassieur', year: '2000' },
   { num: '03', title: 'The Crane', author: 'Ree Soesbee', year: '2000' },
-  { num: '04', title: 'The Phoenix', author: 'Dawn Murin', year: '2001' },
-  { num: '05', title: 'The Crab', author: 'Charlie Splawn', year: '2001' },
-  { num: '06', title: 'The Dragon', author: 'Rich Wulf', year: '2001' },
+  { num: '04', title: 'The Phoenix', author: 'Stephen D. Sullivan', year: '2001' },
+  { num: '05', title: 'The Crab', author: 'Stan Brown', year: '2001' },
+  { num: '06', title: 'The Dragon', author: 'Ree Soesbee', year: '2001' },
   { num: '07', title: 'The Lion', author: 'Stephen D. Sullivan', year: '2001' },
 ];
 
 const fourWindsBooks = [
   { num: '01', title: 'Wind of Honor', author: 'Ree Soesbee', year: '2002' },
-  { num: '02', title: 'Wind of War', author: 'Jess Lebow', year: '2002' },
+  { num: '02', title: 'Wind of War', author: 'Jess Lebow & Ree Soesbee', year: '2002' },
   { num: '03', title: 'Wind of Justice', author: 'Rich Wulf', year: '2003' },
   { num: '04', title: 'Wind of Truth', author: 'Ree Soesbee', year: '2003' },
 ];
 
 const ownedEditions = [
-  { kind: 'D&D 3e', title: 'Oriental Adventures', detail: 'Wizards of the Coast · Rokugan d20 campaign setting' },
-  { kind: 'RPG', title: 'Legend of the Five Rings RPG (2e / 3e / 4e)', detail: 'AEG Roll & Keep tabletop editions' },
-  { kind: 'CCG', title: 'Classic AEG Collectible Card Game', detail: 'The original story-driven L5R card game' },
+  {
+    kind: 'D&D 3e',
+    title: 'Oriental Adventures',
+    detail: 'Wizards of the Coast · Rokugan d20 campaign setting',
+    href: 'https://en.wikipedia.org/wiki/Oriental_Adventures',
+  },
+  {
+    kind: 'RPG',
+    title: 'Legend of the Five Rings RPG (2e / 3e / 4e)',
+    detail: 'AEG Roll & Keep tabletop editions',
+    href: 'https://en.wikipedia.org/wiki/Legend_of_the_Five_Rings_Roleplaying_Game',
+  },
+  {
+    kind: 'CCG',
+    title: 'Classic AEG Collectible Card Game',
+    detail: 'The original story-driven L5R card game',
+    href: 'https://en.wikipedia.org/wiki/Legend_of_the_Five_Rings_(collectible_card_game)',
+  },
 ];
 ---
 
@@ -240,6 +255,11 @@ const ownedEditions = [
             </li>
           ))}
         </ol>
+        <div class="cross-links" style="margin-top: 1rem;">
+          <a class="btn btn-sm" href="https://en.wikipedia.org/wiki/Legend_of_the_Five_Rings#Novels" target="_blank" rel="noopener noreferrer">
+            L5R Novels Overview ↗
+          </a>
+        </div>
       </div>
       <div class="info-panel l5r-shelf-card">
         <p class="eyebrow" style="margin-bottom: 0.45rem;">The Four Winds Saga · 2002–2003</p>
@@ -258,12 +278,19 @@ const ownedEditions = [
             <li>
               <span class="pill">{ed.kind}</span>
               <div>
-                <strong>{ed.title}</strong>
+                <a class="l5r-edition-link" href={ed.href} target="_blank" rel="noopener noreferrer">
+                  <strong>{ed.title}</strong> ↗
+                </a>
                 <span>{ed.detail}</span>
               </div>
             </li>
           ))}
         </ul>
+        <div class="cross-links" style="margin-top: 0.9rem;">
+          <a class="btn btn-sm" href="https://en.wikipedia.org/wiki/List_of_Legend_of_the_Five_Rings_sets" target="_blank" rel="noopener noreferrer">
+            CCG Card Sets List ↗
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -504,6 +531,16 @@ const ownedEditions = [
   .l5r-edition-list li span {
     font-size: 0.78rem;
     color: var(--muted);
+  }
+
+  .l5r-edition-link {
+    color: var(--text);
+    transition: color 140ms ease;
+  }
+
+  .l5r-edition-link:hover,
+  .l5r-edition-link:focus-visible {
+    color: var(--gold);
   }
 
   @media (max-width: 820px) {
