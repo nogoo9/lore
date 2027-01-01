@@ -242,10 +242,9 @@ const ownedEditions = [
     <SectionHead
       num="04"
       title="Artwork"
-      meta="4 portraits (3:4) · 5 landscapes (16:9)"
+      meta="9 plates · uniform 1:1 thumbnails (click for full view)"
     />
-    <p class="eyebrow l5r-art-subhead">Portraits — Character Concept Art (3:4)</p>
-    <div class="l5r-portrait-grid">
+    <div class="l5r-uniform-grid">
       <figure
         class="l5r-art-card"
         data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-poster-v3.webp')}
@@ -253,11 +252,11 @@ const ownedEditions = [
         data-lightbox-caption="Kami-raised Dragon Clan militant shugenja in aged-parchment ink & watercolor wash, with pale yellow eyes under his steel jingasa, dragon tattoos, father's daisho, and tortoise Tamu."
       >
         <div class="l5r-art-card__img">
-          <img src={resolve('rpg/l5r/tamori-dudigong-poster-v3-thumb.webp')} alt="Tamori Dudigong character poster" loading="lazy" decoding="async" />
+          <img src={resolve('rpg/l5r/tamori-dudigong-poster-v3-thumb.webp')} alt="Tamori Dudigong character poster" style="object-position: 50% 14%;" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <strong>Tamori Dudigong</strong>
-          <span>Dragon Clan · Shugenja</span>
+          <span>Concept Poster · 3:4</span>
         </figcaption>
       </figure>
       <figure
@@ -267,11 +266,11 @@ const ownedEditions = [
         data-lightbox-caption="Unarmored Dragon Clan shugenja wearing a single wakizashi in a rainy moonlit courtyard, holding a fire scroll with his great-grandfather's spirit behind him."
       >
         <div class="l5r-art-card__img">
-          <img src={resolve('rpg/l5r/mirumoto-mairu-poster-v3-thumb.webp')} alt="Mirumoto Mairu character poster" loading="lazy" decoding="async" />
+          <img src={resolve('rpg/l5r/mirumoto-mairu-poster-v3-thumb.webp')} alt="Mirumoto Mairu character poster" style="object-position: 50% 16%;" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <strong>Mirumoto Mairu</strong>
-          <span>Agasha School · Shugenja</span>
+          <span>Concept Poster · 3:4</span>
         </figcaption>
       </figure>
       <figure
@@ -281,11 +280,11 @@ const ownedEditions = [
         data-lightbox-caption="Scorpion Clan junshin in blood-red and black kimono with lacquered menpo half-mask and long steel no-dachi overlooking the Shadowlands."
       >
         <div class="l5r-art-card__img">
-          <img src={resolve('rpg/l5r/bayushii-kanashii-poster-v3-thumb.webp')} alt="Bayushii Kanashii character poster" loading="lazy" decoding="async" />
+          <img src={resolve('rpg/l5r/bayushii-kanashii-poster-v3-thumb.webp')} alt="Bayushii Kanashii character poster" style="object-position: 50% 14%;" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <strong>Bayushii Kanashii</strong>
-          <span>Scorpion Clan · Junshin</span>
+          <span>Concept Poster · 3:4</span>
         </figcaption>
       </figure>
       <figure
@@ -295,96 +294,92 @@ const ownedEditions = [
         data-lightbox-caption="Faithful aged-parchment ink-and-watercolor rerender of eterna2's standalone 11 Jan 2005 dark samurai concept sketch."
       >
         <div class="l5r-art-card__img">
-          <img src={resolve('rpg/l5r/shadowlands-samurai-poster-v9-thumb.webp')} alt="Rerendered Shadowlands samurai character poster" loading="lazy" decoding="async" />
+          <img src={resolve('rpg/l5r/shadowlands-samurai-poster-v9-thumb.webp')} alt="Rerendered Shadowlands samurai character poster" style="object-position: 50% 14%;" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <strong>Shadowlands Samurai</strong>
           <span>
-            Concept Rerender · <a href="/gallery/archival-originals/" style="color: var(--gold);">2005 Sketch →</a>
+            Concept Rerender · <a href="/gallery/archival-originals/" style="color: var(--l5r-gold);">2005 Sketch →</a>
           </span>
         </figcaption>
       </figure>
-    </div>
-
-    <p class="eyebrow l5r-art-subhead" style="margin-top: 1.85rem;">Landscapes — Model Sheet &amp; Story Scene Plates (16:9)</p>
-    <div class="l5r-landscape-flex">
       <figure
-        class="l5r-art-card l5r-art-card--landscape"
+        class="l5r-art-card"
         data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2.webp')}
         data-lightbox-title="Tamori Dudigong — Animation Turnaround Sheet"
         data-lightbox-caption="Aligned front, 3/4 side, and back views with pale yellow eyes close-up and Tamu the mountain tortoise."
       >
-        <div class="l5r-art-card__img l5r-art-card__img--wide">
-          <img src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2-thumb.webp')} alt="Tamori Dudigong 16:9 anime turnaround model sheet" loading="lazy" decoding="async" />
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2-thumb.webp')} alt="Tamori Dudigong 16:9 anime turnaround model sheet" style="object-position: 2% 50%;" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <strong>Tamori — Model Sheet</strong>
           <span>
-            16:9 Turnaround · <a href="/gallery/model-sheets/" style="color: var(--gold);">Gallery →</a>
+            16:9 Turnaround · <a href="/gallery/model-sheets/" style="color: var(--l5r-gold);">Gallery →</a>
           </span>
         </figcaption>
       </figure>
       <figure
-        class="l5r-art-card l5r-art-card--landscape"
+        class="l5r-art-card"
         data-lightbox-src={resolve('rpg/l5r/01-topaz-inn-gathering-v3.webp')}
         data-lightbox-title="Topaz Championship — Crane Inn Gathering"
         data-lightbox-caption="Warm lantern-lit Crane inn on the eve of the Topaz Championship as Bayushii Kanashii turns toward Phoenix maiden Isawa Hitsuko while Great Clan samurai mingle behind them."
       >
-        <div class="l5r-art-card__img l5r-art-card__img--wide">
-          <img src={resolve('rpg/l5r/01-topaz-inn-gathering-v3-thumb.webp')} alt="Crane inn on the night before the Topaz Championship" loading="lazy" decoding="async" />
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/01-topaz-inn-gathering-v3-thumb.webp')} alt="Crane inn on the night before the Topaz Championship" style="object-position: 24% 35%;" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <strong>Topaz Inn Gathering</strong>
           <span>
-            16:9 Plate · <a href="/rpg/l5r/01-topaz-championship/" style="color: var(--gold);">Topaz Championship →</a>
+            Story Plate · <a href="/rpg/l5r/01-topaz-championship/" style="color: var(--l5r-gold);">Topaz Championship →</a>
           </span>
         </figcaption>
       </figure>
       <figure
-        class="l5r-art-card l5r-art-card--landscape"
+        class="l5r-art-card"
         data-lightbox-src={resolve('rpg/l5r/02-love-and-curse-garden-v3.webp')}
         data-lightbox-title="Love and Curse — Spring Garden Ambush"
         data-lightbox-caption="Mirumoto Mairu hurling fire magic from an open scroll at Shadowlands bakemono across a rainy cherry-blossom shugenja courtyard while Hiko flees past a stone lantern."
       >
-        <div class="l5r-art-card__img l5r-art-card__img--wide">
-          <img src={resolve('rpg/l5r/02-love-and-curse-garden-v3-thumb.webp')} alt="Mirumoto Mairu fighting bakemono in a rainy cherry-blossom courtyard" loading="lazy" decoding="async" />
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/02-love-and-curse-garden-v3-thumb.webp')} alt="Mirumoto Mairu fighting bakemono in a rainy cherry-blossom courtyard" style="object-position: 26% 42%;" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <strong>Spring Garden Ambush</strong>
           <span>
-            16:9 Plate · <a href="/rpg/l5r/02-love-and-curse/" style="color: var(--gold);">Love and Curse →</a>
+            Story Plate · <a href="/rpg/l5r/02-love-and-curse/" style="color: var(--l5r-gold);">Love and Curse →</a>
           </span>
         </figcaption>
       </figure>
       <figure
-        class="l5r-art-card l5r-art-card--landscape"
+        class="l5r-art-card"
         data-lightbox-src={resolve('rpg/l5r/02-love-and-curse-moonlight-v3.webp')}
         data-lightbox-title="Love and Curse — Moonlight & Untouched Sake"
         data-lightbox-caption="Mirumoto Mairu sits alone on the engawa beneath the full moon beside an untouched sake cup, visited by Hiko's spirit and watched by his great-grandfather in the bamboo shadows."
       >
-        <div class="l5r-art-card__img l5r-art-card__img--wide">
-          <img src={resolve('rpg/l5r/02-love-and-curse-moonlight-v3-thumb.webp')} alt="Mirumoto Mairu seated on a wooden veranda under a full moon with Hiko's spirit" loading="lazy" decoding="async" />
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/02-love-and-curse-moonlight-v3-thumb.webp')} alt="Mirumoto Mairu seated on a wooden veranda under a full moon with Hiko's spirit" style="object-position: 45% 46%;" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <strong>Moonlight &amp; Untouched Sake</strong>
           <span>
-            16:9 Plate · <a href="/rpg/l5r/02-love-and-curse/" style="color: var(--gold);">Love and Curse →</a>
+            Story Plate · <a href="/rpg/l5r/02-love-and-curse/" style="color: var(--l5r-gold);">Love and Curse →</a>
           </span>
         </figcaption>
       </figure>
       <figure
-        class="l5r-art-card l5r-art-card--landscape"
+        class="l5r-art-card"
         data-lightbox-src={resolve('rpg/l5r/03-scorpion-junshin-shadowlands-v3.webp')}
         data-lightbox-title="The Scorpion Junshin — Into the Shadowlands"
         data-lightbox-caption="Bayushii Kanashii carrying his no-dachi alone into the smoking obsidian crags of the Shadowlands while Mirumoto Mairu salutes from the mossy ridge beside Lady Kachiko's carriage."
       >
-        <div class="l5r-art-card__img l5r-art-card__img--wide">
-          <img src={resolve('rpg/l5r/03-scorpion-junshin-shadowlands-v3-thumb.webp')} alt="Bayushii Kanashii walking into the Shadowlands while companions salute from a ridge" loading="lazy" decoding="async" />
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/03-scorpion-junshin-shadowlands-v3-thumb.webp')} alt="Bayushii Kanashii walking into the Shadowlands while companions salute from a ridge" style="object-position: 46% 42%;" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <strong>Into the Shadowlands</strong>
           <span>
-            16:9 Plate · <a href="/rpg/l5r/03-scorpion-junshin/" style="color: var(--gold);">Scorpion Junshin →</a>
+            Story Plate · <a href="/rpg/l5r/03-scorpion-junshin/" style="color: var(--l5r-gold);">Scorpion Junshin →</a>
           </span>
         </figcaption>
       </figure>
@@ -699,33 +694,10 @@ const ownedEditions = [
     opacity: 0.72;
   }
 
-  .l5r-art-subhead {
-    margin: 0 0 0.75rem;
-  }
-
-  .l5r-portrait-grid {
+  .l5r-uniform-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.05rem;
-  }
-
-  .l5r-landscape-flex {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.05rem;
-  }
-
-  .l5r-art-card--landscape {
-    flex: 1 1 280px;
-    min-width: 0;
-  }
-
-  .l5r-art-card__img--wide {
-    aspect-ratio: 16 / 9;
-  }
-
-  .l5r-art-card__img--wide img {
-    object-position: center center;
   }
 
   .l5r-art-card {
@@ -747,16 +719,15 @@ const ownedEditions = [
   }
 
   .l5r-art-card__img {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 1 / 1;
     overflow: hidden;
-    background: #141216;
+    background: #101714;
   }
 
   .l5r-art-card__img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 15%;
     display: block;
   }
 
@@ -850,8 +821,10 @@ const ownedEditions = [
     .l5r-shelf-grid {
       grid-template-columns: 1fr;
     }
+  }
 
-    .l5r-portrait-grid {
+  @media (max-width: 680px) {
+    .l5r-uniform-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
