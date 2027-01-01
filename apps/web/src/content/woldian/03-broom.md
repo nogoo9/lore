@@ -9,8 +9,8 @@ kind: "Story & Sheet"
 source: "Crescent Trading Character Dossier"
 summary: "A quiet, bookish dwarf librarian with a sparse beard who learned martial arts from Master Nimblefeet's tomes — and defends helpless servants with a rat-gnawed broom."
 note: "Original phrasing kept verbatim, including the full 'First Adventure' vignette."
-cover: "rpg/woldian/broom-poster-v1.webp"
-coverAlt: "Broom — dwarf monk librarian character poster carrying his rat-gnawed broom"
+cover: "rpg/woldian/broom-poster-v2.webp"
+coverAlt: "Broom — dwarf monk librarian character poster in pencil and washed-out watercolor"
 ---
 
 ## Appearance
