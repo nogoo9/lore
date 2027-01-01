@@ -31,6 +31,27 @@ const parseOrient = (aspect?: string) => {
 };
 const turnarounds = data.conceptArt.filter((s) => (s.kind ?? 'turnaround') === 'turnaround');
 const artworks = data.conceptArt.filter((s) => s.kind === 'artwork');
+const artworkThumbs = artworks.flatMap((sheet) =>
+  sheet.variants && sheet.variants.length > 1
+    ? sheet.variants.map((variant) => ({
+        src: variant.src,
+        thumb: undefined as string | undefined,
+        label: `${sheet.label} (${variant.label})`,
+        caption: variant.caption ?? sheet.caption,
+        objectPosition: sheet.objectPosition,
+        fit: sheet.fit,
+      }))
+    : [
+        {
+          src: sheet.src,
+          thumb: sheet.thumb,
+          label: sheet.label,
+          caption: sheet.caption,
+          objectPosition: sheet.objectPosition,
+          fit: sheet.fit,
+        },
+      ],
+);
 const originals = data.conceptArt.filter((s) => s.kind === 'original');
 const originalGroups = (() => {
   const map = new Map<string, typeof originals>();
@@ -45,13 +66,6 @@ const originalGroups = (() => {
 const wallpapers = data.conceptArt.filter((s) => s.kind === 'wallpaper');
 const sections = [
   { num: 'TURNAROUNDS', heading: 'Turnaround Concepts', items: turnarounds, cols: 2, isWallpapers: false },
-  {
-    num: 'ARTWORKS',
-    heading: 'Artworks & Profiles',
-    items: artworks,
-    cols: artworks.length >= 3 ? 3 : 2,
-    isWallpapers: false,
-  },
   {
     num: 'WALLPAPERS',
     heading: 'Wallpapers & Key Scenes',
@@ -361,6 +375,37 @@ const sections = [
       </div>
     </section>
   ))}
+
+  {artworkThumbs.length > 0 && (
+    <section class="band" id="artworks-and-profiles" style="margin-top: 3rem;">
+      <SectionHead
+        num="ARTWORKS"
+        title="Artworks & Profiles"
+        meta={`${artworkThumbs.length} ${artworkThumbs.length === 1 ? 'piece' : 'pieces'} · click any thumbnail to zoom`}
+      />
+      <div class="orig-thumb-grid">
+        {artworkThumbs.map((sheet) => (
+          <figure
+            class:list={['orig-thumb-card', sheet.fit === 'contain' && 'orig-thumb-card--contain']}
+            data-lightbox-src={resolve(sheet.src)}
+            data-lightbox-title={sheet.label}
+            data-lightbox-caption={sheet.caption ? `${sheet.label} — ${sheet.caption}` : sheet.label}
+          >
+            <div class="orig-thumb-card__img">
+              <img
+                src={resolve(sheet.thumb ?? sheet.src)}
+                alt={sheet.label}
+                style={sheet.objectPosition ? `object-position: ${sheet.objectPosition};` : undefined}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>{sheet.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
 
   {originals.length > 0 && (
     <section class="band" id="original-art" style="margin-top: 3rem;">
