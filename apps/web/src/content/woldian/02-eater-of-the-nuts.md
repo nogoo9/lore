@@ -24,6 +24,8 @@ Suffering from slight autism and a below average intelligence, Eater of the Nuts
 
 Not much is known about the anti-social minotaur except that he grew up alone and in the wilds.
 
+*Original pitch to DM Dave (Mad Jack), March 2008:* *"Basically he is an abandoned orphan who lived alone in the wild, with some but minimal contact with the 'civilised' minotaur. His monkly skills are based on his own interpretation and observation of the natural world."* Approved March 25, 2008.
+
 ## Logbook
 
 - **Thursday April 17th, 2008:** `375 XP` — Defeating 8 hobgoblins; `100 XP` — Saving George; Loot: `8 gp 15 sp`, Dagger

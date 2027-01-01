@@ -275,7 +275,7 @@ const woldian = defineCollection({
     group: z.enum(['uncharted', 'other']).default('other'),
     campaign: z.string(),
     system: z.string(),
-    kind: z.enum(['Character Sheet', 'Story & Sheet']).default('Character Sheet'),
+    kind: z.enum(['Character Sheet', 'Story & Sheet', 'Campaign Notes']).default('Character Sheet'),
     date: z.string().optional(),
     source: z.string(),
     summary: z.string(),
