@@ -29,4 +29,10 @@ export const CAMPAIGNS: CampaignMeta[] = [
     label: 'Woldian Games (The Wold)',
     shortLabel: 'Woldian',
   },
+  {
+    id: 'dromia',
+    href: '/rpg/dromia/',
+    label: 'Dromia',
+    shortLabel: 'Dromia',
+  },
 ];

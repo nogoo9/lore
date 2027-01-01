@@ -285,6 +285,22 @@ const woldian = defineCollection({
   }),
 });
 
+const dromia = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/dromia' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    order: z.number().int(),
+    group: z.enum(['stories', 'drafts', 'characters']).default('stories'),
+    kind: z.enum(['PBEM Thread', 'Side Vignette', 'Alternate Draft', 'Character Sheet']).default('PBEM Thread'),
+    system: z.string().optional(),
+    date: z.string().optional(),
+    source: z.string(),
+    summary: z.string(),
+    note: z.string().optional(),
+  }),
+});
+
 const films = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/films' }),
   schema: z.object({
@@ -356,4 +372,4 @@ const scripts = defineCollection({
   }),
 });
 
-export const collections = { novels, fiction, thelandria, l5r, woldian, poems, characters, lore, films, blog, scripts };
+export const collections = { novels, fiction, thelandria, l5r, woldian, dromia, poems, characters, lore, films, blog, scripts };

@@ -48,6 +48,7 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
       <a class="campaign-subnav__pill" href="#uncharted">02 Uncharted Lands</a>
       <a class="campaign-subnav__pill" href="#other">03 Other Campaigns</a>
       <a class="campaign-subnav__pill" href="#concept-art">04 Artwork</a>
+      <a class="campaign-subnav__pill" href="#maps">05 Maps</a>
     </div>
   </nav>
 
@@ -178,7 +179,7 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
       })}
     </div>
     <p class="woldian-section-note" style="margin-top: 0.9rem; margin-bottom: 0;">
-      <strong>Also played — Cinnamon Valley (Swords of Light):</strong> A fertile farming valley in the Windborne Hills (near Blackbird Lake and the Pitchfork Council) whose arcs overlapped with <em>Uncharted Lands</em>. An April 2005 welcome note records fellow player Randall Allsup joining the <em>Swords of Light</em> group there.
+      <strong>Cinnamon Valley (Game 9 · DMs Bob &amp; Carla Watt):</strong> A farming valley in the Windborne Hills near Magpie Crossing and Strongwind Castle, where <strong>Villemus Bralfah</strong> joined the party in April 2005 alongside arcs touching the Dread lands. Regional and combat maps sit in <a href="#maps" style="color: var(--wold-amber);">Maps</a> below.
     </p>
   </section>
 
@@ -250,6 +251,54 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
           <span>
             <a href="/rpg/woldian/03-broom/" style="color: var(--gold);">Story &amp; Sheet →</a>
           </span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="maps">
+    <SectionHead
+      num="05"
+      title="Cinnamon Valley Maps"
+      meta="2 maps · regional geography & tactical combat grid"
+    />
+    <div class="woldian-map-row">
+      <figure
+        class="woldian-art-card"
+        data-lightbox-src={resolve('rpg/woldian/cinnamon-valley-map-v1.webp')}
+        data-lightbox-title="Cinnamon Valley — Regional Map"
+        data-lightbox-caption="Regional overview of Cinnamon Valley in the Windborne Hills showing Witchspawn, Jarlwolf, Pillar of Cnut, Menydale, Magpie Crossing, Strongwind Castle, Culverwood, and the border of The Dread."
+      >
+        <div class="woldian-map-card__img">
+          <img
+            src={resolve('rpg/woldian/cinnamon-valley-map-v1-thumb.webp')}
+            alt="Regional map of Cinnamon Valley showing Strongwind Castle, Magpie Crossing, and Culverwood"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>
+          <strong>Cinnamon Valley</strong>
+          <span>Regional Map</span>
+        </figcaption>
+      </figure>
+      <figure
+        class="woldian-art-card"
+        data-lightbox-src={resolve('rpg/woldian/cinnamon-valley-dark-prophecy-v1.webp')}
+        data-lightbox-title="Dark Prophecy — Combat Grid"
+        data-lightbox-caption="Cinnamon Valley tactical encounter grid featuring Ashira, Buskins, Belkior, Corrin, Flea, Grymash, Toros, and Villemus along the riverbank."
+      >
+        <div class="woldian-map-card__img woldian-map-card__img--grid">
+          <img
+            src={resolve('rpg/woldian/cinnamon-valley-dark-prophecy-v1-thumb.webp')}
+            alt="Dark Prophecy tactical combat grid for Cinnamon Valley featuring Villemus and party"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>
+          <strong>Dark Prophecy</strong>
+          <span>Combat Grid</span>
         </figcaption>
       </figure>
     </div>
@@ -468,6 +517,34 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
     gap: 1rem;
   }
 
+  .woldian-map-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .woldian-map-card__img {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #171411;
+  }
+
+  .woldian-map-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .woldian-map-card__img--grid {
+    background: #f8f6f2;
+  }
+
+  .woldian-map-card__img--grid img {
+    object-fit: contain;
+    padding: 0.4rem;
+  }
+
   .woldian-art-card {
     margin: 0;
     border: 1px solid var(--wold-border);
@@ -526,7 +603,8 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
   }
 
   @media (max-width: 760px) {
-    .woldian-poster-row {
+    .woldian-poster-row,
+    .woldian-map-row {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -557,7 +635,8 @@ const FACE_THUMB_BY_ID: Record<string, string> = {
   }
 
   @media (max-width: 500px) {
-    .woldian-poster-row {
+    .woldian-poster-row,
+    .woldian-map-row {
       grid-template-columns: 1fr;
     }
   }

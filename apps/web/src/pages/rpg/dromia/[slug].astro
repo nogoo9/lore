@@ -1,0 +1,265 @@
+---
+import { getCollection, render } from 'astro:content';
+import { countWords, estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EntryPager from '../../../components/EntryPager.astro';
+import ReaderShell from '../../../components/ReaderShell.astro';
+import { rewriteMediaUrls } from '../../../lib/media';
+import { buildMarginToc } from '../../../lib/margin-toc';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('dromia')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, idx) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      prev: idx > 0 ? entries[idx - 1] : null,
+      next: idx < entries.length - 1 ? entries[idx + 1] : null,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const readMinutes = estimateReadingMinutes(entry.body ?? '');
+const wordCount = countWords(entry.body ?? '');
+const toc = buildMarginToc(headings, { autoNumber: true });
+const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
+const TAB_MARKER = '<!-- tab:stats -->';
+const hasStatsTab = renderedHtml.includes(TAB_MARKER);
+const [overviewHtml, statsHtml] = hasStatsTab
+  ? renderedHtml.split(TAB_MARKER, 2)
+  : [renderedHtml, ''];
+---
+
+<BaseLayout title={`${entry.data.title} — Dromia`} description={entry.data.summary}>
+  <section class="page-hero" id="top">
+    <p class="eyebrow">
+      <span>Campaigns · </span>
+      <a href="/rpg/dromia/" style="color: #8cb4e8;">Dromia</a>
+      <span> · {entry.data.kind} · {readMinutes} min read ({wordCount.toLocaleString()} words)</span>
+    </p>
+    <h1>{entry.data.title}</h1>
+    <p>{entry.data.subtitle}</p>
+    <div class="dromia-meta-strip">
+      <span><strong>World:</strong> Dromia</span>
+      <span><strong>System:</strong> {entry.data.system ?? 'AD&D 2e homebrew'}</span>
+      {entry.data.date && <span><strong>Date:</strong> {entry.data.date}</span>}
+    </div>
+  </section>
+
+  {entry.data.note && (
+    <aside class="info-panel dromia-note" aria-label="Editor note">
+      <span class="dromia-note__kicker">Note</span>
+      <p>{entry.data.note}</p>
+    </aside>
+  )}
+
+  {hasStatsTab && (
+    <div class="dromia-dossier-tabs-wrap">
+      <div class="anthology-tabs dromia-dossier-tabs" role="tablist" aria-label={`${entry.data.title} dossier views`}>
+        <button
+          type="button"
+          class="anthology-tab is-active"
+          id="dromia-tab-overview"
+          role="tab"
+          aria-selected="true"
+          aria-controls="dromia-panel-overview"
+          data-dromia-tab="overview"
+        >
+          Overview &amp; Background
+        </button>
+        <button
+          type="button"
+          class="anthology-tab"
+          id="dromia-tab-stats"
+          role="tab"
+          aria-selected="false"
+          aria-controls="dromia-panel-stats"
+          data-dromia-tab="stats"
+        >
+          Game Stats
+        </button>
+      </div>
+    </div>
+  )}
+
+  <ReaderShell
+    toc={toc}
+    tocLabel="Sections"
+    tocCountLabel="sections"
+    showToc={!hasStatsTab && toc.length >= 2}
+    showProgress={true}
+    fontBase={1.06}
+    fontMin={0.92}
+    fontMax={1.45}
+  >
+    {hasStatsTab ? (
+      <>
+        <div
+          id="dromia-panel-overview"
+          role="tabpanel"
+          aria-labelledby="dromia-tab-overview"
+          data-dromia-panel="overview"
+        >
+          <Fragment set:html={overviewHtml} />
+        </div>
+        <div
+          id="dromia-panel-stats"
+          role="tabpanel"
+          aria-labelledby="dromia-tab-stats"
+          data-dromia-panel="stats"
+          hidden
+        >
+          <Fragment set:html={statsHtml} />
+        </div>
+      </>
+    ) : (
+      <Content />
+    )}
+  </ReaderShell>
+
+  <EntryPager
+    ariaLabel="Dromia navigation"
+    prev={prev ? { href: `/rpg/dromia/${prev.id}/`, label: prev.data.title } : null}
+    center={{ href: '/rpg/dromia/', label: 'Back to Dromia' }}
+    next={next ? { href: `/rpg/dromia/${next.id}/`, label: next.data.title } : null}
+  />
+</BaseLayout>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-dromia-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-dromia-panel]'));
+
+  if (tabs.length > 0 && panels.length > 0) {
+    const activate = (name: string, syncHash = true) => {
+      const target = tabs.some((t) => t.dataset.dromiaTab === name) ? name : 'overview';
+      for (const tab of tabs) {
+        const active = tab.dataset.dromiaTab === target;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      }
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.dromiaPanel !== target;
+      }
+      if (syncHash) {
+        const nextHash = target === 'stats' ? '#stats' : '';
+        history.replaceState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+      }
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activate(tab.dataset.dromiaTab ?? 'overview'));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const next = tabs[(idx + dir + tabs.length) % tabs.length];
+          next.focus();
+          activate(next.dataset.dromiaTab ?? 'overview');
+        }
+      });
+    });
+
+    activate(window.location.hash === '#stats' ? 'stats' : 'overview', false);
+  }
+</script>
+
+<style>
+  .dromia-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.25rem;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .dromia-meta-strip strong {
+    color: #8cb4e8;
+    font-weight: 600;
+  }
+
+  .dromia-dossier-tabs-wrap {
+    max-width: 780px;
+    margin: 0 auto 1.25rem;
+  }
+
+  .dromia-dossier-tabs {
+    justify-content: center;
+  }
+
+  .dromia-note {
+    max-width: 780px;
+    margin: 0 auto 1.5rem;
+    border-left: 3px solid #8cb4e8;
+    font-size: 0.88rem;
+  }
+
+  .dromia-note__kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8cb4e8;
+    margin-bottom: 0.25rem;
+  }
+
+  .dromia-note p {
+    margin: 0;
+    color: var(--text-soft);
+    line-height: 1.55;
+  }
+
+  :global([data-dromia-panel] table),
+  :global(.prose-shell table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.4rem;
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  :global([data-dromia-panel] th),
+  :global([data-dromia-panel] td),
+  :global(.prose-shell th),
+  :global(.prose-shell td) {
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  :global([data-dromia-panel] th),
+  :global(.prose-shell th) {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8cb4e8;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  :global([data-dromia-panel] tr:last-child td),
+  :global(.prose-shell tr:last-child td) {
+    border-bottom: 0;
+  }
+
+  :global(.prose-shell[data-theme='parchment'] table) {
+    border-color: var(--parchment-border);
+  }
+
+  :global(.prose-shell[data-theme='parchment'] th),
+  :global(.prose-shell[data-theme='parchment'] td) {
+    border-bottom-color: var(--parchment-border);
+  }
+
+  :global(.prose-shell[data-theme='parchment'] th) {
+    color: #35588a;
+    background: rgba(91, 83, 73, 0.08);
+  }
+</style>
