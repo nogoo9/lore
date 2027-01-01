@@ -218,10 +218,10 @@ const ownedEditions = [
     <SectionHead
       num="04"
       title="Artwork"
-      meta="4 posters · 1 model sheet · 4 story plates"
+      meta="4 portraits (3:4) · 5 landscapes (16:9)"
     />
-    <p class="eyebrow l5r-art-subhead">Character Concept Art</p>
-    <div class="grid-4 l5r-art-grid">
+    <p class="eyebrow l5r-art-subhead">Portraits — Character Concept Art (3:4)</p>
+    <div class="l5r-portrait-grid">
       <figure
         class="l5r-art-card"
         data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-poster-v3.webp')}
@@ -282,23 +282,26 @@ const ownedEditions = [
       </figure>
     </div>
 
-    <figure
-      class="l5r-sheet-banner"
-      data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2.webp')}
-      data-lightbox-title="Tamori Dudigong — Animation Turnaround Sheet"
-      data-lightbox-caption="Aligned front, 3/4 side, and back views with pale yellow eyes close-up and Tamu the mountain tortoise."
-    >
-      <img src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2-thumb.webp')} alt="Tamori Dudigong 16:9 anime turnaround model sheet" loading="lazy" decoding="async" />
-      <figcaption>
-        <span><strong>Tamori Dudigong — Animation Model Sheet</strong> · Front / 3/4 / Back + Tamu &amp; eyes studies (16:9)</span>
-        <a href="/gallery/model-sheets/" style="color: var(--gold);">Model Sheets Gallery →</a>
-      </figcaption>
-    </figure>
-
-    <p class="eyebrow l5r-art-subhead" style="margin-top: 1.85rem;">Story Scene Plates</p>
-    <div class="l5r-scene-grid">
+    <p class="eyebrow l5r-art-subhead" style="margin-top: 1.85rem;">Landscapes — Model Sheet &amp; Story Scene Plates (16:9)</p>
+    <div class="l5r-landscape-flex">
       <figure
-        class="l5r-art-card"
+        class="l5r-art-card l5r-art-card--landscape"
+        data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2.webp')}
+        data-lightbox-title="Tamori Dudigong — Animation Turnaround Sheet"
+        data-lightbox-caption="Aligned front, 3/4 side, and back views with pale yellow eyes close-up and Tamu the mountain tortoise."
+      >
+        <div class="l5r-art-card__img l5r-art-card__img--wide">
+          <img src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2-thumb.webp')} alt="Tamori Dudigong 16:9 anime turnaround model sheet" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Tamori — Model Sheet</strong>
+          <span>
+            16:9 Turnaround · <a href="/gallery/model-sheets/" style="color: var(--gold);">Gallery →</a>
+          </span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card l5r-art-card--landscape"
         data-lightbox-src={resolve('rpg/l5r/01-topaz-inn-gathering-v3.webp')}
         data-lightbox-title="Topaz Championship — Crane Inn Gathering"
         data-lightbox-caption="Warm lantern-lit Crane inn on the eve of the Topaz Championship as Bayushii Kanashii turns toward Phoenix maiden Isawa Hitsuko while Great Clan samurai mingle behind them."
@@ -314,7 +317,7 @@ const ownedEditions = [
         </figcaption>
       </figure>
       <figure
-        class="l5r-art-card"
+        class="l5r-art-card l5r-art-card--landscape"
         data-lightbox-src={resolve('rpg/l5r/02-love-and-curse-garden-v3.webp')}
         data-lightbox-title="Love and Curse — Spring Garden Ambush"
         data-lightbox-caption="Mirumoto Mairu hurling fire magic from an open scroll at Shadowlands bakemono across a rainy cherry-blossom shugenja courtyard while Hiko flees past a stone lantern."
@@ -330,7 +333,7 @@ const ownedEditions = [
         </figcaption>
       </figure>
       <figure
-        class="l5r-art-card"
+        class="l5r-art-card l5r-art-card--landscape"
         data-lightbox-src={resolve('rpg/l5r/02-love-and-curse-moonlight-v3.webp')}
         data-lightbox-title="Love and Curse — Moonlight & Untouched Sake"
         data-lightbox-caption="Mirumoto Mairu sits alone on the engawa beneath the full moon beside an untouched sake cup, visited by Hiko's spirit and watched by his great-grandfather in the bamboo shadows."
@@ -346,7 +349,7 @@ const ownedEditions = [
         </figcaption>
       </figure>
       <figure
-        class="l5r-art-card"
+        class="l5r-art-card l5r-art-card--landscape"
         data-lightbox-src={resolve('rpg/l5r/03-scorpion-junshin-shadowlands-v3.webp')}
         data-lightbox-title="The Scorpion Junshin — Into the Shadowlands"
         data-lightbox-caption="Bayushii Kanashii carrying his no-dachi alone into the smoking obsidian crags of the Shadowlands while Mirumoto Mairu salutes from the mossy ridge beside Lady Kachiko's carriage."
@@ -589,15 +592,21 @@ const ownedEditions = [
     margin: 0 0 0.75rem;
   }
 
-  .l5r-art-grid {
-    gap: 1.15rem;
-    margin-bottom: 1.15rem;
+  .l5r-portrait-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.05rem;
   }
 
-  .l5r-scene-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.15rem;
+  .l5r-landscape-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.05rem;
+  }
+
+  .l5r-art-card--landscape {
+    flex: 1 1 280px;
+    min-width: 0;
   }
 
   .l5r-art-card__img--wide {
@@ -649,31 +658,6 @@ const ownedEditions = [
     font-family: var(--font-mono);
     font-size: 0.7rem;
     color: var(--muted);
-  }
-
-  .l5r-sheet-banner {
-    margin: 0;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-card);
-    overflow: hidden;
-    cursor: zoom-in;
-  }
-
-  .l5r-sheet-banner img {
-    width: 100%;
-    display: block;
-  }
-
-  .l5r-sheet-banner figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    padding: 0.7rem 0.95rem;
-    font-size: 0.82rem;
-    color: var(--text-soft);
-    border-top: 1px solid var(--border);
   }
 
   .l5r-shelf-grid {
@@ -749,9 +733,12 @@ const ownedEditions = [
   }
 
   @media (max-width: 820px) {
-    .l5r-shelf-grid,
-    .l5r-scene-grid {
+    .l5r-shelf-grid {
       grid-template-columns: 1fr;
+    }
+
+    .l5r-portrait-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
