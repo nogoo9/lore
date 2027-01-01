@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CampaignHero from '../../../components/CampaignHero.astro';
-import FilterChips from '../../../components/FilterChips.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 import { THELANDRIA_ARCS, thelandriaArcMeta } from '../../../lib/thelandria';
 
@@ -18,11 +17,16 @@ const grouped = THELANDRIA_ARCS.map((arc) => ({
 })).filter((g) => g.items.length > 0);
 
 const campaignGroups = grouped.filter((g) => g.id !== 'fiap');
-const chipItems = grouped.map((g) => ({
-  key: g.id,
-  label: g.shortLabel,
-  count: g.items.length,
-}));
+const tocLinks = [
+  { href: '#intro', label: '01 Intro' },
+  ...campaignGroups.map((g, idx) => ({
+    href: `#${g.id}`,
+    label: `${String(idx + 2).padStart(2, '0')} ${g.shortLabel}`,
+  })),
+  ...(fiapEntries.length > 0
+    ? [{ href: '#fiap', label: `${String(campaignGroups.length + 2).padStart(2, '0')} FIAP` }]
+    : []),
+];
 ---
 
 <BaseLayout
@@ -44,23 +48,22 @@ const chipItems = grouped.map((g) => ({
     Early-2000s D&amp;D (2e–3.5e) campaign stories written with friends, plus the <em>Chronicles of FIAP</em> side story.
   </CampaignHero>
 
-  <nav class="campaign-subnav thelandria-filter-bar" aria-label="Filter chapters by arc">
-    <FilterChips
-      label="Filter Thelandria chapters by arc"
-      total={entries.length}
-      items={chipItems}
-      dataAttr="data-arc-filter"
-    />
+  <nav class="campaign-subnav thelandria-local-nav" aria-label="On this page">
+    <div class="campaign-subnav__links thelandria-jump-links">
+      {tocLinks.map((link) => (
+        <a class="campaign-subnav__pill" href={link.href}>{link.label}</a>
+      ))}
+    </div>
   </nav>
 
   <section class="band" id="intro" style="padding-top: 0;">
     <SectionHead num="01" title="About Thelandria" />
     <div class="info-panel thelandria-intro">
       <p>
-        A tabletop fantasy campaign played with friends around Dungeons &amp; Dragons — starting in 2nd Edition and carrying through to 3.5e.
+        Inside the Lost Vale, a band of friends rebuilt the frontier town of Polan, traded confessions by the campfire, and stumbled through guild assassins, cursed rings, and a river-tree wedding — alongside an alternate future swallowed by a giant fungus forest and the comedic arena side story <em>Chronicles of FIAP</em>.
       </p>
       <p class="thelandria-intro__note">
-        <strong>Author&rsquo;s Note:</strong> These chapters keep the original early-2000s player voices alongside the same-world <em>Chronicles of FIAP</em> side story. Reference artwork will be added later.
+        <strong>Author&rsquo;s Note:</strong> These chapters keep the original early-2000s player voices. Reference artwork will be added later.
       </p>
       <div class="cross-links" style="margin-top: 0.35rem;">
         <a
@@ -156,11 +159,11 @@ const chipItems = grouped.map((g) => ({
 </BaseLayout>
 
 <style>
-  .thelandria-filter-bar :global(.filter-bar) {
-    justify-content: center;
-    margin: 0;
-    padding: 0;
-    border-bottom: none;
+  .thelandria-jump-links a:hover,
+  .thelandria-jump-links a:focus-visible {
+    border-color: var(--gold);
+    color: var(--text);
+    background: var(--gold-soft);
   }
 
   .thelandria-intro {
@@ -323,32 +326,3 @@ const chipItems = grouped.map((g) => ({
     }
   }
 </style>
-
-<script>
-  import { readUrlParam, syncUrlParam } from '../../../lib/filter-url';
-
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-arc-filter]'));
-  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-arc-section]'));
-  const validValues = new Set(buttons.map((b) => b.dataset.arcFilter ?? 'all'));
-
-  const applyFilter = (value: string, syncUrl = true) => {
-    const active = validValues.has(value) ? value : 'all';
-    for (const btn of buttons) {
-      const isActive = (btn.dataset.arcFilter ?? 'all') === active;
-      btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-pressed', String(isActive));
-    }
-    for (const sec of sections) {
-      const matches = active === 'all' || sec.dataset.arcSection === active;
-      sec.hidden = !matches;
-    }
-    if (syncUrl) syncUrlParam('arc', active);
-  };
-
-  for (const btn of buttons) {
-    btn.addEventListener('click', () => applyFilter(btn.dataset.arcFilter ?? 'all', true));
-  }
-
-  const initial = readUrlParam('arc', Array.from(validValues));
-  applyFilter(initial, false);
-</script>
