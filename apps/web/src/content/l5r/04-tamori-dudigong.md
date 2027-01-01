@@ -9,7 +9,7 @@ clan: "Dragon Clan · Tamori"
 source: "Tamori.txt"
 summary: "A kami-raised Dragon Clan shugenja with dragon tattoos, pale yellow bestial eyes hidden beneath a steel jingasa, his father's lost daisho, and a pet mountain tortoise named Tamu."
 note: "Original character sheet preserved verbatim from Tamori.txt."
-cover: "rpg/l5r/tamori-dudigong-poster-v1.webp"
+cover: "rpg/l5r/tamori-dudigong-poster-v2.webp"
 coverAlt: "Aged-parchment ink-and-watercolor portrait of Tamori Dudigong standing on misty mountain shrine steps with his steel jingasa, dragon tattoos, daisho, and mountain tortoise Tamu peeking from his pouch"
 ---
 
