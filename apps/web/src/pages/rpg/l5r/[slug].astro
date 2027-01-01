@@ -4,7 +4,7 @@ import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import EntryPager from '../../../components/EntryPager.astro';
 import ReaderShell from '../../../components/ReaderShell.astro';
-import { rewriteMediaUrls } from '../../../lib/media';
+import { rewriteMediaUrls, resolveMedia as resolve } from '../../../lib/media';
 import { buildMarginToc } from '../../../lib/margin-toc';
 
 export async function getStaticPaths() {
@@ -61,6 +61,22 @@ const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
     </aside>
   )}
 
+  {entry.data.cover && (
+    <figure
+      class="l5r-poster-frame"
+      data-lightbox-src={resolve(entry.data.cover)}
+      data-lightbox-title={entry.data.title}
+      data-lightbox-caption={entry.data.coverAlt || entry.data.subtitle}
+    >
+      <img
+        src={resolve(entry.data.cover)}
+        alt={entry.data.coverAlt || entry.data.title}
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
+  )}
+
   <ReaderShell
     toc={toc}
     tocLabel="Sections"
@@ -95,5 +111,54 @@ const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
   .l5r-meta-strip strong {
     color: var(--text);
     font-weight: 600;
+  }
+
+  .l5r-poster-frame {
+    max-width: 440px;
+    margin: 0 auto 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-card);
+    cursor: zoom-in;
+  }
+
+  .l5r-poster-frame img {
+    width: 100%;
+    display: block;
+  }
+
+  :global(.l5r-inline-sheet) {
+    margin: 0 0 1.65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  :global(.l5r-inline-sheet img) {
+    width: 100%;
+    display: block;
+  }
+
+  :global(.l5r-inline-sheet figcaption) {
+    padding: 0.45rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid var(--border);
+  }
+
+  :global(.prose-shell[data-theme='parchment'] .l5r-inline-sheet) {
+    border-color: var(--parchment-border);
+  }
+
+  :global(.prose-shell[data-theme='parchment'] .l5r-inline-sheet figcaption) {
+    background: rgba(91, 83, 73, 0.06);
+    border-top-color: var(--parchment-border);
+    color: var(--parchment-muted);
   }
 </style>

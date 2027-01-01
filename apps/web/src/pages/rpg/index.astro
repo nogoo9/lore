@@ -85,15 +85,24 @@ const l5rSheets = l5rEntries.filter((e) => e.data.kind === 'Character Sheet').le
       title="Legend of the Five Rings — Rokugan"
       meta={`${l5rStories} stories · ${l5rSheets} character sheet · ~${Math.round(l5rWords / 1000)}k words`}
     />
-    <div class="info-panel rpg-l5r-card">
-      <div class="rpg-l5r-card__body">
+    <div class="gallery-companion-strip rpg-companion rpg-companion--l5r">
+      <a class="rpg-companion__thumb sheen-cover rpg-companion__thumb--portrait" href="/rpg/l5r/">
+        <img
+          src={resolve('rpg/l5r/tamori-dudigong-poster-v1-thumb.webp')}
+          alt="Tamori Dudigong — Dragon Clan militant shugenja"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <div class="rpg-companion__body">
         <p class="eyebrow" style="margin-bottom: 0.35rem;">Messageboard RPG · July 2000 · Emerald Empire</p>
         <h3 class="feature-card-title" style="margin: 0 0 0.45rem;">Chronicles of the Dragon Clan</h3>
         <p class="card-summary" style="margin: 0 0 0.9rem;">
           Samurai-fantasy roleplaying set in Rokugan: the eve of the Topaz Championship,
           <strong>Mirumoto Mairu</strong>&rsquo;s reminiscences at the Agasha Shugenja School and
-          escorting Lady Kachiko, and the character dossier for <strong>Tamori Dudigong</strong>
-          (a kami-raised militant shugenja and his mountain tortoise, Tamu).
+          escorting Lady Kachiko, <strong>Tamori Dudigong</strong>&rsquo;s character dossier and
+          animation turnaround sheet, plus the 2005 Shadowlands samurai concept scan and owned
+          novel/RPG shelf.
         </p>
         <div class="cross-links">
           <a class="btn btn-primary btn-sm" href="/rpg/l5r/">Open L5R Archive ({l5rEntries.length}) →</a>
@@ -134,9 +143,12 @@ const l5rSheets = l5rEntries.filter((e) => e.data.kind === 'Character Sheet').le
     display: block;
   }
 
-  .rpg-l5r-card {
-    padding: 1.35rem 1.5rem;
-    border-left-color: var(--crimson);
+  .rpg-companion--l5r {
+    border-top-color: color-mix(in srgb, var(--crimson) 65%, transparent);
+  }
+
+  .rpg-companion__thumb--portrait img {
+    object-position: center 14%;
   }
 
   @media (max-width: 720px) {

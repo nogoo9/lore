@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SectionHead from '../../../components/SectionHead.astro';
+import { resolveMedia as resolve } from '../../../lib/media';
 
 const [thelandriaEntries, l5rEntries] = await Promise.all([
   getCollection('thelandria'),
@@ -13,6 +14,29 @@ const entries = [...l5rEntries].sort((a, b) => a.data.order - b.data.order);
 const stories = entries.filter((e) => e.data.kind === 'Short Story');
 const sheets = entries.filter((e) => e.data.kind === 'Character Sheet');
 const totalWords = entries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
+
+const clanWarBooks = [
+  { num: '01', title: 'The Scorpion', author: 'Stephen D. Sullivan', year: '2000' },
+  { num: '02', title: 'The Unicorn', author: 'Sean Holland', year: '2000' },
+  { num: '03', title: 'The Crane', author: 'Ree Soesbee', year: '2000' },
+  { num: '04', title: 'The Phoenix', author: 'Dawn Murin', year: '2001' },
+  { num: '05', title: 'The Crab', author: 'Charlie Splawn', year: '2001' },
+  { num: '06', title: 'The Dragon', author: 'Rich Wulf', year: '2001' },
+  { num: '07', title: 'The Lion', author: 'Stephen D. Sullivan', year: '2001' },
+];
+
+const fourWindsBooks = [
+  { num: '01', title: 'Wind of Honor', author: 'Ree Soesbee', year: '2002' },
+  { num: '02', title: 'Wind of War', author: 'Jess Lebow', year: '2002' },
+  { num: '03', title: 'Wind of Justice', author: 'Rich Wulf', year: '2003' },
+  { num: '04', title: 'Wind of Truth', author: 'Ree Soesbee', year: '2003' },
+];
+
+const ownedEditions = [
+  { kind: 'D&D 3e', title: 'Oriental Adventures', detail: 'Wizards of the Coast · Rokugan d20 campaign setting' },
+  { kind: 'RPG', title: 'Legend of the Five Rings RPG (2e / 3e / 4e)', detail: 'AEG Roll & Keep tabletop editions' },
+  { kind: 'CCG', title: 'Classic AEG Collectible Card Game', detail: 'The original story-driven L5R card game' },
+];
 ---
 
 <BaseLayout
@@ -66,10 +90,6 @@ const totalWords = entries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0)
         popular early-2000s D&amp;D 3rd Edition crossover via <em>Oriental Adventures</em> and
         <em>Rokugan</em> (d20).
       </p>
-      <p class="l5r-intro__note">
-        Curated editions, tabletop books, and recommended novel series from eterna2&rsquo;s own
-        shelf will be listed here once confirmed.
-      </p>
     </div>
   </section>
 
@@ -115,10 +135,68 @@ const totalWords = entries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0)
     <section class="band">
       <SectionHead
         num="03"
-        title="Characters & Dossiers"
-        meta={`${sheets.length} ${sheets.length === 1 ? 'sheet' : 'sheets'} · Concept art in progress`}
+        title="Characters & Artwork"
+        meta={`${sheets.length} dossier · 3 posters & concept scan · 1 model sheet`}
       />
-      <div class="l5r-index-list">
+      <div class="grid-3 l5r-art-grid">
+        <figure
+          class="l5r-art-card"
+          data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-poster-v1.webp')}
+          data-lightbox-title="Tamori Dudigong — Character Poster"
+          data-lightbox-caption="Kami-raised Dragon Clan militant shugenja in aged-parchment ink & watercolor wash, with pale yellow eyes under his steel jingasa, dragon tattoos, father's daisho, and tortoise Tamu."
+        >
+          <div class="l5r-art-card__img">
+            <img src={resolve('rpg/l5r/tamori-dudigong-poster-v1-thumb.webp')} alt="Tamori Dudigong character poster" loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <strong>Tamori Dudigong</strong>
+            <span>Character Poster · Dragon Clan</span>
+          </figcaption>
+        </figure>
+        <figure
+          class="l5r-art-card"
+          data-lightbox-src={resolve('rpg/l5r/mirumoto-mairu-poster-v1.webp')}
+          data-lightbox-title="Mirumoto Mairu — Character Poster"
+          data-lightbox-caption="Unarmored Dragon Clan shugenja wearing a single wakizashi in a rainy moonlit courtyard, holding a fire scroll with his great-grandfather's spirit behind him."
+        >
+          <div class="l5r-art-card__img">
+            <img src={resolve('rpg/l5r/mirumoto-mairu-poster-v1-thumb.webp')} alt="Mirumoto Mairu character poster" loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <strong>Mirumoto Mairu</strong>
+            <span>Character Poster · Agasha School</span>
+          </figcaption>
+        </figure>
+        <figure
+          class="l5r-art-card"
+          data-lightbox-src={resolve('gallery/archival-originals/shadowlands-samurai-2005.webp')}
+          data-lightbox-title="Shadowlands Samurai — Original Concept (11 Jan 2005)"
+          data-lightbox-caption="Standalone hand-drawn graphite-and-ink dark samurai study signed 11.01.05 ETERNA2."
+        >
+          <div class="l5r-art-card__img">
+            <img src={resolve('gallery/archival-originals/shadowlands-samurai-2005-thumb.webp')} alt="Original 2005 Shadowlands samurai concept drawing by eterna2" loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <strong>Shadowlands Samurai</strong>
+            <span>Original Scan · 11 Jan 2005</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <figure
+        class="l5r-sheet-banner"
+        data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v1.webp')}
+        data-lightbox-title="Tamori Dudigong — Animation Turnaround Sheet"
+        data-lightbox-caption="Aligned front, 3/4 side, and back views with pale yellow eyes close-up and Tamu the mountain tortoise."
+      >
+        <img src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v1-thumb.webp')} alt="Tamori Dudigong 16:9 anime turnaround model sheet" loading="lazy" decoding="async" />
+        <figcaption>
+          <span><strong>Tamori Dudigong — Animation Model Sheet</strong> · Front / 3/4 / Back + Tamu &amp; eyes studies (16:9)</span>
+          <a href="/gallery/model-sheets/" style="color: var(--gold);">Model Sheets Gallery →</a>
+        </figcaption>
+      </figure>
+
+      <div class="l5r-index-list" style="margin-top: 1.25rem;">
         {sheets.map((entry) => {
           const words = countWords(entry.body ?? '');
           return (
@@ -131,7 +209,7 @@ const totalWords = entries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0)
                   {entry.data.clan && <span class="pill">{entry.data.clan}</span>}
                 </div>
                 <p class="l5r-row__sub">{entry.data.subtitle}</p>
-                <p class="l5r-row__authors">Art pending collaborative character design</p>
+                <p class="l5r-row__authors">Includes poster, animation turnaround sheet &amp; full backstory</p>
               </div>
               <div class="l5r-row__meta">
                 <span>Dossier</span>
@@ -143,6 +221,52 @@ const totalWords = entries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0)
       </div>
     </section>
   )}
+
+  <section class="band">
+    <SectionHead
+      num="04"
+      title="On My Shelf — Books, Tabletop RPGs & CCG"
+      meta="11 novels · 3 game lines"
+    />
+    <div class="l5r-shelf-grid">
+      <div class="info-panel l5r-shelf-card">
+        <p class="eyebrow" style="margin-bottom: 0.45rem;">The Clan War Series · 2000–2001 · AEG / WotC</p>
+        <ol class="l5r-book-list">
+          {clanWarBooks.map((b) => (
+            <li>
+              <span class="l5r-book-num">{b.num}</span>
+              <span class="l5r-book-title"><em>{b.title}</em> — {b.author}</span>
+              <span class="l5r-book-year">{b.year}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="info-panel l5r-shelf-card">
+        <p class="eyebrow" style="margin-bottom: 0.45rem;">The Four Winds Saga · 2002–2003</p>
+        <ol class="l5r-book-list">
+          {fourWindsBooks.map((b) => (
+            <li>
+              <span class="l5r-book-num">{b.num}</span>
+              <span class="l5r-book-title"><em>{b.title}</em> — {b.author}</span>
+              <span class="l5r-book-year">{b.year}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="eyebrow" style="margin: 1.25rem 0 0.45rem;">Tabletop RPGs &amp; Card Game</p>
+        <ul class="l5r-edition-list">
+          {ownedEditions.map((ed) => (
+            <li>
+              <span class="pill">{ed.kind}</span>
+              <div>
+                <strong>{ed.title}</strong>
+                <span>{ed.detail}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -245,6 +369,147 @@ const totalWords = entries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0)
 
   .l5r-row__words {
     opacity: 0.72;
+  }
+
+  .l5r-art-grid {
+    gap: 1.15rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .l5r-art-card {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+
+  .l5r-art-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .l5r-art-card__img {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #141216;
+  }
+
+  .l5r-art-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+  }
+
+  .l5r-art-card figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .l5r-art-card figcaption span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .l5r-sheet-banner {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  .l5r-sheet-banner img {
+    width: 100%;
+    display: block;
+  }
+
+  .l5r-sheet-banner figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    border-top: 1px solid var(--border);
+  }
+
+  .l5r-shelf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .l5r-shelf-card {
+    border-left-color: var(--crimson);
+  }
+
+  .l5r-book-list,
+  .l5r-edition-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .l5r-book-list li {
+    display: grid;
+    grid-template-columns: 1.9rem minmax(0, 1fr) auto;
+    gap: 0.65rem;
+    align-items: baseline;
+    font-size: 0.9rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px dotted var(--border);
+  }
+
+  .l5r-book-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .l5r-book-num,
+  .l5r-book-year {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .l5r-edition-list li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: start;
+    font-size: 0.88rem;
+  }
+
+  .l5r-edition-list li div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .l5r-edition-list li span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 820px) {
+    .l5r-shelf-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 640px) {

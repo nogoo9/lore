@@ -11,6 +11,8 @@ source: "LegendoftheFiveRings.txt"
 summary: "Mirumoto Mairu recalls the bakemono attack that took his fiancée Hiko, the cowardice of Iuchi Kamitsu, and the vengeful ghost of his great-grandfather."
 note: "Original 14 July 2000 post preserved verbatim (control-character encoding cleaned: 'fianc¨¦e' → 'fiancée'). The closing verse is an alternate version of eterna2's poem My Love, My Curse (13 Jul 2000)."
 relatedPoemSlug: "my-love-my-curse"
+cover: "rpg/l5r/mirumoto-mairu-poster-v1.webp"
+coverAlt: "Aged-parchment ink-and-watercolor portrait of Mirumoto Mairu, unarmored Dragon Clan shugenja with a single wakizashi and glowing ember flame in a rainy moonlit courtyard"
 ---
 
 "Sumimasen Mairu-san, you are back. How was today's training?"
