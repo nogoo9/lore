@@ -7,12 +7,12 @@ Canonical instructions for **Antigravity** and **Claude Code** agents working in
 **Lore** is a static-first dark-fantasy portfolio monorepo by **eterna2** showcasing:
 - **Graphic Novels** (`novels/` — 8 titles, comic reader + bonus art + 3 EPUB 3 downloads)
 - **Short Fiction & Vignettes** (`fiction/` — 2 short stories, 4 vignettes; `thelandria/` — 15 tabletop RPG chapters under `/fiction/thelandria/`, Dark/Parchment reading room)
-- **Poems & Inscriptions** (`poems/` — 170 illustrated poems + 23 haiku across `/poems/`, `/poems/[slug]/`, and `/poems/haiku/`)
+- **Poems & Inscriptions** (`poems/` — 172 illustrated poems + 23 haiku across `/poems/`, `/poems/[slug]/`, and `/poems/haiku/`)
 - **Character Designs** (`characters/` — 12 Dramatis Personae dossiers & turnaround studies)
-- **World Lore Codex** (`lore/` — 9 cross-linked places, concepts, artifacts, realms)
-- **Short Films** (`films/` — 14 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
-- **Gallery** (`/gallery/` — 9 curated artwork rooms with 4K desktop wallpaper downloads)
-- **Blog** (`/blog/` — making-of notes and process logs)
+- **World Lore Codex** (`lore/` — 12 cross-linked places, concepts, artifacts, realms)
+- **Short Films** (`films/` — 20 animated shorts & musicals hosted on YouTube `@TechnicallyArt-eterna2`)
+- **Gallery** (`/gallery/` — 9 curated artwork rooms with 4K desktop wallpaper downloads & New Year 2027 poster/card/GIF)
+- **Blog** (`/blog/` — 4 making-of notes and process logs + 2 production scripts)
 - **3D Lab** (`/lab/` — click-to-load Three.js isometric diorama of E2bi and Novel using R2 sprites under `lab/`)
 
 See `INTENT.md` for product direction and non-goals, and `docs/ARCHITECTURE.md` for asset pipeline decisions.

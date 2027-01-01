@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
 import ShowcaseCard from '../../components/ShowcaseCard.astro';
 import { resolveMedia as resolve } from '../../lib/media';
 
@@ -42,13 +43,11 @@ const yearLabel = (story: (typeof stories)[number]) =>
 
   {shortStories.length > 0 && (
     <section class="band" style="padding-top: 0;">
-      <div class="section-head">
-        <div class="section-head-left">
-          <span class="section-num">01</span>
-          <h2>Short Stories</h2>
-        </div>
-        <span class="section-meta">{shortStories.length} {shortStories.length === 1 ? 'story' : 'stories'} · ~2,000 words each</span>
-      </div>
+      <SectionHead
+        num="01"
+        title="Short Stories"
+        meta={`${shortStories.length} ${shortStories.length === 1 ? 'story' : 'stories'} · ~2,000 words each`}
+      />
       <div class="grid-2 fiction-shorts-grid">
         {shortStories.map((story) => (
           <ShowcaseCard
@@ -74,13 +73,11 @@ const yearLabel = (story: (typeof stories)[number]) =>
 
   {vignettes.length > 0 && (
     <section class="band">
-      <div class="section-head">
-        <div class="section-head-left">
-          <span class="section-num">02</span>
-          <h2>Vignettes</h2>
-        </div>
-        <span class="section-meta">{vignettes.length} {vignettes.length === 1 ? 'vignette' : 'vignettes'} · under 1,000 words</span>
-      </div>
+      <SectionHead
+        num="02"
+        title="Vignettes"
+        meta={`${vignettes.length} ${vignettes.length === 1 ? 'vignette' : 'vignettes'} · under 1,000 words`}
+      />
       {portraitVignettes.length > 0 && (
         <div class="grid-3 fiction-shorts-grid">
           {portraitVignettes.map((story) => (
@@ -131,13 +128,11 @@ const yearLabel = (story: (typeof stories)[number]) =>
 
   {thelandriaEntries.length > 0 && (
     <section class="band">
-      <div class="section-head">
-        <div class="section-head-left">
-          <span class="section-num">03</span>
-          <h2>Thelandria — D&amp;D Campaign Archive</h2>
-        </div>
-        <span class="section-meta">{thelandriaEntries.length} chapters · ~{Math.round(thelandriaWords / 1000)}k words</span>
-      </div>
+      <SectionHead
+        num="03"
+        title="Thelandria — D&D Campaign Archive"
+        meta={`${thelandriaEntries.length} chapters · ~${Math.round(thelandriaWords / 1000)}k words`}
+      />
       <div class="gallery-companion-strip thelandria-companion">
         <a class="thelandria-companion__thumb sheen-cover" href="/fiction/thelandria/">
           <img

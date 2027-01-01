@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryPager from '../../components/EntryPager.astro';
 import ReaderShell from '../../components/ReaderShell.astro';
 import { resolveMedia as resolve, rewriteMediaUrls } from '../../lib/media';
 import { buildMarginToc } from '../../lib/margin-toc';
@@ -117,31 +118,10 @@ const toc = buildMarginToc(headings);
     <p class="reading-note">{entry.data.note}</p>
   )}
 
-  <nav class="fiction-pager" aria-label="Fiction navigation">
-    {prev ? (
-      <a class="btn btn-sm" href={`/fiction/${prev.id}/`}>← {prev.data.title}</a>
-    ) : (
-      <span />
-    )}
-    <a class="btn btn-sm" href="/fiction/">All Short Fiction</a>
-    {next ? (
-      <a class="btn btn-sm" href={`/fiction/${next.id}/`}>{next.data.title} →</a>
-    ) : (
-      <a class="btn btn-sm" href="/fiction/thelandria/">Thelandria Archive →</a>
-    )}
-  </nav>
+  <EntryPager
+    ariaLabel="Fiction navigation"
+    prev={prev ? { href: `/fiction/${prev.id}/`, label: prev.data.title } : null}
+    center={{ href: '/fiction/', label: 'All Short Fiction' }}
+    next={next ? { href: `/fiction/${next.id}/`, label: next.data.title } : { href: '/fiction/thelandria/', label: 'Thelandria Archive' }}
+  />
 </BaseLayout>
-
-<style>
-  .fiction-pager {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    max-width: 960px;
-    margin: 2.5rem auto 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border);
-  }
-</style>

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import FilterChips from '../../../components/FilterChips.astro';
+import SectionHead from '../../../components/SectionHead.astro';
 import { THELANDRIA_ARCS, thelandriaArcMeta } from '../../../lib/thelandria';
 
 const fictionEntries = await getCollection('fiction');
@@ -67,13 +68,11 @@ const chipItems = grouped.map((g) => ({
 
   {campaignGroups.map((group) => (
     <section class="band thelandria-arc-section" id={group.id} data-arc-section={group.id}>
-      <div class="section-head">
-        <div class="section-head-left">
-          <span class="section-num">{group.num}</span>
-          <h2>{group.title}</h2>
-        </div>
-        <span class="section-meta">{group.items.length} {group.items.length === 1 ? 'chapter' : 'chapters'}</span>
-      </div>
+      <SectionHead
+        num={group.num}
+        title={group.title}
+        meta={`${group.items.length} ${group.items.length === 1 ? 'chapter' : 'chapters'}`}
+      />
       {group.subtitle && <p class="thelandria-arc-desc">{group.subtitle}</p>}
 
       <div class="thelandria-index-list">
@@ -109,13 +108,11 @@ const chipItems = grouped.map((g) => ({
 
   {fiapEntries.length > 0 && (
     <section class="band thelandria-arc-section" id="fiap" data-arc-section="fiap">
-      <div class="section-head">
-        <div class="section-head-left">
-          <span class="section-num">06</span>
-          <h2>Chronicles of FIAP (Side Story)</h2>
-        </div>
-        <span class="section-meta">Same world · 2000 · {fiapEntries.length} chapter compiled</span>
-      </div>
+      <SectionHead
+        num="06"
+        title="Chronicles of FIAP (Side Story)"
+        meta={`Same world · 2000 · ${fiapEntries.length} chapter compiled`}
+      />
       <p class="thelandria-arc-desc">
         A comedic side story set in the same world, featuring players from the original Thelandria campaign.
       </p>

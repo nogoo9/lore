@@ -21,12 +21,12 @@
 | :--- | :--- | :---: | :--- |
 | **Graphic Novels** | `/novels/` | 8 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, bonus art, and 3 W3C EPUBCheck 3.4 verified EPUB 3 downloads. |
 | **Fiction** | `/fiction/` | 6 + 15 | Short stories (*Desire’s Fool*, *Small Little Lake*), vignettes (*Dream – Not Alone*, *The Whispering Hand*, *Curfew on Cobblestone Street*, *Nothing of Life*), and the *Thelandria* D&D campaign archive (`/fiction/thelandria/`) with Dark/Parchment themes. |
-| **Poems & Inscriptions** | `/poems/` | 170 (+ 23 haiku) | Hub-and-spoke anthology: era-filtered plate gallery (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK support, and standalone Haiku chapbook (`/poems/haiku/`). |
+| **Poems & Inscriptions** | `/poems/` | 172 (+ 23 haiku) | Hub-and-spoke anthology: era strip plot, theme/style/language filters (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK & MP3 audio support, and standalone Haiku chapbook (`/poems/haiku/`). |
 | **Characters** | `/characters/` | 12 | Dramatis Personae cards, turnaround studies, and dossiers. |
-| **World Lore** | `/world/` | 9 | Cross-linked places, concepts, artifacts, and realms. |
-| **Short Films** | `/films/` | 14 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
-| **Gallery** | `/gallery/` | 9 rooms | Curated rooms for 4K desktop wallpapers, 9:16 mobile lock screens, watercolor & ink sets, film stills & storyboards, model sheets, and 2004–2006 originals. |
-| **Blog** | `/blog/` | 2 | Making-of notes, process strips, code/prompt samples, and archival drafts with Dark/Parchment reading modes. |
+| **World Lore** | `/world/` | 12 | Cross-linked places, concepts, artifacts, and realms. |
+| **Short Films** | `/films/` | 20 | Series-filtered screening room using lazy `youtube-nocookie.com` embeds (zero upfront cookies/iframes; all films tagged AI-generated on YouTube). |
+| **Gallery** | `/gallery/` | 9 rooms | Curated rooms for 4K desktop wallpapers, 9:16 mobile lock screens, New Year 2027 poster/card/GIF, watercolor & ink sets, film stills & storyboards, model sheets, and 2004–2006 originals. |
+| **Blog** | `/blog/` | 4 (+ 2 scripts) | Making-of notes, process strips, production scripts, code/prompt samples, and archival drafts with Dark/Parchment reading modes. |
 | **3D Lab** | `/lab/` | 1 | Click-to-load Three.js isometric diorama of E2bi, Novel, and Monday & Horlicks with 4 render modes (`Raw`, `Pixel 3x`, `Soft`, `Scale2x`), stationary idle loops, and 9 skills. |
 
 ---
@@ -36,8 +36,8 @@
 ```mermaid
 flowchart LR
   M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
-  P -->|"720 non-video files (303.58 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
-  M -->|"14 MP4 films (340.27 MB)"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
+  P -->|"872 non-video files (377.24 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
+  M -->|"20 MP4 films"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
   C["apps/web/src/ (Astro 7 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
   R2 -.->|"Images, posters, EPUB 3"| W
   YT -.->|"Lazy youtube-nocookie embeds"| W
@@ -88,7 +88,7 @@ moon run web:dev
 `scripts/upload-media.ts` reads `apps/web/public/media/media-manifest.json`, skips `.mp4`/`.webm` files by default (hosted on YouTube), sets `Cache-Control: public, max-age=86400`, and adds `Content-Disposition: attachment` on `.epub` downloads (because browsers ignore cross-origin `<a download>`):
 
 ```bash
-# Preview upload (407 objects, zero writes)
+# Preview upload (872 objects, zero writes)
 bun run upload:media -- --sync-dir apps/web/public/media --bucket lore-media --dry-run
 
 # Sync to R2
@@ -123,6 +123,12 @@ Deployment targets **Cloudflare Workers Static Assets** via [`apps/web/wrangler.
 | Starlight & Dragon Flame — New Year 2027 Song | `wdux9zl-Jdc` | https://youtube.com/shorts/wdux9zl-Jdc |
 | Curfew on Cobblestone Street | `UdMxbyl7_Xk` | https://youtu.be/UdMxbyl7_Xk |
 | Curfew on Cobblestone Street v2 | `CT_lCtfAr3g` | https://youtu.be/CT_lCtfAr3g |
+| Monday — The Daylight Witch | `WUWdxypkbk4` | https://youtu.be/WUWdxypkbk4 |
+| Dreams in Dark | `Mn7N9YYBNWk` | https://youtu.be/Mn7N9YYBNWk |
+| Dreams in Dark — Mandarin (暗夜之梦) | `nkuWx7AeXhw` | https://youtu.be/nkuWx7AeXhw |
+| 曜一 · 白晝聖女 — 角色介紹 PV (Monday: The Daylight Witch) | `bWAPFguy5bI` | https://youtu.be/bWAPFguy5bI |
+| Come True 《成真》 | `kpI9_lcFwnA` | https://youtu.be/kpI9_lcFwnA |
+| NOONBREAK · A Fresh New Day (破晓・新岁) | `8C-z51nptg4` | https://youtu.be/8C-z51nptg4 |
 
 ---
 
@@ -133,8 +139,8 @@ lore/
 ├── apps/web/                  # Astro 7 static portfolio (@lore/web) & wrangler.jsonc
 │   ├── public/.assetsignore   # Excludes media/ from Workers Static Assets bundle
 │   └── src/
-│       ├── content/           # Typed collections (novels, fiction, poems, characters, lore, films)
-│       ├── components/        # Nav, Lightbox & FilterChips
+│       ├── content/           # Typed collections (novels, fiction, thelandria, poems, characters, lore, films, blog, scripts)
+│       ├── components/        # Nav, Lightbox, FilterChips, ReaderShell, ShowcaseCard, EntryPager, SectionHead, YouTubeEmbed
 │       ├── layouts/           # BaseLayout
 │       ├── pages/             # Static routes (incl. /poems/[slug]/ and /poems/haiku/)
 │       └── styles/            # Design tokens & responsive CSS

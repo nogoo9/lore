@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHead from '../../components/SectionHead.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import { resolveMedia as resolve } from '../../lib/media';
 
@@ -87,18 +88,11 @@ const pvPosterUrl = resolve('films/monday-yaoyi-daylight-saintess-pv-poster.webp
   </section>
 
   <section class="band lab-motion-section" id="motion-pv-lab" aria-label="Dual-Track Motion PV Study">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">MOTION LAB</span>
-        <div>
-          <h2>曜一 · 白晝聖女 — Dual-Track 1080p PV (v8.0)</h2>
-          <p class="gallery-section-sub">
-            Separate Gen-1 multi-shot timing study comparing fixed 1.00× (24 fps) choreography + crisp static hold pauses
-            against daisy-chained video extends, finished with Mandarin &amp; English multi-language audio tracks.
-          </p>
-        </div>
-      </div>
-    </div>
+    <SectionHead
+      num="MOTION LAB"
+      title="曜一 · 白晝聖女 — Dual-Track 1080p PV (v8.0)"
+      subtitle="Separate Gen-1 multi-shot timing study comparing fixed 1.00× (24 fps) choreography + crisp static hold pauses against daisy-chained video extends, finished with Mandarin & English multi-language audio tracks."
+    />
 
     <div class="lab-shell">
       <YouTubeEmbed

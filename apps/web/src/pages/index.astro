@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
 import { resolveMedia as resolve } from '../lib/media';
 import { formatDuration, parseSeconds } from '../lib/films';
 import { toRoman } from '../lib/poems';
@@ -323,13 +324,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
 
   <!-- 01 Graphic Novels (1 featured wide + 6 in 3x2 grid) -->
   <section class="band">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">01</span>
-        <h2>Graphic Novels</h2>
-      </div>
-      <a class="section-link" href="/novels/">View library ({sortedNovels.length}) →</a>
-    </div>
+    <SectionHead num="01" title="Graphic Novels" linkHref="/novels/" linkLabel={`View library (${sortedNovels.length}) →`} />
 
     {featuredNovel && (
       <a class="card feature-novel-card" href={`/novels/${featuredNovel.id}/`}>
@@ -399,16 +394,12 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
 
   <!-- 02 Short Fiction & Vignettes (balanced full-width 2-col horizontal spread) -->
   <section class="band">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">02</span>
-        <h2>Short Fiction &amp; Vignettes</h2>
-      </div>
+    <SectionHead num="02" title="Short Fiction & Vignettes">
       <div class="cross-links" style="margin: 0;">
         <a class="section-link" href="/fiction/">Reading room ({sortedFiction.length}) →</a>
         <a class="section-link" href="/fiction/thelandria/">Thelandria Archive →</a>
       </div>
-    </div>
+    </SectionHead>
     <div class="grid-2">
       {homeFiction.map((story) => (
         <a
@@ -447,13 +438,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
 
   <!-- 03 Poems & Inscriptions (1 featured plate + 6 in 3x2 mini-plate grid) -->
   <section class="band">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">03</span>
-        <h2>Poems &amp; Inscriptions</h2>
-      </div>
-      <a class="section-link" href="/poems/">Open anthology ({sortedPoems.length} · {haikuCount} haiku) →</a>
-    </div>
+    <SectionHead num="03" title="Poems & Inscriptions" linkHref="/poems/" linkLabel={`Open anthology (${sortedPoems.length} · ${haikuCount} haiku) →`} />
 
     {featuredPoem && (
       <a class="poem-feature-home" href={`/poems/${featuredPoem.id}/`}>
@@ -506,13 +491,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
 
   <!-- 04 Dramatis Personae -->
   <section class="band">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">04</span>
-        <h2>Dramatis Personae</h2>
-      </div>
-      <a class="section-link" href="/characters/">All character sheets ({sortedCharacters.length}) →</a>
-    </div>
+    <SectionHead num="04" title="Dramatis Personae" linkHref="/characters/" linkLabel={`All character sheets (${sortedCharacters.length}) →`} />
     <div class="grid-4">
       {sortedCharacters.slice(0, 4).map((char) => (
         <a class="card char-glow-card" href={`/characters/${char.id}/`}>
@@ -539,13 +518,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
 
   <!-- 05 World Lore Codex (3x2 illustrated plates) -->
   <section class="band">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">05</span>
-        <h2>World Lore Codex</h2>
-      </div>
-      <a class="section-link" href="/world/">Full codex →</a>
-    </div>
+    <SectionHead num="05" title="World Lore Codex" linkHref="/world/" linkLabel="Full codex →" />
     <div class="grid-3">
       {sortedLore.map((entry) => (
         <a class="card codex-visual-card" href={`/world/${entry.id}/`}>
@@ -576,13 +549,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
 
   <!-- 06 Short Films (1 featured cinema banner + 4 series row) -->
   <section class="band">
-    <div class="section-head">
-      <div class="section-head-left">
-        <span class="section-num">06</span>
-        <h2>Short Films &amp; Musicals</h2>
-      </div>
-      <a class="section-link" href="/films/">Open screening room ({sortedFilms.length} · {filmSeries.length} series) →</a>
-    </div>
+    <SectionHead num="06" title="Short Films & Musicals" linkHref="/films/" linkLabel={`Open screening room (${sortedFilms.length} · ${filmSeries.length} series) →`} />
 
     {featuredSeries && (
       <a class="card film-home-feature" href={featuredSeries.href}>

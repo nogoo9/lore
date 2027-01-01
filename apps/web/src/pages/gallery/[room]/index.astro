@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SectionHead from '../../../components/SectionHead.astro';
 import { GALLERY_ROOMS, roomPlates, type GalleryRoom } from '../../../data/gallery';
 import { resolveMedia as resolve } from '../../../lib/media';
 
@@ -48,18 +49,11 @@ const gridClassFor = (cols?: 2 | 3 | 4) => {
       const sectionAspect = section.aspect ?? room.coverAspect;
       return (
         <section class="band gallery-section" id={section.id}>
-          <div class="section-head">
-            <div class="section-head-left">
-              <span class="section-num">{section.num}</span>
-              <div>
-                <h2>{section.title}</h2>
-                {section.subtitle && <p class="gallery-section-sub">{section.subtitle}</p>}
-              </div>
-            </div>
+          <SectionHead num={section.num} title={section.title} subtitle={section.subtitle}>
             <span class="gallery-section-count">
               {section.plates.length} {section.plates.length === 1 ? 'plate' : 'plates'}
             </span>
-          </div>
+          </SectionHead>
 
           <div class:list={[gridClassFor(section.cols), 'gallery-plate-grid', section.plates.length === 1 && 'gallery-plate-grid--single']}>
             {section.plates.map((plate) => {
