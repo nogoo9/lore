@@ -24,7 +24,7 @@ Everything here runs **locally at `$0`** — never overwrite raw masters or prio
 
 1. **Inspect before editing:** Run `uv run scripts/make_contact_sheets.py` to pull timestamped `2 fps` sheets and visually flag dead holds, extend-seam freezes, twin weapons, and headroom leaks.
 2. **Design velocity contrast (never cruise at `1.0×–1.3×`):** Whip connectors/recoveries at `1.7×–2.65×` (cut flat resets outright), brake telegraphs & apex clashing hits to `0.48×–0.72×`, target a tight `15–19s` highlight reel from `30s` raw.
-3. **Punctuate peak strikes deterministically:** Generate `2f` stark dark/cream crimson-bordered flashes (`uv run scripts/pv_composer.py stark-flash`), add `3–5f` hit-stop + `11–18px` exponential-decay shake + `1.04–1.14×` punch-zoom + `30–55 Hz` sub-bass drop + `80–160ms` dead-air vacuum (`0.000` on all buses) before climax frame `0`.
+3. **Punctuate peak strikes deterministically:** Generate `2f` stark dark/cream crimson-bordered flashes (`uv run scripts/pv_composer.py stark-flash`) or `2–3f` raw off-white monochrome graphite *genga* cleave frames (`genga_impact`), add `3–5f` hit-stop + `11–18px` exponential-decay shake + `1.04–1.14×` punch-zoom + `30–55 Hz` sub-bass drop + `80–160ms` dead-air vacuum (`0.000` on all buses) before climax frame `0`. Preserve earned consequence holds (fresh-cut exhale, hovering smoke, `2.5–4.0s` rolling micro-prop coda).
 4. **Minimal PV overlays & dual subs:** Avoid crowded floating wiki/dossier cards; stick to opening lower-third, subtle top-left epigraph, closing title, small bottom-right watermark, and dual soft+hard subs (`vo-subs` + `mux-subs`).
 
 ## Subagent Quick Spawn (`sakuga-choreographer`)
