@@ -10,6 +10,12 @@ const [thelandriaEntries, l5rEntries] = await Promise.all([
   getCollection('l5r'),
 ]);
 
+const FACE_THUMB_BY_ID: Record<string, string> = {
+  '04-tamori-dudigong': 'rpg/l5r/tamori-dudigong-face-v1.webp',
+  '05-bayushii-kanashii': 'rpg/l5r/bayushii-kanashii-face-v1.webp',
+  '06-mirumoto-mairu': 'rpg/l5r/mirumoto-mairu-face-v1.webp',
+};
+
 const entries = [...l5rEntries].sort((a, b) => a.data.order - b.data.order);
 const stories = entries.filter((e) => e.data.kind === 'Short Story');
 const sheets = entries.filter((e) => e.data.kind === 'Character Sheet');
@@ -176,13 +182,13 @@ const ownedEditions = [
       <div class="l5r-index-list">
         {sheets.map((entry) => {
           const words = countWords(entry.body ?? '');
-          const thumb = entry.data.cover?.replace(/\.webp$/, '-thumb.webp');
+          const thumb = FACE_THUMB_BY_ID[entry.id] ?? entry.data.cover?.replace(/\.webp$/, '-thumb.webp');
           return (
             <a class:list={['l5r-row', thumb && 'l5r-row--with-portrait']} href={`/rpg/l5r/${entry.id}/`}>
               <span class="l5r-row__num">{String(entry.data.order).padStart(2, '0')}</span>
               {thumb && (
                 <div class="l5r-row__portrait">
-                  <img src={resolve(thumb)} alt={entry.data.coverAlt || entry.data.title} loading="lazy" decoding="async" />
+                  <img src={resolve(thumb)} alt={`${entry.data.title} facial portrait`} loading="lazy" decoding="async" />
                 </div>
               )}
               <div class="l5r-row__main">
@@ -493,11 +499,11 @@ const ownedEditions = [
   }
 
   .l5r-row--with-portrait {
-    grid-template-columns: 2.2rem 64px minmax(0, 1fr) auto;
+    grid-template-columns: 2.2rem 72px minmax(0, 1fr) auto;
   }
 
   .l5r-row__portrait {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 1 / 1;
     border-radius: calc(var(--radius-sm) - 2px);
     overflow: hidden;
     border: 1px solid var(--border);
@@ -508,7 +514,7 @@ const ownedEditions = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 14%;
+    object-position: center center;
     display: block;
   }
 
