@@ -6,7 +6,8 @@ import CampaignHero from '../../../components/CampaignHero.astro';
 import SectionHead from '../../../components/SectionHead.astro';
 
 const entries = (await getCollection('dromia')).sort((a, b) => a.data.order - b.data.order);
-const stories = entries.filter((e) => e.data.group === 'stories');
+const mainStories = entries.filter((e) => e.data.group === 'stories' && e.data.kind === 'PBEM Thread');
+const separateCampaigns = entries.filter((e) => e.data.group === 'stories' && e.data.kind !== 'PBEM Thread');
 const drafts = entries.filter((e) => e.data.group === 'drafts');
 const pbemCast = entries.filter((e) => e.data.group === 'characters' && e.data.kind === 'Character Dossier');
 const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.data.kind === 'Character Sheet');
@@ -48,7 +49,7 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
           An innkeeper mourning his wife and searching for a missing daughter. A Kozakuran warrior hiding a curse inside his blood. A shadowy thief who catches an arrow for a stranger who reminds him of home. Written turn by turn by email in 1998, <em>Dromia</em> ran as a brisk ensemble adventure across forest ambushes, tavern reunions, and orc raids.
         </p>
         <p class="dromia-intro__note">
-          <strong>Reading Order:</strong> Start with the main PBEM thread and the short <em>Myra</em> vignette below. The compiled rewrite draft covers the first half of the same plot with chapter headings and one extra framing scene featuring Archmage Dawn.
+          <strong>Reading Order:</strong> Start with the 1998 main PBEM thread below; the compiled rewrite draft covers the first half of the same plot with chapter headings and one extra framing scene featuring Archmage Dawn. <em>Myra</em> is from a separate Dromia campaign, and the 3.5e Elan sheets survive from a later Yahoo Groups run.
         </p>
       </div>
 
@@ -72,10 +73,11 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
       <SectionHead
         num="02"
         title="Stories"
-        meta={`${stories.length} surviving texts · 1998`}
+        meta={`${mainStories.length} main thread · ${separateCampaigns.length} separate campaign`}
       />
+      <p class="dromia-sublabel">1998 Main PBEM Thread</p>
       <div class="dromia-index-list">
-        {stories.map((entry, idx) => {
+        {mainStories.map((entry, idx) => {
           const readMin = estimateReadingMinutes(entry.body ?? '');
           const words = countWords(entry.body ?? '');
           return (
@@ -85,6 +87,34 @@ const psionicSheets = entries.filter((e) => e.data.group === 'characters' && e.d
                 <div class="dromia-row__title-line">
                   <span class="dromia-row__title">{entry.data.title}</span>
                   <span class="pill">{entry.data.kind}</span>
+                </div>
+                <p class="dromia-row__sub">{entry.data.subtitle}</p>
+                <p class="dromia-row__desc">{entry.data.summary}</p>
+              </div>
+              <div class="dromia-row__meta">
+                <span>{readMin} min</span>
+                <span class="dromia-row__words">{words.toLocaleString()}w</span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+
+      <p class="dromia-sublabel" style="margin-top: 1.5rem;">Separate Dromia Campaign</p>
+      <p class="dromia-cast-note">
+        Set in the same world of Dromia but run separately from the main Dawn, Kenzo, Dew, and Ghost storyline. Only this opening scene survives.
+      </p>
+      <div class="dromia-index-list">
+        {separateCampaigns.map((entry, idx) => {
+          const readMin = estimateReadingMinutes(entry.body ?? '');
+          const words = countWords(entry.body ?? '');
+          return (
+            <a class="dromia-row" href={`/rpg/dromia/${entry.id}/`}>
+              <span class="dromia-row__num">{String(idx + 1).padStart(2, '0')}</span>
+              <div class="dromia-row__main">
+                <div class="dromia-row__title-line">
+                  <span class="dromia-row__title">{entry.data.title}</span>
+                  <span class="pill pill-gold">Separate Campaign</span>
                 </div>
                 <p class="dromia-row__sub">{entry.data.subtitle}</p>
                 <p class="dromia-row__desc">{entry.data.summary}</p>
