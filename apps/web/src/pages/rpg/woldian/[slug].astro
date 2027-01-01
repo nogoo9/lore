@@ -68,6 +68,12 @@ const [overviewHtml, statsHtml] = hasStatsTab
         loading="eager"
         decoding="async"
       />
+      {entry.id === '01-anrete-nanoc' && (
+        <figcaption class="woldian-poster-frame__cap">
+          <span>Aged-parchment ink &amp; watercolor rerender</span>
+          <a href="/gallery/archival-originals/">Original 2008 Sketch →</a>
+        </figcaption>
+      )}
     </figure>
   )}
 
@@ -211,6 +217,29 @@ const [overviewHtml, statsHtml] = hasStatsTab
   .woldian-poster-frame img {
     width: 100%;
     display: block;
+  }
+
+  .woldian-poster-frame__cap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid var(--border);
+  }
+
+  .woldian-poster-frame__cap a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .woldian-poster-frame__cap a:hover {
+    text-decoration: underline;
   }
 
   .woldian-dossier-tabs-wrap {

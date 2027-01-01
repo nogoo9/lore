@@ -10,6 +10,8 @@ date: "2008"
 source: "The Silk Tapestry Character Dossier"
 summary: "A ten-foot-tall albino minotaur monk with pale fur and pinkish eyes who avoids crowds, carries a fossilized log, and saved George while defeating eight hobgoblins."
 note: "Original wording kept verbatim from the March–September 2008 character sheet."
+cover: "rpg/woldian/eater-of-the-nuts-poster-v1.webp"
+coverAlt: "Eater of the Nuts — albino minotaur wild monk character poster"
 ---
 
 ## Appearance
