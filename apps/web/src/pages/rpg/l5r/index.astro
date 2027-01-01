@@ -84,10 +84,17 @@ const ownedEditions = [
           Legend of the Five Rings <span>{entries.length}</span>
         </a>
       </div>
+      <div class="l5r-jump-links" aria-label="Jump to section">
+        <a href="#intro">01 Intro</a>
+        <a href="#stories">02 Stories</a>
+        <a href="#sheets">03 Sheets</a>
+        <a href="#concept-art">04 Concept Art</a>
+        <a href="#shelf">05 Shelf</a>
+      </div>
     </div>
   </nav>
 
-  <section class="band" style="padding-top: 0;">
+  <section class="band" id="intro" style="padding-top: 0;">
     <SectionHead num="01" title="What is Legend of the Five Rings?" />
     <div class="info-panel l5r-intro">
       <p>
@@ -109,7 +116,7 @@ const ownedEditions = [
   </section>
 
   {stories.length > 0 && (
-    <section class="band">
+    <section class="band" id="stories">
       <SectionHead
         num="02"
         title="Messageboard Stories"
@@ -153,92 +160,24 @@ const ownedEditions = [
   )}
 
   {sheets.length > 0 && (
-    <section class="band">
+    <section class="band" id="sheets">
       <SectionHead
         num="03"
-        title="Character Cast & Concept Studies"
-        meta="4 posters · 1 animation sheet"
+        title="Character Sheets"
+        meta={`${sheets.length} dossiers · Dragon & Scorpion`}
       />
-      <div class="grid-4 l5r-art-grid">
-        <figure
-          class="l5r-art-card"
-          data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-poster-v3.webp')}
-          data-lightbox-title="Tamori Dudigong — Character Poster"
-          data-lightbox-caption="Kami-raised Dragon Clan militant shugenja in aged-parchment ink & watercolor wash, with pale yellow eyes under his steel jingasa, dragon tattoos, father's daisho, and tortoise Tamu."
-        >
-          <div class="l5r-art-card__img">
-            <img src={resolve('rpg/l5r/tamori-dudigong-poster-v3-thumb.webp')} alt="Tamori Dudigong character poster" loading="lazy" decoding="async" />
-          </div>
-          <figcaption>
-            <strong>Tamori Dudigong</strong>
-            <span>Dragon Clan · Shugenja</span>
-          </figcaption>
-        </figure>
-        <figure
-          class="l5r-art-card"
-          data-lightbox-src={resolve('rpg/l5r/mirumoto-mairu-poster-v3.webp')}
-          data-lightbox-title="Mirumoto Mairu — Character Poster"
-          data-lightbox-caption="Unarmored Dragon Clan shugenja wearing a single wakizashi in a rainy moonlit courtyard, holding a fire scroll with his great-grandfather's spirit behind him."
-        >
-          <div class="l5r-art-card__img">
-            <img src={resolve('rpg/l5r/mirumoto-mairu-poster-v3-thumb.webp')} alt="Mirumoto Mairu character poster" loading="lazy" decoding="async" />
-          </div>
-          <figcaption>
-            <strong>Mirumoto Mairu</strong>
-            <span>Agasha School · Shugenja</span>
-          </figcaption>
-        </figure>
-        <figure
-          class="l5r-art-card"
-          data-lightbox-src={resolve('rpg/l5r/bayushii-kanashii-poster-v3.webp')}
-          data-lightbox-title="Bayushii Kanashii — Character Poster"
-          data-lightbox-caption="Scorpion Clan junshin in blood-red and black kimono with lacquered menpo half-mask and long steel no-dachi overlooking the Shadowlands."
-        >
-          <div class="l5r-art-card__img">
-            <img src={resolve('rpg/l5r/bayushii-kanashii-poster-v3-thumb.webp')} alt="Bayushii Kanashii character poster" loading="lazy" decoding="async" />
-          </div>
-          <figcaption>
-            <strong>Bayushii Kanashii</strong>
-            <span>Scorpion Clan · Junshin</span>
-          </figcaption>
-        </figure>
-        <figure
-          class="l5r-art-card"
-          data-lightbox-src={resolve('rpg/l5r/shadowlands-samurai-poster-v9.webp')}
-          data-lightbox-title="Shadowlands Samurai — 2027 Rerender"
-          data-lightbox-caption="Faithful aged-parchment ink-and-watercolor rerender of eterna2's standalone 11 Jan 2005 dark samurai concept sketch."
-        >
-          <div class="l5r-art-card__img">
-            <img src={resolve('rpg/l5r/shadowlands-samurai-poster-v9-thumb.webp')} alt="Rerendered Shadowlands samurai character poster" loading="lazy" decoding="async" />
-          </div>
-          <figcaption>
-            <strong>Shadowlands Samurai</strong>
-            <span>
-              Concept Rerender · <a href="/gallery/archival-originals/" style="color: var(--gold);">2005 Sketch →</a>
-            </span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <figure
-        class="l5r-sheet-banner"
-        data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2.webp')}
-        data-lightbox-title="Tamori Dudigong — Animation Turnaround Sheet"
-        data-lightbox-caption="Aligned front, 3/4 side, and back views with pale yellow eyes close-up and Tamu the mountain tortoise."
-      >
-        <img src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2-thumb.webp')} alt="Tamori Dudigong 16:9 anime turnaround model sheet" loading="lazy" decoding="async" />
-        <figcaption>
-          <span><strong>Tamori Dudigong — Animation Model Sheet</strong> · Front / 3/4 / Back + Tamu &amp; eyes studies (16:9)</span>
-          <a href="/gallery/model-sheets/" style="color: var(--gold);">Model Sheets Gallery →</a>
-        </figcaption>
-      </figure>
-
-      <div class="l5r-index-list" style="margin-top: 1.25rem;">
+      <div class="l5r-index-list">
         {sheets.map((entry) => {
           const words = countWords(entry.body ?? '');
+          const thumb = entry.data.cover?.replace(/\.webp$/, '-thumb.webp');
           return (
-            <a class="l5r-row" href={`/rpg/l5r/${entry.id}/`}>
+            <a class:list={['l5r-row', thumb && 'l5r-row--with-portrait']} href={`/rpg/l5r/${entry.id}/`}>
               <span class="l5r-row__num">{String(entry.data.order).padStart(2, '0')}</span>
+              {thumb && (
+                <div class="l5r-row__portrait">
+                  <img src={resolve(thumb)} alt={entry.data.coverAlt || entry.data.title} loading="lazy" decoding="async" />
+                </div>
+              )}
               <div class="l5r-row__main">
                 <div class="l5r-row__title-line">
                   <span class="l5r-row__title">{entry.data.title}</span>
@@ -265,9 +204,90 @@ const ownedEditions = [
     </section>
   )}
 
-  <section class="band">
+  <section class="band" id="concept-art">
     <SectionHead
       num="04"
+      title="Character Concept Art"
+      meta="4 posters · 1 animation sheet"
+    />
+    <div class="grid-4 l5r-art-grid">
+      <figure
+        class="l5r-art-card"
+        data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-poster-v3.webp')}
+        data-lightbox-title="Tamori Dudigong — Character Poster"
+        data-lightbox-caption="Kami-raised Dragon Clan militant shugenja in aged-parchment ink & watercolor wash, with pale yellow eyes under his steel jingasa, dragon tattoos, father's daisho, and tortoise Tamu."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/tamori-dudigong-poster-v3-thumb.webp')} alt="Tamori Dudigong character poster" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Tamori Dudigong</strong>
+          <span>Dragon Clan · Shugenja</span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card"
+        data-lightbox-src={resolve('rpg/l5r/mirumoto-mairu-poster-v3.webp')}
+        data-lightbox-title="Mirumoto Mairu — Character Poster"
+        data-lightbox-caption="Unarmored Dragon Clan shugenja wearing a single wakizashi in a rainy moonlit courtyard, holding a fire scroll with his great-grandfather's spirit behind him."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/mirumoto-mairu-poster-v3-thumb.webp')} alt="Mirumoto Mairu character poster" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Mirumoto Mairu</strong>
+          <span>Agasha School · Shugenja</span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card"
+        data-lightbox-src={resolve('rpg/l5r/bayushii-kanashii-poster-v3.webp')}
+        data-lightbox-title="Bayushii Kanashii — Character Poster"
+        data-lightbox-caption="Scorpion Clan junshin in blood-red and black kimono with lacquered menpo half-mask and long steel no-dachi overlooking the Shadowlands."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/bayushii-kanashii-poster-v3-thumb.webp')} alt="Bayushii Kanashii character poster" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Bayushii Kanashii</strong>
+          <span>Scorpion Clan · Junshin</span>
+        </figcaption>
+      </figure>
+      <figure
+        class="l5r-art-card"
+        data-lightbox-src={resolve('rpg/l5r/shadowlands-samurai-poster-v9.webp')}
+        data-lightbox-title="Shadowlands Samurai — 2027 Rerender"
+        data-lightbox-caption="Faithful aged-parchment ink-and-watercolor rerender of eterna2's standalone 11 Jan 2005 dark samurai concept sketch."
+      >
+        <div class="l5r-art-card__img">
+          <img src={resolve('rpg/l5r/shadowlands-samurai-poster-v9-thumb.webp')} alt="Rerendered Shadowlands samurai character poster" loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>Shadowlands Samurai</strong>
+          <span>
+            Concept Rerender · <a href="/gallery/archival-originals/" style="color: var(--gold);">2005 Sketch →</a>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <figure
+      class="l5r-sheet-banner"
+      data-lightbox-src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2.webp')}
+      data-lightbox-title="Tamori Dudigong — Animation Turnaround Sheet"
+      data-lightbox-caption="Aligned front, 3/4 side, and back views with pale yellow eyes close-up and Tamu the mountain tortoise."
+    >
+      <img src={resolve('rpg/l5r/tamori-dudigong-model-sheet-v2-thumb.webp')} alt="Tamori Dudigong 16:9 anime turnaround model sheet" loading="lazy" decoding="async" />
+      <figcaption>
+        <span><strong>Tamori Dudigong — Animation Model Sheet</strong> · Front / 3/4 / Back + Tamu &amp; eyes studies (16:9)</span>
+        <a href="/gallery/model-sheets/" style="color: var(--gold);">Model Sheets Gallery →</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="band" id="shelf">
+    <SectionHead
+      num="05"
       title="On My Shelf — Books, Tabletop RPGs & CCG"
       meta="11 novels · 3 game lines"
     />
@@ -325,6 +345,27 @@ const ownedEditions = [
 </BaseLayout>
 
 <style>
+  .l5r-jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.85rem;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  .l5r-jump-links a {
+    color: var(--muted);
+    white-space: nowrap;
+    transition: color 140ms ease;
+  }
+
+  .l5r-jump-links a:hover,
+  .l5r-jump-links a:focus-visible {
+    color: var(--gold);
+  }
+
   .l5r-intro {
     display: flex;
     flex-direction: column;
@@ -373,6 +414,26 @@ const ownedEditions = [
 
   .l5r-row--with-thumb {
     grid-template-columns: 2.2rem 136px minmax(0, 1fr) auto;
+  }
+
+  .l5r-row--with-portrait {
+    grid-template-columns: 2.2rem 64px minmax(0, 1fr) auto;
+  }
+
+  .l5r-row__portrait {
+    aspect-ratio: 3 / 4;
+    border-radius: calc(var(--radius-sm) - 2px);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #141216;
+  }
+
+  .l5r-row__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 14%;
+    display: block;
   }
 
   .l5r-row__thumb {
@@ -604,6 +665,10 @@ const ownedEditions = [
     .l5r-row--with-thumb .l5r-row__thumb {
       grid-column: 1 / -1;
       max-width: 240px;
+    }
+
+    .l5r-row--with-portrait {
+      grid-template-columns: 2rem 54px minmax(0, 1fr);
     }
   }
 
