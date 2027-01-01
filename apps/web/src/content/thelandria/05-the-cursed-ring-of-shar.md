@@ -383,9 +383,13 @@ The sky rumbled with a angry sound. In an instant, a bolt of lightning descent u
 
 Syn was back in his tent, he was first burnt by fire, then bitten by insects and lastly struck by lightning. he remind himself next time if he wanna go look for a partner, he would go and find a male. They are much easier and less violent.
 
+<aside class="ooc-note">
+
 (the syn and Sandara encounter isn’t real lor… just write for fun niah. Hope the actors and actoress will like it.)
 
 *— Nalfein Arkhenneld*
+
+</aside>
 
 Sandara sighed as she rooted through her pack, looking for her spellbook. I had told old Korath that I'd go out to the world to seek adventure and wild things... And now it seems there’s so much of it I can hardly handle….
 

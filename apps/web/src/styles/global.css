@@ -6415,7 +6415,10 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
 }
 
 .blog-toc__count {
-  display: none;
+  display: inline-block;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
 }
 
 .blog-toc ol {
@@ -6429,7 +6432,7 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
 
 .blog-toc a {
   display: grid;
-  grid-template-columns: 1.6rem 1fr;
+  grid-template-columns: 2.55rem 1fr;
   gap: 0 0.45rem;
   align-items: baseline;
   margin-left: -1px;
@@ -6438,7 +6441,7 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
   font-family: var(--font-sans);
   font-size: 0.84rem;
   line-height: 1.42;
-  color: var(--muted);
+  color: var(--text-soft);
   transition: color 0.16s ease, border-color 0.16s ease;
 }
 
@@ -6482,9 +6485,10 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
 
   .blog-toc {
     position: static;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 0.6rem 0;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.9rem;
   }
 
   .blog-toc__summary {
@@ -7037,4 +7041,213 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
   .blog-stage-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Thelandria Reader: Progress, Archival Notes, OOC Notes & Colophon ---------- */
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--gold);
+  z-index: 60;
+  pointer-events: none;
+  transition: width 80ms linear;
+}
+
+.blog-toc__top {
+  display: inline-block;
+  margin-top: 0.85rem;
+  padding-left: 0.75rem;
+  border-left: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.blog-toc__top:hover,
+.blog-toc__top:focus-visible {
+  color: var(--gold);
+  opacity: 1;
+}
+
+.archival-note {
+  max-width: 960px;
+  margin: 0 auto 1.35rem;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.archival-note__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.archival-note p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.prose-shell .ooc-note {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.15rem;
+  border: 1px dashed var(--border-strong);
+  border-left: 3px solid var(--moss);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-sans);
+  font-size: 0.9em;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.prose-shell .ooc-note::before {
+  content: 'Player Note';
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+
+.prose-shell .ooc-note p {
+  margin: 0.45rem 0;
+}
+
+.prose-shell .ooc-note p:first-child {
+  margin-top: 0;
+}
+
+.prose-shell .ooc-note p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-shell .ooc-note em {
+  color: var(--muted);
+}
+
+.prose-shell[data-theme='parchment'] .ooc-note {
+  border-color: var(--parchment-border);
+  border-left-color: #5c7557;
+  background: rgba(91, 83, 73, 0.06);
+  color: var(--parchment-muted);
+}
+
+.prose-shell[data-theme='parchment'] .ooc-note::before {
+  color: #4d6448;
+}
+
+.prose-shell[data-theme='parchment'] .ooc-note em {
+  color: var(--parchment-muted);
+}
+
+.prose-shell .ooc-inline {
+  font-family: var(--font-sans);
+  font-size: 0.86em;
+  line-height: 1.45;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.045);
+  padding: 0.06em 0.35em;
+  border-radius: 4px;
+}
+
+.prose-shell[data-theme='parchment'] .ooc-inline {
+  color: var(--parchment-muted);
+  background: rgba(91, 83, 73, 0.08);
+}
+
+.prose-shell .colophon-card {
+  margin: 1.25rem 0 0;
+  padding: 1.35rem 1.5rem;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+.prose-shell .colophon-card__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.35rem 2rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.prose-shell .colophon-card__grid li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px dotted var(--border);
+  padding: 0.25rem 0;
+}
+
+.prose-shell .colophon-card__grid li span:last-child {
+  color: var(--muted);
+  text-align: right;
+}
+
+.prose-shell .colophon-card__subhead {
+  margin: 1rem 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.prose-shell .colophon-card__fine {
+  margin: 1rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84em;
+  color: var(--muted);
+  text-align: center;
+}
+
+.prose-shell .colophon-card__fine p {
+  margin: 0.2rem 0;
+}
+
+.prose-shell[data-theme='parchment'] .colophon-card {
+  border-color: var(--parchment-border);
+  background: rgba(91, 83, 73, 0.05);
+  color: var(--parchment-text);
+}
+
+.prose-shell[data-theme='parchment'] .colophon-card__grid li {
+  border-bottom-color: var(--parchment-border);
+}
+
+.prose-shell[data-theme='parchment'] .colophon-card__grid li span:last-child,
+.prose-shell[data-theme='parchment'] .colophon-card__fine {
+  color: var(--parchment-muted);
+}
+
+.prose-shell[data-theme='parchment'] .colophon-card__subhead {
+  color: #7c5218;
+}
+
+.prose-shell[data-theme='parchment'] .colophon-card__fine {
+  border-top-color: var(--parchment-border);
 }
