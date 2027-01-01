@@ -17,6 +17,30 @@ coverAlt: "Aged-parchment ink-and-watercolor portrait of Bayushii Kanashii, Scor
 
 - **Name:** Bayushii Kan *(Bayushii Kanashii)*
 - **Gender:** Male
+- **Clan:** Scorpion · House Bayushii
+- **Profession / School:** Bushi · Bayushii Bushi School (Rank 2)
+- **Insight / Glory / Honor:** 140 · Glory 1 · Honor 1.5 *(recorded as `1 | 5`)*
+- **Signature Arms:** No-dachi (`3k3`) &amp; Katana (`3k2`) · Light Armor (`+5`, TN 20)
+
+## Defining Hooks
+
+- **Junshin (Pure of Heart)** — A Scorpion who truly walks *bushido*, unable to play the usual games of courtly deceit.
+- **Can't lie** — *Descendent of Bayushii Tangen*; unable to tell a good lie.
+- **Higher purpose** — Driven to uphold *bushido* (`+1 EP when exhibit bushido`).
+- **Driven** — Deep hatred of Shadowlands creatures.
+- **Haunted by Bayushii Tangen spirit** — The ancestor's ghost appears at least once a day.
+
+## Story Appearances
+
+- [**Topaz Championship**](/rpg/l5r/01-topaz-championship/) — Stands in the shadows of the Crane inn in a blood-red kimono lined with black on the eve of his *gempukku*, trading barbed introductions with Isawa Hitsuko and Daidoji Uri.
+- [**The Scorpion Junshin and the Ambitious Shugenja**](/rpg/l5r/03-scorpion-junshin/) — After assuring his companions that Lady Kachiko will be returned safely, walks alone into the Shadowlands with his glistening no-dachi to carry out his lord's impossible order — even knowing the dark secret of his own parentage.
+
+<!-- tab:stats -->
+
+## Profile Details
+
+- **Name:** Bayushii Kan
+- **Gender:** Male
 - **Clan:** Scorpion
 - **House:** Bayushii
 - **Profession:** Bushi

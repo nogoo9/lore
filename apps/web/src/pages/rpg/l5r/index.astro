@@ -56,7 +56,7 @@ const ownedEditions = [
 
 <BaseLayout
   title="Legend of the Five Rings — RPG Archive"
-  description="Introduction to Legend of the Five Rings (Rokugan), early messageboard RPG stories featuring Mirumoto Mairu, and character sheets for Tamori Dudigong and Bayushii Kanashii."
+  description="Introduction to Legend of the Five Rings (Rokugan), early messageboard RPG stories, and character sheets for Tamori Dudigong, Bayushii Kanashii, and Mirumoto Mairu."
 >
   <section class="page-hero">
     <p class="eyebrow">
@@ -66,8 +66,8 @@ const ownedEditions = [
     <h1>Legend of the Five Rings</h1>
     <p>
       Online messageboard roleplaying stories from July 2000 set in the Emerald Empire of Rokugan,
-      featuring <strong>Mirumoto Mairu</strong> and character sheets for
-      <strong>Tamori Dudigong</strong> and <strong>Bayushii Kanashii</strong>.
+      with character dossiers for <strong>Tamori Dudigong</strong>,
+      <strong>Bayushii Kanashii</strong>, and <strong>Mirumoto Mairu</strong>.
     </p>
   </section>
 
@@ -248,8 +248,10 @@ const ownedEditions = [
                 <p class="l5r-row__sub">{entry.data.subtitle}</p>
                 <p class="l5r-row__authors">
                   {entry.id === '04-tamori-dudigong'
-                    ? 'Includes poster, animation turnaround sheet & full backstory'
-                    : 'Includes poster, rings, traits, techniques, advantages, disadvantages, wounds & skills'}
+                    ? 'Overview, turnaround sheet & backstory · Equipment & spells tab'
+                    : entry.id === '05-bayushii-kanashii'
+                      ? 'Overview, hooks & story appearances · Game stats tab'
+                      : 'Overview, hooks & story appearances · Game stats & spell slots tab'}
                 </p>
               </div>
               <div class="l5r-row__meta">

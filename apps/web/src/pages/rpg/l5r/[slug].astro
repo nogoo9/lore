@@ -25,6 +25,11 @@ const readMinutes = estimateReadingMinutes(entry.body ?? '');
 const wordCount = countWords(entry.body ?? '');
 const toc = buildMarginToc(headings, { autoNumber: true });
 const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
+const TAB_MARKER = '<!-- tab:stats -->';
+const hasStatsTab = renderedHtml.includes(TAB_MARKER);
+const [overviewHtml, statsHtml] = hasStatsTab
+  ? renderedHtml.split(TAB_MARKER, 2)
+  : [renderedHtml, ''];
 ---
 
 <BaseLayout title={`${entry.data.title} — Legend of the Five Rings`} description={entry.data.summary}>
@@ -77,18 +82,112 @@ const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
     </figure>
   )}
 
+  {hasStatsTab && (
+    <div class="l5r-dossier-tabs-wrap">
+      <div class="anthology-tabs l5r-dossier-tabs" role="tablist" aria-label={`${entry.data.title} dossier views`}>
+        <button
+          type="button"
+          class="anthology-tab is-active"
+          id="l5r-tab-overview"
+          role="tab"
+          aria-selected="true"
+          aria-controls="l5r-panel-overview"
+          data-l5r-tab="overview"
+        >
+          Overview &amp; Background
+        </button>
+        <button
+          type="button"
+          class="anthology-tab"
+          id="l5r-tab-stats"
+          role="tab"
+          aria-selected="false"
+          aria-controls="l5r-panel-stats"
+          data-l5r-tab="stats"
+        >
+          Game Stats
+        </button>
+      </div>
+    </div>
+  )}
+
   <ReaderShell
     toc={toc}
     tocLabel="Sections"
     tocCountLabel="sections"
-    showToc={toc.length >= 2}
+    showToc={!hasStatsTab && toc.length >= 2}
     showProgress={true}
     fontBase={1.08}
     fontMin={0.92}
     fontMax={1.45}
   >
-    {renderedHtml ? <Fragment set:html={renderedHtml} /> : <Content />}
+    {hasStatsTab ? (
+      <>
+        <div
+          id="l5r-panel-overview"
+          role="tabpanel"
+          aria-labelledby="l5r-tab-overview"
+          data-l5r-panel="overview"
+        >
+          <Fragment set:html={overviewHtml} />
+        </div>
+        <div
+          id="l5r-panel-stats"
+          role="tabpanel"
+          aria-labelledby="l5r-tab-stats"
+          data-l5r-panel="stats"
+          hidden
+        >
+          <Fragment set:html={statsHtml} />
+        </div>
+      </>
+    ) : renderedHtml ? (
+      <Fragment set:html={renderedHtml} />
+    ) : (
+      <Content />
+    )}
   </ReaderShell>
+
+  {hasStatsTab && (
+    <script>
+      const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-l5r-tab]'));
+      const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-l5r-panel]'));
+
+      function setActiveTab(name: string, updateHash = true) {
+        tabs.forEach((btn) => {
+          const active = btn.dataset.l5rTab === name;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+          btn.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.l5rPanel !== name;
+        });
+        if (updateHash) {
+          const nextHash = name === 'stats' ? '#stats' : '';
+          history.replaceState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+        }
+      }
+
+      if (tabs.length > 0 && panels.length > 0) {
+        setActiveTab(window.location.hash === '#stats' ? 'stats' : 'overview', false);
+        tabs.forEach((btn, idx) => {
+          btn.addEventListener('click', () => setActiveTab(btn.dataset.l5rTab ?? 'overview'));
+          btn.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+              next.focus();
+              setActiveTab(next.dataset.l5rTab ?? 'overview');
+            }
+          });
+        });
+        window.addEventListener('hashchange', () => {
+          setActiveTab(window.location.hash === '#stats' ? 'stats' : 'overview', false);
+        });
+      }
+    </script>
+  )}
 
   <EntryPager
     ariaLabel="L5R entry navigation"
@@ -205,5 +304,23 @@ const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
     color: var(--crimson);
     background: rgba(91, 83, 73, 0.07);
     border-bottom-color: color-mix(in srgb, var(--crimson) 35%, var(--parchment-border));
+  }
+
+  .l5r-dossier-tabs-wrap {
+    max-width: 780px;
+    margin: 0 auto 1.1rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .l5r-dossier-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .l5r-dossier-tabs .anthology-tab {
+    cursor: pointer;
+    font: inherit;
   }
 </style>
