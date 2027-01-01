@@ -87,6 +87,36 @@ const { Content } = await render(member);
     )}
   </ReaderShell>
 
+  {member.data.originals.length > 0 && (
+    <section class="cast-originals" id="original-art" aria-label="Original artwork">
+      <div class="cast-originals__head">
+        <h2>Original Art</h2>
+        <span>{member.data.originals.length} {member.data.originals.length === 1 ? 'piece' : 'pieces'} · click any thumbnail to zoom</span>
+      </div>
+      <div class="orig-thumb-grid">
+        {member.data.originals.map((art) => (
+          <figure
+            class:list={['orig-thumb-card', art.fit === 'contain' && 'orig-thumb-card--contain']}
+            data-lightbox-src={resolve(art.src)}
+            data-lightbox-title={art.label}
+            data-lightbox-caption={art.caption ? `${art.label} — ${art.caption}` : art.label}
+          >
+            <div class="orig-thumb-card__img">
+              <img
+                src={resolve(art.src)}
+                alt={art.label}
+                style={art.objectPosition ? `object-position: ${art.objectPosition};` : undefined}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>{art.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+
   <EntryPager
     ariaLabel="Thelandria cast navigation"
     prev={prev ? { href: `/rpg/thelandria/cast/${prev.id}/`, label: prev.data.name } : null}
@@ -155,5 +185,94 @@ const { Content } = await render(member);
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+  }
+
+  .cast-originals {
+    max-width: 780px;
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .cast-originals__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .cast-originals__head h2 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .cast-originals__head span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .orig-thumb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 152px));
+    gap: 0.65rem;
+  }
+
+  .orig-thumb-card {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 140ms ease, transform 140ms ease;
+  }
+
+  .orig-thumb-card:hover,
+  .orig-thumb-card:focus-visible {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .orig-thumb-card__img {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #161412;
+  }
+
+  .orig-thumb-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+  }
+
+  .orig-thumb-card--contain .orig-thumb-card__img {
+    background: #f5efe3;
+    padding: 0.35rem;
+  }
+
+  .orig-thumb-card--contain .orig-thumb-card__img img {
+    object-fit: contain;
+  }
+
+  .orig-thumb-card figcaption {
+    padding: 0.35rem 0.48rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.69rem;
+    line-height: 1.28;
+    color: var(--text-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 </style>
