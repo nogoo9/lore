@@ -25,15 +25,15 @@ coverAlt: "Aged-parchment ink-and-watercolor portrait of Mirumoto Mairu, unarmor
 
 ## Description<sup>†</sup>
 
-Slight in stature and unarmored, clad in plain dark robes worn by a Dragon Clan *shugenja* rather than heavy *bushi* plate. He carries only a single *wakizashi* and *tanto* — marking his lower tier as a *shugenja* awaiting his *katana* — yet moves with practiced *kenjutsu* readiness and commands Fire magic directly through sheer innate affinity (*The Fire from within*). Behind his composed mask lie grief-lined eyes and the quiet weight of his great-grandfather's watching spirit.
+Slight, unarmored Dragon Clan *shugenja* in plain dark robes. He carries only a *wakizashi* and *tanto*, fights with *kenjutsu* when needed, and casts Fire magic without a scroll.
 
 ## Goals<sup>†</sup>
 
-Avenge **Agasha Hiko** by answering the cowardice of **Iuchi Kamitsu** in blood, and purge Rokugan of the Shadowlands taint (*Driven*: kill all Shadowlands creatures on sight). Secretly, he also burns with martial ambition (*Higher purpose*): to earn enough glory in battle to be granted a *katana*, complete his *daisho*, and don *bushi* armor on equal footing with warriors of the Dragon Clan.
+Get revenge on **Iuchi Kamitsu** for abandoning **Agasha Hiko**, kill Shadowlands creatures on sight, and earn a *katana* and *bushi* armor of his own.
 
 ## Background<sup>†</sup>
 
-Sent by his daimyo to train at the **Agasha Shugenja School**, Mirumoto Mairu excelled in Fire and Earth — earning his sensei's quiet approval — and fell in love with **Agasha Hiko**, orphaned daughter of an honored samurai raised by her grandparents Moto and Hikki. During a spring afternoon in the school garden, Shadowlands *bakemono* attacked; while Mairu incinerated the first goblin, Hiko drew the second away and fled toward the Unicorn *shugenja* **Iuchi Kamitsu**, who shoved her back toward the monster to save himself. Mairu's fire slew the second *bakemono* an instant too late, and Hiko's grandfather Moto later confessed she had carried a curse to die young. Haunted by grief and the tormenting voice of his great-grandfather — who lost his own wife to a Shadowlands ogre decades earlier — Mairu now serves as *yoriki* to magistrate **Agasha Matasumi**, escorting **Lady Kachiko** toward the Scorpion stronghold while waiting for his debt of honor to come due.
+Trained at the **Agasha Shugenja School**, where he fell in love with **Agasha Hiko**. During a *bakemono* attack in the garden, Unicorn *shugenja* **Iuchi Kamitsu** pushed Hiko toward the monster to save himself; Mairu killed it a moment too late. Haunted by his great-grandfather's ghost and Hiko's memory, he now serves as *yoriki* to **Agasha Matasumi**, escorting **Lady Kachiko** toward Scorpion lands.
 
 ## Defining Hooks
 

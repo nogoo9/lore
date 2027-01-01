@@ -24,15 +24,15 @@ coverAlt: "Aged-parchment ink-and-watercolor portrait of Bayushii Kanashii, Scor
 
 ## Description<sup>†</sup>
 
-A lean, dark Scorpion *bushi* clad in a blood-red kimono lined with black over light armor, wearing a lacquered *menpo* half-mask and carrying his glistening steel *no-dachi* alongside a *katana*. Guarded and quick to defend his honor among rival clans, yet unmistakably direct and earnest in bearing for a member of the Scorpion Clan.
+Lean Scorpion *bushi* in a blood-red kimono lined with black over light armor, wearing a lacquered half-mask and carrying a *no-dachi* and *katana*.
 
 ## Goals<sup>†</sup>
 
-Fulfill his lord's orders without dishonoring the Scorpion Clan — even at the cost of his own life — and walk the path of *bushido* despite his clan's reputation (*Higher purpose*). Driven by an implacable hatred of Shadowlands creatures, he sets out alone to bring back the head of the dark warrior who kidnapped Lady Kachiko.
+Follow his lord's orders and keep his clan's honor, even at the cost of his life. He wants to kill the dark warrior who kidnapped Lady Kachiko.
 
 ## Background<sup>†</sup>
 
-Raised in House Bayushii and trained at the Bayushii Bushi School (Rank 2, Insight 140), Bayushii Kanashii descends from **Bayushii Tangen** — a bloodline that hastens his advancement while leaving him unable to tell a convincing lie, and haunted daily by Tangen's spirit. Known as a *junshin* ("pure of heart"), he crossed paths with the other young Great Clan contestants at the Crane inn on the eve of the Topaz Championship before later serving on the mission to recover **Lady Kachiko**. Upon discovering the shattering truth — that Lady Kachiko is his mother and her kidnapper is his father — he refuses to break his vow, entrusting her safe return to Mirumoto Mairu and his companions before walking alone into the Shadowlands with his *no-dachi*.
+A Bayushii Bushi (Rank 2) descended from **Bayushii Tangen** — quick to advance, unable to tell a good lie, and haunted daily by Tangen's spirit. Known as a *junshin* ("pure of heart"), he met the other young contestants on the eve of the Topaz Championship and later helped rescue **Lady Kachiko**. After learning she is his mother and her kidnapper is his father, he leaves her escort to Mirumoto Mairu and walks into the Shadowlands alone.
 
 ## Defining Hooks
 
