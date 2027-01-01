@@ -5,6 +5,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { resolveMedia as resolve } from '../../lib/media';
 
 const stories = (await getCollection('fiction')).sort((a, b) => a.data.order - b.data.order);
+const thelandriaEntries = await getCollection('thelandria');
+const thelandriaWords = thelandriaEntries.reduce(
+  (sum, e) => sum + (e.body?.trim().split(/\s+/).filter(Boolean).length ?? 0),
+  0,
+);
 const novellas = stories.filter((s) => s.data.kind === 'Novella');
 const shortStories = stories.filter((s) => s.data.kind !== 'Novella');
 const portraitShorts = shortStories.filter((s) => s.data.coverAspect !== '16 / 9');
@@ -127,4 +132,45 @@ const wideShorts = shortStories.filter((s) => s.data.coverAspect === '16 / 9');
       )}
     </section>
   )}
+
+  {thelandriaEntries.length > 0 && (
+    <section class="band">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="section-num">03</span>
+          <h2>Thelandria — D&amp;D Campaign Archive</h2>
+        </div>
+        <span class="section-meta">{thelandriaEntries.length} chapters · ~{Math.round(thelandriaWords / 1000)}k words</span>
+      </div>
+      <div class="card thelandria-banner-card">
+        <div class="card-body">
+          <div class="card-meta">
+            <span>Tabletop RPG · Early 2000s</span>
+            <span>6 curated sub-sections</span>
+          </div>
+          <h3 class="feature-card-title">Thelandria &amp; The Chronicles of FIAP</h3>
+          <p class="card-summary">
+            Collaborative play-by-post fantasy stories written with friends from the early-2000s D&amp;D campaign:
+            the Lost Vale creation myth, Polan, Halfling&rsquo;s Peak, Paz Eterna&rsquo;s origins, the Fungus Forest
+            alternate timeline, post-campaign epilogues (<em>Reunion</em> &amp; <em>LnM</em>), and the same-world
+            <em>Chronicles of FIAP</em> side story.
+          </p>
+          <div class="cross-links" style="margin-top: 1rem;">
+            <a class="btn btn-primary btn-sm" href="/fiction/thelandria/">Browse All {thelandriaEntries.length} Chapters →</a>
+            <a class="btn btn-sm" href="/fiction/thelandria/#campaign-chronicles">Campaign Chronicles</a>
+            <a class="btn btn-sm" href="/fiction/thelandria/#origins-and-side-tales">Origins</a>
+            <a class="btn btn-sm" href="/fiction/thelandria/#fungus-forest">Fungus Forest</a>
+            <a class="btn btn-sm" href="/fiction/thelandria/#fiap">Chronicles of FIAP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>
+
+<style>
+  .thelandria-banner-card {
+    border-top: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    padding: 0.4rem 0.2rem;
+  }
+</style>

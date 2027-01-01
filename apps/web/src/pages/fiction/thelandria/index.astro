@@ -1,0 +1,192 @@
+---
+import { getCollection } from 'astro:content';
+import { estimateReadingMinutes } from '@lore/shared';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const entries = (await getCollection('thelandria')).sort((a, b) => a.data.order - b.data.order);
+
+const ARCS = [
+  {
+    id: 'world-and-early-campaign',
+    num: '01',
+    title: 'World & Early Campaign',
+    subtitle: 'Creation myth of the Lost Vale and the founding chapters around Polan.',
+  },
+  {
+    id: 'campaign-chronicles',
+    num: '02',
+    title: 'Campaign Chronicles',
+    subtitle: 'The main early-2000s play-by-post D&D adventures from Iyachtu Xvim to Willowpeak.',
+  },
+  {
+    id: 'origins-and-side-tales',
+    num: '03',
+    title: 'Character Origins & Side Tales',
+    subtitle: 'Backstories, revised drafts, and standalone crossroads vignettes.',
+  },
+  {
+    id: 'fungus-forest',
+    num: '04',
+    title: 'The Great Fungus Forest',
+    subtitle: 'Alternate timeline ruled by the Mold Queen, told from coastal Kasumi-Shiro.',
+  },
+  {
+    id: 'post-campaign',
+    num: '05',
+    title: 'Post-Campaign Epilogues',
+    subtitle: 'Later reunions and next-generation tales after the original table disbanded.',
+  },
+  {
+    id: 'fiap',
+    num: '06',
+    title: 'Chronicles of FIAP (Side Story)',
+    subtitle: 'A comedic side story set in the same world with players from the original Thelandria campaign (2000).',
+  },
+] as const;
+
+const totalWords = entries.reduce((sum, e) => sum + (e.body?.trim().split(/\s+/).filter(Boolean).length ?? 0), 0);
+const totalMinutes = entries.reduce((sum, e) => sum + estimateReadingMinutes(e.body ?? ''), 0);
+
+const grouped = ARCS.map((arc) => ({
+  ...arc,
+  items: entries.filter((e) => e.data.arc === arc.id).sort((a, b) => a.data.order - b.data.order),
+})).filter((g) => g.items.length > 0);
+---
+
+<BaseLayout
+  title="Thelandria Campaign Archive"
+  description="Early-2000s tabletop RPG (D&D) stories written by eterna2 and friends, curated by arc alongside the Chronicles of FIAP side story."
+>
+  <section class="page-hero">
+    <p class="eyebrow">
+      <a href="/fiction/" style="color: var(--gold);">Fiction</a>
+      <span> · Tabletop Campaign Archive · {entries.length} Chapters · {Math.round(totalWords / 1000)}k words · ~{totalMinutes} min read</span>
+    </p>
+    <h1>Thelandria</h1>
+    <p>
+      Collaborative stories crafted from the early-2000s tabletop RPG (D&amp;D) campaign played with friends,
+      preserved in their original player voices alongside the <em>Chronicles of FIAP</em> side story.
+      Character portraits and reference artwork will be added later.
+    </p>
+    <nav class="thelandria-jump" aria-label="Jump to Thelandria sub-sections">
+      {grouped.map((g) => (
+        <a class="btn btn-sm" href={`#${g.id}`}>
+          <span>{g.num} · {g.title.replace(' (Side Story)', '')}</span>
+        </a>
+      ))}
+    </nav>
+  </section>
+
+  {grouped.map((group, idx) => (
+    <section class="band" id={group.id} style={idx === 0 ? 'padding-top: 0;' : undefined}>
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="section-num">{group.num}</span>
+          <h2>{group.title}</h2>
+        </div>
+        <span class="section-meta">{group.items.length} {group.items.length === 1 ? 'chapter' : 'chapters'}</span>
+      </div>
+      {group.subtitle && <p class="thelandria-arc-desc">{group.subtitle}</p>}
+
+      <div class="thelandria-grid">
+        {group.items.map((entry) => {
+          const readMin = estimateReadingMinutes(entry.body ?? '');
+          const words = entry.body?.trim().split(/\s+/).filter(Boolean).length ?? 0;
+          return (
+            <a class="card thelandria-card" href={`/fiction/thelandria/${entry.id}/`}>
+              <div class="card-body thelandria-card-body">
+                <div class="card-meta">
+                  <span>{String(entry.data.order).padStart(2, '0')} · {entry.data.kind}</span>
+                  <span>{readMin} min · {words.toLocaleString()}w</span>
+                </div>
+                <h3 class="card-title">{entry.data.title}</h3>
+                <p class="card-subtitle">{entry.data.subtitle}</p>
+                <p class="card-summary">{entry.data.summary}</p>
+                <div class="thelandria-card-tags">
+                  {entry.data.era && <span class="thelandria-pill">{entry.data.era}</span>}
+                  {entry.data.authors.slice(0, 3).map((a) => (
+                    <span class="thelandria-pill thelandria-pill--muted">{a}</span>
+                  ))}
+                  {entry.data.authors.length > 3 && (
+                    <span class="thelandria-pill thelandria-pill--muted">+{entry.data.authors.length - 3}</span>
+                  )}
+                </div>
+                <div class="card-foot">
+                  <span>Read chapter →</span>
+                  <span>{entry.data.source}</span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .thelandria-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .thelandria-arc-desc {
+    color: var(--ink-muted);
+    max-width: 68ch;
+    margin: -0.6rem 0 1.4rem;
+    line-height: 1.6;
+  }
+
+  .thelandria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 1.15rem;
+  }
+
+  .thelandria-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-top: 2px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+
+  .thelandria-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.55rem;
+    padding: 1.25rem 1.35rem;
+  }
+
+  .thelandria-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+  }
+
+  .thelandria-pill {
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+    color: var(--gold);
+    background: color-mix(in srgb, var(--gold) 8%, transparent);
+  }
+
+  .thelandria-pill--muted {
+    border-color: var(--line);
+    color: var(--ink-muted);
+    background: transparent;
+  }
+
+  .thelandria-card .card-foot {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+  }
+</style>
