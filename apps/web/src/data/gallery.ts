@@ -469,9 +469,9 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
       {
         id: 'new-year-2027',
         num: '01',
-        title: 'New Year 2027 — Poster & Greeting Card',
-        subtitle: 'Full-bleed instant-messaging New Year 2027 greeting card (3:4, 463 KB) and theatrical NOONBREAK poster (3:4, 1.5 MB).',
-        cols: 2,
+        title: 'New Year 2027 — Poster, Greeting Card & Animated GIF',
+        subtitle: 'Shareable full-bleed greeting card (3:4, 463 KB), theatrical NOONBREAK poster (3:4, 1.5 MB), and seamless animated C16 Dawn Bookend GIF (16:9, 4.1 MB).',
+        cols: 3,
         plates: [
           {
             src: 'gallery/posters/new-year-2027-greeting-card-v3.webp',
@@ -494,6 +494,17 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
             sourceLabel: 'Watch OP',
             downloadKey: 'gallery/posters/noonbreak-2027-poster-v2.jpg',
             downloadLabel: 'Download Poster JPG (1.5 MB)',
+          },
+          {
+            src: 'gallery/posters/new-year-2027-greeting-loop-v2.gif',
+            title: 'New Year 2027 Greeting Loop (Animated GIF)',
+            caption: 'Seamless 5.5s loop cut straight from the C16 1080p Dawn Bookend clip (real fireworks & billowing cloak, frame-exact 1.5s cosine crossfade) with glowing bilingual New Year wishes.',
+            meta: '540×304 · 12 fps · 4.1 MB GIF',
+            aspect: '16 / 9',
+            sourceHref: '/films/?film=noonbreak-2027',
+            sourceLabel: 'Watch OP',
+            downloadKey: 'gallery/posters/new-year-2027-greeting-loop-dl-v2.gif',
+            downloadLabel: 'Download GIF (4.1 MB)',
           },
         ],
       },
