@@ -4,6 +4,7 @@ subtitle: "Farm Boy Turned Cleric · Chronicler of Polan · Thelandria"
 order: 7
 role: "Cleric & Narrator"
 group: "party"
+face: "rpg/thelandria/erik-face-v1.webp"
 summary: "Chestnut-haired chronicler of Thelandria's earliest sessions, standing beside Britney Speare, Soril, Estheria, and the defenders of Halfling's Peak."
 chapters: ["01-welcome-to-thelandria", "02-the-settlement-of-polan", "03-shadows-on-the-road", "04-xan-trah-and-shining-stone", "05-the-cursed-ring-of-shar", "06-the-fall-of-halflings-peak", "10-jaryed-kelnozz-and-erik"]
 note: "Extracted from the early-2000s Thelandria campaign chapters. Original tabletop stat blocks are not preserved."

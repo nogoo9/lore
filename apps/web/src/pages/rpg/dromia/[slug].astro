@@ -71,8 +71,8 @@ const [overviewHtml, statsHtml] = hasStatsTab
         decoding="async"
       />
       <figcaption class="dromia-poster-frame__cap">
-        <span>Original 1999 digital artwork</span>
-        <span>Swamp of the Dead</span>
+        <span>{entry.id === '02-myra' ? 'Original 1999 digital artwork' : 'Original ink & watercolor trio'}</span>
+        <span>{entry.id === '02-myra' ? 'Swamp of the Dead' : 'Thelandria & Dromia'}</span>
       </figcaption>
     </figure>
   )}

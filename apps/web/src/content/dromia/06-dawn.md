@@ -9,6 +9,8 @@ date: "1998"
 source: "Dromia PBEM Story Thread"
 summary: "An erratic young mage from Silted Gate searching for her missing love Leira, armed with Magic Missile, throwing daggers, and stubborn loyalty to the injured thief Ghost."
 note: "Reconstructed from the 1998 PBEM thread and compiled rewrite draft. Original AD&D 2e stat blocks are not preserved."
+cover: "rpg/thelandria/eric-eterna-dawn-v1.webp"
+coverAlt: "Eric, Eterna, and Dawn — original ink-and-watercolor trio illustration by William Teo"
 ---
 
 ## Profile

@@ -45,22 +45,30 @@ const { Content } = await render(member);
     </aside>
   )}
 
-  {member.data.face && (
-    <figure
-      class="cast-portrait-frame"
-      data-lightbox-src={resolve('rpg/thelandria/girls-of-thelandria-v1.webp')}
-      data-lightbox-title="The Girls of Thelandria"
-      data-lightbox-caption="Original ink-and-watercolor group illustration by eterna2 featuring Rainee, Soril, Sandara, Megan, Britney Speare, and Kasumi."
-    >
-      <img
-        src={resolve(member.data.face)}
-        alt={`${member.data.name} portrait cropped from The Girls of Thelandria watercolor`}
-        loading="eager"
-        decoding="async"
-      />
-      <figcaption>From <em>The Girls of Thelandria</em> (click to view full painting)</figcaption>
-    </figure>
-  )}
+  {member.data.face && (() => {
+    const isTrio = member.id === '07-erik-harvestwell';
+    const fullSrc = isTrio ? 'rpg/thelandria/eric-eterna-dawn-v1.webp' : 'rpg/thelandria/girls-of-thelandria-v1.webp';
+    const fullTitle = isTrio ? 'Eric, Eterna & Dawn' : 'The Girls of Thelandria';
+    const fullCaption = isTrio
+      ? 'Original ink-and-watercolor trio illustration by William Teo featuring Eric (Erik Harvestwell), Eterna, and Dawn.'
+      : 'Original ink-and-watercolor group illustration by eterna2 featuring Rainee, Soril, Sandara, Megan, Britney Speare, and Kasumi.';
+    return (
+      <figure
+        class="cast-portrait-frame"
+        data-lightbox-src={resolve(fullSrc)}
+        data-lightbox-title={fullTitle}
+        data-lightbox-caption={fullCaption}
+      >
+        <img
+          src={resolve(member.data.face)}
+          alt={`${member.data.name} portrait cropped from ${fullTitle}`}
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption>From <em>{fullTitle}</em> (click to view full art)</figcaption>
+      </figure>
+    );
+  })()}
 
   <ReaderShell toc={[]} showToc={false} showProgress={false} fontBase={1.06} fontMin={0.92} fontMax={1.4}>
     <Content />

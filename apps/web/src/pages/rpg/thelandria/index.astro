@@ -212,23 +212,42 @@ const tocLinks = [
     />
 
     <div class="thelandria-cast-feature">
-      <figure
-        class="thelandria-group-art"
-        data-lightbox-src={resolve('rpg/thelandria/girls-of-thelandria-v1.webp')}
-        data-lightbox-title="The Girls of Thelandria"
-        data-lightbox-caption="Original ink-and-watercolor illustration by eterna2 featuring Rainee (top, winged), Soril (blonde elf), Sandara (center, red flame hand), Megan (right, green robes & staff), Britney Speare (red hair & mace), and Kasumi (crouching rogue)."
-      >
-        <img
-          src={resolve('rpg/thelandria/girls-of-thelandria-v1-thumb.webp')}
-          alt="The Girls of Thelandria watercolor group artwork"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>
-          <strong>The Girls of Thelandria</strong>
-          <span>Original watercolor · click to zoom</span>
-        </figcaption>
-      </figure>
+      <div class="thelandria-art-stack">
+        <figure
+          class="thelandria-group-art"
+          data-lightbox-src={resolve('rpg/thelandria/girls-of-thelandria-v1.webp')}
+          data-lightbox-title="The Girls of Thelandria"
+          data-lightbox-caption="Original ink-and-watercolor illustration by eterna2 featuring Rainee (top, winged), Soril (blonde elf), Sandara (center, red flame hand), Megan (right, green robes & staff), Britney Speare (red hair & mace), and Kasumi (crouching rogue)."
+        >
+          <img
+            src={resolve('rpg/thelandria/girls-of-thelandria-v1-thumb.webp')}
+            alt="The Girls of Thelandria watercolor group artwork"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <strong>The Girls of Thelandria</strong>
+            <span>Original watercolor · click to zoom</span>
+          </figcaption>
+        </figure>
+        <figure
+          class="thelandria-group-art"
+          data-lightbox-src={resolve('rpg/thelandria/eric-eterna-dawn-v1.webp')}
+          data-lightbox-title="Eric, Eterna & Dawn"
+          data-lightbox-caption="Original ink-and-watercolor trio by William Teo featuring Eric (Erik Harvestwell), Eterna (early Paz Eterna), and Dawn (also in Dromia)."
+        >
+          <img
+            src={resolve('rpg/thelandria/eric-eterna-dawn-v1-thumb.webp')}
+            alt="Eric, Eterna, and Dawn original ink-and-watercolor illustration"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <strong>Eric, Eterna &amp; Dawn</strong>
+            <span>Original watercolor · click to zoom</span>
+          </figcaption>
+        </figure>
+      </div>
 
       <div class="thelandria-index-list">
         {heroines.map((member) => (
@@ -286,8 +305,19 @@ const tocLinks = [
 
     <div class="thelandria-index-list" style="margin-top: 1rem;">
       {otherCast.map((member, idx) => (
-        <a class="thelandria-row" href={`/rpg/thelandria/cast/${member.id}/`}>
-          <span class="thelandria-row__num">{String(idx + 1).padStart(2, '0')}</span>
+        <a class:list={['thelandria-row', member.data.face && 'thelandria-row--with-face']} href={`/rpg/thelandria/cast/${member.id}/`}>
+          {member.data.face ? (
+            <div class="thelandria-row__face">
+              <img
+                src={resolve(member.data.face)}
+                alt={`${member.data.name} portrait`}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ) : (
+            <span class="thelandria-row__num">{String(idx + 1).padStart(2, '0')}</span>
+          )}
           <div class="thelandria-row__main">
             <div class="thelandria-row__title-line">
               <span class="thelandria-row__title">{member.data.name}</span>
@@ -495,6 +525,12 @@ const tocLinks = [
     align-items: start;
   }
 
+  .thelandria-art-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
   .thelandria-group-art {
     margin: 0;
     border: 1px solid var(--border);
@@ -525,7 +561,7 @@ const tocLinks = [
   }
 
   .thelandria-row--with-face {
-    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-columns: 60px minmax(0, 1fr) auto;
     padding: 0.8rem 1rem;
   }
 
