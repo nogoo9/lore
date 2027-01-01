@@ -15,6 +15,7 @@ companionNovelSlug: "nightmare-in-nyctophobia"
 companionNovelLabel: "Nightmare in Nyctophobia"
 companionPoemId: "a-fresh-new-day-2027"
 galleryLinks:
+  - { label: "2027 Poster", href: "/gallery/posters-and-bookplates/#new-year-2027" }
   - { label: "Monday Model Sheets", href: "/gallery/model-sheets/#monday-sheets" }
 featured: true
 order: 20

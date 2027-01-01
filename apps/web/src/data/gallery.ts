@@ -467,8 +467,28 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
     coverAspect: '3 / 4',
     sections: [
       {
-        id: 'bonus-posters',
+        id: 'new-year-2027',
         num: '01',
+        title: 'New Year 2027 — Shareable Poster',
+        subtitle: '3:4 theatrical key visual composed from the NOONBREAK 2K stills and anime opening.',
+        cols: 2,
+        plates: [
+          {
+            src: 'gallery/posters/noonbreak-2027-poster-v2.webp',
+            title: 'NOONBREAK · A Fresh New Day (2027 Poster)',
+            caption: 'New Year 2027 theatrical poster pairing the 00:00 dawn fireworks bookend with six signature combat beats (月牙, 曜一 & 饼, 月蝕, Twin Lasers, 破曉, Lantern Slam).',
+            meta: '1800×2400 · 3:4 · Shareable',
+            aspect: '3 / 4',
+            sourceHref: '/films/?film=noonbreak-2027',
+            sourceLabel: 'Watch OP',
+            downloadKey: 'gallery/posters/noonbreak-2027-poster-v2.jpg',
+            downloadLabel: 'Download Poster JPG (1.5 MB)',
+          },
+        ],
+      },
+      {
+        id: 'bonus-posters',
+        num: '02',
         title: 'Graphic Novel Bonus Posters',
         subtitle: 'Finales, alternate key-art drafts, and special editions across the novels.',
         cols: 3,
@@ -486,7 +506,7 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
       },
       {
         id: 'fiction-covers',
-        num: '02',
+        num: '03',
         title: 'Text-Free Fiction Covers',
         subtitle: 'Clean 3:4 paintings prepared without typography or title lettering.',
         cols: 4,
@@ -499,7 +519,7 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
       },
       {
         id: 'dramatis-personae',
-        num: '03',
+        num: '04',
         title: 'Dramatis Personae Profile Plates',
         subtitle: 'Standing 3:4 parchment portrait plates with corner vignette medallions.',
         cols: 4,
