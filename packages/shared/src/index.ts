@@ -40,7 +40,10 @@ export function isRemoteMedia(baseUrl = ''): boolean {
   return baseUrl.trim().length > 0;
 }
 
+export function countWords(text: string): number {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
 export function estimateReadingMinutes(text: string): number {
-  const words = text.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 220));
+  return Math.max(1, Math.round(countWords(text) / 220));
 }

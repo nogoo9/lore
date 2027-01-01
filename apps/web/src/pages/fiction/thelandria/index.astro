@@ -1,56 +1,30 @@
 ---
 import { getCollection } from 'astro:content';
-import { estimateReadingMinutes } from '@lore/shared';
+import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FilterChips from '../../../components/FilterChips.astro';
+import { THELANDRIA_ARCS, thelandriaArcMeta } from '../../../lib/thelandria';
 
+const fictionEntries = await getCollection('fiction');
 const entries = (await getCollection('thelandria')).sort((a, b) => a.data.order - b.data.order);
 
-const ARCS = [
-  {
-    id: 'world-and-early-campaign',
-    num: '01',
-    title: 'World & Early Campaign',
-    subtitle: 'Creation myth of the Lost Vale and the founding chapters around Polan.',
-  },
-  {
-    id: 'campaign-chronicles',
-    num: '02',
-    title: 'Campaign Chronicles',
-    subtitle: 'The main early-2000s play-by-post D&D adventures from Iyachtu Xvim to Willowpeak.',
-  },
-  {
-    id: 'origins-and-side-tales',
-    num: '03',
-    title: 'Character Origins & Side Tales',
-    subtitle: 'Backstories, revised drafts, and standalone crossroads vignettes.',
-  },
-  {
-    id: 'fungus-forest',
-    num: '04',
-    title: 'The Great Fungus Forest',
-    subtitle: 'Alternate timeline ruled by the Mold Queen, told from coastal Kasumi-Shiro.',
-  },
-  {
-    id: 'post-campaign',
-    num: '05',
-    title: 'Post-Campaign Epilogues',
-    subtitle: 'Later reunions and next-generation tales after the original table disbanded.',
-  },
-  {
-    id: 'fiap',
-    num: '06',
-    title: 'Chronicles of FIAP (Side Story)',
-    subtitle: 'A comedic side story set in the same world with players from the original Thelandria campaign (2000).',
-  },
-] as const;
+const campaignEntries = entries.filter((e) => e.data.arc !== 'fiap');
+const fiapEntries = entries.filter((e) => e.data.arc === 'fiap');
 
-const totalWords = entries.reduce((sum, e) => sum + (e.body?.trim().split(/\s+/).filter(Boolean).length ?? 0), 0);
+const totalWords = entries.reduce((sum, e) => sum + countWords(e.body ?? ''), 0);
 const totalMinutes = entries.reduce((sum, e) => sum + estimateReadingMinutes(e.body ?? ''), 0);
 
-const grouped = ARCS.map((arc) => ({
+const grouped = THELANDRIA_ARCS.map((arc) => ({
   ...arc,
   items: entries.filter((e) => e.data.arc === arc.id).sort((a, b) => a.data.order - b.data.order),
 })).filter((g) => g.items.length > 0);
+
+const campaignGroups = grouped.filter((g) => g.id !== 'fiap');
+const chipItems = grouped.map((g) => ({
+  key: g.id,
+  label: g.shortLabel,
+  count: g.items.length,
+}));
 ---
 
 <BaseLayout
@@ -60,7 +34,7 @@ const grouped = ARCS.map((arc) => ({
   <section class="page-hero">
     <p class="eyebrow">
       <a href="/fiction/" style="color: var(--gold);">Fiction</a>
-      <span> · Tabletop Campaign Archive · {entries.length} Chapters · {Math.round(totalWords / 1000)}k words · ~{totalMinutes} min read</span>
+      <span> · Tabletop Campaign Archive · {entries.length} Chapters · ~{Math.round(totalWords / 1000)}k words · ~{totalMinutes} min read</span>
     </p>
     <h1>Thelandria</h1>
     <p>
@@ -68,17 +42,31 @@ const grouped = ARCS.map((arc) => ({
       preserved in their original player voices alongside the <em>Chronicles of FIAP</em> side story.
       Character portraits and reference artwork will be added later.
     </p>
-    <nav class="thelandria-jump" aria-label="Jump to Thelandria sub-sections">
-      {grouped.map((g) => (
-        <a class="btn btn-sm" href={`#${g.id}`}>
-          <span>{g.num} · {g.title.replace(' (Side Story)', '')}</span>
-        </a>
-      ))}
-    </nav>
   </section>
 
-  {grouped.map((group, idx) => (
-    <section class="band" id={group.id} style={idx === 0 ? 'padding-top: 0;' : undefined}>
+  <nav class="anthology-nav-bar" aria-label="Fiction sections and arc filters">
+    <div class="anthology-bar-top">
+      <div class="anthology-tabs" role="tablist" aria-label="Fiction collection">
+        <a class="anthology-tab" href="/fiction/">
+          Short Fiction <span>{fictionEntries.length}</span>
+        </a>
+        <a class="anthology-tab is-active" href="/fiction/thelandria/" aria-current="page">
+          Thelandria Archive <span>{entries.length}</span>
+        </a>
+      </div>
+    </div>
+    <div class="filter-bar-wrap" style="margin-top: 0.9rem;">
+      <FilterChips
+        label="Filter Thelandria chapters by arc"
+        total={entries.length}
+        items={chipItems}
+        dataAttr="data-arc-filter"
+      />
+    </div>
+  </nav>
+
+  {campaignGroups.map((group) => (
+    <section class="band thelandria-arc-section" id={group.id} data-arc-section={group.id}>
       <div class="section-head">
         <div class="section-head-left">
           <span class="section-num">{group.num}</span>
@@ -88,33 +76,29 @@ const grouped = ARCS.map((arc) => ({
       </div>
       {group.subtitle && <p class="thelandria-arc-desc">{group.subtitle}</p>}
 
-      <div class="thelandria-grid">
+      <div class="thelandria-index-list">
         {group.items.map((entry) => {
           const readMin = estimateReadingMinutes(entry.body ?? '');
-          const words = entry.body?.trim().split(/\s+/).filter(Boolean).length ?? 0;
+          const words = countWords(entry.body ?? '');
+          const arcMeta = thelandriaArcMeta(entry.data.arc);
+          const isLong = words >= 7000;
           return (
-            <a class="card thelandria-card" href={`/fiction/thelandria/${entry.id}/`}>
-              <div class="card-body thelandria-card-body">
-                <div class="card-meta">
-                  <span>{String(entry.data.order).padStart(2, '0')} · {entry.data.kind}</span>
-                  <span>{readMin} min · {words.toLocaleString()}w</span>
+            <a class="thelandria-row" href={`/fiction/thelandria/${entry.id}/`} data-arc={entry.data.arc}>
+              <span class="thelandria-row__num">{String(entry.data.order).padStart(2, '0')}</span>
+              <div class="thelandria-row__main">
+                <div class="thelandria-row__title-line">
+                  <span class="thelandria-row__title">{entry.data.title}</span>
+                  <span class={arcMeta?.pillClass ?? 'pill'}>{entry.data.kind}</span>
+                  {isLong && <span class="pill">Long read</span>}
                 </div>
-                <h3 class="card-title">{entry.data.title}</h3>
-                <p class="card-subtitle">{entry.data.subtitle}</p>
-                <p class="card-summary">{entry.data.summary}</p>
-                <div class="thelandria-card-tags">
-                  {entry.data.era && <span class="thelandria-pill">{entry.data.era}</span>}
-                  {entry.data.authors.slice(0, 3).map((a) => (
-                    <span class="thelandria-pill thelandria-pill--muted">{a}</span>
-                  ))}
-                  {entry.data.authors.length > 3 && (
-                    <span class="thelandria-pill thelandria-pill--muted">+{entry.data.authors.length - 3}</span>
-                  )}
-                </div>
-                <div class="card-foot">
-                  <span>Read chapter →</span>
-                  <span>{entry.data.source}</span>
-                </div>
+                <p class="thelandria-row__sub">{entry.data.subtitle}</p>
+                {entry.data.authors.length > 0 && (
+                  <p class="thelandria-row__authors">{entry.data.authors.join(' · ')}</p>
+                )}
+              </div>
+              <div class="thelandria-row__meta">
+                <span>{readMin} min</span>
+                <span class="thelandria-row__words">{words.toLocaleString()}w</span>
               </div>
             </a>
           );
@@ -122,71 +106,218 @@ const grouped = ARCS.map((arc) => ({
       </div>
     </section>
   ))}
+
+  {fiapEntries.length > 0 && (
+    <section class="band thelandria-arc-section" id="fiap" data-arc-section="fiap">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="section-num">06</span>
+          <h2>Chronicles of FIAP (Side Story)</h2>
+        </div>
+        <span class="section-meta">Same world · 2000 · {fiapEntries.length} chapter compiled</span>
+      </div>
+      <p class="thelandria-arc-desc">
+        A comedic side story set in the same world, featuring players from the original Thelandria campaign.
+      </p>
+
+      <div class="thelandria-fiap-card">
+        {fiapEntries.map((entry) => {
+          const readMin = estimateReadingMinutes(entry.body ?? '');
+          const words = countWords(entry.body ?? '');
+          return (
+            <a class="thelandria-fiap-link" href={`/fiction/thelandria/${entry.id}/`}>
+              <div class="thelandria-fiap-link__body">
+                <div class="thelandria-row__title-line" style="margin-bottom: 0.45rem;">
+                  <span class="pill pill-gold">Side Story · 2000</span>
+                  <span class="pill">Episodes 1–8 + Epilogue</span>
+                </div>
+                <h3 class="feature-card-title" style="margin: 0 0 0.35rem;">{entry.data.title}</h3>
+                <p class="card-summary" style="margin: 0 0 0.65rem;">{entry.data.summary}</p>
+                <p class="thelandria-row__authors" style="margin: 0;">
+                  {entry.data.authors.join(' · ')} &nbsp;·&nbsp; {words.toLocaleString()} words &nbsp;·&nbsp; {readMin} min read
+                </p>
+              </div>
+              <span class="btn btn-primary btn-sm">Read Chapter 1 →</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+  <p class="thelandria-summary-note">
+    {campaignEntries.length} main/related Thelandria chapters + {fiapEntries.length} side-story compilation. Reference artwork will be added later.
+  </p>
 </BaseLayout>
 
 <style>
-  .thelandria-jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
+  .thelandria-arc-section {
+    padding-top: 1.5rem;
   }
 
   .thelandria-arc-desc {
-    color: var(--ink-muted);
+    color: var(--muted);
     max-width: 68ch;
-    margin: -0.6rem 0 1.4rem;
+    margin: -0.6rem 0 1rem;
     line-height: 1.6;
   }
 
-  .thelandria-grid {
+  .thelandria-index-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    overflow: hidden;
+  }
+
+  .thelandria-row {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    gap: 1.15rem;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: 0.75rem 1.15rem;
+    align-items: start;
+    padding: 1rem 1.2rem;
+    text-decoration: none;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    transition: background-color 140ms ease;
   }
 
-  .thelandria-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    border-top: 2px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  .thelandria-row:last-child {
+    border-bottom: 0;
   }
 
-  .thelandria-card-body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 0.55rem;
-    padding: 1.25rem 1.35rem;
+  .thelandria-row:hover,
+  .thelandria-row:focus-visible {
+    background: color-mix(in srgb, var(--gold) 7%, transparent);
   }
 
-  .thelandria-card-tags {
+  .thelandria-row__num {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
+    color: var(--gold);
+    padding-top: 0.18rem;
+  }
+
+  .thelandria-row__main {
+    min-width: 0;
+  }
+
+  .thelandria-row__title-line {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-top: 0.25rem;
+    align-items: center;
+    gap: 0.45rem;
   }
 
-  .thelandria-pill {
-    font-size: 0.72rem;
-    letter-spacing: 0.03em;
-    padding: 0.16rem 0.5rem;
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
-    color: var(--gold);
-    background: color-mix(in srgb, var(--gold) 8%, transparent);
+  .thelandria-row__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
   }
 
-  .thelandria-pill--muted {
-    border-color: var(--line);
-    color: var(--ink-muted);
-    background: transparent;
+  .thelandria-row__sub {
+    margin: 0.25rem 0 0;
+    color: var(--text-soft, var(--muted));
+    font-size: 0.92rem;
+    line-height: 1.48;
   }
 
-  .thelandria-card .card-foot {
-    margin-top: auto;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.78rem;
+  .thelandria-row__authors {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .thelandria-row__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15rem;
+    font-size: 0.82rem;
+    color: var(--text);
+    white-space: nowrap;
+    padding-top: 0.15rem;
+  }
+
+  .thelandria-row__words {
+    color: var(--muted);
+    font-size: 0.76rem;
+  }
+
+  .thelandria-fiap-card {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+  }
+
+  .thelandria-fiap-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.35rem 1.45rem;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .thelandria-fiap-link__body {
+    flex: 1 1 360px;
+    min-width: 0;
+  }
+
+  .thelandria-fiap-link:hover,
+  .thelandria-fiap-link:focus-visible {
+    background: color-mix(in srgb, var(--gold) 6%, transparent);
+  }
+
+  .thelandria-summary-note {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 640px) {
+    .thelandria-row {
+      grid-template-columns: 2rem minmax(0, 1fr);
+    }
+
+    .thelandria-row__meta {
+      grid-column: 2;
+      flex-direction: row;
+      gap: 0.65rem;
+      align-items: center;
+      margin-top: -0.25rem;
+    }
   }
 </style>
+
+<script>
+  import { readUrlParam, syncUrlParam } from '../../../lib/filter-url';
+
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-arc-filter]'));
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-arc-section]'));
+  const validValues = new Set(buttons.map((b) => b.dataset.arcFilter ?? 'all'));
+
+  const applyFilter = (value: string, syncUrl = true) => {
+    const active = validValues.has(value) ? value : 'all';
+    for (const btn of buttons) {
+      const isActive = (btn.dataset.arcFilter ?? 'all') === active;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    }
+    for (const sec of sections) {
+      const matches = active === 'all' || sec.dataset.arcSection === active;
+      sec.hidden = !matches;
+    }
+    if (syncUrl) syncUrlParam('arc', active);
+  };
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => applyFilter(btn.dataset.arcFilter ?? 'all', true));
+  }
+
+  const initial = readUrlParam('arc', Array.from(validValues));
+  applyFilter(initial, false);
+</script>

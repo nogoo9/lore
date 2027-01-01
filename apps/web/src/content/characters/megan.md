@@ -27,4 +27,4 @@ summary: "A gentle priestess of Thelandria clad in ivory-and-green robes and a y
 
 From the sunlit fantasy realm of **Thelandria**, **Megan** walks in ivory robes cinched with a deep green sash, braided leather sandals, and twin yin-yang medallions strung with an amber crystal.
 
-Always accompanied by her green-collared **wolf companion**, she stands beside **Lance — The Cleric** against the rolling castle hills of Thelandria.
+Always accompanied by her green-collared **wolf companion**, she stands beside **Lance — The Cleric** against the rolling castle hills of Thelandria. Read her early-2000s tabletop campaign chapters in the [Thelandria Archive](/fiction/thelandria/), including [*The Wedding of Lance & Megan*](/fiction/thelandria/07-wedding-of-lance-and-megan/).

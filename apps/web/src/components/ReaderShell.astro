@@ -1,0 +1,92 @@
+---
+import type { TocItem } from '../lib/margin-toc';
+
+interface Props {
+  toc: TocItem[];
+  tocLabel?: string;
+  showToc?: boolean;
+  articleClass?: string;
+  fontBase?: number;
+  fontMin?: number;
+  fontMax?: number;
+}
+
+const {
+  toc,
+  tocLabel = 'Sections',
+  showToc = toc.length > 0,
+  articleClass = '',
+  fontBase = 1.08,
+  fontMin = 0.92,
+  fontMax = 1.45,
+} = Astro.props;
+---
+
+<div
+  class={showToc ? 'reading-layout reading-layout--blog' : 'reading-layout reading-layout--centered'}
+  data-reader-shell
+  data-font-base={String(fontBase)}
+  data-font-min={String(fontMin)}
+  data-font-max={String(fontMax)}
+>
+  <div class="reading-topbar" role="region" aria-label="Reading options">
+    <span class="reading-topbar__label">Reading Options</span>
+    <div class="prose-controls prose-controls--inline">
+      <button type="button" class="btn btn-sm" id="theme-toggle" aria-pressed="false">Parchment</button>
+      <button type="button" class="btn btn-sm" id="font-dec" aria-label="Decrease font size">A−</button>
+      <button type="button" class="btn btn-sm" id="font-inc" aria-label="Increase font size">A+</button>
+    </div>
+  </div>
+
+  {showToc && (
+    <details class="blog-toc" id="blog-toc" open>
+      <summary class="blog-toc__summary">
+        <span>{tocLabel}</span>
+        <span class="blog-toc__count">{toc.length} parts</span>
+      </summary>
+      <ol>
+        {toc.map((h) => (
+          <li>
+            <a href={`#${h.slug}`}>
+              <span class="blog-toc__num">{h.num}</span>
+              <span>{h.label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  )}
+
+  <article class:list={['prose-shell', articleClass]} id="prose-shell" data-theme="dark">
+    <div class="prose-body" id="prose-body">
+      <slot />
+    </div>
+  </article>
+</div>
+
+<script>
+  import { initReaderTheme } from '../lib/reader-theme';
+  import { initMarginToc } from '../lib/margin-toc';
+
+  initReaderTheme('prose-shell', 'theme-toggle');
+  initMarginToc();
+
+  const shell = document.querySelector<HTMLElement>('[data-reader-shell]');
+  const body = document.getElementById('prose-body');
+  const incBtn = document.getElementById('font-inc');
+  const decBtn = document.getElementById('font-dec');
+
+  if (shell && body) {
+    let size = Number(shell.dataset.fontBase ?? '1.08');
+    const minSize = Number(shell.dataset.fontMin ?? '0.92');
+    const maxSize = Number(shell.dataset.fontMax ?? '1.45');
+    incBtn?.addEventListener('click', () => {
+      size = Math.min(maxSize, +(size + 0.08).toFixed(2));
+      body.style.setProperty('--reader-size', `${size}rem`);
+    });
+    decBtn?.addEventListener('click', () => {
+      size = Math.max(minSize, +(size - 0.08).toFixed(2));
+      body.style.setProperty('--reader-size', `${size}rem`);
+    });
+  }
+</script>

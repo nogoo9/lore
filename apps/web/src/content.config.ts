@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
+import { THELANDRIA_ARC_IDS } from './lib/thelandria';
 
 const pageSchema = z.object({
   src: z.string(),
@@ -230,14 +231,7 @@ const thelandria = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string(),
-    arc: z.enum([
-      'world-and-early-campaign',
-      'campaign-chronicles',
-      'origins-and-side-tales',
-      'fungus-forest',
-      'post-campaign',
-      'fiap',
-    ]),
+    arc: z.enum(THELANDRIA_ARC_IDS),
     arcOrder: z.number().int(),
     order: z.number().int(),
     authors: z.array(z.string()).default([]),

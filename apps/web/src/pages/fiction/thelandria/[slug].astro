@@ -1,8 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { estimateReadingMinutes } from '@lore/shared';
+import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ReaderShell from '../../../components/ReaderShell.astro';
+import { rewriteMediaUrls } from '../../../lib/media';
 import { buildMarginToc } from '../../../lib/margin-toc';
+import { thelandriaArcLabel, thelandriaArcMeta } from '../../../lib/thelandria';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('thelandria')).sort((a, b) => a.data.order - b.data.order);
@@ -16,22 +19,18 @@ export async function getStaticPaths() {
   }));
 }
 
-const ARC_LABELS: Record<string, string> = {
-  'world-and-early-campaign': '01 · World & Early Campaign',
-  'campaign-chronicles': '02 · Campaign Chronicles',
-  'origins-and-side-tales': '03 · Character Origins & Side Tales',
-  'fungus-forest': '04 · The Great Fungus Forest',
-  'post-campaign': '05 · Post-Campaign Epilogues',
-  'fiap': '06 · Chronicles of FIAP',
-};
-
 const { entry, prev, next } = Astro.props;
 const { Content, headings } = await render(entry);
 const readMinutes = estimateReadingMinutes(entry.body ?? '');
-const wordCount = entry.body?.trim().split(/\s+/).filter(Boolean).length ?? 0;
+const wordCount = countWords(entry.body ?? '');
 const toc = buildMarginToc(headings);
-const hasToc = toc.length > 0;
-const arcLabel = ARC_LABELS[entry.data.arc] ?? entry.data.arc;
+const arcLabel = thelandriaArcLabel(entry.data.arc);
+const renderedHtml = rewriteMediaUrls(entry.rendered?.html ?? '');
+
+const prevCrossArc = prev && prev.data.arc !== entry.data.arc;
+const nextCrossArc = next && next.data.arc !== entry.data.arc;
+const prevPrefix = prevCrossArc ? `${thelandriaArcMeta(prev.data.arc)?.shortLabel ?? 'Previous'}: ` : '';
+const nextPrefix = nextCrossArc ? `${thelandriaArcMeta(next.data.arc)?.shortLabel ?? 'Next'}: ` : '';
 ---
 
 <BaseLayout title={`${entry.data.title} — Thelandria`} description={entry.data.summary}>
@@ -53,41 +52,9 @@ const arcLabel = ARC_LABELS[entry.data.arc] ?? entry.data.arc;
     </div>
   </section>
 
-  <div class={hasToc ? 'reading-layout reading-layout--blog' : 'reading-layout reading-layout--centered'}>
-    <div class="reading-topbar" role="region" aria-label="Reading options">
-      <span class="reading-topbar__label">Reading Options</span>
-      <div class="prose-controls prose-controls--inline">
-        <button type="button" class="btn btn-sm" id="theme-toggle" aria-pressed="false">Parchment</button>
-        <button type="button" class="btn btn-sm" id="font-dec" aria-label="Decrease font size">A−</button>
-        <button type="button" class="btn btn-sm" id="font-inc" aria-label="Increase font size">A+</button>
-      </div>
-    </div>
-
-    {hasToc && (
-      <details class="blog-toc" id="blog-toc" open>
-        <summary class="blog-toc__summary">
-          <span>Sections</span>
-          <span class="blog-toc__count">{toc.length} parts</span>
-        </summary>
-        <ol>
-          {toc.map((h) => (
-            <li>
-              <a href={`#${h.slug}`}>
-                <span class="blog-toc__num">{h.num}</span>
-                <span>{h.label}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </details>
-    )}
-
-    <article class="prose-shell" id="prose-shell" data-theme="dark">
-      <div class="prose-body" id="prose-body">
-        <Content />
-      </div>
-    </article>
-  </div>
+  <ReaderShell toc={toc} tocLabel="Sections" fontBase={1.08} fontMin={0.92} fontMax={1.45}>
+    {renderedHtml ? <Fragment set:html={renderedHtml} /> : <Content />}
+  </ReaderShell>
 
   {entry.data.note && (
     <p class="reading-note">{entry.data.note}</p>
@@ -95,13 +62,13 @@ const arcLabel = ARC_LABELS[entry.data.arc] ?? entry.data.arc;
 
   <nav class="thelandria-pager" aria-label="Thelandria chapter navigation">
     {prev ? (
-      <a class="btn btn-sm" href={`/fiction/thelandria/${prev.id}/`}>← {prev.data.title}</a>
+      <a class="btn btn-sm" href={`/fiction/thelandria/${prev.id}/`}>← {prevPrefix}{prev.data.title}</a>
     ) : (
       <span />
     )}
     <a class="btn btn-sm" href="/fiction/thelandria/">All Thelandria Chapters</a>
     {next ? (
-      <a class="btn btn-sm" href={`/fiction/thelandria/${next.id}/`}>{next.data.title} →</a>
+      <a class="btn btn-sm" href={`/fiction/thelandria/${next.id}/`}>{nextPrefix}{next.data.title} →</a>
     ) : (
       <span />
     )}
@@ -115,11 +82,11 @@ const arcLabel = ARC_LABELS[entry.data.arc] ?? entry.data.arc;
     gap: 0.65rem 1.4rem;
     margin-top: 1rem;
     font-size: 0.85rem;
-    color: var(--ink-muted);
+    color: var(--muted);
   }
 
   .thelandria-meta-strip strong {
-    color: var(--ink);
+    color: var(--text);
     font-weight: 600;
   }
 
@@ -132,30 +99,6 @@ const arcLabel = ARC_LABELS[entry.data.arc] ?? entry.data.arc;
     max-width: 960px;
     margin: 2.5rem auto 0;
     padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--border);
   }
 </style>
-
-<script>
-  import { initReaderTheme } from '../../../lib/reader-theme';
-  import { initMarginToc } from '../../../lib/margin-toc';
-
-  initReaderTheme('prose-shell', 'theme-toggle');
-  initMarginToc();
-
-  const body = document.getElementById('prose-body');
-  const incBtn = document.getElementById('font-inc');
-  const decBtn = document.getElementById('font-dec');
-
-  if (body) {
-    let size = 1.08;
-    incBtn?.addEventListener('click', () => {
-      size = Math.min(1.45, +(size + 0.08).toFixed(2));
-      body.style.setProperty('--reader-size', `${size}rem`);
-    });
-    decBtn?.addEventListener('click', () => {
-      size = Math.max(0.92, +(size - 0.08).toFixed(2));
-      body.style.setProperty('--reader-size', `${size}rem`);
-    });
-  }
-</script>
