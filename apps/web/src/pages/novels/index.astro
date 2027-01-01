@@ -11,7 +11,7 @@ const novels = (await getCollection('novels')).sort((a, b) => a.data.order - b.d
     <h1>Graphic Novels</h1>
     <p>
       All graphic novels in single-page, 2-page spread, scroll, gallery, and fullscreen modes,
-      with full-size zoom, bonus plates, and downloadable EPUB 3 files where available.
+      with full-size zoom and bonus plates.
     </p>
   </section>
 
@@ -44,11 +44,6 @@ const novels = (await getCollection('novels')).sort((a, b) => a.data.order - b.d
           <p class="card-summary">{novel.data.summary}</p>
           <div class="card-foot" style="flex-wrap: wrap;">
             <a class="btn btn-primary btn-sm" href={`/novels/${novel.id}/`}>Read Online</a>
-            {novel.data.epubKey && (
-              <a class="btn btn-sm" href={resolve(novel.data.epubKey)} download>
-                EPUB ({novel.data.epubSizeLabel ?? 'EPUB 3'})
-              </a>
-            )}
           </div>
         </div>
       </article>

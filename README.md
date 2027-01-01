@@ -6,7 +6,7 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nogoo9/lore/badge)](https://scorecard.dev/viewer/?uri=github.com/nogoo9/lore)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18648/badge)](https://www.bestpractices.dev/projects/18648)
 
-**Lore** is a fast, static-first dark-fantasy portfolio and visual archive created by **eterna2**, gathering graphic novels, prose fiction, poems, character designs, world lore, EPUB 3 downloads, and animated short films under one distraction-free site.
+**Lore** is a fast, static-first dark-fantasy portfolio and visual archive created by **eterna2**, gathering graphic novels, prose fiction, poems, character designs, world lore, and animated short films under one distraction-free site.
 
 - **Site:** https://lore.nogoo9.xyz *(Cloudflare Workers Static Assets)*
 - **Media CDN:** https://media.nogoo9.xyz *(Cloudflare R2 `lore-media`)*
@@ -19,7 +19,7 @@
 
 | Section | Route | Count | Highlights |
 | :--- | :--- | :---: | :--- |
-| **Graphic Novels** | `/novels/` | 8 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, bonus art, and 3 W3C EPUBCheck 3.4 verified EPUB 3 downloads. |
+| **Graphic Novels** | `/novels/` | 8 | Paged/Scroll comic reader, auto 2-page spread on wide screens, gallery thumbnails, `<dialog>` zoom lightbox, and bonus art. |
 | **Fiction** | `/fiction/` | 6 + 15 | Short stories (*Desire’s Fool*, *Small Little Lake*), vignettes (*Dream – Not Alone*, *The Whispering Hand*, *Curfew on Cobblestone Street*, *Nothing of Life*), and the *Thelandria* D&D campaign archive (`/fiction/thelandria/`) with Dark/Parchment themes. |
 | **Poems & Inscriptions** | `/poems/` | 172 (+ 23 haiku) | Hub-and-spoke anthology: era strip plot, theme/style/language filters (`/poems/`), individual reading rooms (`/poems/[slug]/`) with bilingual CJK & MP3 audio support, and standalone Haiku chapbook (`/poems/haiku/`). |
 | **Characters** | `/characters/` | 12 | Dramatis Personae cards, turnaround studies, and dossiers. |
@@ -36,16 +36,16 @@
 ```mermaid
 flowchart LR
   M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
-  P -->|"872 non-video files (377.24 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
+  P -->|"869 non-video files (213.05 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
   M -->|"20 MP4 films"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
   C["apps/web/src/ (Astro 7 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
-  R2 -.->|"Images, posters, EPUB 3"| W
+  R2 -.->|"Images, posters, audio"| W
   YT -.->|"Lazy youtube-nocookie embeds"| W
 ```
 
 - **Pure static Astro 7** (`output: 'static'`) — zero React/Tailwind/CMS bloat, zero backend/database.
 - **Single-variable media switch** (`packages/shared/src/index.ts`): leave `PUBLIC_MEDIA_BASE_URL` unset for 100% offline `/media/...` previews, or set `https://media.nogoo9.xyz` for production R2 builds.
-- **Workers Static Assets `.assetsignore`** excludes `media/` so the deployed bundle stays tiny (`< 1 MB`) and avoids Workers’ `25 MiB` per-file cap (the largest EPUB is `102.44 MB`).
+- **Workers Static Assets `.assetsignore`** excludes `media/` so the deployed bundle stays tiny (`< 1 MB`) and avoids Workers’ `25 MiB` per-file cap.
 - **Short films on YouTube** with `youtubeId` and `youtubeUrl` committed in `apps/web/src/content/films/*.md` so CI/CD materializes lazy embeds and watch links automatically.
 
 ---
@@ -61,7 +61,7 @@ proto install
 # Install workspace dependencies (use bun only — not npm or yarn)
 bun install
 
-# Generate optimized WebP pages, thumbs, portraits, posters & copy EPUBs (requires Python + Pillow + ffmpeg)
+# Generate optimized WebP pages, thumbs, portraits & posters (requires Python + Pillow + ffmpeg)
 bun run prepare:media
 
 # Type-check & Astro diagnostics across all packages
@@ -85,10 +85,10 @@ moon run web:dev
 
 ### Sync Non-Video Assets to Cloudflare R2
 
-`scripts/upload-media.ts` reads `apps/web/public/media/media-manifest.json`, skips `.mp4`/`.webm` files by default (hosted on YouTube), sets `Cache-Control: public, max-age=86400`, and adds `Content-Disposition: attachment` on `.epub` downloads (because browsers ignore cross-origin `<a download>`):
+`scripts/upload-media.ts` reads `apps/web/public/media/media-manifest.json`, skips `.mp4`/`.webm` files by default (hosted on YouTube), sets `Cache-Control: public, max-age=86400`, and adds `Content-Disposition: attachment` on downloadable wallpaper JPEGs (because browsers ignore cross-origin `<a download>`):
 
 ```bash
-# Preview upload (872 objects, zero writes)
+# Preview upload (869 objects, zero writes)
 bun run upload:media -- --sync-dir apps/web/public/media --bucket lore-media --dry-run
 
 # Sync to R2
@@ -176,4 +176,4 @@ lore/
 ## Licensing & Attribution
 
 - **Software source code** is licensed under the **[MIT License](LICENSE)**.
-- **All artwork, graphic novels, prose, poems, character designs, world lore, EPUBs, and short films** are licensed under **[CC BY-NC-ND 4.0](LICENSE-CONTENT)** — you may share unmodified works with credit and a link back to [lore.nogoo9.xyz](https://lore.nogoo9.xyz), **no commercial use and no derivatives without permission**. Commercial licensing, print rights, and commissions remain reserved by **eterna2** (see [LICENSING.md](LICENSING.md)).
+- **All artwork, graphic novels, prose, poems, character designs, world lore, and short films** are licensed under **[CC BY-NC-ND 4.0](LICENSE-CONTENT)** — you may share unmodified works with credit and a link back to [lore.nogoo9.xyz](https://lore.nogoo9.xyz), **no commercial use and no derivatives without permission**. Commercial licensing, print rights, and commissions remain reserved by **eterna2** (see [LICENSING.md](LICENSING.md)).

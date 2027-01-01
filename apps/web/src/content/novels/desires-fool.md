@@ -7,12 +7,10 @@ releaseDate: "2026-12-23"
 summary: "Lantern-Watch scout Anorien and the Forest Weaver follow silver wires into the Ancient Theater, where the chained Puppeteer offers each what she wants most."
 cover: "novels/desires-fool/page-01.webp"
 coverThumb: "novels/desires-fool/thumb-01.webp"
-epubKey: "epubs/Desires-Fool_eterna2.epub"
-epubSizeLabel: "111 MB · EPUB 3"
 companionFictionSlug: "desires-fool-short-story"
 characterSlugs: ["desires-puppeteer", "anorien", "forest-weaver", "paz-eterna"]
 loreSlugs: ["the-ancient-theater", "architecture-of-hunger", "first-spark-and-lantern-watch", "the-timberline-and-root-rigging"]
-tags: ["graphic-novel", "dark-fantasy", "ancient-theater", "epub"]
+tags: ["graphic-novel", "dark-fantasy", "ancient-theater"]
 featured: true
 order: 1
 pages:
@@ -45,4 +43,4 @@ bonusArt:
   - { src: "novels/desires-fool/bonus-02.webp", thumb: "novels/desires-fool/bonus-thumb-02.webp", label: "Bonus Plate II — Puppeteer & Jester", caption: "Sepia etching-style study with the closing quote" }
 ---
 
-*Desire’s Fool* brings together **Desire’s Puppeteer**, **Anorien**, **The Forest Weaver**, and a closing appearance by **Paz Eterna**. Includes the 24 story pages from the EPUB 3 edition and two bonus plates.
+*Desire’s Fool* brings together **Desire’s Puppeteer**, **Anorien**, **The Forest Weaver**, and a closing appearance by **Paz Eterna**. Includes all 24 story pages and two bonus plates.

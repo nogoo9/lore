@@ -23,7 +23,6 @@ Outputs organized, web-ready files (gitignored) into:
       films/bittersweet-monochrome.mp4 + bittersweet-monochrome-poster.webp (0:15 monochrome duet perspective)
       films/a-hug.mp4 + a-hug-poster.webp (0:15 narrated short film)
       films/a-crack-a-seam.mp4 + a-crack-a-seam-poster.webp (0:15 9:16 vertical short film)
-      epubs/Desires-Fool_eterna2.epub, Not-Alone_eterna2.epub
       media-manifest.json
 """
 
@@ -65,7 +64,7 @@ MONDAY_VID = MONDAY_DIR / "videos"
 MONDAY_WALLPAPERS = MONDAY_DIR / "wallpapers"
 MONDAY_CURFEW = MONDAY_DIR / "curfew"
 
-# Exact latest pages matching the compiled EPUB 3s
+# Exact latest graphic novel page sets
 DF_PAGES = [
     "2026-12-23_desires-fool_t13_cover-rev-v3.jpeg",
     "2026-12-23_desires-fool_t02_p02.jpeg",
@@ -485,7 +484,6 @@ MIME_MAP = {
     ".png": "image/png",
     ".mp4": "video/mp4",
     ".webm": "video/webm",
-    ".epub": "application/epub+zip",
 }
 
 
@@ -1022,17 +1020,7 @@ def main() -> None:
         if not dst_did_zh.exists() or dst_did_zh.stat().st_size != did_zh_mp4.stat().st_size:
             shutil.copy2(did_zh_mp4, dst_did_zh)
 
-    # 6. EPUB 3 downloadable editions
-    epubs = [
-        (DF_SB / "Desires-Fool_eterna2.epub", OUT_ROOT / "epubs" / "Desires-Fool_eterna2.epub"),
-        (NA_GN / "Not-Alone_eterna2.epub", OUT_ROOT / "epubs" / "Not-Alone_eterna2.epub"),
-        (BT_GN / "Bittersweet_eterna2.epub", OUT_ROOT / "epubs" / "Bittersweet_eterna2.epub"),
-    ]
-    for src_epub, dst_epub in epubs:
-        if src_epub.is_file():
-            dst_epub.parent.mkdir(parents=True, exist_ok=True)
-            if not dst_epub.exists() or dst_epub.stat().st_size != src_epub.stat().st_size:
-                shutil.copy2(src_epub, dst_epub)
+    # 6. EPUB 3 downloads intentionally disabled (keep master archive files in sources/)
 
     # 6b. Downloadable 4K wallpaper JPEG masters (gallery/wallpapers/)
     wallpaper_4k = [

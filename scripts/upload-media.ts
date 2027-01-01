@@ -22,7 +22,6 @@ const MIME_TYPES: Record<string, string> = {
   '.webm': 'video/webm',
   '.glb': 'model/gltf-binary',
   '.gltf': 'model/gltf+json',
-  '.epub': 'application/epub+zip',
   '.json': 'application/json',
   '.hdr': 'application/octet-stream',
 };
@@ -70,7 +69,7 @@ async function uploadOne(localFile: string, r2Key: string): Promise<void> {
   ];
 
   // Browsers ignore the HTML `download` attribute across origins (lore.nogoo9.xyz -> media.nogoo9.xyz).
-  if (ext === '.epub' || (cleanKey.startsWith('gallery/wallpapers/') && ext === '.jpg')) {
+  if (cleanKey.startsWith('gallery/wallpapers/') && ext === '.jpg') {
     cmd.push('--content-disposition', `attachment; filename="${basename(cleanKey)}"`);
   }
 

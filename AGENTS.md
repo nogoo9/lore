@@ -5,7 +5,7 @@ Canonical instructions for **Antigravity** and **Claude Code** agents working in
 ## Project Summary
 
 **Lore** is a static-first dark-fantasy portfolio monorepo by **eterna2** showcasing:
-- **Graphic Novels** (`novels/` — 8 titles, comic reader + bonus art + 3 EPUB 3 downloads)
+- **Graphic Novels** (`novels/` — 8 titles, comic reader + bonus art)
 - **Short Fiction & Vignettes** (`fiction/` — 2 short stories, 4 vignettes; `thelandria/` — 15 tabletop RPG chapters under `/fiction/thelandria/`, Dark/Parchment reading room)
 - **Poems & Inscriptions** (`poems/` — 172 illustrated poems + 23 haiku across `/poems/`, `/poems/[slug]/`, and `/poems/haiku/`)
 - **Character Designs** (`characters/` — 12 Dramatis Personae dossiers & turnaround studies)
@@ -24,7 +24,7 @@ Managed by **proto** + **moon** + **bun** (pinned in `.prototools`):
 ```bash
 proto install          # Install pinned bun & moon
 bun install            # Install workspace dependencies
-bun run prepare:media  # Build WebP pages, thumbs, portraits, posters & copy MP4/EPUB to public/media/
+bun run prepare:media  # Build WebP pages, thumbs, portraits, posters & copy MP4 to public/media/
 moon run web:dev       # Start local Astro dev server (works 100% offline)
 moon run :build        # Build all projects
 moon run :check        # Type-check & Astro diagnostics across all projects

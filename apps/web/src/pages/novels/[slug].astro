@@ -41,11 +41,6 @@ const firstBonusIndex = data.pages.length;
     <h1>{data.title}</h1>
     <p>{data.subtitle} — {data.summary}</p>
     <div class="cross-links">
-      {data.epubKey && (
-        <a class="btn btn-primary btn-sm" href={resolve(data.epubKey)} download>
-          Download {data.epubSizeLabel ?? 'EPUB 3'}
-        </a>
-      )}
       {data.companionFictionSlug && (
         <a class="btn btn-sm" href={`/fiction/${data.companionFictionSlug}/`}>
           Read Companion Story →
