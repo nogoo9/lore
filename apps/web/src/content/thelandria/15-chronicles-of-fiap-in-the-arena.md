@@ -369,28 +369,24 @@ To be Continued…
 
 ## Cast & Credits
 
-Eru		…	Sandara
-
-Kamatari	…	Jien
-
-Viper		…	Jing Wen
-
-Fang		… 	Paz Eterna
-
-Story by
-
-Episode 1, 2 		by Sandara
-
-Episode 3, 4, 5, 6, 7, 8 	by Paz Eterna
-
-Epilog 			by Paz Eterna
-
-Compiled and edited by Paz Eterna
-
-With special thanks to the Thelandria gaming group.
-
-“Chronicles of FIAP!” is a Thelandria production.
-
-Copyright 2000 © Thelandria gaming group.
-
-All rights reserved.
+<div class="colophon-card">
+  <ul class="colophon-card__grid">
+    <li><span>Eru</span><span>Sandara</span></li>
+    <li><span>Kamatari</span><span>Jien</span></li>
+    <li><span>Viper</span><span>Jing Wen</span></li>
+    <li><span>Fang</span><span>Paz Eterna</span></li>
+  </ul>
+  <p class="colophon-card__subhead">Story by</p>
+  <ul class="colophon-card__grid">
+    <li><span>Episode 1, 2</span><span>Sandara</span></li>
+    <li><span>Episode 3, 4, 5, 6, 7, 8</span><span>Paz Eterna</span></li>
+    <li><span>Epilog</span><span>Paz Eterna</span></li>
+    <li><span>Compiled and edited by</span><span>Paz Eterna</span></li>
+  </ul>
+  <div class="colophon-card__fine">
+    <p>With special thanks to the Thelandria gaming group.</p>
+    <p>“Chronicles of FIAP!” is a Thelandria production.</p>
+    <p>Copyright 2000 © Thelandria gaming group.</p>
+    <p>All rights reserved.</p>
+  </div>
+</div>

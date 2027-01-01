@@ -170,7 +170,7 @@ First of all is Lance, the Tymorran, a lad who has gone through so much discrimi
 
 And then there is Britney, the most beautiful thing Nalfein had encountered in his journey. Although a fragile and delicate thing, yet she isn’t shy about showing her courage, bravery and most of time, her opinions. A woman whose character is equally matched by her free dancing, flaming red hair. Although, spirited she may be, yet her ivory face, which shone with a soft gentle side which attracted Nalfein the most to her is often hidden, only revealing to those who knew her well.
 
-Of all these people, Nalfein also cannot say why there is this strange stirring in his heart for youthful Sandara. By all she said, she hasn’t even seen her twentieth winters and yet she is with us, journey to the unknown. Nalfein was from a large house, where males were dominated by the stronger females. He wouldn’t call them his family, as anyone weak enough are often met with an “accident” and replaced. He is watchful of Sandara, and although it isn’t the feeling he and Britney shared, yet he felt a bond with Sandara. A feeling to be protective of her like a brother she never had, but who would not, for she stood around two foot tall at most. (from that too cute picture, Sandara hugging Nalfein) Then again maybe not… Nalfein cant wait to slice Sandara the into two actually.
+Of all these people, Nalfein also cannot say why there is this strange stirring in his heart for youthful Sandara. By all she said, she hasn’t even seen her twentieth winters and yet she is with us, journey to the unknown. Nalfein was from a large house, where males were dominated by the stronger females. He wouldn’t call them his family, as anyone weak enough are often met with an “accident” and replaced. He is watchful of Sandara, and although it isn’t the feeling he and Britney shared, yet he felt a bond with Sandara. A feeling to be protective of her like a brother she never had, but who would not, for she stood around two foot tall at most. <span class="ooc-inline">(from that too cute picture, Sandara hugging Nalfein)</span> Then again maybe not… Nalfein cant wait to slice Sandara the into two actually.
 
 Meggan, the gentleness and innocent is something I found intriguing, for that feeling is totally unknown and unheard of from the place he is from. Being propagated that such feeling were weak and useless, yet to his surprise Meggan is still alive even she has the embodiment of such emotion. He could pinpoint just why when she is around, things will go for the better, and because she is too concerned for others, she also landed in troubles.
 
@@ -186,7 +186,7 @@ Megan chased after the lady, shouting.. " No..Don't Go.. Please no..... MOTHER!"
 
 With that she woke up. Patting deeply but slowly she glaced around her,  she is back  in the tent with Sandara. Sandara was startled by the shout but was too tired after the Vampire hunt to bother. Megan
 
-smiled gently and pat Sandara's head, comforting her to sleep. (hee hee Megan 11 years older then Sandara so behave like big sister)
+smiled gently and pat Sandara's head, comforting her to sleep. <span class="ooc-inline">(hee hee Megan 11 years older then Sandara so behave like big sister)</span>
 
 After which Megan looked at her quaterstaff and whispered softly to it,: "I have that dream again.." holding teh teary eyes Megan stepped out to get some fresh air since she cannot sleep .
 
@@ -224,7 +224,7 @@ Before she leave she tell her adorable little friends: "I am grateful that god h
 
 lonely anymore for I have them, and I love them all" After saying that Megan bid farewell to her squirrel friends, :"Good night.. Peanut, Hazelnut, Chestnut, Cashewnut,  Walnut, Almond and you too
 
-Pistachhio Bye." ( hee hee now I change to 7 squrriels I can't think of anymore nutty names)
+Pistachhio Bye." <span class="ooc-inline">( hee hee now I change to 7 squrriels I can't think of anymore nutty names)</span>
 
 Slowly Megan climbed down the tree but she slipped dued to the slippery snow and fell on  ground, lucky she was near the ground then, so it did not hurt that bad. Megan laughed at how careless she can get and got up and walked awkwardly back to the camp.
 

@@ -33,7 +33,9 @@ Don't mind me writing a long story of what happened when we first went to Thelan
 
 Kerran woke up to see 4 persons standing beside him. They all seemed so familiar and yet Kerran couldn't recall their names. There was a beautiful elven lady (Soril), a formidable-looking fighter (ZZ), a slim halfling (Syn) and a sneaky-looking elf (Dan). Kerran noticed that they all shared the same look of puzzlement and loss. Somehow, they were all transported to this strange new land, with all their memories lost...
 
+<aside class="ooc-note">
 (That's how the original party got magical teleported to Thelandria.)
+</aside>
 
 ... the party was angry with the Duke(Roland) for forcing them into joining the army and was angrier still that they had to be under the command of Chickenboy, a captain who seemed more fitted as a clown.
 
@@ -41,7 +43,9 @@ Luckily, their new addition to the party, Gap, the gnomish soldier, was more sen
 
 the party charged recklessly into the hordes...
 
+<aside class="ooc-note">
 (Dan, an elven fighter-thief, was played by Meiyan. Andre had a gnome illusionist, Gap. and ZZ had a fighter. Chickenboy is a NPC psionicist created by William. Oh ya, Kerran is a cleric played by me.)
+</aside>
 
 ... the battled raged furiously and the party fled!, overwhelmed by the odds. Licking their wounds at an abandoned house they ignored the reinforcements that had come to fight the undead. However they
 
@@ -49,12 +53,18 @@ were shocked to see 5 riders joining the battle. All of them wore the same faces
 
 gave chase. Disintegrating an unfortunate naga who tried to stop them, the party entered the tower as well...
 
+<aside class="ooc-note">
 (We would like to thank Syn for his disintegration powers.)
+</aside>
 
 ... We battled spiders, illusions and traps and finally reached the final confrontation: the cheapskate Kerran imposter and a BEHOLDER!!! (which we found out to be a cheap imitation as well.)  We fought to the
 
 brink of our death with Syn, more than a few times nearly ending up as the beholder's supper. The imposter Kerran was killed and Kerran became the first to regain his memories...
 
+<aside class="ooc-note">
+
 (That's all, folks! This is my impression of the story and pls correct me if I wrote something wrong.)
 
 *— Erik Harvestwell*
+
+</aside>

@@ -644,7 +644,7 @@ caves... a slender figure in cloak stood out, a devilish grin
 
 appeared on her face as she bowed to the Queen, and pulled Syn by his
 
-lease.. out of the den.. (hee hee)
+lease.. out of the den.. <span class="ooc-inline">(hee hee)</span>
 
 After Cadornia left. Jamone asked: " My great mighty Queen what duty
 
