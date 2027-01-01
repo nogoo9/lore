@@ -16,50 +16,67 @@ const prevCampaign = hasSiblings ? CAMPAIGNS[(idx - 1 + CAMPAIGNS.length) % CAMP
 const nextCampaign = hasSiblings ? CAMPAIGNS[(idx + 1) % CAMPAIGNS.length] : null;
 ---
 
-<section class="page-hero campaign-hero" style={`--campaign-accent: ${accentColor};`}>
-  <div class="campaign-hero__emblem" style={`color: ${accentColor};`} aria-hidden="true">
-    <slot name="emblem" />
-  </div>
-  <p class="eyebrow">
-    <span style={`color: ${accentColor};`}>Campaigns</span>
-    <span> · {meta}</span>
-  </p>
-  <div class="campaign-hero__title-row">
-    {prevCampaign ? (
-      <a
-        class="campaign-hero__arrow campaign-hero__arrow--prev"
-        href={prevCampaign.href}
-        aria-label={`Previous campaign: ${prevCampaign.label}`}
-        title={`Previous: ${prevCampaign.label}`}
-      >
-        <span aria-hidden="true">‹</span>
-      </a>
-    ) : hasSiblings ? (
-      <span class="campaign-hero__spacer" aria-hidden="true"></span>
-    ) : null}
+<section
+  class:list={['page-hero', 'campaign-hero', !hasSiblings && 'campaign-hero--solo']}
+  style={`--campaign-accent: ${accentColor};`}
+>
+  {prevCampaign && (
+    <a
+      class="campaign-hero__edge campaign-hero__edge--prev"
+      href={prevCampaign.href}
+      rel="prev"
+      aria-label={`Previous campaign: ${prevCampaign.label}`}
+      title={`Previous: ${prevCampaign.label}`}
+    >
+      <span class="campaign-hero__chevron" aria-hidden="true">‹</span>
+      <span class="campaign-hero__edge-label" aria-hidden="true">{prevCampaign.shortLabel}</span>
+    </a>
+  )}
+
+  <div class="campaign-hero__body">
+    <div class="campaign-hero__emblem" style={`color: ${accentColor};`} aria-hidden="true">
+      <slot name="emblem" />
+    </div>
+    <p class="eyebrow">
+      <span style={`color: ${accentColor};`}>Campaigns</span>
+      <span> · {meta}</span>
+    </p>
     <h1>{title}</h1>
-    {nextCampaign ? (
-      <a
-        class="campaign-hero__arrow campaign-hero__arrow--next"
-        href={nextCampaign.href}
-        aria-label={`Next campaign: ${nextCampaign.label}`}
-        title={`Next: ${nextCampaign.label}`}
-      >
-        <span aria-hidden="true">›</span>
-      </a>
-    ) : hasSiblings ? (
-      <span class="campaign-hero__spacer" aria-hidden="true"></span>
-    ) : null}
+    <p class="campaign-hero__desc">
+      <slot />
+    </p>
   </div>
-  <p class="campaign-hero__desc">
-    <slot />
-  </p>
+
+  {nextCampaign && (
+    <a
+      class="campaign-hero__edge campaign-hero__edge--next"
+      href={nextCampaign.href}
+      rel="next"
+      aria-label={`Next campaign: ${nextCampaign.label}`}
+      title={`Next: ${nextCampaign.label}`}
+    >
+      <span class="campaign-hero__edge-label" aria-hidden="true">{nextCampaign.shortLabel}</span>
+      <span class="campaign-hero__chevron" aria-hidden="true">›</span>
+    </a>
+  )}
 </section>
 
 <style>
   .campaign-hero {
+    display: grid;
+    grid-template-columns: clamp(8rem, 12.5vw, 11rem) minmax(0, 1fr) clamp(8rem, 12.5vw, 11rem);
+    align-items: stretch;
+    padding: 0;
     text-align: center;
-    padding-bottom: 1.5rem;
+  }
+
+  .campaign-hero--solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .campaign-hero__body {
+    padding: 2.25rem 1.25rem 2rem;
+    min-width: 0;
   }
 
   .campaign-hero__emblem {
@@ -69,72 +86,168 @@ const nextCampaign = hasSiblings ? CAMPAIGNS[(idx + 1) % CAMPAIGNS.length] : nul
     filter: drop-shadow(0 0 10px color-mix(in srgb, currentColor 28%, transparent));
   }
 
-  .campaign-hero__title-row {
-    display: inline-grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.9rem;
-    max-width: 100%;
-    margin: 0 auto;
-  }
-
   .campaign-hero h1 {
     margin: 0;
     letter-spacing: 0.02em;
   }
 
-  .campaign-hero__arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.35rem;
-    height: 2.35rem;
-    border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--campaign-accent) 32%, transparent);
-    background: rgba(12, 14, 14, 0.35);
-    color: color-mix(in srgb, var(--campaign-accent) 82%, var(--text));
-    font-size: 1.55rem;
-    line-height: 1;
-    padding-bottom: 0.14rem;
-    transition: border-color 150ms ease, color 150ms ease, background 150ms ease, transform 150ms ease;
-  }
-
-  .campaign-hero__arrow:hover,
-  .campaign-hero__arrow:focus-visible {
-    border-color: var(--campaign-accent);
-    color: var(--campaign-accent);
-    background: color-mix(in srgb, var(--campaign-accent) 14%, transparent);
-  }
-
-  .campaign-hero__arrow--prev:hover,
-  .campaign-hero__arrow--prev:focus-visible {
-    transform: translateX(-2px);
-  }
-
-  .campaign-hero__arrow--next:hover,
-  .campaign-hero__arrow--next:focus-visible {
-    transform: translateX(2px);
-  }
-
-  .campaign-hero__spacer {
-    width: 2.35rem;
-    height: 2.35rem;
-  }
-
   .campaign-hero__desc {
-    margin-inline: auto;
-    margin-top: 0.65rem;
+    margin: 0.65rem auto 0;
   }
 
-  @media (max-width: 600px) {
-    .campaign-hero__title-row {
-      gap: 0.55rem;
+  .campaign-hero__edge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 0.85rem;
+    color: color-mix(in srgb, var(--campaign-accent) 62%, var(--text));
+    opacity: 0.72;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    transition: opacity 160ms ease, color 160ms ease, background 180ms ease;
+  }
+
+  .campaign-hero__edge--prev {
+    justify-content: flex-start;
+    background: linear-gradient(90deg, transparent, transparent);
+  }
+
+  .campaign-hero__edge--next {
+    justify-content: flex-end;
+    background: linear-gradient(270deg, transparent, transparent);
+  }
+
+  .campaign-hero__chevron {
+    font-size: 2rem;
+    line-height: 1;
+    transform: translateY(-0.08rem);
+    transition: transform 160ms ease;
+  }
+
+  .campaign-hero__edge-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  .campaign-hero__edge:hover,
+  .campaign-hero__edge:focus-visible {
+    opacity: 1;
+    color: var(--campaign-accent);
+    outline: none;
+  }
+
+  .campaign-hero__edge--prev:hover,
+  .campaign-hero__edge--prev:focus-visible {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--campaign-accent) 12%, transparent) 0%,
+      transparent 100%
+    );
+  }
+
+  .campaign-hero__edge--next:hover,
+  .campaign-hero__edge--next:focus-visible {
+    background: linear-gradient(
+      270deg,
+      color-mix(in srgb, var(--campaign-accent) 12%, transparent) 0%,
+      transparent 100%
+    );
+  }
+
+  .campaign-hero__edge:focus-visible {
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--campaign-accent) 65%, transparent);
+  }
+
+  .campaign-hero__edge:hover .campaign-hero__edge-label,
+  .campaign-hero__edge:focus-visible .campaign-hero__edge-label {
+    opacity: 0.9;
+  }
+
+  .campaign-hero__edge--prev:hover .campaign-hero__chevron,
+  .campaign-hero__edge--prev:focus-visible .campaign-hero__chevron {
+    transform: translate(-4px, -0.08rem);
+  }
+
+  .campaign-hero__edge--next:hover .campaign-hero__chevron,
+  .campaign-hero__edge--next:focus-visible .campaign-hero__chevron {
+    transform: translate(4px, -0.08rem);
+  }
+
+  .campaign-hero__edge--prev:active .campaign-hero__chevron {
+    transform: translate(-7px, -0.08rem);
+  }
+
+  .campaign-hero__edge--next:active .campaign-hero__chevron {
+    transform: translate(7px, -0.08rem);
+  }
+
+  /* Tablet: narrower chevron-only wings */
+  @media (max-width: 900px) {
+    .campaign-hero {
+      grid-template-columns: clamp(3.25rem, 8vw, 5rem) minmax(0, 1fr) clamp(3.25rem, 8vw, 5rem);
     }
 
-    .campaign-hero__arrow {
-      width: 2.5rem;
-      height: 2.5rem;
-      font-size: 1.45rem;
+    .campaign-hero__edge {
+      justify-content: center;
+      padding: 0 0.5rem;
+    }
+
+    .campaign-hero__edge-label {
+      display: none;
+    }
+  }
+
+  /* Mobile: full-width hero + 50/50 bottom tap bar */
+  @media (max-width: 600px) {
+    .campaign-hero {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .campaign-hero__body {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      padding: 1.75rem 0.5rem 1.35rem;
+    }
+
+    .campaign-hero__edge {
+      grid-row: 2;
+      min-height: 46px;
+      padding: 0.65rem 0.85rem;
+      border-top: 1px solid color-mix(in srgb, var(--campaign-accent) 18%, var(--border));
+      opacity: 0.9;
+    }
+
+    .campaign-hero__edge--prev {
+      grid-column: 1;
+      justify-content: flex-start;
+      border-right: 1px solid color-mix(in srgb, var(--campaign-accent) 14%, var(--border));
+    }
+
+    .campaign-hero__edge--next {
+      grid-column: 2;
+      justify-content: flex-end;
+    }
+
+    .campaign-hero__chevron {
+      font-size: 1.35rem;
+      transform: translateY(-0.06rem);
+    }
+
+    .campaign-hero__edge-label {
+      display: inline;
+      opacity: 0.85;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .campaign-hero__edge,
+    .campaign-hero__chevron,
+    .campaign-hero__edge-label {
+      transition: none;
     }
   }
 </style>
