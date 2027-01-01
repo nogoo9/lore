@@ -64,9 +64,23 @@ const ownedEditions = [
   title="Legend of the Five Rings — RPG Archive"
   description="Introduction to Legend of the Five Rings (Rokugan), backstory short stories and vignettes from July 2000, and character sheets for Tamori Dudigong, Bayushii Kanashii, and Mirumoto Mairu."
 >
-  <section class="page-hero">
+  <div
+    class="l5r-theme-backdrop"
+    aria-hidden="true"
+    style={`background-image: linear-gradient(180deg, rgba(8, 13, 11, 0.58) 0%, rgba(10, 17, 14, 0.72) 55%, rgba(8, 13, 11, 0.86) 100%), url('${resolve('rpg/l5r/rokugan-backdrop-v1.webp')}');`}
+  ></div>
+
+  <div class="l5r-page-shell">
+  <section class="page-hero l5r-hero">
+    <svg class="l5r-five-rings" viewBox="0 0 120 42" width="96" height="34" fill="none" aria-hidden="true">
+      <circle cx="24" cy="18" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.85" />
+      <circle cx="44" cy="24" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.72" />
+      <circle cx="60" cy="15" r="12" stroke="currentColor" stroke-width="1.8" opacity="0.95" />
+      <circle cx="76" cy="24" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.72" />
+      <circle cx="96" cy="18" r="12" stroke="currentColor" stroke-width="1.6" opacity="0.85" />
+    </svg>
     <p class="eyebrow">
-      <a href="/rpg/" style="color: var(--gold);">RPG Archives</a>
+      <a href="/rpg/" style="color: var(--l5r-gold);">RPG Archives</a>
       <span> · Rokugan · {entries.length} Entries · ~{Math.round(totalWords / 1000)}k words</span>
     </p>
     <h1>Legend of the Five Rings</h1>
@@ -122,6 +136,16 @@ const ownedEditions = [
         are the standalone short stories, vignettes, and character sheets written as backstories
         around the campaign.
       </p>
+      <div class="cross-links" style="margin-top: 0.35rem;">
+        <a
+          class="btn btn-sm l5r-official-btn"
+          href="https://www.legendofthefiverings.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Official Legend of the Five Rings Website ↗
+        </a>
+      </div>
     </div>
   </section>
 
@@ -424,9 +448,94 @@ const ownedEditions = [
       </div>
     </div>
   </section>
+  </div>
 </BaseLayout>
 
 <style>
+  .l5r-theme-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #0b1210;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .l5r-page-shell {
+    --l5r-jade: #2f7d62;
+    --l5r-emerald: #1b4d3e;
+    --l5r-crimson: #b23333;
+    --l5r-gold: #dfbf63;
+    --l5r-lacquer: rgba(12, 20, 17, 0.84);
+    --l5r-border: rgba(47, 125, 98, 0.42);
+    position: relative;
+  }
+
+  .l5r-hero {
+    text-align: center;
+    padding-bottom: 1.5rem;
+  }
+
+  .l5r-hero p {
+    margin-inline: auto;
+  }
+
+  .l5r-hero h1 {
+    color: #f4ebd4;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65), 0 0 1px rgba(223, 191, 99, 0.45);
+    letter-spacing: 0.02em;
+  }
+
+  .l5r-five-rings {
+    display: block;
+    margin: 0 auto 0.65rem;
+    color: var(--l5r-gold);
+    filter: drop-shadow(0 0 10px rgba(223, 191, 99, 0.25));
+  }
+
+  .l5r-page-shell :global(.anthology-nav-bar) {
+    border-color: var(--l5r-border);
+    background: var(--l5r-lacquer);
+    backdrop-filter: blur(6px);
+  }
+
+  .l5r-page-shell :global(.anthology-tab.is-active) {
+    border-color: var(--l5r-gold);
+    color: #f7eed6;
+    background: linear-gradient(180deg, rgba(27, 77, 62, 0.72), rgba(16, 38, 30, 0.86));
+  }
+
+  .l5r-page-shell :global(.section-head) {
+    border-bottom-color: rgba(223, 191, 99, 0.26);
+  }
+
+  .l5r-page-shell :global(.section-num) {
+    color: var(--l5r-gold);
+  }
+
+  .l5r-page-shell :global(.info-panel) {
+    background: var(--l5r-lacquer);
+    border-color: var(--l5r-border);
+    border-top: 1px solid rgba(223, 191, 99, 0.35);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  }
+
+  .l5r-official-btn {
+    border-color: rgba(223, 191, 99, 0.52);
+    color: #f6ecd2;
+    background: linear-gradient(180deg, rgba(27, 77, 62, 0.68), rgba(16, 40, 32, 0.88));
+  }
+
+  .l5r-official-btn:hover,
+  .l5r-official-btn:focus-visible {
+    border-color: var(--l5r-gold);
+    background: linear-gradient(180deg, rgba(165, 42, 42, 0.72), rgba(112, 24, 24, 0.9));
+    color: #fff6df;
+  }
+
   .l5r-jump-links {
     display: flex;
     flex-wrap: wrap;
@@ -452,7 +561,7 @@ const ownedEditions = [
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    border-left-color: var(--crimson);
+    border-left: 3px solid var(--l5r-crimson);
   }
 
   .l5r-intro p {
@@ -469,9 +578,11 @@ const ownedEditions = [
   .l5r-index-list {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--border);
+    border: 1px solid var(--l5r-border);
+    border-top: 1px solid rgba(223, 191, 99, 0.35);
     border-radius: var(--radius);
-    background: var(--bg-card);
+    background: var(--l5r-lacquer);
+    backdrop-filter: blur(6px);
     overflow: hidden;
   }
 
@@ -491,7 +602,7 @@ const ownedEditions = [
 
   .l5r-row:hover,
   .l5r-row:focus-visible {
-    background: var(--surface-hover);
+    background: rgba(27, 77, 62, 0.28);
   }
 
   .l5r-row--with-thumb {
@@ -619,17 +730,20 @@ const ownedEditions = [
 
   .l5r-art-card {
     margin: 0;
-    border: 1px solid var(--border);
+    border: 1px solid var(--l5r-border);
+    border-top: 1px solid rgba(223, 191, 99, 0.32);
     border-radius: var(--radius);
-    background: var(--bg-card);
+    background: var(--l5r-lacquer);
+    backdrop-filter: blur(6px);
     overflow: hidden;
     cursor: zoom-in;
-    transition: border-color 140ms ease, transform 140ms ease;
+    transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
   }
 
   .l5r-art-card:hover {
-    border-color: var(--gold);
+    border-color: var(--l5r-gold);
     transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
   }
 
   .l5r-art-card__img {
@@ -667,7 +781,7 @@ const ownedEditions = [
   }
 
   .l5r-shelf-card {
-    border-left-color: var(--crimson);
+    border-left: 3px solid var(--l5r-crimson);
   }
 
   .l5r-book-list,
