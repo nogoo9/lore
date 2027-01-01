@@ -877,7 +877,7 @@ export const GALLERY_ROOMS: GalleryRoom[] = [
           { src: 'characters/concept/novel-turnaround.webp', title: 'Novel', caption: 'Jester boots, pocket watch, and plush familiar sheet.', meta: '16:9', sourceHref: '/characters/novel/', sourceLabel: 'Novel' },
           { src: 'characters/concept/thelandria-megan-turnaround.webp', title: 'Megan — Priestess', caption: 'Thelandria priestess turnaround sheet.', meta: '16:9', sourceHref: '/characters/megan/', sourceLabel: 'Megan' },
           { src: 'characters/concept/thelandria-lance-turnaround.webp', title: 'Lance — Cleric', caption: 'Thelandria cleric turnaround sheet.', meta: '16:9', sourceHref: '/characters/lance/', sourceLabel: 'Lance' },
-          { src: 'rpg/l5r/tamori-dudigong-model-sheet-v1.webp', title: 'Tamori Dudigong — Shugenja', caption: 'Dragon Clan militant shugenja animation turnaround with steel jingasa, dragon tattoos, daisho, and Tamu.', meta: '16:9', sourceHref: '/rpg/l5r/04-tamori-dudigong/', sourceLabel: 'L5R Archive' },
+          { src: 'rpg/l5r/tamori-dudigong-model-sheet-v2.webp', title: 'Tamori Dudigong — Shugenja', caption: 'Dragon Clan militant shugenja animation turnaround with steel jingasa, dragon tattoos, daisho, and Tamu.', meta: '16:9', sourceHref: '/rpg/l5r/04-tamori-dudigong/', sourceLabel: 'L5R Archive' },
           { src: 'characters/concept/character-appendix.webp', title: 'Players & Master Appendix', caption: 'Group sheet uniting Anorien, Desire’s Puppeteer, and The Forest Weaver.', meta: '16:9', sourceHref: '/characters/', sourceLabel: 'Characters' },
         ],
       },

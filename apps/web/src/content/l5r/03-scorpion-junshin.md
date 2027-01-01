@@ -10,7 +10,7 @@ clan: "Dragon Clan · Mirumoto / Agasha"
 source: "LegendoftheFiveRings.txt"
 summary: "As Bayushii Kanashii walks alone into the Shadowlands to fulfill his impossible orders, Mirumoto Mairu reflects on honor, bushido, and earning his katana."
 note: "Titled 'Mairu's Reminiscences - Mairu's Ambition' in the compiled PDF. Original 14 July 2000 messageboard text preserved verbatim."
-cover: "rpg/l5r/03-scorpion-junshin-shadowlands-v2.webp"
+cover: "rpg/l5r/03-scorpion-junshin-shadowlands-v3.webp"
 coverAlt: "Bayushii Kanashii in a blood-red and black kimono carrying his no-dachi alone into the smoking obsidian crags of the Shadowlands while Mirumoto Mairu salutes from the mossy ridge beside Lady Kachiko's carriage"
 ---
 

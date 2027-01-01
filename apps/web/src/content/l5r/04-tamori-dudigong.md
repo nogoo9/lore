@@ -9,12 +9,12 @@ clan: "Dragon Clan · Tamori"
 source: "Tamori.txt"
 summary: "A kami-raised Dragon Clan shugenja with dragon tattoos, pale yellow bestial eyes hidden beneath a steel jingasa, his father's lost daisho, and a pet mountain tortoise named Tamu."
 note: "Original character sheet preserved verbatim from Tamori.txt."
-cover: "rpg/l5r/tamori-dudigong-poster-v2.webp"
+cover: "rpg/l5r/tamori-dudigong-poster-v3.webp"
 coverAlt: "Aged-parchment ink-and-watercolor portrait of Tamori Dudigong standing on misty mountain shrine steps with his steel jingasa, dragon tattoos, daisho, and mountain tortoise Tamu peeking from his pouch"
 ---
 
-<figure class="l5r-inline-sheet" data-lightbox-src="/media/rpg/l5r/tamori-dudigong-model-sheet-v1.webp" data-lightbox-title="Tamori Dudigong — Animation Turnaround Sheet" data-lightbox-caption="Dark-fantasy anime cel turnaround sheet with front, 3/4 side, and back views, pale yellow eyes close-up, and Tamu the mountain tortoise.">
-  <img src="/media/rpg/l5r/tamori-dudigong-model-sheet-v1.webp" alt="Animation turnaround model sheet for Tamori Dudigong showing front, side, and back views, steel jingasa close-up with pale yellow eyes, and tortoise Tamu" loading="lazy" decoding="async" />
+<figure class="l5r-inline-sheet" data-lightbox-src="/media/rpg/l5r/tamori-dudigong-model-sheet-v2.webp" data-lightbox-title="Tamori Dudigong — Animation Turnaround Sheet" data-lightbox-caption="Dark-fantasy anime cel turnaround sheet with front, 3/4 side, and back views, pale yellow eyes close-up, and Tamu the mountain tortoise.">
+  <img src="/media/rpg/l5r/tamori-dudigong-model-sheet-v2.webp" alt="Animation turnaround model sheet for Tamori Dudigong showing front, side, and back views, steel jingasa close-up with pale yellow eyes, and tortoise Tamu" loading="lazy" decoding="async" />
   <figcaption>Animation turnaround model sheet · click to enlarge</figcaption>
 </figure>
 

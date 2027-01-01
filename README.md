@@ -37,7 +37,7 @@
 ```mermaid
 flowchart LR
   M["Master Archive (H:\\My Drive\\Collections\\AI-art)"] -->|"scripts/prepare-media.py"| P["apps/web/public/media/ (gitignored)"]
-  P -->|"913 non-video files (219.45 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
+  P -->|"931 non-video files (222.48 MB)"| R2["Cloudflare R2: lore-media (media.nogoo9.xyz)"]
   M -->|"20 MP4 films"| YT["YouTube: TechnicallyArt (@TechnicallyArt-eterna2)"]
   C["apps/web/src/ (Astro 7 + Zod)"] -->|"PUBLIC_MEDIA_BASE_URL=https://media.nogoo9.xyz"| W["Cloudflare Workers Static Assets (lore.nogoo9.xyz)"]
   R2 -.->|"Images, posters, audio"| W
@@ -89,7 +89,7 @@ moon run web:dev
 `scripts/upload-media.ts` reads `apps/web/public/media/media-manifest.json`, skips `.mp4`/`.webm` files by default (hosted on YouTube), sets `Cache-Control: public, max-age=86400`, and adds `Content-Disposition: attachment` on downloadable wallpaper JPEGs (because browsers ignore cross-origin `<a download>`):
 
 ```bash
-# Preview upload (913 objects, zero writes)
+# Preview upload (931 objects, zero writes)
 bun run upload:media -- --sync-dir apps/web/public/media --bucket lore-media --dry-run
 
 # Sync to R2

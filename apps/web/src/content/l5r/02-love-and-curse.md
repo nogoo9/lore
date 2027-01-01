@@ -11,7 +11,7 @@ source: "LegendoftheFiveRings.txt"
 summary: "Mirumoto Mairu recalls the bakemono attack that took his fiancée Hiko, the cowardice of Iuchi Kamitsu, and the vengeful ghost of his great-grandfather."
 note: "Original 14 July 2000 post preserved verbatim (control-character encoding cleaned: 'fianc¨¦e' → 'fiancée'). The closing verse is an alternate version of eterna2's poem My Love, My Curse (13 Jul 2000)."
 relatedPoemSlug: "my-love-my-curse"
-cover: "rpg/l5r/02-love-and-curse-garden-v2.webp"
+cover: "rpg/l5r/02-love-and-curse-garden-v3.webp"
 coverAlt: "Mirumoto Mairu hurling fire magic from an open scroll at Shadowlands bakemono across a rainy cherry-blossom shugenja courtyard while Hiko flees past a stone lantern"
 ---
 
@@ -132,8 +132,8 @@ I glazed at the moon that I had shared with Hiko many nights ago. Tomorrow is go
 
 And soon I too fell asleep, the sake beside me untouched ...
 
-<figure class="l5r-inline-sheet" data-lightbox-src="/media/rpg/l5r/02-love-and-curse-moonlight-v2.webp" data-lightbox-title="Love and Curse — Moonlight & Untouched Sake" data-lightbox-caption="Mirumoto Mairu sits alone on the engawa beneath the full moon beside an untouched sake cup, visited by Hiko's spirit and watched by his great-grandfather in the bamboo shadows.">
-  <img src="/media/rpg/l5r/02-love-and-curse-moonlight-v2.webp" alt="Mirumoto Mairu seated on a wooden veranda under a full moon beside an untouched sake flask and cup, with Hiko's translucent spirit beside his shoulder and an armored ancestor among the bamboo" loading="lazy" decoding="async" />
+<figure class="l5r-inline-sheet" data-lightbox-src="/media/rpg/l5r/02-love-and-curse-moonlight-v3.webp" data-lightbox-title="Love and Curse — Moonlight & Untouched Sake" data-lightbox-caption="Mirumoto Mairu sits alone on the engawa beneath the full moon beside an untouched sake cup, visited by Hiko's spirit and watched by his great-grandfather in the bamboo shadows.">
+  <img src="/media/rpg/l5r/02-love-and-curse-moonlight-v3.webp" alt="Mirumoto Mairu seated on a wooden veranda under a full moon beside an untouched sake flask and cup, with Hiko's translucent spirit beside his shoulder and an armored ancestor among the bamboo" loading="lazy" decoding="async" />
   <figcaption>Moonlight &amp; untouched sake · click to enlarge</figcaption>
 </figure>
 
