@@ -1,0 +1,43 @@
+---
+interface PagerLink {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  ariaLabel: string;
+  prev?: PagerLink | null;
+  center: PagerLink;
+  next?: PagerLink | null;
+}
+
+const { ariaLabel, prev = null, center, next = null } = Astro.props;
+---
+
+<nav class="entry-pager" aria-label={ariaLabel}>
+  {prev ? (
+    <a class="btn btn-sm" href={prev.href}>← {prev.label}</a>
+  ) : (
+    <span />
+  )}
+  <a class="btn btn-sm" href={center.href}>{center.label}</a>
+  {next ? (
+    <a class="btn btn-sm" href={next.href}>{next.label} →</a>
+  ) : (
+    <span />
+  )}
+</nav>
+
+<style>
+  .entry-pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 960px;
+    margin: 2.5rem auto 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+</style>

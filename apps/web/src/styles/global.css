@@ -1278,15 +1278,6 @@ a:hover .sheen-cover::after {
   gap: 1.35rem;
 }
 
-.card.fiction-novella-card .card-cover {
-  aspect-ratio: 3 / 4;
-  height: 100%;
-}
-
-.card.fiction-novella-card:last-child {
-  margin-bottom: 0;
-}
-
 .fiction-wide-list {
   display: flex;
   flex-direction: column;
@@ -1301,19 +1292,11 @@ a:hover .sheen-cover::after {
   letter-spacing: 0.06em;
 }
 
-.card.fiction-novella-card .card-foot {
-  max-width: none;
-}
-
-.card.fiction-novella-card .card-meta,
-.card.fiction-novella-card .card-foot,
 .fiction-wide-list .card-meta,
 .fiction-wide-list .card-foot {
   gap: 0.5rem 0.75rem;
 }
 
-.card.fiction-novella-card .card-meta span,
-.card.fiction-novella-card .card-foot span,
 .fiction-shorts-grid .card-meta span,
 .fiction-shorts-grid .card-foot span,
 .fiction-wide-list .card-meta span,
@@ -5699,10 +5682,6 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
     grid-template-columns: 1fr;
   }
 
-  .card.fiction-novella-card {
-    grid-template-columns: 220px minmax(0, 1fr);
-  }
-
   .triptych-left,
   .triptych-right {
     transform: none;
@@ -5927,10 +5906,6 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
   .grid-4 {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
-  }
-
-  .card.fiction-novella-card {
-    grid-template-columns: 1fr;
   }
 
   .poem-index-grid {

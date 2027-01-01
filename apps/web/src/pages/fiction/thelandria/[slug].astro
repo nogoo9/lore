@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { countWords, estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EntryPager from '../../../components/EntryPager.astro';
 import ReaderShell from '../../../components/ReaderShell.astro';
 import { rewriteMediaUrls } from '../../../lib/media';
 import { buildMarginToc } from '../../../lib/margin-toc';
@@ -60,19 +61,12 @@ const nextPrefix = nextCrossArc ? `${thelandriaArcMeta(next.data.arc)?.shortLabe
     <p class="reading-note">{entry.data.note}</p>
   )}
 
-  <nav class="thelandria-pager" aria-label="Thelandria chapter navigation">
-    {prev ? (
-      <a class="btn btn-sm" href={`/fiction/thelandria/${prev.id}/`}>← {prevPrefix}{prev.data.title}</a>
-    ) : (
-      <span />
-    )}
-    <a class="btn btn-sm" href="/fiction/thelandria/">All Thelandria Chapters</a>
-    {next ? (
-      <a class="btn btn-sm" href={`/fiction/thelandria/${next.id}/`}>{nextPrefix}{next.data.title} →</a>
-    ) : (
-      <span />
-    )}
-  </nav>
+  <EntryPager
+    ariaLabel="Thelandria chapter navigation"
+    prev={prev ? { href: `/fiction/thelandria/${prev.id}/`, label: `${prevPrefix}${prev.data.title}` } : null}
+    center={{ href: '/fiction/thelandria/', label: 'All Thelandria Chapters' }}
+    next={next ? { href: `/fiction/thelandria/${next.id}/`, label: `${nextPrefix}${next.data.title}` } : null}
+  />
 </BaseLayout>
 
 <style>
@@ -88,17 +82,5 @@ const nextPrefix = nextCrossArc ? `${thelandriaArcMeta(next.data.arc)?.shortLabe
   .thelandria-meta-strip strong {
     color: var(--text);
     font-weight: 600;
-  }
-
-  .thelandria-pager {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    max-width: 960px;
-    margin: 2.5rem auto 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border);
   }
 </style>
