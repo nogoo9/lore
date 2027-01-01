@@ -7430,6 +7430,50 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
   line-height: 1.2;
 }
 
+.campaign-context-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.campaign-context-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.campaign-context-card .eyebrow {
+  margin-bottom: 0.1rem;
+}
+
+.campaign-context-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.campaign-context-card__link {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  width: fit-content;
+  font-size: 0.82rem;
+  color: var(--gold);
+  transition: opacity 140ms ease;
+}
+
+.campaign-context-card__link:hover,
+.campaign-context-card__link:focus-visible {
+  opacity: 0.82;
+}
+
+@media (max-width: 780px) {
+  .campaign-context-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 680px) {
   .campaign-subnav {
     min-height: 58px;
