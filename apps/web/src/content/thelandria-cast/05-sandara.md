@@ -4,19 +4,22 @@ subtitle: "Wizard & Staff-Wielder · Thelandria"
 order: 5
 role: "Arcane Caster"
 group: "heroines"
-face: "rpg/thelandria/sandara-face-v2.webp"
+face: "rpg/thelandria/sandara-face-v3.webp"
+poster: "rpg/thelandria/sandara-poster-v5.webp"
+posterThumb: "rpg/thelandria/sandara-poster-v5-thumb.webp"
+posterAlt: "Aged-parchment ink-and-watercolor character poster of Sandara holding her spiral crystal-charmed staff with Misao on her shoulder, conjuring crimson-amber flame on a cliff ridge."
 originals:
   - src: "rpg/thelandria/sandara-2000-thelandria-cover-v1.webp"
     label: "Thelandria Cover (2000)"
-    caption: "Original pencil illustration by William Teo (Copyright © 2000 Kanashii Inc.). Sandara holds her crooked ringed staff with her small shoulder creature, the party gathered on a cliff behind her and a smaller pointy-eared companion holding a skull-tipped focus on the right."
+    caption: "Original pencil illustration by William Teo (Copyright © 2000 Kanashii Inc.). Sandara holds her crooked ringed staff with her small familiar perched on her shoulder, the party gathered on a cliff behind her and Syn standing on the right."
     fit: "contain"
   - src: "rpg/thelandria/sandara-2001-lament-v1.webp"
     label: "Sandara's Lament (2001)"
-    caption: "Original pencil drawing and poem by William Teo, dated 10 Dec 2001. Sandara sits beside her ringed staff and tiny shoulder creature."
+    caption: "Original pencil drawing and poem by William Teo, dated 10 Dec 2001. Sandara sits beside her ringed staff and her small familiar Misao."
     fit: "contain"
   - src: "rpg/thelandria/sandara-walking-staff-v1.webp"
     label: "Walking Study"
-    caption: "Full-body ink and wash study signed William, showing Sandara carrying her curled ringed staff across her shoulders with her small creature peeking out of her hip pouch."
+    caption: "Full-body ink and wash study signed William, showing Sandara carrying her curled ringed staff across her shoulders with Misao peeking out of her hip pouch."
     fit: "contain"
 summary: "A spirited human spellcaster who raises her wooden staff to call storm spells, scribes Flaming Sphere and Summon Swarm, and joins the cursed-ring arc."
 chapters: ["04-xan-trah-and-shining-stone", "05-the-cursed-ring-of-shar", "07-wedding-of-lance-and-megan", "08-paz-eterna-origins", "10-jaryed-kelnozz-and-erik", "11-standalone-tales", "15-chronicles-of-fiap-in-the-arena"]
@@ -30,7 +33,7 @@ Sharp-tongued and eager to test new magic, **Sandara** stands out as a key spell
 ## Key Details
 
 - **Group Painting:** Pictured at the center with a glowing red flame hand in *The Girls of Thelandria*
-- **Signature Gear:** Crooked, ring-bound wooden staff with hanging talismans, bow-tied boots, and a small creature perched on her shoulder or tucked in her hip pouch across early pencil and ink drawings
+- **Signature Gear:** Crooked, ring-bound wooden staff with hanging amber crystals, slate-grey cloak with crimson sawtooth trim, bow-tied boots, and her small ferret-like familiar **Misao** perched on her shoulder or tucked in her hip pouch
 - **Magic:** *Dancing Lights*, *Flaming Sphere*, *Summon Swarm*, storm incantations (*"Becil niur VacMairr!!"*)
 - **Role:** Arcane caster and comic foil to **Syn** across the cursed-ring quest, Lance & Megan's wedding, and cameo appearances in *FIAP*
 

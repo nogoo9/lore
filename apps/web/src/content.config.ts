@@ -258,6 +258,9 @@ const thelandriaCast = defineCollection({
     role: z.string(),
     group: z.enum(['heroines', 'party', 'supporting']).default('party'),
     face: z.string().optional(),
+    poster: z.string().optional(),
+    posterThumb: z.string().optional(),
+    posterAlt: z.string().optional(),
     originals: z
       .array(
         z.object({

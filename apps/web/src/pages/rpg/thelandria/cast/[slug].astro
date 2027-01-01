@@ -45,7 +45,27 @@ const { Content } = await render(member);
     </aside>
   )}
 
-  {member.data.face && (() => {
+  {member.data.poster ? (
+    <figure
+      class="cast-poster-frame"
+      data-lightbox-src={resolve(member.data.poster)}
+      data-lightbox-title={member.data.name}
+      data-lightbox-caption={member.data.posterAlt || member.data.subtitle}
+    >
+      <img
+        src={resolve(member.data.posterThumb ?? member.data.poster)}
+        alt={member.data.posterAlt || `${member.data.name} character poster`}
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption class="cast-poster-frame__cap">
+        <span>Aged-parchment ink &amp; watercolor poster</span>
+        {member.data.originals.length > 0 && (
+          <a href="#original-art">Original Art ↓</a>
+        )}
+      </figcaption>
+    </figure>
+  ) : member.data.face && (() => {
     const isTrio = member.id === '07-erik-harvestwell';
     const fullSrc = isTrio ? 'rpg/thelandria/eric-eterna-dawn-v1.webp' : 'rpg/thelandria/girls-of-thelandria-v1.webp';
     const fullTitle = isTrio ? 'Eric, Eterna & Dawn' : 'The Girls of Thelandria';
@@ -147,6 +167,44 @@ const { Content } = await render(member);
     margin: 0;
     color: var(--text-soft);
     line-height: 1.55;
+  }
+
+  .cast-poster-frame {
+    max-width: 440px;
+    margin: 0 auto 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    cursor: zoom-in;
+  }
+
+  .cast-poster-frame img {
+    width: 100%;
+    display: block;
+  }
+
+  .cast-poster-frame__cap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid var(--border);
+  }
+
+  .cast-poster-frame__cap a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .cast-poster-frame__cap a:hover {
+    text-decoration: underline;
   }
 
   .cast-portrait-frame {
