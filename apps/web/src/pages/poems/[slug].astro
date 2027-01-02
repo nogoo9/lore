@@ -125,6 +125,7 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
         'poem-spread',
         'poem-spread--single',
         isShort && 'poem-spread--short',
+        embedFilm && filmStills.length > 0 && 'poem-spread--has-stills',
       ]}
     >
       <div class="poem-verse-col">
@@ -351,32 +352,6 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
           {filmSwitcher.length > 1 && (
             <script type="application/json" id="poem-films-payload" is:inline set:html={JSON.stringify(filmSwitcher).replaceAll('<', '\\u003c')} />
           )}
-          {filmStills.length > 0 && (
-            <div class="poem-stills-wrap" aria-label="Film stills">
-              <h2 class="poem-stills-heading">Film Stills · 劇照 ({filmStills.length})</h2>
-              <div class="poem-stills-grid">
-                {filmStills.map((still) => (
-                  <button
-                    type="button"
-                    class="poem-still-btn"
-                    data-lightbox-src={resolve(still.src)}
-                    data-lightbox-caption={still.caption ? `${still.label} — ${still.caption}` : still.label}
-                    aria-label={`Enlarge ${still.label}`}
-                  >
-                    <img
-                      src={resolve(still.thumb ?? still.src)}
-                      alt={still.caption || still.label}
-                      loading="lazy"
-                      decoding="async"
-                      width="640"
-                      height="360"
-                    />
-                    <span class="poem-still-label">{still.label}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </figure>
       ) : entry.data.artwork && (
         <figure class="poem-plate">
@@ -401,6 +376,33 @@ const displayYear = formatPoemYear(entry.data.year, entry.data.originYear);
             <span>Click to enlarge</span>
           </figcaption>
         </figure>
+      )}
+
+      {embedFilm && filmStills.length > 0 && (
+        <div class="poem-stills-wrap" aria-label="Film stills">
+          <h2 class="poem-stills-heading">Film Stills · 劇照 ({filmStills.length})</h2>
+          <div class="poem-stills-grid">
+            {filmStills.map((still) => (
+              <button
+                type="button"
+                class="poem-still-btn"
+                data-lightbox-src={resolve(still.src)}
+                data-lightbox-caption={still.caption ? `${still.label} — ${still.caption}` : still.label}
+                aria-label={`Enlarge ${still.label}`}
+              >
+                <img
+                  src={resolve(still.thumb ?? still.src)}
+                  alt={still.caption || still.label}
+                  loading="lazy"
+                  decoding="async"
+                  width="640"
+                  height="360"
+                />
+                <span class="poem-still-label">{still.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       )}
     </article>
 
