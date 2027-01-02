@@ -8,6 +8,7 @@ epigraph: "Dew in the sun, / a raindrop in the storm."
 artwork: "poems/dew-in-summer-plate.webp"
 artworkThumb: "poems/dew-in-summer-plate-thumb.webp"
 artworkAlt: "Dew-weighted summer grasses, ferns, and lotus leaves beside rain-rippled water beneath towering slate-blue thunderstorm clouds, slanting rain, and two distant figures standing apart in a golden misty meadow"
+embedFilm: true
 featured: false
 order: 210
 themes: ["nature-seasons", "heartbreak-longing"]
