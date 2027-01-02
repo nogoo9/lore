@@ -3,19 +3,24 @@ import { getCollection } from 'astro:content';
 import { estimateReadingMinutes } from '@lore/shared';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/SectionHead.astro';
+import MiniCard from '../components/MiniCard.astro';
 import { resolveMedia as resolve } from '../lib/media';
 import { formatDuration, parseSeconds } from '../lib/films';
 import { toRoman } from '../lib/poems';
-import { lorePillClass } from '../lib/lore';
 
-const [novels, fiction, poems, characters, loreEntries, films] = await Promise.all([
-  getCollection('novels'),
-  getCollection('fiction'),
-  getCollection('poems'),
-  getCollection('characters'),
-  getCollection('lore'),
-  getCollection('films'),
-]);
+const [novels, fiction, poems, characters, loreEntries, films, thelandriaAll, dromiaAll, l5rAll, woldianAll] =
+  await Promise.all([
+    getCollection('novels'),
+    getCollection('fiction'),
+    getCollection('poems'),
+    getCollection('characters'),
+    getCollection('lore'),
+    getCollection('films'),
+    getCollection('thelandria'),
+    getCollection('dromia'),
+    getCollection('l5r'),
+    getCollection('woldian'),
+  ]);
 
 const sortedNovels = [...novels].sort((a, b) => b.data.order - a.data.order);
 const sortedFiction = [...fiction].sort((a, b) => b.data.order - a.data.order);
@@ -43,7 +48,7 @@ for (const film of sortedFilms) {
       name: film.data.series,
       count: 0,
       totalDuration: '0:00',
-      coverPoster: film.data.posterKey,
+      coverPoster: film.data.posterThumb ?? film.data.posterKey,
       summary: film.data.summary,
       href: `/films/?series=${encodeURIComponent(film.data.series)}`,
     };
@@ -64,9 +69,10 @@ const filmResSummary = (seriesName: string) => {
 
 const featuredNovel = sortedNovels[0];
 const restNovels = sortedNovels.slice(1, 4);
-const wideHomeFiction = sortedFiction.filter((s) => s.data.coverAspect === '16 / 9').slice(0, 1);
-const portraitHomeFiction = sortedFiction.filter((s) => s.data.coverAspect !== '16 / 9').slice(0, 2);
-const homeFiction = [...wideHomeFiction, ...portraitHomeFiction];
+const featuredFiction = sortedFiction.find((s) => s.data.coverAspect === '16 / 9') ?? sortedFiction[0];
+const restFiction = sortedFiction
+  .filter((s) => s.id !== featuredFiction?.id)
+  .slice(0, 2);
 const featuredPoem = sortedPoems[0];
 const restPoems = sortedPoems.slice(1, 4);
 const homeLore = sortedLore.slice(0, 6);
@@ -74,42 +80,65 @@ const featuredSeries = filmSeries[0];
 const restSeries = filmSeries.slice(1, 4);
 const notAloneFilm = sortedFilms.find((f) => f.id === 'not-alone');
 
-// Keep hero triptych pool compact (~25 entries) instead of serializing all 172+ poems inline.
-const heroTriptychPool = {
-  novels: sortedNovels.slice(0, 8).map((n) => ({
-    href: `/novels/${n.id}/`,
-    img: resolve(n.data.coverThumb ?? n.data.cover),
-    alt: `${n.data.title} graphic novel cover`,
-    kicker: `Graphic Novel · ${n.data.pages.length}p${n.data.bonusArt.length > 0 ? ` + ${n.data.bonusArt.length}` : ''}`,
-    title: n.data.title,
-  })),
-  fiction: sortedFiction
-    .filter((s) => s.data.coverAspect !== '16 / 9')
-    .slice(0, 5)
-    .map((s) => ({
-      href: `/fiction/${s.id}/`,
-      img: resolve(s.data.coverThumb ?? s.data.cover),
-      alt: `${s.data.title} illustration`,
-      kicker: s.data.kind,
-      title: s.data.title,
-    })),
-  poems: sortedPoems
-    .filter((p) => Boolean(p.data.artwork))
-    .slice(0, 12)
-    .map((p) => ({
-      href: `/poems/${p.id}/`,
-      img: resolve(p.data.artworkThumb ?? p.data.artwork!),
-      alt: p.data.artworkAlt || `${p.data.title} illustrated poem plate`,
-      kicker: 'Illustrated Poem',
-      title: p.data.title,
-    })),
-};
-const heroDefaultCards = [
-  heroTriptychPool.poems[0],
-  heroTriptychPool.novels[0],
-  heroTriptychPool.fiction[0],
-].filter((x): x is NonNullable<typeof x> => Boolean(x));
 const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n.data.bonusArt.length, 0);
+
+// Deterministic SSR trio eliminates client-side double-fetch & inline JSON payload.
+const heroCards = [
+  sortedPoems.find((p) => Boolean(p.data.artwork)) && {
+    href: `/poems/${sortedPoems.find((p) => Boolean(p.data.artwork))!.id}/`,
+    img: resolve(sortedPoems.find((p) => Boolean(p.data.artwork))!.data.artworkThumb ?? sortedPoems.find((p) => Boolean(p.data.artwork))!.data.artwork!),
+    alt: sortedPoems.find((p) => Boolean(p.data.artwork))!.data.artworkAlt || sortedPoems.find((p) => Boolean(p.data.artwork))!.data.title,
+    kicker: 'Illustrated Poem',
+    title: sortedPoems.find((p) => Boolean(p.data.artwork))!.data.title,
+  },
+  featuredNovel && {
+    href: `/novels/${featuredNovel.id}/`,
+    img: resolve(featuredNovel.data.coverThumb ?? featuredNovel.data.cover),
+    alt: `${featuredNovel.data.title} graphic novel cover`,
+    kicker: `Graphic Novel · ${featuredNovel.data.pages.length}p${featuredNovel.data.bonusArt.length > 0 ? ` + ${featuredNovel.data.bonusArt.length}` : ''}`,
+    title: featuredNovel.data.title,
+  },
+  sortedFiction.find((s) => s.data.coverAspect !== '16 / 9') && {
+    href: `/fiction/${sortedFiction.find((s) => s.data.coverAspect !== '16 / 9')!.id}/`,
+    img: resolve(sortedFiction.find((s) => s.data.coverAspect !== '16 / 9')!.data.coverThumb ?? sortedFiction.find((s) => s.data.coverAspect !== '16 / 9')!.data.cover),
+    alt: `${sortedFiction.find((s) => s.data.coverAspect !== '16 / 9')!.data.title} illustration`,
+    kicker: sortedFiction.find((s) => s.data.coverAspect !== '16 / 9')!.data.kind,
+    title: sortedFiction.find((s) => s.data.coverAspect !== '16 / 9')!.data.title,
+  },
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const homeCampaigns = [
+  {
+    href: '/rpg/thelandria/',
+    accent: 'var(--gold)',
+    meta: `3 Branches · ${thelandriaAll.length + dromiaAll.length} entries`,
+    title: 'Thelandria Universe',
+    summary: 'Main D&D tabletop campaign, Chronicles of FIAP side story, and Dromia PBEM runs (1998–2005).',
+    img: 'rpg/thelandria/girls-of-thelandria-v1-thumb.webp',
+    imgAlt: 'The Girls of Thelandria watercolor artwork',
+    imgPos: 'center 25%',
+  },
+  {
+    href: '/rpg/l5r/',
+    accent: 'var(--gold)',
+    meta: `Rokugan · ${l5rAll.length} entries`,
+    title: 'Legend of the Five Rings',
+    summary: 'July 2000 Emerald Empire stories, court intrigue, and character dossiers.',
+    img: 'rpg/l5r/rokugan-backdrop-v1.webp',
+    imgAlt: 'Rokugan ink-and-watercolor backdrop',
+    imgPos: 'center center',
+  },
+  {
+    href: '/rpg/woldian/',
+    accent: 'var(--gold)',
+    meta: `The Wold · ${woldianAll.length} entries`,
+    title: 'Woldian Games',
+    summary: 'Play-by-post characters and dispatches from Uncharted Lands and Cinnamon Valley.',
+    img: 'rpg/woldian/wold-backdrop-v1.webp',
+    imgAlt: 'Woldian Games parchment backdrop',
+    imgPos: 'center center',
+  },
+];
 ---
 
 <BaseLayout title="Lore">
@@ -158,51 +187,38 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
       </div>
     </div>
 
-    <div class="hero-triptych" id="hero-triptych" aria-label="Featured works">
-      {heroDefaultCards[0] && (
-        <a class="cover-frame triptych-left" data-triptych-slot="0" href={heroDefaultCards[0].href}>
-          <img
-            src={heroDefaultCards[0].img}
-            alt={heroDefaultCards[0].alt}
-            loading="eager"
-          />
+    <div class="hero-triptych" aria-label="Featured works">
+      {heroCards[0] && (
+        <a class="cover-frame triptych-left" href={heroCards[0].href}>
+          <img src={heroCards[0].img} alt={heroCards[0].alt} loading="eager" decoding="async" />
           <div class="cover-caption">
-            <span>{heroDefaultCards[0].kicker}</span>
-            <strong>{heroDefaultCards[0].title}</strong>
+            <span>{heroCards[0].kicker}</span>
+            <strong>{heroCards[0].title}</strong>
           </div>
         </a>
       )}
-      {heroDefaultCards[1] && (
-        <a class="cover-frame triptych-center" data-triptych-slot="1" href={heroDefaultCards[1].href}>
-          <img
-            src={heroDefaultCards[1].img}
-            alt={heroDefaultCards[1].alt}
-            loading="eager"
-          />
+      {heroCards[1] && (
+        <a class="cover-frame triptych-center" href={heroCards[1].href}>
+          <img src={heroCards[1].img} alt={heroCards[1].alt} loading="eager" decoding="async" />
           <div class="cover-caption">
-            <span>{heroDefaultCards[1].kicker}</span>
-            <strong>{heroDefaultCards[1].title}</strong>
+            <span>{heroCards[1].kicker}</span>
+            <strong>{heroCards[1].title}</strong>
           </div>
         </a>
       )}
-      {heroDefaultCards[2] && (
-        <a class="cover-frame triptych-right" data-triptych-slot="2" href={heroDefaultCards[2].href}>
-          <img
-            src={heroDefaultCards[2].img}
-            alt={heroDefaultCards[2].alt}
-            loading="eager"
-          />
+      {heroCards[2] && (
+        <a class="cover-frame triptych-right" href={heroCards[2].href}>
+          <img src={heroCards[2].img} alt={heroCards[2].alt} loading="eager" decoding="async" />
           <div class="cover-caption">
-            <span>{heroDefaultCards[2].kicker}</span>
-            <strong>{heroDefaultCards[2].title}</strong>
+            <span>{heroCards[2].kicker}</span>
+            <strong>{heroCards[2].title}</strong>
           </div>
         </a>
       )}
-      <script type="application/json" id="hero-triptych-pool" is:inline set:html={JSON.stringify(heroTriptychPool).replaceAll('<', '\\u003c')} />
     </div>
   </section>
 
-  <!-- 01 Graphic Novels (1 featured wide + 3 in 3x1 row) -->
+  <!-- 01 Graphic Novels (art-led on desktop, compact mini-cards on tablet/mobile) -->
   <section class="band">
     <SectionHead num="01" title="Graphic Novels" linkHref="/novels/" linkLabel={`View library (${sortedNovels.length}) →`} />
 
@@ -234,7 +250,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
       </a>
     )}
 
-    <div class="grid-3 novel-subgrid">
+    <div class="grid-3 novel-subgrid home-hybrid-grid">
       {restNovels.map((novel) => (
         <a class="card" href={`/novels/${novel.id}/`}>
           <div class="card-cover portrait sheen-cover">
@@ -267,51 +283,53 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     </div>
   </section>
 
-  <!-- 02 Short Fiction & Vignettes (1 wide feature + 2 portraits) -->
+  <!-- 02 Short Fiction & Vignettes (1 wide feature + 2 compact horizontal mini-cards) -->
   <section class="band">
-    <SectionHead num="02" title="Short Fiction & Vignettes">
-      <div class="cross-links" style="margin: 0;">
-        <a class="section-link" href="/fiction/">Reading room ({sortedFiction.length}) →</a>
-        <a class="section-link" href="/rpg/">RPG Campaigns →</a>
-      </div>
-    </SectionHead>
-    <div class="grid-2">
-      {homeFiction.map((story) => (
-        <a
-          class:list={[
-            'card',
-            story.data.coverAspect === '16 / 9' ? 'fiction-wide-card' : 'fiction-feature-card',
-          ]}
+    <SectionHead num="02" title="Short Fiction & Vignettes" linkHref="/fiction/" linkLabel={`Reading room (${sortedFiction.length}) →`} />
+    {featuredFiction && (
+      <a class="card fiction-wide-card" href={`/fiction/${featuredFiction.id}/`} style="margin-bottom: 1rem;">
+        <div class="card-cover sheen-cover">
+          <img
+            src={resolve(featuredFiction.data.coverThumb ?? featuredFiction.data.cover)}
+            alt={`${featuredFiction.data.title} illustration`}
+            loading="lazy"
+            decoding="async"
+            style={`object-position: ${featuredFiction.data.coverPosition};`}
+          />
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>{featuredFiction.data.kind}</span>
+            <span>{estimateReadingMinutes(featuredFiction.body ?? '')} min read</span>
+          </div>
+          <h3 class="card-title">{featuredFiction.data.title}</h3>
+          <p class="card-subtitle">{featuredFiction.data.subtitle}</p>
+          <p class="card-summary">{featuredFiction.data.summary}</p>
+          <div class="card-foot">
+            <span>Open in Reading Room →</span>
+            <span>Dark / Parchment</span>
+          </div>
+        </div>
+      </a>
+    )}
+    <div class="mini-grid mini-grid--2">
+      {restFiction.map((story) => (
+        <MiniCard
           href={`/fiction/${story.id}/`}
-        >
-          <div class:list={['card-cover', 'sheen-cover', story.data.coverAspect !== '16 / 9' && 'fiction-feature-cover']}>
-            <img
-              src={resolve(story.data.coverThumb ?? story.data.cover)}
-              alt={`${story.data.title} illustration`}
-              loading="lazy"
-              decoding="async"
-              style={`object-position: ${story.data.coverPosition};`}
-            />
-          </div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span>{story.data.kind}</span>
-              <span>{estimateReadingMinutes(story.body ?? '')} min read</span>
-            </div>
-            <h3 class="card-title">{story.data.title}</h3>
-            <p class="card-subtitle">{story.data.subtitle}</p>
-            <p class="card-summary">{story.data.summary}</p>
-            <div class="card-foot">
-              <span>Open in Reading Room →</span>
-              <span>Dark / Parchment</span>
-            </div>
-          </div>
-        </a>
+          imgSrc={resolve(story.data.coverThumb ?? story.data.cover)}
+          imgAlt={`${story.data.title} illustration`}
+          imgPosition={story.data.coverPosition}
+          aspect="portrait"
+          kicker={story.data.kind}
+          metaRight={`${estimateReadingMinutes(story.body ?? '')} min`}
+          title={story.data.title}
+          excerpt={story.data.summary}
+        />
       ))}
     </div>
   </section>
 
-  <!-- 03 Poems & Inscriptions (1 featured plate + 3 in 3x1 row) -->
+  <!-- 03 Poems & Inscriptions (1 featured plate + 3 compact horizontal mini-cards) -->
   <section class="band">
     <SectionHead num="03" title="Poems & Inscriptions" linkHref="/poems/" linkLabel={`Open anthology (${sortedPoems.length} · ${haikuCount} haiku) →`} />
 
@@ -338,36 +356,29 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
       </a>
     )}
 
-    <div class="grid-3 poem-home-grid">
+    <div class="mini-grid mini-grid--3 poem-home-grid">
       {restPoems.map((poem, idx) => {
         const excerpt = (poem.body ?? '').split(/\r?\n\s*\r?\n/)[0] ?? '';
         return (
-          <a class="poem-mini-card" href={`/poems/${poem.id}/`}>
-            {poem.data.artwork && (
-              <div class="poem-mini-thumb sheen-cover">
-                <img
-                  src={resolve(poem.data.artworkThumb ?? poem.data.artwork)}
-                  alt={poem.data.artworkAlt || poem.data.title}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            )}
-            <div class="poem-mini-copy">
-              <span class="poem-source">Plate {toRoman(idx + 2)}</span>
-              <h3>{poem.data.title}</h3>
-              <p class="poem-mini-excerpt">{excerpt}</p>
-            </div>
-          </a>
+          <MiniCard
+            href={`/poems/${poem.id}/`}
+            imgSrc={poem.data.artwork ? resolve(poem.data.artworkThumb ?? poem.data.artwork) : undefined}
+            imgAlt={poem.data.artworkAlt || poem.data.title}
+            aspect="portrait"
+            kicker={`Plate ${toRoman(idx + 2)}`}
+            title={poem.data.title}
+            excerpt={excerpt}
+            excerptItalic={true}
+          />
         );
       })}
     </div>
   </section>
 
-  <!-- 04 Dramatis Personae -->
+  <!-- 04 Dramatis Personae (4-up desktop, 2x2 tablet & mobile) -->
   <section class="band">
     <SectionHead num="04" title="Dramatis Personae" linkHref="/characters/" linkLabel={`All character sheets (${sortedCharacters.length}) →`} />
-    <div class="grid-4">
+    <div class="grid-4 home-char-grid">
       {sortedCharacters.slice(0, 4).map((char) => (
         <a class="card char-glow-card" href={`/characters/${char.id}/`}>
           <div class="card-cover character">
@@ -391,40 +402,53 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     </div>
   </section>
 
-  <!-- 05 World Lore Codex (6 featured plates in 3x2 grid) -->
+  <!-- 05 World Lore Codex (6 compact horizontal mini-cards) -->
   <section class="band">
     <SectionHead num="05" title="World Lore Codex" linkHref="/world/" linkLabel={`Full codex (${sortedLore.length}) →`} />
-    <div class="grid-3">
+    <div class="mini-grid mini-grid--lore">
       {homeLore.map((entry) => (
-        <a class="card codex-visual-card" href={`/world/${entry.id}/`}>
-          {entry.data.image && (
-            <div class="card-cover wide sheen-cover">
-              <img
-                src={resolve(entry.data.imageThumb ?? entry.data.image)}
-                alt={entry.data.imageAlt || entry.data.title}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          )}
-          <div class="card-body">
-            <div class="card-meta">
-              <span class:list={['pill', lorePillClass(entry.data.category)]}>
-                {entry.data.category}
-              </span>
-              {entry.data.era && <span>{entry.data.era}</span>}
-            </div>
-            <h3 class="card-title">{entry.data.title}</h3>
-            <p class="card-summary">{entry.data.summary}</p>
+        <MiniCard
+          href={`/world/${entry.id}/`}
+          imgSrc={entry.data.image ? resolve(entry.data.imageThumb ?? entry.data.image) : undefined}
+          imgAlt={entry.data.imageAlt || entry.data.title}
+          aspect="lore"
+          kicker={entry.data.category}
+          metaRight={entry.data.era}
+          title={entry.data.title}
+          excerpt={entry.data.summary}
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- 06 RPG Campaigns (dedicated 3-world band) -->
+  <section class="band">
+    <SectionHead num="06" title="RPG Campaigns" linkHref="/rpg/" linkLabel="All campaigns (5) →" />
+    <div class="home-rpg-grid">
+      {homeCampaigns.map((c) => (
+        <a class="home-rpg-card" href={c.href} style={`--rpg-accent: ${c.accent};`}>
+          <div class="home-rpg-card__media">
+            <img
+              src={resolve(c.img)}
+              alt={c.imgAlt}
+              style={`object-position: ${c.imgPos};`}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="home-rpg-card__body">
+            <span class="home-rpg-card__meta">{c.meta}</span>
+            <h3>{c.title}</h3>
+            <p>{c.summary}</p>
           </div>
         </a>
       ))}
     </div>
   </section>
 
-  <!-- 06 Short Films (1 featured cinema banner + 3 series row) -->
+  <!-- 07 Short Films & Musicals (cinema banner + 3-up desktop / compact wide-thumb rows mobile) -->
   <section class="band">
-    <SectionHead num="06" title="Short Films & Musicals" linkHref="/films/" linkLabel={`Open screening room (${sortedFilms.length} · ${filmSeries.length} series) →`} />
+    <SectionHead num="07" title="Short Films & Musicals" linkHref="/films/" linkLabel={`Open screening room (${sortedFilms.length} · ${filmSeries.length} series) →`} />
 
     {featuredSeries && (
       <a class="card film-home-feature" href={featuredSeries.href}>
@@ -452,7 +476,7 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
       </a>
     )}
 
-    <div class="grid-3 film-home-grid">
+    <div class="grid-3 film-home-grid home-hybrid-grid home-hybrid-grid--films">
       {restSeries.map((grp) => (
         <a class="card" href={grp.href}>
           <div class="card-cover landscape sheen-cover">
@@ -481,41 +505,3 @@ const totalPages = sortedNovels.reduce((sum, n) => sum + n.data.pages.length + n
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  interface HeroCard {
-    href: string;
-    img: string;
-    alt: string;
-    kicker: string;
-    title: string;
-  }
-  const triptychPoolEl = document.getElementById('hero-triptych-pool');
-  if (triptychPoolEl?.textContent) {
-    const pool = JSON.parse(triptychPoolEl.textContent) as {
-      novels: HeroCard[];
-      fiction: HeroCard[];
-      poems: HeroCard[];
-    };
-    const pick = (arr: HeroCard[]) => arr[Math.floor(Math.random() * arr.length)];
-    const chosen = [pick(pool.novels), pick(pool.fiction), pick(pool.poems)].filter(Boolean);
-    for (let i = chosen.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [chosen[i], chosen[j]] = [chosen[j], chosen[i]];
-    }
-    chosen.forEach((item, idx) => {
-      const slot = document.querySelector<HTMLAnchorElement>(`[data-triptych-slot="${idx}"]`);
-      if (!slot || !item) return;
-      slot.href = item.href;
-      const img = slot.querySelector('img');
-      if (img) {
-        img.src = item.img;
-        img.alt = item.alt;
-      }
-      const kicker = slot.querySelector('.cover-caption span');
-      const title = slot.querySelector('.cover-caption strong');
-      if (kicker) kicker.textContent = item.kicker;
-      if (title) title.textContent = item.title;
-    });
-  }
-</script>

@@ -1,0 +1,67 @@
+---
+interface Props {
+  href: string;
+  imgSrc?: string;
+  imgAlt?: string;
+  imgPosition?: string;
+  aspect?: 'portrait' | 'novel' | 'char' | 'lore' | 'landscape';
+  kicker?: string;
+  metaRight?: string;
+  title: string;
+  excerpt?: string;
+  excerptItalic?: boolean;
+  playOverlay?: boolean;
+  badge?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  href,
+  imgSrc,
+  imgAlt = '',
+  imgPosition,
+  aspect = 'portrait',
+  kicker,
+  metaRight,
+  title,
+  excerpt,
+  excerptItalic = false,
+  playOverlay = false,
+  badge,
+  loading = 'lazy',
+} = Astro.props;
+---
+
+<a class:list={['mini-card', `mini-card--${aspect}`]} href={href}>
+  {imgSrc && (
+    <div class="mini-card__thumb sheen-cover">
+      <img
+        src={imgSrc}
+        alt={imgAlt}
+        style={imgPosition ? `object-position: ${imgPosition};` : undefined}
+        loading={loading}
+        decoding="async"
+      />
+      {playOverlay && (
+        <span class="play-overlay" aria-hidden="true">
+          <span class="play-icon">▶</span>
+        </span>
+      )}
+      {badge && <span class="mini-card__badge">{badge}</span>}
+    </div>
+  )}
+  <div class="mini-card__copy">
+    {(kicker || metaRight) && (
+      <div class="mini-card__meta">
+        {kicker && <span class="mini-card__kicker">{kicker}</span>}
+        {metaRight && <span class="mini-card__meta-right">{metaRight}</span>}
+      </div>
+    )}
+    <h3>{title}</h3>
+    {excerpt && (
+      <p class:list={['mini-card__excerpt', excerptItalic && 'mini-card__excerpt--italic']}>
+        {excerpt}
+      </p>
+    )}
+  </div>
+</a>
