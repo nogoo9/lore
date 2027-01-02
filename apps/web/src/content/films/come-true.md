@@ -10,6 +10,7 @@ sizeLabel: "55.3 MB"
 youtubeId: "kpI9_lcFwnA"
 youtubeUrl: "https://youtu.be/kpI9_lcFwnA"
 posterKey: "films/come-true-poster.webp"
+posterThumb: "films/come-true-poster-thumb.webp"
 summary: "A bilingual English and Mandarin visual poem adapting eterna2's 2005 verse for sightless ancient elf Anorien (曦诺). Hand-inked zero-shake watercolor plates with real black-screen star-trail, smoke, rain, and golden-ribbon VFX, set to an ancient cosmic Celtic score with YouTube Multi-Language Audio."
 companionPoemId: "come-true"
 galleryLinks: []

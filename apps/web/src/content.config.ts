@@ -350,6 +350,7 @@ const films = defineCollection({
     youtubeUrl: z.url().optional(),
     videoKey: z.string().optional(),
     posterKey: z.string(),
+    posterThumb: z.string().optional(),
     summary: z.string(),
     companionNovelSlug: z.string().optional(),
     companionNovelLabel: z.string().optional(),

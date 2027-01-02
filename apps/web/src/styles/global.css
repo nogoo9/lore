@@ -957,30 +957,6 @@ a:hover .sheen-cover::after {
   background: linear-gradient(135deg, rgba(212, 162, 89, 0.055), transparent 46%), var(--surface);
 }
 
-.feature-novel-bg {
-  position: absolute;
-  inset: 0 0 0 280px;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
-
-.feature-novel-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 45%;
-  opacity: 0.16;
-  filter: saturate(0.7);
-}
-
-.feature-novel-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--surface) 0%, rgba(21, 19, 25, 0.65) 55%, rgba(21, 19, 25, 0.85) 100%);
-}
-
 .card.feature-novel-card .feature-novel-body,
 .card.film-home-feature .feature-novel-body {
   position: relative;
@@ -999,12 +975,12 @@ a:hover .sheen-cover::after {
 
 .card.feature-novel-card .feature-novel-cover {
   height: 100%;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 3 / 4;
 }
 
 .card.film-home-feature .card-cover {
+  aspect-ratio: 16 / 9;
   height: 100%;
-  min-height: 280px;
 }
 
 .feature-novel-body {
@@ -1038,8 +1014,8 @@ a:hover .sheen-cover::after {
 }
 
 .card.fiction-feature-card .fiction-feature-cover {
+  aspect-ratio: 3 / 4;
   height: 100%;
-  min-height: 260px;
 }
 
 .card.fiction-wide-card {
@@ -1102,72 +1078,224 @@ a:hover .sheen-cover::after {
   color: var(--text);
 }
 
-.poem-home-grid {
-  gap: 1.15rem;
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.poem-mini-card {
+.mini-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mini-card {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 1rem;
+  grid-template-columns: var(--mini-thumb-w, 92px) minmax(0, 1fr);
+  gap: 0.9rem;
   align-items: center;
-  padding: 0.85rem;
+  padding: 0.8rem;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-.poem-mini-card:hover {
+.mini-card:hover,
+.mini-card:focus-visible {
   border-color: var(--gold);
   background: var(--surface-hover);
   transform: translateY(-2px);
 }
 
-.poem-mini-thumb {
+.mini-card--portrait,
+.mini-card--novel {
+  --mini-thumb-w: 88px;
+  --mini-aspect: 3 / 4;
+}
+
+.mini-card--char {
+  --mini-thumb-w: 88px;
+  --mini-aspect: 4 / 5;
+}
+
+.mini-card--lore {
+  --mini-thumb-w: 112px;
+  --mini-aspect: 4 / 3;
+}
+
+.mini-card--landscape {
+  --mini-thumb-w: 136px;
+  --mini-aspect: 16 / 9;
+}
+
+.mini-card__thumb {
+  position: relative;
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1px solid var(--border-strong);
+  aspect-ratio: var(--mini-aspect, 3 / 4);
+  background: #141216;
 }
 
-.poem-mini-thumb img {
+.mini-card__thumb img {
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.35s ease;
 }
 
-.poem-mini-card:hover .poem-mini-thumb img {
+.mini-card:hover .mini-card__thumb img {
   transform: scale(1.04);
 }
 
-.poem-mini-copy {
+.mini-card__thumb .play-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 0.68rem;
+  padding-left: 2px;
+}
+
+.mini-card__badge {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  background: rgba(9, 8, 10, 0.82);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.2;
+}
+
+.mini-card__copy {
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.28rem;
 }
 
-.poem-mini-copy h3 {
+.mini-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.mini-card__meta-right {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.mini-card__copy h3 {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
+  line-height: 1.25;
   margin: 0;
   color: var(--text);
 }
 
-.poem-mini-excerpt {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.85rem;
-  line-height: 1.45;
+.mini-card__excerpt {
+  font-size: 0.83rem;
+  line-height: 1.44;
   color: var(--text-soft);
   margin: 0;
-  white-space: pre-line;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.mini-card__excerpt--italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  white-space: pre-line;
+}
+
+.home-rpg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-rpg-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-top: 2px solid color-mix(in srgb, var(--rpg-accent, var(--gold)) 65%, transparent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.home-rpg-card:hover,
+.home-rpg-card:focus-visible {
+  border-color: var(--rpg-accent, var(--gold));
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--rpg-accent, var(--gold)) 5%, var(--surface));
+}
+
+.home-rpg-card__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #141216;
+  border-bottom: 1px solid var(--border);
+}
+
+.home-rpg-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-rpg-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem 0.95rem;
+  flex: 1;
+}
+
+.home-rpg-card__meta {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rpg-accent, var(--gold));
+}
+
+.home-rpg-card__body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  margin: 0;
+  color: var(--text);
+}
+
+.home-rpg-card__body p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.poem-home-grid {
+  gap: 1rem;
 }
 
 .char-glow-card:hover {
@@ -5832,8 +5960,96 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
     padding: 1.35rem;
   }
 
-  .feature-novel-bg {
+  .card.feature-novel-card .feature-novel-cover {
+    max-width: 300px;
+    margin: 0 auto;
+    height: auto;
+  }
+
+  .poem-home-plate {
+    max-width: 380px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Prevent 2+1 orphan rows on tablet & collapse subgrids cleanly */
+  .mini-grid--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .mini-grid--lore,
+  .mini-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-hybrid-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .home-hybrid-grid .card {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: center;
+    padding: 0.7rem;
+  }
+
+  .home-hybrid-grid--films .card {
+    grid-template-columns: 136px minmax(0, 1fr);
+  }
+
+  .home-hybrid-grid .card-cover {
+    aspect-ratio: 3 / 4;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+  }
+
+  .home-hybrid-grid--films .card-cover {
+    aspect-ratio: 16 / 9;
+  }
+
+  .home-hybrid-grid .card-cover .play-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 0.68rem;
+    padding-left: 2px;
+  }
+
+  .home-hybrid-grid .card-body {
+    padding: 0;
+    gap: 0.25rem;
+  }
+
+  .home-hybrid-grid .card-subtitle,
+  .home-hybrid-grid .card-foot {
     display: none;
+  }
+
+  .home-hybrid-grid .card-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.82rem;
+  }
+
+  .home-rpg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-rpg-card {
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .home-rpg-card__media {
+    aspect-ratio: auto;
+    min-height: 92px;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
   }
 
   .hero-stats {
@@ -6060,11 +6276,88 @@ dialog.lightbox.is-actual .lightbox-img-wrap img {
     padding: 1rem 0.75rem 3.5rem;
   }
 
+  .band {
+    padding: 2.25rem 0;
+  }
+
+  .section-link {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
   .grid-2,
   .grid-3,
   .grid-4 {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
+  }
+
+  /* Keep Dramatis Personae as a compact 2x2 face showcase on mobile */
+  .home-char-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .home-char-grid .card-body {
+    padding: 0.7rem 0.75rem 0.8rem;
+  }
+
+  .home-char-grid .card-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.78rem;
+  }
+
+  .mini-grid,
+  .mini-grid--2,
+  .mini-grid--lore,
+  .mini-grid--3 {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .mini-card {
+    padding: 0.68rem;
+    gap: 0.78rem;
+  }
+
+  .mini-card--portrait,
+  .mini-card--novel,
+  .mini-card--char {
+    --mini-thumb-w: 76px;
+  }
+
+  .mini-card--lore {
+    --mini-thumb-w: 104px;
+  }
+
+  .mini-card--landscape {
+    --mini-thumb-w: 120px;
+  }
+
+  .card.feature-novel-card .feature-novel-cover {
+    max-width: 240px;
+  }
+
+  .home-hybrid-grid .card {
+    grid-template-columns: 76px minmax(0, 1fr);
+    padding: 0.65rem;
+  }
+
+  .home-hybrid-grid--films .card,
+  .home-rpg-card {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .home-rpg-card__media {
+    min-height: 76px;
+  }
+
+  .home-rpg-card__body {
+    padding: 0.68rem 0.78rem;
   }
 
   .poem-index-grid {
