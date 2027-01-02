@@ -216,6 +216,22 @@ const nextCampaign = hasSiblings ? CAMPAIGNS[(idx + 1) % CAMPAIGNS.length] : nul
     filter: drop-shadow(0 0 10px color-mix(in srgb, currentColor 28%, transparent));
   }
 
+  .campaign-hero__body .eyebrow {
+    display: block;
+    text-align: center;
+    line-height: 1.5;
+    max-width: 100%;
+    margin-bottom: 0.75rem;
+    text-wrap: balance;
+  }
+
+  .campaign-hero__body .eyebrow::before {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+    transform: translateY(-1px);
+  }
+
   .campaign-hero h1 {
     margin: 0;
     letter-spacing: 0.02em;
