@@ -467,11 +467,13 @@ const run3Lost = entries.filter((e) => e.data.group === 'characters' && e.data.k
 
     .dromia-row--with-portrait {
       grid-template-columns: 52px minmax(0, 1fr);
+      align-items: start;
     }
 
     .dromia-row__portrait,
     .dromia-row__monogram {
       width: 52px;
+      margin-top: 0.12rem;
     }
 
     .dromia-row__meta {
